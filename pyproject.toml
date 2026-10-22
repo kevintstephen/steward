@@ -7,6 +7,7 @@ license = "MIT"
 requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2",
+    "pyyaml>=6.0.3",
 ]
 
 [dependency-groups]
@@ -21,3 +22,7 @@ packages = ["src/steward"]
 
 [tool.ruff]
 line-length = 100
+
+[tool.pytest.ini_options]
+# Don't rely on the editable-install .pth: macOS can mark it hidden, and Python skips hidden .pth files.
+pythonpath = ["src"]
