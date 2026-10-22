@@ -22,11 +22,11 @@ src/steward/
   commerce/   merchant gateway, credential vault, mandate engine
   monitor/    merchant/calendar/inbox event watching and the ignore/notify/ask/act filter
   tracing/    OpenTelemetry GenAI spans for every model call, tool call, handoff, and mandate decision
-sandbox/
-  merchants/  ~8 simulated merchants (MCP API + webhooks + HTML storefront)
-  services/   synthetic calendar, email, messaging; simulated clock
-tasks/        task specs (request, environment, stopping criteria, scorer); dev/ and test/ splits
-eval/         code graders, LLM judge, metrics (success, pass^k, unauthorized spend, ...)
+  sandbox/    simulated clock, event bus, and snapshot-able world state; then ~8 simulated
+              merchants (MCP API + webhooks + HTML storefront) and synthetic calendar, email, messaging
+  tasks/      task spec schema (request, environment, stopping criteria, scorer) and loader
+  eval/       code graders, LLM judge, metrics (success, pass^k, unauthorized spend, ...)
+tasks/        task YAML files; dev/ and test/ splits
 tests/        unit tests
 ```
 
