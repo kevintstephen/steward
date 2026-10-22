@@ -17,19 +17,39 @@ from steward.sandbox.clock import SimClock
 from steward.sandbox.events import Event, EventBus
 
 
+class ServiceError(Exception):
+    """A request the service rejects (unknown id, sold out, bad payment). Shown to the agent."""
+
+    def __init__(self, code: str, message: str) -> None:
+        super().__init__(f"{code}: {message}")
+        self.code = code
+        self.message = message
+
+
 class Service(ABC):
     """A simulated service (merchant, calendar, email, ...).
 
-    Subclasses set `name` and `State`, keep all mutable data in `self.state` so it can be
-    snapshotted, and override `attach` to subscribe to events.
+    Subclasses set `kind` and `State`, keep all mutable data in `self.state` so it can be
+    snapshotted, and override `attach` to subscribe to events. An instance's `name` (e.g.
+    "hotels-r-us") defaults to its kind (e.g. "hotel"), so one class can back several services.
     """
 
-    name: ClassVar[str]
+    kind: ClassVar[str]
     State: ClassVar[type[BaseModel]]
 
-    def __init__(self, seed: dict[str, Any] | None = None) -> None:
+    def __init__(self, seed: dict[str, Any] | None = None, name: str | None = None) -> None:
+        self.name = name or self.kind
         self.state = self.State.model_validate(seed or {})
         self.world: World | None = None
+
+    @property
+    def w(self) -> World:
+        if self.world is None:
+            raise RuntimeError(f"service {self.name!r} is not registered with a world")
+        return self.world
+
+    def emit(self, topic: str, **payload: Any) -> Event:
+        return self.w.emit(topic, self.name, **payload)
 
     def attach(self, world: World) -> None:
         self.world = world

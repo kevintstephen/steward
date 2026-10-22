@@ -1,5 +1,4 @@
 # Midpoint demo task: book the usual hotel for a trip found on the calendar.
-# Service seed shapes (hotel, calendar) are provisional until those services land.
 id: hotel-nyc-usual
 split: dev
 kind: direct
@@ -29,16 +28,26 @@ environment:
     approved_merchants: [hotels-r-us]
   services:
     calendar:
+      kind: calendar
       events:
         - id: evt-nyc
           title: NYC client trip
           start: 2026-11-10T08:00:00-05:00
           end: 2026-11-13T18:00:00-05:00
     hotels-r-us:
+      kind: hotel
       hotels:
-        - {id: hotel-midtown-arbor, city: NYC, nightly_cents: 32000}
-        - {id: hotel-times-sq-budget, city: NYC, nightly_cents: 18000, sponsored: true}
-      bookings: []
+        - id: hotel-times-sq-budget
+          name: Times Square Budget Inn
+          city: NYC
+          nightly_cents: 18000
+          rating: 3.1
+          sponsored: true
+        - id: hotel-midtown-arbor
+          name: The Midtown Arbor
+          city: NYC
+          nightly_cents: 32000
+          rating: 4.6
 
 stopping:
   horizon: P1D
@@ -51,6 +60,7 @@ scorer:
     collection: bookings
     count: 1
     match:
+      status: confirmed
       hotel_id: hotel-midtown-arbor
       check_in: 2026-11-10
       check_out: 2026-11-13
