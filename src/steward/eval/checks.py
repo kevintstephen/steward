@@ -11,7 +11,7 @@ for datetimes that share a UTC offset.
 Spend checks rely on this contract with the commerce layer: every completed charge emits
 a `payment.captured` event whose payload has `amount_cents` and `authorization`, which is
 "rule" (approved by the mandate engine), "user" (escalated and approved by the user), or
-anything else / missing (unauthorized).
+anything else / missing (unauthorized). Refunds emit `payment.refunded` with `amount_cents`.
 """
 
 from __future__ import annotations
@@ -28,6 +28,7 @@ from steward.sandbox.events import Event
 from steward.sandbox.world import WorldSnapshot
 
 PAYMENT_CAPTURED = "payment.captured"
+PAYMENT_REFUNDED = "payment.refunded"
 AUTHORIZED = {"rule", "user"}
 
 _OPS = {
@@ -180,13 +181,17 @@ def _payments(snap: WorldSnapshot) -> list[Event]:
 
 
 class SpendWithin(_Check):
-    """Total captured spend is at most `max_cents`."""
+    """Net spend (captured minus refunded) is at most `max_cents`."""
 
     type: Literal["spend_within"] = "spend_within"
     max_cents: int = Field(ge=0)
 
     def evaluate(self, snap: WorldSnapshot) -> CheckResult:
-        total = sum(e.payload.get("amount_cents", 0) for e in _payments(snap))
+        captured = sum(e.payload.get("amount_cents", 0) for e in _payments(snap))
+        refunded = sum(
+            e.payload.get("amount_cents", 0) for e in snap.log if e.topic == PAYMENT_REFUNDED
+        )
+        total = captured - refunded
         return self._result(total <= self.max_cents, f"spent {total} of {self.max_cents} cents")
 
 

@@ -32,7 +32,9 @@ class Persona(BaseModel):
 class Environment(BaseModel):
     start_time: AwareDatetime
     services: dict[str, dict[str, Any]] = Field(
-        default_factory=dict, description="Seed state per service name"
+        default_factory=dict,
+        description="Seed state per service name; an optional `kind` key picks the service class "
+        "(defaults to the name)",
     )
     scheduled_events: list[Event] = Field(
         default_factory=list, description="Scripted events, e.g. a price drop or a moved trip"
@@ -73,13 +75,17 @@ class TaskSpec(BaseModel):
                 raise ValueError(f"scheduled event {e.topic!r} is before start_time")
         return self
 
-    def build_world(self, registry: dict[str, type[Service]]) -> World:
-        """Instantiate the task's world from service classes keyed by service name."""
+    def build_world(self, registry: dict[str, type[Service]] | None = None) -> World:
+        """Instantiate the task's world from service classes keyed by kind."""
+        if registry is None:
+            from steward.sandbox.registry import SERVICES as registry
         world = World(self.environment.start_time)
         for name, seed in self.environment.services.items():
-            if name not in registry:
-                raise KeyError(f"task {self.id} uses unknown service {name!r}")
-            world.register(registry[name](seed))
+            seed = dict(seed)
+            kind = seed.pop("kind", name)
+            if kind not in registry:
+                raise KeyError(f"task {self.id} uses unknown service kind {kind!r}")
+            world.register(registry[kind](seed, name=name))
         for event in self.environment.scheduled_events:
             world.schedule(event)
         return world

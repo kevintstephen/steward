@@ -15,7 +15,7 @@ class InventoryState(BaseModel):
 class Inventory(Service):
     """Toy service: decrements stock when a sale event fires."""
 
-    name = "inventory"
+    kind = "inventory"
     State = InventoryState
 
     def attach(self, world: World) -> None:

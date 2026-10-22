@@ -18,7 +18,7 @@ class ShopState(BaseModel):
 
 
 class Shop(Service):
-    name = "shop"
+    kind = "shop"
     State = ShopState
 
 
@@ -82,7 +82,7 @@ def test_build_world_registers_services_and_schedules_events():
     w = t.build_world({"shop": Shop})
     assert w.now() == T0
     assert [e.topic for e in w.snapshot().pending] == ["price.changed"]
-    with pytest.raises(KeyError, match="unknown service"):
+    with pytest.raises(KeyError, match="unknown service kind"):
         t.build_world({})
 
 

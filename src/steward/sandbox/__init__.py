@@ -2,6 +2,6 @@
 
 from steward.sandbox.clock import SimClock
 from steward.sandbox.events import Event, EventBus
-from steward.sandbox.world import Service, World, WorldSnapshot
+from steward.sandbox.world import Service, ServiceError, World, WorldSnapshot
 
-__all__ = ["Event", "EventBus", "Service", "SimClock", "World", "WorldSnapshot"]
+__all__ = ["Event", "EventBus", "Service", "ServiceError", "SimClock", "World", "WorldSnapshot"]
