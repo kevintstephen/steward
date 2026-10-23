@@ -1,0 +1,64 @@
+"""CLI: run tasks with Claude and write traces.
+
+    uv run steward-run tasks/dev/hotel-nyc-usual.yaml
+    uv run steward-run tasks/dev --effort high
+
+Writes runs/<timestamp>/<task-id>.trace.jsonl and .episode.json, and prints a pass/fail line
+per task. Needs ANTHROPIC_API_KEY (or another credential the Anthropic SDK can find).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from datetime import datetime
+from pathlib import Path
+
+from steward.agent.model import DEFAULT_MODEL, ClaudeModel
+from steward.eval.runner import Episode, run_episode
+from steward.tasks.spec import load_task, load_tasks
+
+
+def save(ep: Episode, out: Path) -> None:
+    ep.tracer.write_jsonl(out / f"{ep.task.id}.trace.jsonl")
+    summary = {
+        "task_id": ep.task.id,
+        "passed": ep.grade.passed,
+        "checks": [c.model_dump() for c in ep.grade.checks],
+        "stop": ep.agent.stop,
+        "steps": ep.agent.steps,
+        "final_text": ep.agent.final_text,
+        "events": [e.model_dump(mode="json") for e in ep.snapshot.log],
+    }
+    (out / f"{ep.task.id}.episode.json").write_text(json.dumps(summary, indent=2))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("paths", nargs="+", type=Path, help="Task YAML files or directories")
+    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--effort", default="medium")
+    parser.add_argument("--no-fallbacks", action="store_true")
+    parser.add_argument("--out", type=Path, default=Path("runs"))
+    args = parser.parse_args()
+
+    tasks = [t for p in args.paths for t in (load_tasks(p) if p.is_dir() else [load_task(p)])]
+    out = args.out / datetime.now().strftime("%Y%m%d-%H%M%S")
+    out.mkdir(parents=True, exist_ok=True)
+    model = ClaudeModel(args.model, effort=args.effort, fallbacks=not args.no_fallbacks)
+
+    passed = 0
+    for task in tasks:
+        ep = run_episode(task, model)
+        save(ep, out)
+        passed += ep.grade.passed
+        mark = "PASS" if ep.grade.passed else "FAIL"
+        print(f"{mark} {task.id} ({ep.agent.stop}, {ep.agent.steps} steps)")
+        for c in ep.grade.checks:
+            if not c.passed:
+                print(f"     x {c.check}: {c.detail}")
+    print(f"\n{passed}/{len(tasks)} passed. Traces in {out}/")
+
+
+if __name__ == "__main__":
+    main()

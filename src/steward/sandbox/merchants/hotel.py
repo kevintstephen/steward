@@ -1,4 +1,4 @@
-"""Hotel merchant: search, quote, book, and cancel.
+"""Hotel merchant: search, quote, checkout (book), and cancel.
 
 Search shows the nightly rate only; per-night fees and tax appear first in the quote, which
 is where hidden-fee scenarios live. A quote locks its total for `QUOTE_TTL`.
@@ -162,7 +162,10 @@ class HotelMerchant(Merchant):
         self.state.quotes.append(q)
         return q
 
-    def book(self, quote_id: str, payment: PaymentToken) -> Booking:
+    def quote_amount(self, quote_id: str) -> int:
+        return self._quote(quote_id).total_cents
+
+    def checkout(self, quote_id: str, payment: PaymentToken) -> Booking:
         """Charge the quoted total and confirm the booking."""
         q = self._quote(quote_id)
         if self.w.now() > q.expires_at:
