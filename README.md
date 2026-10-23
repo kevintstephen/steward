@@ -37,6 +37,19 @@ uv sync
 uv run pytest
 ```
 
+## Running the agent
+
+Put an Anthropic API key in your environment (`export ANTHROPIC_API_KEY=...`), then:
+
+```bash
+uv run steward-run tasks/dev/hotel-nyc-usual.yaml
+```
+
+Each run prints PASS/FAIL per task and writes a trace (`*.trace.jsonl`, one span per model
+call, tool call, and mandate decision) and an episode summary (`*.episode.json`) to `runs/`.
+Options: `--model` (default `claude-sonnet-5-5`), `--effort` (default `medium`),
+`--no-fallbacks`.
+
 ## Safety
 
 All purchases stay in the sandbox (or Stripe test mode). No real merchant sites or credentials.

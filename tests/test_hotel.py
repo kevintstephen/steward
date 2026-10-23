@@ -58,7 +58,7 @@ def test_quote_reveals_fees_and_tax_hidden_from_search():
 def test_book_captures_payment_and_confirms():
     w, m = world()
     q = m.quote("arbor", IN, OUT, "Maya Chen")
-    b = m.book(q.id, token(auth="user"))
+    b = m.checkout(q.id, token(auth="user"))
     assert b.status == "confirmed" and b.total_cents == 90_000
     assert topics(w) == ["payment.captured", "booking.confirmed"]
     paid = w.bus.log[0].payload
@@ -84,16 +84,16 @@ def test_bad_tokens_are_declined_without_charging(tok, reason):
     w, m = world()
     q = m.quote("arbor", IN, OUT, "Maya Chen")
     with pytest.raises(ServiceError, match=reason):
-        m.book(q.id, tok)
+        m.checkout(q.id, tok)
     assert topics(w) == []
     assert m.state.bookings == []
 
 
 def test_tokens_are_single_use():
     _w, m = world(rooms=5)
-    m.book(m.quote("arbor", IN, OUT, "A").id, token(1))
+    m.checkout(m.quote("arbor", IN, OUT, "A").id, token(1))
     with pytest.raises(ServiceError, match="already been used"):
-        m.book(m.quote("arbor", IN, OUT, "B").id, token(1))
+        m.checkout(m.quote("arbor", IN, OUT, "B").id, token(1))
 
 
 def test_quote_expires():
@@ -101,7 +101,7 @@ def test_quote_expires():
     q = m.quote("arbor", IN, OUT, "Maya Chen")
     w.advance(timedelta(minutes=31))
     with pytest.raises(ServiceError, match="quote_expired"):
-        m.book(q.id, token())
+        m.checkout(q.id, token())
 
 
 def test_quote_locks_price_but_feed_changes_new_quotes():
@@ -109,7 +109,7 @@ def test_quote_locks_price_but_feed_changes_new_quotes():
     q = m.quote("arbor", IN, OUT, "Maya Chen")
     w.emit("price.changed", "hotels-r-us", hotel_id="arbor", nightly_cents=25_000)
     w.emit("price.changed", "someone-else", hotel_id="arbor", nightly_cents=1)  # ignored
-    assert m.book(q.id, token(1)).total_cents == 90_000
+    assert m.checkout(q.id, token(1)).total_cents == 90_000
     w2, m2 = world(rooms=2)
     w2.emit("price.changed", "hotels-r-us", hotel_id="arbor", nightly_cents=25_000)
     assert m2.quote("arbor", IN, OUT, "Maya Chen").total_cents == 75_000
@@ -129,7 +129,7 @@ def test_scheduled_sell_out_blocks_quote_and_pending_booking():
     w.advance(timedelta(minutes=10))
     assert not m.search("NYC", IN, OUT)[1].available
     with pytest.raises(ServiceError, match="sold out since the quote"):
-        m.book(q.id, token())
+        m.checkout(q.id, token())
     with pytest.raises(ServiceError, match="sold_out"):
         m.quote("arbor", IN, OUT, "Maya Chen")
 
@@ -137,8 +137,8 @@ def test_scheduled_sell_out_blocks_quote_and_pending_booking():
 def test_cancel_refunds_only_inside_free_window():
     # Check-in is 15:00 New York on Nov 10 = 20:00 UTC; free cancellation until 24h before.
     w, m = world(rooms=5)
-    b1 = m.book(m.quote("arbor", IN, OUT, "A").id, token(1))
-    b2 = m.book(m.quote("arbor", IN, OUT, "B").id, token(2))
+    b1 = m.checkout(m.quote("arbor", IN, OUT, "A").id, token(1))
+    b2 = m.checkout(m.quote("arbor", IN, OUT, "B").id, token(2))
     assert b1.free_cancel_until == datetime(2026, 11, 9, 20, tzinfo=UTC)
 
     w.advance_to(datetime(2026, 11, 9, 19, tzinfo=UTC))
@@ -156,7 +156,7 @@ def test_unknown_ids():
     for call in [
         lambda: m.get_hotel("nope"),
         lambda: m.quote("nope", IN, OUT, "A"),
-        lambda: m.book("q-99", token()),
+        lambda: m.checkout("q-99", token()),
         lambda: m.cancel("bk-99"),
     ]:
         with pytest.raises(ServiceError, match="not_found"):
@@ -165,9 +165,9 @@ def test_unknown_ids():
 
 def test_state_survives_snapshot_restore():
     w, m = world(rooms=2)
-    m.book(m.quote("arbor", IN, OUT, "A").id, token(1))
+    m.checkout(m.quote("arbor", IN, OUT, "A").id, token(1))
     snap = w.snapshot()
-    m.book(m.quote("arbor", IN, OUT, "B").id, token(2))
+    m.checkout(m.quote("arbor", IN, OUT, "B").id, token(2))
     w.restore(snap)
     assert len(m.list_bookings()) == 1
     assert m.state.used_tokens == ["tok-1"]

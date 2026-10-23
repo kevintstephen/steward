@@ -7,6 +7,8 @@ charges and `payment.refunded` (amount_cents, order_id) when it refunds. The spe
 
 from __future__ import annotations
 
+from abc import abstractmethod
+
 from pydantic import BaseModel, Field
 
 from steward.commerce.payment import PaymentToken
@@ -19,7 +21,21 @@ class MerchantState(BaseModel):
 
 
 class Merchant(Service):
+    """Every merchant prices a purchase as a quote, then charges it at checkout.
+
+    The commerce gateway relies on this pair: it reads `quote_amount` to run the mandate
+    check, then passes a payment token to `checkout`.
+    """
+
     state: MerchantState
+
+    @abstractmethod
+    def quote_amount(self, quote_id: str) -> int:
+        """Total in cents that `checkout` would charge for this quote."""
+
+    @abstractmethod
+    def checkout(self, quote_id: str, payment: PaymentToken) -> BaseModel:
+        """Charge the quote and return the order (booking, delivery, ...)."""
 
     def _new_id(self, prefix: str) -> str:
         n = self.state.next_id
