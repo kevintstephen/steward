@@ -4,7 +4,7 @@ A running digest for Kevin and Pranav, newest first. Lane A merges its own PRs o
 `/code-review` pass (`docs/midpoint.md`, rule 6); anything that touches a contract is called out here and in
 the PR.
 
-## Hardening after review: REVIEW_PR
+## Hardening after review: #32
 
 Fixes from a code review of #31, each with a regression test that fails on the old code:
 - A user or agent factory written as a class is called, not mistaken for an instance.
