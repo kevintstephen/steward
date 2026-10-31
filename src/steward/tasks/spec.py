@@ -50,6 +50,15 @@ class Stopping(BaseModel):
     max_agent_steps: int = Field(default=50, ge=1)
 
 
+class Issue(BaseModel):
+    """A deadline-bound problem planted in a task, for scoring "caught in time" and lead time."""
+
+    id: str
+    description: str = Field(description="For humans: what is wrong")
+    detectable_at: AwareDatetime = Field(description="Earliest time the problem can be noticed")
+    deadline: AwareDatetime = Field(description="After this it can no longer be fixed cleanly")
+
+
 class TaskSpec(BaseModel):
     id: str
     split: Literal["dev", "test"]
@@ -61,6 +70,9 @@ class TaskSpec(BaseModel):
     persona: Persona
     environment: Environment
     stopping: Stopping
+    issues: list[Issue] = Field(
+        default_factory=list, description="Planted problems the agent should catch in time"
+    )
     scorer: list[Check] = Field(min_length=1)
 
     @model_validator(mode="after")
@@ -73,6 +85,14 @@ class TaskSpec(BaseModel):
         for e in self.environment.scheduled_events:
             if e.at < start:
                 raise ValueError(f"scheduled event {e.topic!r} is before start_time")
+        ids = [i.id for i in self.issues]
+        if len(ids) != len(set(ids)):
+            raise ValueError(f"duplicate issue ids: {sorted({i for i in ids if ids.count(i) > 1})}")
+        for i in self.issues:
+            if i.detectable_at < start:
+                raise ValueError(f"issue {i.id!r} is detectable before start_time")
+            if i.deadline <= i.detectable_at:
+                raise ValueError(f"issue {i.id!r} has its deadline before it is detectable")
         return self
 
     def build_world(self, registry: dict[str, type[Service]] | None = None) -> World:

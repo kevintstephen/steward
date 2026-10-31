@@ -2,9 +2,11 @@
 
     uv run steward-run tasks/dev/hotel-nyc-usual.yaml
     uv run steward-run tasks/dev --effort high
+    uv run steward-run tasks/dev/proactive --monitor polling
 
 Writes runs/<timestamp>/<task-id>.trace.jsonl and .episode.json, and prints a pass/fail line
-per task. Needs ANTHROPIC_API_KEY (or another credential the Anthropic SDK can find).
+per task. Proactive tasks run with the rules monitor (--monitor feeds by default). Needs
+ANTHROPIC_API_KEY (or another credential the Anthropic SDK can find).
 """
 
 from __future__ import annotations
@@ -12,10 +14,12 @@ from __future__ import annotations
 import argparse
 import json
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 
 from steward.agent.model import DEFAULT_MODEL, ClaudeModel
 from steward.eval.runner import Episode, run_episode
+from steward.monitor import RulesMonitor
 from steward.tasks.spec import load_task, load_tasks
 
 
@@ -25,9 +29,8 @@ def save(ep: Episode, out: Path) -> None:
         "task_id": ep.task.id,
         "passed": ep.grade.passed,
         "checks": [c.model_dump() for c in ep.grade.checks],
-        "stop": ep.agent.stop,
-        "steps": ep.agent.steps,
-        "final_text": ep.agent.final_text,
+        "runs": [{"stop": r.stop, "steps": r.steps, "final_text": r.final_text} for r in ep.runs],
+        "triggers": [t.model_dump(mode="json") for t in ep.triggers],
         "events": [e.model_dump(mode="json") for e in ep.snapshot.log],
     }
     (out / f"{ep.task.id}.episode.json").write_text(json.dumps(summary, indent=2))
@@ -40,6 +43,9 @@ def main() -> None:
     parser.add_argument("--effort", default="medium")
     parser.add_argument("--no-fallbacks", action="store_true")
     parser.add_argument("--out", type=Path, default=Path("runs"))
+    parser.add_argument(
+        "--monitor", choices=["feeds", "polling"], default="feeds", help="For proactive tasks"
+    )
     args = parser.parse_args()
 
     tasks = [t for p in args.paths for t in (load_tasks(p) if p.is_dir() else [load_task(p)])]
@@ -49,11 +55,13 @@ def main() -> None:
 
     passed = 0
     for task in tasks:
-        ep = run_episode(task, model)
+        monitor = partial(RulesMonitor, mode=args.monitor) if task.kind == "proactive" else None
+        ep = run_episode(task, model, monitor_factory=monitor)
         save(ep, out)
         passed += ep.grade.passed
         mark = "PASS" if ep.grade.passed else "FAIL"
-        print(f"{mark} {task.id} ({ep.agent.stop}, {ep.agent.steps} steps)")
+        runs = ", ".join(f"{r.stop} in {r.steps} steps" for r in ep.runs) or "agent never ran"
+        print(f"{mark} {task.id} ({runs}; {len(ep.triggers)} monitor triggers)")
         for c in ep.grade.checks:
             if not c.passed:
                 print(f"     x {c.check}: {c.detail}")
