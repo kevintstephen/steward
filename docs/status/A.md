@@ -8,7 +8,7 @@ rule 6); anything that touches a contract is called out here and in the PR.
 
 | PR | Work package | What it does | Touches a contract | Affects |
 |---|---|---|---|---|
-| A1a PR | A1a (#9) | Optional `issues` list on `TaskSpec` (`id`, `description`, `detectable_at`, `deadline`) for "caught in time" and lead time; the `trip-moved` task (backup demo). `event_emitted` already had `before`, so no check changed | No: an additive, optional field on the task spec (contract 9 in `docs/plan.md`) | P: proactive task files may add `issues`; nothing required |
+| #28 | A1a (#9) | Optional `issues` list on `TaskSpec` (`id`, `description`, `detectable_at`, `deadline`) for "caught in time" and lead time; the `trip-moved` task (backup demo). `event_emitted` already had `before`, so no check changed | No: an additive, optional field on the task spec (contract 9 in `docs/plan.md`) | P: proactive task files may add `issues`; nothing required |
 | #27 | A0 | `run_episode(task, agent_factory, user_factory=None, monitor_factory=None)`; proactive episodes; the monitor wakes the agent within a minute with a `<monitor_alert>` message; at most 10 wake-ups per episode | No: implements Interface 3 and the runner side of Interface 2 from #4 | K: the agent may be woken more than once per episode; `ReActAgent` needs no change. `Episode.agent` is still the first run; all runs are in `Episode.runs` |
 
 **Next:** A4a (#10, rules-only monitor), A3a (#11, trace printer).
