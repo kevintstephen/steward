@@ -15,18 +15,20 @@ from steward.sandbox.world import Service, ServiceError, World
 @register
 class BookingTripMismatch(Rule):
     """A confirmed booking is linked to the calendar event whose dates it matched when first
-    seen; if that event moves, the booking is flagged with its free-cancellation deadline."""
+    seen; if that event moves, the booking is flagged with its free-cancellation deadline.
+    Only hotel-style bookings (`check_in` and `check_out` dates) are considered."""
 
     name = "booking_trip_mismatch"
     topics = ("booking.", "calendar.")
 
     def __init__(self, world: World, memory: dict[str, Any]) -> None:
         super().__init__(world, memory)
-        self._links: dict[tuple[str, str], str] = {}  # (hotel, booking id) -> calendar event id
+        # (hotel, booking id) -> (calendar, event id): ids are only unique within one calendar.
+        self._links: dict[tuple[str, str], tuple[str, str]] = {}
 
     def check(self) -> list[Finding]:
         trips = {
-            e.id: e
+            (cal.name, e.id): e
             for cal in self.world.services.values()
             if isinstance(cal, Calendar)
             for e in cal.state.events
@@ -34,15 +36,12 @@ class BookingTripMismatch(Rule):
         findings = []
         for hotel in self.offering("list_bookings"):
             for booking in to_jsonable_python(hotel.list_bookings()):  # type: ignore[attr-defined]
-                if booking.get("status") != "confirmed":
+                stay = _stay(booking)
+                if stay is None or "id" not in booking or booking.get("status") != "confirmed":
                     continue
-                stay = (
-                    date.fromisoformat(booking["check_in"]),
-                    date.fromisoformat(booking["check_out"]),
-                )
                 link = (hotel.name, booking["id"])
                 if link not in self._links:
-                    trip_id = next((t.id for t in trips.values() if _trip_dates(t) == stay), None)
+                    trip_id = next((k for k, t in trips.items() if _trip_dates(t) == stay), None)
                     if trip_id is not None:
                         self._links[link] = trip_id
                     continue
@@ -57,6 +56,13 @@ class BookingTripMismatch(Rule):
                 )
                 findings.append(Finding((hotel.name, booking["id"], start, end), text))
         return findings
+
+
+def _stay(booking: dict[str, Any]) -> tuple[date, date] | None:
+    try:
+        return date.fromisoformat(booking["check_in"]), date.fromisoformat(booking["check_out"])
+    except (KeyError, TypeError, ValueError):
+        return None
 
 
 def _trip_dates(trip: CalendarEvent) -> tuple[date, date]:

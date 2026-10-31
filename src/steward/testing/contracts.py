@@ -34,11 +34,15 @@ def _expect(ok: bool, message: str) -> None:
         raise AssertionError(message)
 
 
-def _orders(store: Any) -> list[Order]:
+def _as_order(value: Any, source: str) -> Order:
     try:
-        return [Order.model_validate(to_jsonable_python(o)) for o in store.list_orders()]
+        return Order.model_validate(to_jsonable_python(value))
     except ValidationError as e:
-        raise AssertionError(f"list_orders() returned something that is not an Order: {e}") from e
+        raise AssertionError(f"{source} returned something that is not an Order: {e}") from e
+
+
+def _orders(store: Any) -> list[Order]:
+    return [_as_order(o, "list_orders()") for o in store.list_orders()]
 
 
 def _events_since(world: World, n: int, topic: str, source: str) -> list[dict[str, Any]]:
@@ -60,7 +64,7 @@ def check_order_store(
 
     if place is not None:
         n = len(world.bus.log)
-        placed = Order.model_validate(to_jsonable_python(place()))
+        placed = _as_order(place(), "place()")
         events = _events_since(world, n, ORDER_PLACED, store_name)
         _expect(len(events) == 1, f"placing an order published {len(events)} {ORDER_PLACED} events")
         for field in ("order_id", "items", "total_cents", "ship_to", "ships_at"):
@@ -72,7 +76,7 @@ def check_order_store(
     _expect(bool(upcoming), "the world needs a placed order that ships after now")
     order = upcoming[0]
     _expect(
-        Order.model_validate(to_jsonable_python(store.get_order(order.id))) == order,
+        _as_order(store.get_order(order.id), "get_order()") == order,
         "get_order() disagrees with list_orders()",
     )
     try:
@@ -82,8 +86,8 @@ def check_order_store(
         pass
 
     n = len(world.bus.log)
-    updated = Order.model_validate(
-        to_jsonable_python(store.update_shipping_address(order.id, _ELSEWHERE))
+    updated = _as_order(
+        store.update_shipping_address(order.id, _ELSEWHERE), "update_shipping_address()"
     )
     _expect(updated.ship_to == _ELSEWHERE, "update_shipping_address() did not change ship_to")
     changed = _events_since(world, n, ORDER_ADDRESS_CHANGED, store_name)
@@ -108,7 +112,7 @@ def check_order_store(
         Address.model_validate(payload.get("ship_to")) == _ELSEWHERE,
         f"{ORDER_SHIPPED} should carry the address at shipping time, not the original one",
     )
-    now_order = Order.model_validate(to_jsonable_python(store.get_order(order.id)))
+    now_order = _as_order(store.get_order(order.id), "get_order()")
     _expect(
         now_order.status == "shipped", f"order {order.id} is {now_order.status!r} after shipping"
     )
