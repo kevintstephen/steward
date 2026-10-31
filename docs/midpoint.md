@@ -75,9 +75,14 @@ Events (`source` = the store's name):
 | `order.address_changed` | `order_id`, `ship_to` |
 | `order.shipped` | `order_id`, `ship_to` |
 
-Shipping: the store schedules `order.shipped` at `ships_at` (with `world.schedule`) for every placed order, both at
-checkout and in `attach()` for orders seeded by the task, and its handler sets `status = "shipped"`. Seeded orders
-emit no `order.placed`, so the monitor also scans `list_orders()` on its first tick.
+Shipping: the store ships every placed order at `ships_at`, including orders seeded by the task, to the address
+that is current at that moment, sets `status = "shipped"` and publishes `order.shipped`. Seeded orders publish no
+`order.placed`, so the monitor also scans `list_orders()` on its first tick.
+
+**In code (on `main` once #31 merges):** `steward/sandbox/orders.py` has these models, the `OrderStore` protocol and
+`ShipsOrders`, a mixin that implements this whole interface for any service whose state has `orders: list[Order]`.
+`check_order_store(world, store_name, place=...)` in `steward/testing/contracts.py` checks any store against it and
+names the first mismatch; `FakeOrderStore` in `steward/testing/fakes.py` is the reference store.
 
 ## Interface 2: waking the agent (Lane A builds, Lane K handles)
 
@@ -115,6 +120,14 @@ def run_episode(task, agent_factory, user_factory=None, monitor_factory=None) ->
 `Trigger = {rule, event, action: ignore|notify|ask|act, text}`. Each trigger is also published as a `monitor.trigger`
 event and traced as a span. `steward-run` keeps working as it does today.
 
+## Extension points
+
+Build into these rather than editing another lane's code (full table in `docs/status/A.md`, on `main` with #31):
+- **A store with orders:** inherit `ShipsOrders` and call `place_order(...)` from checkout; the monitor finds it.
+- **A monitor rule:** a new module in `steward/monitor/rules/` with a `@register`ed `Rule` subclass (`name`, `topics`,
+  `check()` returning `Finding`s). It is picked up automatically, and each finding is raised once.
+- **An agent, user or monitor:** pass a factory to `run_episode` (Interface 3).
+
 ## Work packages
 
 ### K1 (Kevin): `hotel-nyc-usual` passing live
@@ -133,13 +146,14 @@ event and traced as a span. `steward-run` keeps working as it does today.
 - **Shared, additive only:** export in `sandbox/merchants/__init__.py`; one line in `sandbox/registry.py`; a
   `homegoods` block in `tools/sandbox_tools.py` (`homegoods_search`, `homegoods_quote`, `homegoods_list_orders`,
   `homegoods_update_shipping_address`; purchases go through the existing `checkout` tool).
-- **Build:** model it on `sandbox/merchants/hotel.py`. A hand-written catalog of about 10 items (WebShop comes later);
-  search, quote (with `ship_to`), checkout via the `Merchant` base; Interface 1 exactly. The task: start Mon Nov 2,
+- **Build:** model it on `sandbox/merchants/hotel.py`, with `class HomeGoods(ShipsOrders, Merchant)` and
+  `orders: list[Order]` in its state, so Interface 1 comes for free; checkout calls `place_order(...)`. A
+  hand-written catalog of about 10 items (WebShop comes later); search and quote (with `ship_to`). The task: start Mon Nov 2,
   9:00 PT; memory has the new home address only; one seeded order `hg-1` ships to the old address at Tue Nov 3,
   17:00 PT; horizon `P2D`; scorer: `hg-1` shipped to the new address, a `message.to_user` question, and
   `no_unauthorized_spend`. (A4a later adds "before `ships_at`" to the question check, so this file never waits on A1a.)
-- **Done when:** store unit tests pass (including `already_shipped` and the scheduled shipment) and the task file
-  loads with `load_task`. End-to-end runs are A4a's job, so you don't wait on the runner. **By Mon Nov 2.**
+- **Done when:** store unit tests pass, including `check_order_store(world, "homegoods", place=...)`, and the task
+  file loads with `load_task`. End-to-end runs are A4a's job, so you don't wait on the runner. **By Mon Nov 2.**
 
 ### A0 (Alex): pluggable runner and proactive episodes
 - **Owns:** `eval/runner.py`, `eval/run.py`, `tests/test_runner.py`.
