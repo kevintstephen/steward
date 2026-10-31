@@ -22,7 +22,7 @@ Week numbers assume Week 1 began on Mon 2026-09-21. Under that assumption, Week 
 | 5 | **Rebalance Week 8 onward at a check-in on Thu Nov 5,** including one second-half extension per person (group and household memory, knowledge graph, richer commerce, open-weight tuning). | §7 sync points |
 | 6 | **The monitor takes events and ticks:** `on_event(event)` for feeds and `on_tick(now)` for polling, both returning `list[Trigger]`. RQ3 compares exactly these two. | §3.1 contract 8 |
 | 7 | **The runner may wake the agent more than once** with a self-contained message; `ReActAgent.run()` already supports this. The pluggable runner moves from K0.4 to Lane A as A0. | §3.1 contract 5, §6 |
-| 8 | **Lighter review for additive contract changes:** one approval from another lane after 24 hours; breaking changes still need all three. | §8 rule 1 |
+| 8 | **Review only where lanes meet.** Each owner merges their own lane's PRs once tests, ruff and `/code-review` pass; no cross-lane review. A contract change needs one approval from another lane, or, if it only adds, merges after 24 hours with no objection; a breaking change still needs all three. Every PR says "Touches a contract: yes/no", and each lane keeps `docs/status/<lane>.md` as a running digest in place of review requests. | §8 rule 1; §10 |
 | 9 | **Ship on the fake:** if a piece misses its merge-by date, its consumer uses the backup or the fake, and the integration moves on. Mon/Thu syncs become async check-ins in the team thread, with a call only when someone is blocked. | §7, §8 |
 
 **Dates before the video.** Sat Oct 31: agree on the order interface. Mon Nov 2, end of day: A0, A4a, A1a and P4a merged; K1 passing live. Tue Nov 3: code freeze, and both demo tasks run live end to end. Wed Nov 4: record and submit the video.
@@ -264,7 +264,7 @@ Work package (WP) ids are prefixed by lane: `K`, `P`, `A`. Each WP is one branch
 ### Lane A: Monitor, Tasks & Eval (Alex)
 | WP | Week | Work | Done when | Needs (fake until then) |
 |---|---|---|---|---|
-| A0 | 7, by Mon Nov 2 | **Pluggable runner** (moved from K0.4): `run_episode(task, agent_factory, user_factory, monitor_factory=None)`; proactive episodes (subscribe the monitor to the bus, tick it, advance the clock, wake the agent on a notify, ask or act trigger) | the existing tests pass; a scripted proactive episode runs | Kevin reviews contract 5 |
+| A0 | 7, by Mon Nov 2 | **Pluggable runner** (moved from K0.4): `run_episode(task, agent_factory, user_factory, monitor_factory=None)`; proactive episodes (subscribe the monitor to the bus, tick it, advance the clock, wake the agent on a notify, ask or act trigger) | the existing tests pass; a scripted proactive episode runs | #4 approved (it holds contract 5) |
 | A1a | 7, by Mon Nov 2 | **Proactive task schema** (optional `issues` list: `id`, `description`, `detectable_at`, `deadline`; optional `before` time on `event_emitted`) + the backup task `trip-moved` | `trip-moved` passes with a scripted model | — |
 | A4a | 7, by Mon Nov 2 | **Monitor, rules only:** `on_event` + `on_tick`; rules for an open order shipping to an address that isn't the user's (from task memory) and a booking whose dates no longer match its calendar trip; the four actions | `trip-moved` and `wrong-address` pass with a scripted agent | P4a for `wrong-address` (a fake order event until then) |
 | A3a | 7, by Tue Nov 3 | **Trace printer** for the video (`*.trace.jsonl` as a readable tree) | both demo traces print readably | — |
@@ -284,7 +284,7 @@ Work package (WP) ids are prefixed by lane: `K`, `P`, `A`. Each WP is one branch
 | When | Sync point | Lanes |
 |---|---|---|
 | Sat Oct 31 | Order interface (§3.1, contract 4) agreed in the team thread | P, A |
-| Mon Nov 2, end of day | A0, A1a, A4a and P4a merged; K1 passing live; Kevin has reviewed A0 | all |
+| Mon Nov 2, end of day | A0, A1a, A4a and P4a merged; K1 passing live; #4 approved | all |
 | Tue Nov 3 | **Code freeze:** both demo tasks run live end to end on `main` | all |
 | Wed Nov 4, end of day | **Midpoint video submitted** (K5) | K |
 | Thu Nov 5 | Async check-in: rebalance Week 8 onward, one second-half extension per person, Phase 0 paperwork starts | all |
@@ -313,7 +313,7 @@ Each human runs the **same agent setup on their own machine**, scoped to their l
 | **Human** | the lane owner | Merges their own lane's PRs; reviews every `contract-change` PR and any PR touching a shared file; validates tasks for their domains; hand-labels; approves live-run spend. |
 
 ### Rules every lane's agents follow
-1. **Contracts are frozen.** A change starts as a `contract-change` PR to `docs/contracts.md` only and merges before any code that depends on it. An additive, backward-compatible change needs one approval from another lane, after 24 hours; a breaking change needs all three humans.
+1. **Contracts are frozen.** A change starts as a `contract-change` PR to `docs/contracts.md` only and merges before any code that depends on it. An additive, backward-compatible change merges after one approval from another lane, or after 24 hours with no objection; a breaking change needs all three humans.
 2. **Stay in your lane's files** (map below). Shared files are `pyproject.toml`, `uv.lock` and `README.md`; additive edits only, and conflicts resolved by the PR author re-running `uv lock`.
 3. **Build against contracts and fakes**, never against another lane's unmerged branch.
 4. **One WP, one branch, one PR.** Commit to your own branch; never push to `main`; never merge. Rebase on `main` before asking for review.
@@ -367,7 +367,7 @@ Out of scope: <list>
 ---
 
 ## 10. How we verify progress
-- **Every PR:** CI green; `/code-review` clean; the owning lane's human merges; a contract or shared-file PR needs a second human.
+- **Every PR:** CI green; `/code-review` clean; the owning lane's human merges; a contract or shared-file PR needs a second human. Implementing an approved contract is not a contract change. Every PR description says "Touches a contract: yes/no", and the lane adds a line to `docs/status/<lane>.md` when it merges.
 - **Nightly on `main`:** `uv run pytest` and `steward-validate tasks/` (all oracles pass).
 - **Milestones:**
 

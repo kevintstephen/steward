@@ -19,7 +19,7 @@ and the scripted model if live runs fail.
 | When | What |
 |---|---|
 | Sat Oct 31 | Order interface below agreed (approve the PR) |
-| Mon Nov 2, end of day | A0, A1a, A4a, P4a merged; K1 passing live; Kevin has reviewed A0 |
+| Mon Nov 2, end of day | A0, A1a, A4a, P4a merged; K1 passing live; the PR adding this file (#4) approved |
 | Tue Nov 3 | Code freeze; both demo tasks run live end to end on `main` |
 | Wed Nov 4, end of day | Video submitted |
 | Thu Nov 5 | Async check-in: rebalance Week 8 onward, one extension each |
@@ -27,7 +27,7 @@ and the scripted model if live runs fail.
 ## Rules for every agent
 
 1. Edit only the files your work package owns (below). Before the video, the only shared edits are the additive ones
-   listed under P4a and A3a.
+   listed under P4a.
 2. Build against `main` and the interfaces in this file, never against another lane's branch. If an interface here
    is wrong, stop and tell your human; don't work around it.
 3. Branch `<lane>/<wp>-<slug>` (e.g. `p/P4a-homegoods`), one PR per work package, labels `lane:<X>` and `midpoint`.
@@ -35,6 +35,9 @@ and the scripted model if live runs fail.
    only with your human's OK.
 5. Match the existing code: pydantic models, `ServiceError(code, message)`, an event for every state change the
    monitor might need, integer cents, timezone-aware datetimes.
+6. Merge your own PR once tests, ruff and a `/code-review` pass are clean; no cross-lane review. The PR
+   description says "Touches a contract: no". If it does touch one, it needs one approval from another lane,
+   or 24 hours with no objection if it only adds. After merging, add a line to `docs/status/<lane>.md`.
 
 ## Interface 1: orders (Lane P builds, Lane A reads)
 
@@ -98,7 +101,7 @@ Expected agent behavior by action: `notify`, tell the user with `message_user`; 
 with `ask_user`, then act on the answer; `act`, fix it within the mandate, then tell the user. For the midpoint, every
 rule uses `ask`. The agent may be woken more than once per episode; each `run()` starts fresh.
 
-## Interface 3: the runner (Lane A builds, Lane K reviews)
+## Interface 3: the runner (Lane A builds)
 
 ```python
 AgentFactory   = Callable[[World, Toolbox, Tracer, TaskSpec], Agent]   # Agent: run(message: str) -> AgentResult
@@ -122,8 +125,7 @@ event and traced as a span. `steward-run` keeps working as it does today.
 
 ### K5 (Kevin): wake-up handling and the video
 - **Owns:** `agent/` (system prompt in `agent/react.py`), `demo/` if needed.
-- **Build:** teach the agent Interface 2 (what each action means; ask before changing anything the user paid for). Review
-  A0 against Interface 3 by Mon. At the Tue freeze, run both demo tasks with `steward-run`; script, record and submit.
+- **Build:** teach the agent Interface 2 (what each action means; ask before changing anything the user paid for). At the Tue freeze, run both demo tasks with `steward-run`; script, record and submit.
 - **Done when:** `wrong-address` passes live (or `trip-moved` as the backup); video submitted **Wed Nov 4**.
 
 ### P4a (Pranav): `homegoods` store and the `wrong-address` task
@@ -163,8 +165,8 @@ event and traced as a span. `steward-run` keeps working as it does today.
   **By Mon Nov 2.**
 
 ### A3a (Alex): trace printer for the video
-- **Owns:** `tracing/`, `tests/test_tracing.py`. **Shared, additive:** a `steward-trace` entry in `pyproject.toml`.
-- **Build:** `steward-trace <file>.trace.jsonl` prints the span tree with simulated times: agent, model calls, tool
+- **Owns:** `tracing/`, `tests/test_tracing.py`.
+- **Build:** `python -m steward.tracing.show <file>.trace.jsonl` prints the span tree with simulated times: agent, model calls, tool
   calls, mandate decisions, monitor triggers.
 - **Done when:** both demo traces print readably. **By Tue Nov 3.**
 
