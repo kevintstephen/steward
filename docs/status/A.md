@@ -1,16 +1,28 @@
 # Lane A status (Monitor, Tasks & Eval)
 
-A running digest for Kevin and Pranav, newest first. Each line: the PR, what it does, and whether it touches a
-contract or affects your lane. Lane A merges its own PRs once tests, ruff and `/code-review` pass (`docs/midpoint.md`,
-rule 6); anything that touches a contract is called out here and in the PR.
+A running digest for Kevin and Pranav, newest first. Lane A merges its own PRs once tests, ruff and
+`/code-review` pass (`docs/midpoint.md`, rule 6); anything that touches a contract is called out here and in
+the PR.
 
-## Midpoint (video Wed Nov 4)
+## Midpoint (video Wed Nov 4): one PR, MIDPOINT_PR
 
-| PR | Work package | What it does | Touches a contract | Affects |
-|---|---|---|---|---|
-| #30 | A3a (#11) | `python -m steward.tracing.show <file>.trace.jsonl [--full]` prints a trace as a span tree with simulated times: agent runs, model calls, tool calls, mandate decisions, approvals, monitor triggers. Independent of #27–#29 | No: reads trace files only | K: use it for the video's trace shots |
-| #29 | A4a (#10) | `RulesMonitor`: `order_wrong_address` (an unshipped order going to none of the user's saved addresses) and `booking_trip_mismatch` (a booking whose calendar trip moved), each one `ask` per problem; `feeds` and `polling` modes; `steward-run` attaches it to proactive tasks (`--monitor feeds\|polling`). Finds stores by `list_orders()` and hotels by `list_bookings()` | No: implements the monitor contract (8) and reads orders per Interface 1 | P: `homegoods` is picked up automatically if it follows Interface 1; tested against a stand-in store. K: `trip-moved` wake-up text is the one in the video |
-| #28 | A1a (#9) | Optional `issues` list on `TaskSpec` (`id`, `description`, `detectable_at`, `deadline`) for "caught in time" and lead time; the `trip-moved` task (backup demo). `event_emitted` already had `before`, so no check changed | No: an additive, optional field on the task spec (contract 9 in `docs/plan.md`) | P: proactive task files may add `issues`; nothing required |
-| #27 | A0 | `run_episode(task, agent_factory, user_factory=None, monitor_factory=None)`; proactive episodes; the monitor wakes the agent within a minute with a `<monitor_alert>` message; at most 10 wake-ups per episode | No: implements Interface 3 and the runner side of Interface 2 from #4 | K: the agent may be woken more than once per episode; `ReActAgent` needs no change. `Episode.agent` is still the first run; all runs are in `Episode.runs` |
+| Work package | What it does | Touches a contract | Affects |
+|---|---|---|---|
+| A0 (#8) | `run_episode(task, agent_factory, user_factory=None, monitor_factory=None)`; proactive episodes; the monitor wakes the agent within a minute with a `<monitor_alert>` message; at most 10 wake-ups per episode | No: implements Interfaces 2 and 3 | K: the agent may be woken more than once per episode; `ReActAgent` needs no change. `Episode.agent` is still the first run; all runs are in `Episode.runs` |
+| A1a (#9) | Optional `issues` list on tasks (`id`, `description`, `detectable_at`, `deadline`); the `trip-moved` task (backup demo) | No: additive, optional field (contract 9) | P: proactive task files may add `issues` |
+| A4a (#10) | `RulesMonitor` with rules `order_wrong_address` and `booking_trip_mismatch`; `feeds` and `polling` modes; `steward-run --monitor feeds\|polling` for proactive tasks | No: implements contract 8; reads orders per Interface 1 | P: stores are found by `list_orders()` |
+| A3a (#11) | `python -m steward.tracing.show <file>.trace.jsonl [--full]` prints a trace as a span tree with simulated times | No: reads trace files only | K: use it for the video's trace shots |
 
-**Next:** when P4a merges, run `wrong-address` end to end and add `before: <ships_at>` to its question check.
+## Extension points (build into these instead of editing Lane A's code)
+
+| To | Do this | Where |
+|---|---|---|
+| Add a store with orders (P) | Keep `orders: list[Order]` in your state and inherit `ShipsOrders` before your base class; call `place_order(...)` from checkout. You get `list_orders`, `get_order`, `update_shipping_address` and on-time shipping, and the monitor finds your store automatically | `steward/sandbox/orders.py` |
+| Prove a store fits Interface 1 (P) | In your tests: `check_order_store(world, "homegoods", place=...)`. It names the first mismatch | `steward/testing/contracts.py` |
+| Test against a store before yours lands (anyone) | `FakeOrderStore` (kind `fake-store`): the order interface and nothing else | `steward/testing/fakes.py` |
+| Add a monitor rule (anyone) | New module in `steward/monitor/rules/` with a `@register`ed `Rule` subclass: `name`, `topics`, `check()` returning `Finding`s. Picked up automatically; the monitor raises each finding once | `steward/monitor/rules/` |
+| Swap the agent (K) | Pass `agent_factory(world, toolbox, tracer, task) -> Agent` to `run_episode`; an `Agent` only needs `run(message)` | `steward/eval/runner.py` |
+| Swap the simulated user (A5) or monitor | `user_factory(task)`, `monitor_factory(world, memory, tracer)` | `steward/eval/runner.py` |
+
+**Next:** when P4a merges, run `wrong-address` end to end on `homegoods` and add `before: <ships_at>` to its
+question check.

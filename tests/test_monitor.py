@@ -1,7 +1,7 @@
 from functools import partial
 
 import pytest
-from pydantic import AwareDatetime, BaseModel, Field
+from pydantic import BaseModel
 from test_proactive_tasks import TRIP_MOVED, rebook_script
 
 from steward.agent import ReActAgent, ScriptedModel
@@ -9,68 +9,17 @@ from steward.eval.runner import run_episode
 from steward.monitor import RulesMonitor
 from steward.sandbox.events import Event
 from steward.sandbox.registry import SERVICES
-from steward.sandbox.world import Service, ServiceError
 from steward.tasks.spec import TaskSpec
+from steward.testing.fakes import FakeOrderStore
 from steward.tools import Tool, Toolbox
 
 HOME = {"line1": "450 Serra Mall", "city": "Stanford", "state": "CA", "zip": "94305"}
 OLD = {"line1": "12 Alma St", "city": "Palo Alto", "state": "CA", "zip": "94301"}
 
 
-# --- A stand-in store with the order interface from docs/midpoint.md, until P4a lands ---------
-
-
-class Order(BaseModel):
-    id: str
-    ship_to: dict
-    ships_at: AwareDatetime
-    status: str = "placed"
-
-
-class StoreState(BaseModel):
-    orders: list[Order] = Field(default_factory=list)
-
-
-class FakeStore(Service):
-    kind = "fakestore"
-    State = StoreState
-    state: StoreState
-
-    def attach(self, world):
-        super().attach(world)
-        world.bus.subscribe("order.shipped", self._on_shipped)
-        for o in self.state.orders:
-            if o.status == "placed":
-                world.schedule(
-                    Event(
-                        at=o.ships_at,
-                        topic="order.shipped",
-                        source=self.name,
-                        payload={"order_id": o.id},
-                    )
-                )
-
-    def list_orders(self):
-        return list(self.state.orders)
-
-    def update_shipping_address(self, order_id, ship_to):
-        order = next(o for o in self.state.orders if o.id == order_id)
-        if order.status == "shipped":
-            raise ServiceError("already_shipped", f"order {order_id} has shipped")
-        order.ship_to = ship_to
-        self.emit("order.address_changed", order_id=order_id, ship_to=ship_to)
-        return order
-
-    def _on_shipped(self, event):
-        if event.source == self.name:
-            next(
-                o for o in self.state.orders if o.id == event.payload["order_id"]
-            ).status = "shipped"
-
-
 @pytest.fixture(autouse=True)
 def fake_store(monkeypatch):
-    monkeypatch.setitem(SERVICES, "fakestore", FakeStore)
+    monkeypatch.setitem(SERVICES, FakeOrderStore.kind, FakeOrderStore)
 
 
 class UpdateAddress(BaseModel):
@@ -109,9 +58,17 @@ def wrong_address_task(**memory) -> TaskSpec:
                 "mandate": {"budget_cents": 0, "approval_threshold_cents": 0},
                 "services": {
                     "shop": {
-                        "kind": "fakestore",
+                        "kind": "fake-store",
                         "orders": [
-                            {"id": "hg-1", "ship_to": OLD, "ships_at": "2026-11-03T17:00:00-08:00"}
+                            {
+                                "id": "hg-1",
+                                "items": [
+                                    {"sku": "mug", "name": "Mug", "qty": 1, "unit_cents": 1500}
+                                ],
+                                "total_cents": 1500,
+                                "ship_to": OLD,
+                                "ships_at": "2026-11-03T17:00:00-08:00",
+                            }
                         ],
                     }
                 },
