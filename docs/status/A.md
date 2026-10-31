@@ -4,6 +4,9 @@ A running digest for Kevin and Pranav, newest first. Lane A merges its own PRs o
 `/code-review` pass (`docs/midpoint.md`, rule 6); anything that touches a contract is called out here and in
 the PR.
 
+**Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
+and the prioritized work queue.
+
 ## Hardening after review: #32
 
 Fixes from a code review of #31, each with a regression test that fails on the old code:

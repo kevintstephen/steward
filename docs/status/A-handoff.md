@@ -1,0 +1,107 @@
+# Lane A handoff: how to pick up Monitor, Tasks & Eval
+
+For a fresh Claude Code session (or a person) continuing Lane A without the earlier conversation. Read this
+first, then `docs/midpoint.md` (interfaces, rules for agents), the "Revision 2026-10-31" table at the top of
+`docs/plan.md`, and `docs/status/A.md` (what has landed).
+
+## Where things stand (2026-10-31, `main` at `4f47d5b`)
+
+- **On `main`:** runner with proactive episodes (A0), task `issues` and `trip-moved` (A1a), rules monitor with
+  `feeds`/`polling` (A4a), trace printer (A3a), extension points (`ShipsOrders`, `check_order_store`,
+  `FakeOrderStore`, rule plugins), review hardening (#32), new check `happens_before`. 101 tests pass, no API calls.
+- **Waiting on others:** #4 (plan revision with the three interfaces) has no review yet. P4a (Pranav's `homegoods`
+  store and `wrong-address` task) and K1 (Kevin's live runs) have not landed. Kevin was asked on #4 about pulling
+  the plugin registry (K0.4) forward.
+- **Dates:** code freeze Tue Nov 3, video due Wed Nov 4 end of day, async rebalance Thu Nov 5.
+- **Housekeeping for Alex:** the remote branches `a/A0-runner`, `a/A1a-proactive-tasks`, `a/A4a-rules-monitor`
+  and `a/A3a-trace-printer` are fully merged (their PRs were folded into #31) and can be deleted.
+  `testing/fakes.py` is frozen core in the plan's ownership map; it was added in #31, so further changes to it go
+  through a `contract-change` PR.
+
+## Rules for an unattended session
+
+**Do without asking**
+- Work only in Lane A's files: `monitor/`, `eval/`, `tracing/`, `tasks/spec.py`, `tasks/*/{cross,proactive}/`,
+  `sandbox/user.py`, `results/`, `testing/contracts.py`, `docs/status/A*.md`, and their tests.
+- One branch per item from up-to-date `main` (`a/<item>-<slug>`), new tests that fail without the change,
+  `uv run pytest` and `uv run ruff check src tests` clean, then a self-review against the angles in
+  `/code-review`.
+- Open a PR labeled `lane:A` whose description says "Touches a contract: no", merge it yourself with a merge
+  commit (`gh pr merge <n> --merge --delete-branch`), and add a line to `docs/status/A.md`.
+- Append what you did, and anything you stopped on, to the session log at the end of this file.
+
+**Never without Alex**
+- Any paid model call: `steward-run`, `ClaudeModel`, anything needing `ANTHROPIC_API_KEY` (this clone has no
+  `.env`). Unit tests use `ScriptedModel` only.
+- Editing files owned by Lane K (`agent/`, `commerce/`, `tools/base.py`, `live/`, `demo/`) or Lane P
+  (`sandbox/merchants/`, `sandbox/services/{email,messaging}.py`), frozen core (`sandbox/{world,events,clock,
+  registry}.py`, `testing/fakes.py`), or shared files (`pyproject.toml`, `uv.lock`, `README.md`,
+  `tools/sandbox_tools.py`, `docs/plan.md`, `docs/midpoint.md`, `docs/contracts.md`).
+- Merging anything that changes a contract; adding dependencies.
+- Commenting on, editing, closing or reviewing teammates' PRs and issues, or messaging the team.
+- Force-pushing, rewriting `main`, deleting branches.
+
+**Stop and leave a note when** you are blocked on another lane, a test owned by another lane fails on `main`, or
+an interface in `docs/midpoint.md` looks wrong. Never work around an interface.
+
+## Work queue (top first)
+
+### QA: before the Tue Nov 3 freeze
+1. **Price-drop alert.** Rule `booking_price_drop` in `monitor/rules/prices.py`: a confirmed hotel booking whose
+   hotel now quotes the same stay for less (after `price.changed {hotel_id, nightly_cents}`), while free
+   cancellation is still open; the finding names the saving and the deadline. Task
+   `tasks/dev/proactive/price-drop.yaml` with `issues`, a `happens_before` ask-first check, the rebook and the
+   full refund. **Done when** the task passes with a scripted agent in `feeds` and `polling`, and fails when the
+   agent rebooks after the deadline. Branch `a/price-drop`.
+2. **`steward-validate` (A1b, #15).** An optional `oracle:` list in task YAML (the ideal tool-call steps, the
+   same shape `ScriptedModel` takes, with `$prev[i].field` references to earlier results), plus a CLI
+   `python -m steward.eval.validate tasks/` that runs every task's oracle through `run_episode` (with
+   `RulesMonitor` for proactive tasks) and fails if any task doesn't pass. Add oracles to `hotel-nyc-usual`
+   only if that needs no edit outside Lane A files (it sits in `tasks/dev/`; leave it and note it if unsure),
+   and to `trip-moved` and `price-drop`. **Done when** the CLI passes on all Lane A tasks and a broken oracle
+   fails with a clear message. Branch `a/A1b-validate`.
+3. **Wrong-address on the real store.** Check `git log main` for Pranav's `homegoods`. Once it is there: run
+   `check_order_store` against it in a Lane A test, run `wrong-address` end to end with a scripted agent and
+   `RulesMonitor`, and add `before: <ships_at>` plus a `happens_before` ask-first check to its scorer (the brief
+   assigns this edit to A4a). If it is not there, skip it and note it.
+
+### Hardening
+4. **Trace printer on proactive traces.** Test `steward.tracing.show` on a `trip-moved` trace: monitor triggers
+   and `monitor.error` spans as roots, several agent runs, `--full`. Fix what reads badly.
+5. **Runner edge cases.** Tests for: a trigger exactly at the horizon, an agent run that passes the horizon, a
+   direct task with a monitor that triggers during the request run, `MAX_WAKES` with mixed actions.
+6. **Draft Lane A's contracts** (5, 7, 8, 9, 10) for `docs/contracts.md` as a PR labeled `contract-change`, and
+   **leave it unmerged** for review. Include `happens_before` and the `monitor.error` event.
+
+### Extension: after the video (Week 8), the free parts only
+7. **Eval infrastructure (A2, #16).** `eval/metrics.py` over episodes: success, pass^k, unauthorized spend,
+   caught in time and lead time (from `issues` and the first `message.to_user`), false alarms (triggers with no
+   matching issue), interruptions per day, steps and tokens. `eval/experiment.py`: k repeats, resume from saved
+   episodes, a cost cap read from model usage. Bootstrap confidence intervals in plain Python (no numpy: adding
+   it is a `pyproject.toml` change). **Done when** a k=3 run of the Lane A tasks on `ScriptedModel` writes a
+   report.
+8. **LLM-simulated user (A5, #19).** `sandbox/user.py`: a user that plays the persona's hidden preferences
+   through a `Model`, answers questions without leaking the expected answer, and follows approval rules. Test
+   with `ScriptedModel` only; live validation needs Alex.
+9. **LLM filter scaffold (part of A4b, #18).** A monitor that wraps `RulesMonitor` and asks a `Model` to choose
+   ignore, notify, ask or act for each finding, for RQ3's `rules+llm` mode. Scripted tests only.
+
+### Needs Alex or the team
+- Approve or merge #4; answer Kevin on the plugin registry; send the team text.
+- Live runs (K1 status, `trip-moved` and `wrong-address` live before the freeze) and the video (K5).
+- `World.next_event_at()` (frozen core) so the runner can stop stepping the clock by the minute: raise it with the
+  team.
+- Phoenix export (A3b, #17) adds dependencies; the pilot (A6, #20) needs Lane P's seed tasks and paid runs;
+  A7–A11 and the extensions (#21–#26) are planned at the Thu Nov 5 check-in.
+
+## Kickoff prompt for a fresh session
+
+> You are continuing Lane A (Monitor, Tasks & Eval) of the Steward project in
+> `/Volumes/Development/Stanford/CS-329Z/steward/repo`. Read `docs/status/A-handoff.md` and follow its rules
+> exactly. Work the queue top-down, one branch and PR per item; merge your own Lane A PRs once tests, ruff and a
+> self-review pass; skip and note anything that is blocked or needs Alex. Make no paid model calls. After each
+> item, update `docs/status/A.md` and append to the session log in the handoff file.
+
+## Session log
+
+- 2026-10-31: #31 (Lane A midpoint) and #32 (review hardening) merged; this handoff written. Next: queue item 1.
