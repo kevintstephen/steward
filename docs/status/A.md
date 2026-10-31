@@ -4,6 +4,22 @@ A running digest for Kevin and Pranav, newest first. Lane A merges its own PRs o
 `/code-review` pass (`docs/midpoint.md`, rule 6); anything that touches a contract is called out here and in
 the PR.
 
+## Hardening after review: REVIEW_PR
+
+Fixes from a code review of #31, each with a regression test that fails on the old code:
+- A user or agent factory written as a class is called, not mistaken for an instance.
+- A monitor or rule that raises no longer ends the episode: it is reported once as a `monitor.error` event and
+  error span, and the other rules keep running.
+- Rules skip what they don't understand: free-text addresses, malformed orders, non-hotel `list_bookings()`
+  (e.g. flights); trips are keyed by calendar and event id.
+- A problem that is fixed and then comes back is raised again.
+- A seeded order already past `ships_at` counts as shipped; `place_order` rejects a past `ships_at`.
+- New check `happens_before` (additive, contract 9): `trip-moved` now fails an agent that changes a booking before
+  asking.
+
+**K, P:** nothing to change. New check available to task authors: `{type: happens_before, first: {topic, match},
+then: {topic, match}}`.
+
 ## Midpoint (video Wed Nov 4): one PR, #31
 
 | Work package | What it does | Touches a contract | Affects |

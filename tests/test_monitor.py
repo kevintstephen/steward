@@ -9,6 +9,7 @@ from steward.eval.runner import run_episode
 from steward.monitor import RulesMonitor
 from steward.sandbox.events import Event
 from steward.sandbox.registry import SERVICES
+from steward.sandbox.world import Service
 from steward.tasks.spec import TaskSpec
 from steward.testing.fakes import FakeOrderStore
 from steward.tools import Tool, Toolbox
@@ -206,3 +207,68 @@ def test_booking_that_never_matched_a_trip_is_left_alone():
     assert monitor.on_tick(world.now()) == []
     world.advance_to(TRIP_MOVED.environment.scheduled_events[0].at)
     assert monitor.on_tick(world.now()) == []
+
+
+def test_free_text_addresses_are_skipped_not_fatal():
+    task = wrong_address_task(addresses={"home": "450 Serra Mall, Stanford", "old": OLD})
+    world, monitor = monitor_for(task)
+    assert monitor.on_tick(world.now()) == []  # the order goes to "old", the one usable address
+    task = wrong_address_task(addresses={"home": "450 Serra Mall, Stanford"})
+    world, monitor = monitor_for(task)
+    assert monitor.on_tick(world.now()) == []  # no usable address: stay silent
+
+
+def test_a_problem_that_comes_back_is_raised_again():
+    world, monitor = monitor_for(wrong_address_task())
+    assert len(monitor.on_tick(world.now())) == 1
+    world.services["shop"].update_shipping_address("hg-1", HOME)
+    assert monitor.on_tick(world.now()) == []
+    world.services["shop"].update_shipping_address("hg-1", OLD)
+    assert [t.rule for t in monitor.on_tick(world.now())] == ["order_wrong_address"]
+
+
+class FlightsState(BaseModel):
+    bookings: list[dict] = []
+
+
+class Flights(Service):
+    """A booking service that is not a hotel: no check_in or check_out."""
+
+    kind = "test-flights"
+    State = FlightsState
+
+    def list_bookings(self):
+        return self.state.bookings
+
+
+def test_non_hotel_bookings_are_ignored(monkeypatch):
+    monkeypatch.setitem(SERVICES, Flights.kind, Flights)
+    spec = TRIP_MOVED.model_dump(mode="json")
+    spec["environment"]["services"]["air"] = {
+        "kind": Flights.kind,
+        "bookings": [
+            {"id": "fl-1", "status": "confirmed", "departs_at": "2026-11-10T06:00:00-08:00"}
+        ],
+    }
+    ep = run_episode(TaskSpec.model_validate(spec), rebook_script(), monitor_factory=RulesMonitor)
+    assert ep.grade.passed
+    assert [t.rule for t in ep.triggers] == ["booking_trip_mismatch"]
+    assert not [e for e in ep.snapshot.log if e.topic == "monitor.error"]
+
+
+def test_same_event_id_in_two_calendars_does_not_cross_link():
+    spec = TRIP_MOVED.model_dump(mode="json")
+    work = spec["environment"]["services"]["calendar"]
+    spec["environment"]["services"]["work-calendar"] = {**work, "kind": "calendar"}
+    spec["environment"]["services"]["work-calendar"]["events"] = [
+        {
+            **work["events"][0],
+            "title": "Offsite",
+            "start": "2026-12-01T08:00:00-05:00",
+            "end": "2026-12-02T18:00:00-05:00",
+        }
+    ]
+    # Only the personal calendar's evt-nyc moves; the booking matches it, not the offsite.
+    ep = run_episode(TaskSpec.model_validate(spec), rebook_script(), monitor_factory=RulesMonitor)
+    assert ep.grade.passed and [t.rule for t in ep.triggers] == ["booking_trip_mismatch"]
+    assert "NYC client trip" in ep.triggers[0].text

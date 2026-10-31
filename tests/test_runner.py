@@ -165,3 +165,35 @@ def test_demo_task_file_still_loads_and_runs_with_a_monitor():
     ep = run_episode(task, demo_script(), monitor_factory=make)
     assert ep.grade.passed and ep.triggers == []
     assert "booking.confirmed" in monitors[0].seen
+
+
+class ClassUser(ScriptedUser):
+    """A user factory written as a class: it has `approve`, but must still be called."""
+
+    def __init__(self, task):
+        super().__init__(task.persona)
+
+
+def test_a_class_is_used_as_a_user_factory():
+    ep = run_episode(TASK, demo_script(), ClassUser)
+    assert ep.grade.passed
+
+
+class Broken:
+    def __init__(self, world, memory, tracer):
+        pass
+
+    def on_event(self, event):
+        raise RuntimeError("bad rule")
+
+    def on_tick(self, now):
+        raise RuntimeError("bad rule")
+
+
+def test_a_failing_monitor_is_reported_once_and_the_episode_goes_on():
+    ep = run_episode(TASK, demo_script(), monitor_factory=Broken)
+    assert ep.grade.passed
+    errors = [e for e in ep.snapshot.log if e.topic == "monitor.error"]
+    assert len(errors) == 1 and errors[0].payload["message"] == "bad rule"
+    span = next(s for s in ep.tracer.spans if s.name.startswith("monitor.error"))
+    assert span.status == "error" and span.attributes["error.type"] == "RuntimeError"

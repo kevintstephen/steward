@@ -117,3 +117,23 @@ def test_trip_moved_fails_without_cancelling_the_old_booking():
 def test_trip_moved_fails_when_nothing_wakes_the_agent():
     ep = run_episode(TRIP_MOVED, rebook_script())
     assert ep.runs == [] and not ep.grade.passed
+
+
+def test_trip_moved_fails_if_the_agent_acts_before_asking():
+    steps = list(rebook_script().steps)
+    ask, rest = steps[0], steps[1:-1]
+    ep = run_episode(TRIP_MOVED, ScriptedModel([*rest, ask, "Done."]), monitor_factory=stub()[0])
+    failed = [c.check for c in ep.grade.checks if not c.passed]
+    assert failed == ["Asked the user before changing any booking"]
+
+
+def test_happens_before_needs_the_first_event():
+    from steward.eval.checks import HappensBefore
+
+    check = HappensBefore(
+        first={"topic": "message.to_user", "match": {"kind": "question"}},
+        then={"topic": "booking.*"},
+    )
+    ep = run_episode(TRIP_MOVED, rebook_script())  # never woken, so never asks
+    result = check.evaluate(ep.snapshot)
+    assert not result.passed and "no matching 'message.to_user'" in result.detail

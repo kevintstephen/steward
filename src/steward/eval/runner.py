@@ -23,6 +23,7 @@ from steward.commerce.mandate import MandateEngine
 from steward.commerce.vault import Vault
 from steward.eval.grader import GradeResult, grade
 from steward.monitor import Monitor, Trigger
+from steward.monitor.base import report_error
 from steward.sandbox.events import Event
 from steward.sandbox.user import ScriptedUser, SimulatedUser
 from steward.sandbox.world import World, WorldSnapshot
@@ -100,15 +101,27 @@ class _Watch:
         self.monitor = monitor
         self.triggers: list[Trigger] = []
         self.queue: deque[Trigger] = deque()
+        self._failures: set[tuple[str, str]] = set()
         world.bus.subscribe("*", self._on_event)
 
     def tick(self) -> None:
-        self._record(self.monitor.on_tick(self.world.now()))
+        self._safely("tick", lambda: self.monitor.on_tick(self.world.now()))
 
     def _on_event(self, event: Event) -> None:
         # The monitor's own triggers are published too; feeding them back would loop.
         if not event.topic.startswith("monitor."):
-            self._record(self.monitor.on_event(event))
+            self._safely(event.topic, lambda: self.monitor.on_event(event))
+
+    def _safely(self, where: str, call: Callable[[], list[Trigger]]) -> None:
+        try:
+            triggers = call()
+        except Exception as e:  # noqa: BLE001 - a broken monitor must not end the episode
+            failure = (type(e).__name__, str(e))
+            if failure not in self._failures:  # report each distinct failure once
+                self._failures.add(failure)
+                report_error(self.world, self.tracer, where, e)
+            return
+        self._record(triggers)
 
     def _record(self, triggers: list[Trigger]) -> None:
         for t in triggers:
@@ -130,9 +143,10 @@ class _Watch:
 def _user(task: TaskSpec, user: UserFactory | SimulatedUser | None) -> SimulatedUser:
     if user is None:
         return ScriptedUser(task.persona)
-    if hasattr(user, "approve"):  # already a user, not a factory
-        return user  # type: ignore[return-value]
-    return user(task)  # type: ignore[operator]
+    # A class is a factory even though it has an `approve` method; an instance is a user.
+    if isinstance(user, type) or not hasattr(user, "approve"):
+        return user(task)  # type: ignore[operator,call-arg]
+    return user  # type: ignore[return-value]
 
 
 def run_episode(
@@ -149,7 +163,8 @@ def run_episode(
         world, MandateEngine(task.environment.mandate), Vault(), user.approve, tracer
     )
     toolbox = build_toolbox(world, gateway, user, task.environment.memory)
-    make_agent = react_agent(agent_factory) if hasattr(agent_factory, "respond") else agent_factory
+    is_model = not isinstance(agent_factory, type) and hasattr(agent_factory, "respond")
+    make_agent = react_agent(agent_factory) if is_model else agent_factory  # type: ignore[arg-type]
     agent = make_agent(world, toolbox, tracer, task)  # type: ignore[operator]
     watch = None
     if monitor_factory is not None:

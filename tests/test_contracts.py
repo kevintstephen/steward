@@ -71,3 +71,14 @@ class NoOrders(Service):
 def test_broken_stores_fail_with_a_clear_message(store_cls, orders, message):
     with pytest.raises(AssertionError, match=message):
         check_order_store(world_with(store_cls, orders), "shop")
+
+
+def test_a_seeded_order_already_due_counts_as_shipped():
+    world = world_with(FakeOrderStore, [order(hours=-1)])
+    assert world.services["shop"].get_order("o-1").status == "shipped"
+
+
+def test_placing_an_order_that_ships_in_the_past_is_rejected():
+    world = world_with(FakeOrderStore, [])
+    with pytest.raises(ValueError, match="must ship after now"):
+        world.services["shop"].place_order(order(hours=0))

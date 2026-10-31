@@ -68,3 +68,21 @@ def test_two_rules_cannot_share_a_name(monkeypatch):
 
     with pytest.raises(ValueError, match="two monitor rules are named 'countdown'"):
         register(Impostor)
+
+
+class Exploding(Rule):
+    name = "exploding"
+
+    def check(self):
+        raise KeyError("check_in")
+
+
+def test_a_failing_rule_is_reported_once_and_others_keep_running(monkeypatch):
+    monkeypatch.setitem(RULES, Countdown.name, Countdown)
+    monkeypatch.setitem(RULES, Exploding.name, Exploding)
+    world = World(START)
+    monitor = RulesMonitor(world, {}, rules=["exploding", "countdown"])
+    assert [t.rule for t in monitor.on_tick(world.now())] == ["countdown"]
+    monitor.on_tick(world.now())
+    errors = [e for e in world.bus.log if e.topic == "monitor.error"]
+    assert len(errors) == 1 and errors[0].payload["where"] == "rule exploding"

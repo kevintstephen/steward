@@ -64,7 +64,8 @@ class ShipsOrders:
     """The whole order interface for a `Service` whose state has `orders: list[Order]`.
 
     List it before the service base class (`class Store(ShipsOrders, Merchant)`), and call
-    `place_order` from checkout. Orders seeded by a task ship on schedule too.
+    `place_order` from checkout. Orders seeded by a task ship on schedule too; a seeded order
+    whose `ships_at` is already past counts as shipped before the episode began.
     """
 
     name: str
@@ -76,10 +77,16 @@ class ShipsOrders:
         super().attach(world)  # type: ignore[misc]
         world.bus.subscribe(_SHIP_DUE, self._on_ship_due)
         for order in self.state.orders:
-            if order.status == "placed":
+            if order.status != "placed":
+                continue
+            if order.ships_at <= world.now():
+                order.status = "shipped"
+            else:
                 self._schedule_shipping(order)
 
     def place_order(self, order: Order) -> Order:
+        if order.ships_at <= self.world.now():  # type: ignore[union-attr]
+            raise ValueError(f"order {order.id} must ship after now, not at {order.ships_at}")
         self.state.orders.append(order)
         self.emit(
             ORDER_PLACED,
