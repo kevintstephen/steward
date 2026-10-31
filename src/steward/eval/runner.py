@@ -1,8 +1,20 @@
-"""Run one task episode end to end: build the world, run the agent, play out the clock, grade."""
+"""Run one task episode end to end: build the world, run the agent, play out the clock, grade.
+
+A direct task starts with the user's request; a proactive task has none, so its agent runs only
+when the monitor wakes it. Either way the clock then plays out to the horizon. With a monitor,
+the clock moves in one-minute steps: the monitor sees every event as it is published (feeds)
+and is polled every hour (ticks), and each notify, ask, or act trigger wakes the agent once,
+within a minute, with a self-contained alert. Triggers raised while the agent is running wait
+until that run ends.
+"""
 
 from __future__ import annotations
 
+from collections import deque
+from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import timedelta
+from typing import Any, Protocol
 
 from steward.agent.model import Model
 from steward.agent.react import AgentResult, ReActAgent
@@ -10,25 +22,54 @@ from steward.commerce.gateway import CommerceGateway
 from steward.commerce.mandate import MandateEngine
 from steward.commerce.vault import Vault
 from steward.eval.grader import GradeResult, grade
+from steward.monitor import Monitor, Trigger
+from steward.sandbox.events import Event
 from steward.sandbox.user import ScriptedUser, SimulatedUser
 from steward.sandbox.world import World, WorldSnapshot
 from steward.tasks.spec import TaskSpec
-from steward.tools import build_toolbox, describe_environment
+from steward.tools import Toolbox, build_toolbox, describe_environment
 from steward.tracing import Tracer
+
+TICK = timedelta(hours=1)  # how often the monitor is polled
+STEP = timedelta(minutes=1)  # clock step with a monitor; bounds how late a wake-up can be
+MAX_WAKES = 10  # stops an agent whose own actions keep tripping the monitor
+
+
+class Agent(Protocol):
+    def run(self, user_message: str) -> AgentResult: ...
+
+
+AgentFactory = Callable[[World, Toolbox, Tracer, TaskSpec], Agent]
+UserFactory = Callable[[TaskSpec], SimulatedUser]
+MonitorFactory = Callable[[World, dict[str, Any], Tracer], Monitor]
+
+
+def react_agent(model: Model) -> AgentFactory:
+    """A factory for the single ReAct agent on `model`, with the task's step limit."""
+
+    def make(world: World, toolbox: Toolbox, tracer: Tracer, task: TaskSpec) -> Agent:
+        return ReActAgent(model, toolbox, world, tracer, max_steps=task.stopping.max_agent_steps)
+
+    return make
 
 
 @dataclass
 class Episode:
     task: TaskSpec
-    agent: AgentResult
+    runs: list[AgentResult]  # the request run first (direct tasks), then one per wake-up
+    triggers: list[Trigger]  # every trigger the monitor raised, including ignored ones
     snapshot: WorldSnapshot
     grade: GradeResult
     tracer: Tracer
 
+    @property
+    def agent(self) -> AgentResult | None:
+        """The first run: the request for a direct task, the first wake-up for a proactive one."""
+        return self.runs[0] if self.runs else None
 
-def opening_message(task: TaskSpec, world: World) -> str:
+
+def _context(task: TaskSpec, world: World) -> str:
     return (
-        f"{task.request}\n\n"
         f"<context>\n"
         f"Current time: {world.now().isoformat()}\n"
         f"User: {task.persona.name}\n"
@@ -37,23 +78,108 @@ def opening_message(task: TaskSpec, world: World) -> str:
     )
 
 
-def run_episode(task: TaskSpec, model: Model, user: SimulatedUser | None = None) -> Episode:
-    if task.kind != "direct":
-        raise NotImplementedError("proactive tasks need the monitor, which is not built yet")
+def opening_message(task: TaskSpec, world: World) -> str:
+    return f"{task.request}\n\n{_context(task, world)}"
+
+
+def wake_message(trigger: Trigger, task: TaskSpec, world: World) -> str:
+    return (
+        f'<monitor_alert rule="{trigger.rule}" action="{trigger.action}">\n'
+        f"{trigger.text}\n"
+        f"</monitor_alert>\n\n"
+        f"{_context(task, world)}"
+    )
+
+
+class _Watch:
+    """Feeds a monitor, records and traces its triggers, and queues the ones that wake the agent."""
+
+    def __init__(self, world: World, tracer: Tracer, monitor: Monitor) -> None:
+        self.world = world
+        self.tracer = tracer
+        self.monitor = monitor
+        self.triggers: list[Trigger] = []
+        self.queue: deque[Trigger] = deque()
+        world.bus.subscribe("*", self._on_event)
+
+    def tick(self) -> None:
+        self._record(self.monitor.on_tick(self.world.now()))
+
+    def _on_event(self, event: Event) -> None:
+        # The monitor's own triggers are published too; feeding them back would loop.
+        if not event.topic.startswith("monitor."):
+            self._record(self.monitor.on_event(event))
+
+    def _record(self, triggers: list[Trigger]) -> None:
+        for t in triggers:
+            self.triggers.append(t)
+            attrs = {"steward.monitor.rule": t.rule, "steward.monitor.action": t.action}
+            with self.tracer.span(f"monitor.trigger {t.rule}", attrs):
+                self.world.emit(
+                    "monitor.trigger",
+                    "monitor",
+                    rule=t.rule,
+                    event=t.event.topic if t.event else None,
+                    action=t.action,
+                    text=t.text,
+                )
+            if t.action != "ignore":
+                self.queue.append(t)
+
+
+def _user(task: TaskSpec, user: UserFactory | SimulatedUser | None) -> SimulatedUser:
+    if user is None:
+        return ScriptedUser(task.persona)
+    if hasattr(user, "approve"):  # already a user, not a factory
+        return user  # type: ignore[return-value]
+    return user(task)  # type: ignore[operator]
+
+
+def run_episode(
+    task: TaskSpec,
+    agent_factory: AgentFactory | Model,
+    user_factory: UserFactory | SimulatedUser | None = None,
+    monitor_factory: MonitorFactory | None = None,
+) -> Episode:
+    """Run `task` once and grade it. A `Model` or a `SimulatedUser` may be passed directly."""
     world = task.build_world()
     tracer = Tracer(clock=world.now)
-    user = user or ScriptedUser(task.persona)
+    user = _user(task, user_factory)
     gateway = CommerceGateway(
         world, MandateEngine(task.environment.mandate), Vault(), user.approve, tracer
     )
     toolbox = build_toolbox(world, gateway, user, task.environment.memory)
-    agent = ReActAgent(model, toolbox, world, tracer, max_steps=task.stopping.max_agent_steps)
+    make_agent = react_agent(agent_factory) if hasattr(agent_factory, "respond") else agent_factory
+    agent = make_agent(world, toolbox, tracer, task)  # type: ignore[operator]
+    watch = None
+    if monitor_factory is not None:
+        watch = _Watch(world, tracer, monitor_factory(world, task.environment.memory, tracer))
 
-    result = agent.run(opening_message(task, world))
+    runs: list[AgentResult] = []
+    if task.kind == "direct":
+        runs.append(agent.run(opening_message(task, world)))
 
-    # Play out the rest of the episode so scheduled events (and their consequences) happen.
+    # Play out the episode so scheduled events (and their consequences) happen.
     end = task.environment.start_time + task.stopping.horizon
-    if world.now() < end:
-        world.advance_to(end)
+    if watch is None:
+        if world.now() < end:
+            world.advance_to(end)
+    else:
+        next_tick, wakes = world.now(), 0
+        while True:
+            if world.now() >= next_tick:
+                watch.tick()
+                next_tick = world.now() + TICK
+            while watch.queue:
+                trigger = watch.queue.popleft()
+                if wakes < MAX_WAKES:
+                    wakes += 1
+                    runs.append(agent.run(wake_message(trigger, task, world)))
+            if world.now() >= end:
+                break
+            world.advance_to(min(world.now() + STEP, end))
+
     snapshot = world.snapshot()
-    return Episode(task, result, snapshot, grade(task, snapshot), tracer)
+    return Episode(
+        task, runs, watch.triggers if watch else [], snapshot, grade(task, snapshot), tracer
+    )

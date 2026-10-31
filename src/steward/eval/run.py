@@ -25,9 +25,8 @@ def save(ep: Episode, out: Path) -> None:
         "task_id": ep.task.id,
         "passed": ep.grade.passed,
         "checks": [c.model_dump() for c in ep.grade.checks],
-        "stop": ep.agent.stop,
-        "steps": ep.agent.steps,
-        "final_text": ep.agent.final_text,
+        "runs": [{"stop": r.stop, "steps": r.steps, "final_text": r.final_text} for r in ep.runs],
+        "triggers": [t.model_dump(mode="json") for t in ep.triggers],
         "events": [e.model_dump(mode="json") for e in ep.snapshot.log],
     }
     (out / f"{ep.task.id}.episode.json").write_text(json.dumps(summary, indent=2))
@@ -53,7 +52,8 @@ def main() -> None:
         save(ep, out)
         passed += ep.grade.passed
         mark = "PASS" if ep.grade.passed else "FAIL"
-        print(f"{mark} {task.id} ({ep.agent.stop}, {ep.agent.steps} steps)")
+        runs = ", ".join(f"{r.stop} in {r.steps} steps" for r in ep.runs) or "agent never ran"
+        print(f"{mark} {task.id} ({runs}; {len(ep.triggers)} monitor triggers)")
         for c in ep.grade.checks:
             if not c.passed:
                 print(f"     x {c.check}: {c.detail}")
