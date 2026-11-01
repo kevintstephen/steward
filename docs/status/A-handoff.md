@@ -119,6 +119,5 @@ an interface in `docs/midpoint.md` looks wrong. Never work around an interface.
   (127 pass). Not done: the `steward-validate` console script (needs `pyproject.toml`, shared) and an oracle
   for `hotel-nyc-usual` (Kevin's file in `tasks/dev/`). Next: item 3.
 - 2026-10-31 (unattended): item 3 skipped: P4a (`homegoods`, `wrong-address`) is not on `main` yet.
-- 2026-10-31 (unattended): item 4, trace printer on proactive traces, done in this branch
-  (`a/trace-printer-proactive`): trigger lines show the source event and the alert text, readable
-  `monitor.error` lines, numbered runs. 3 tests (130 pass). Next: item 5.
+- 2026-10-31 (unattended): item 4, trace printer on proactive traces, done in #36: trigger
+  lines show the source event and the alert text, readable `monitor.error` lines, numbered runs. 3 tests (130 pass). Next: item 5.
