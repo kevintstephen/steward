@@ -16,8 +16,8 @@ first, then `docs/midpoint.md` (interfaces, rules for agents), the "Revision 202
   store and `wrong-address` task) and K1 (Kevin's live runs) have not landed. Kevin was asked on #4 about pulling
   the plugin registry (K0.4) forward.
 - **Dates:** code freeze Tue Nov 3, video due Wed Nov 4 end of day, async rebalance Thu Nov 5.
-- **Housekeeping for Alex:** Pranav is not a collaborator on the repo, so he can't be requested as a reviewer
-  (#38 needs all three). Merged branches were deleted on 2026-10-31; unattended sessions merge without
+- **Housekeeping for Alex:** Pranav is not a collaborator on the repo; Alex decided (2026-11-01) that #38
+  needs only Kevin's review. Merged branches were deleted on 2026-10-31; unattended sessions merge without
   `--delete-branch`, so new merged branches pile up until Alex clears them. `testing/fakes.py` is frozen core in
   the plan's ownership map; it was added in #31, so further changes to it go through a `contract-change` PR.
 
@@ -136,3 +136,10 @@ an interface in `docs/midpoint.md` looks wrong. Never work around an interface.
   not a collaborator); 9 merged remote branches deleted after checking each is in `main`; item 7 (A2) is
   draft #40: `eval/metrics.py`, `eval/experiment.py`, 16 tests (151 pass), k=3 oracle report. Next: item 8
   (LLM user, scripted tests only) when Alex says go, or item 3 once P4a lands.
+- 2026-11-01 (with Alex, via Remote Control): Alex: Pranav does not need adding, so #38 waits only on Kevin.
+  Item 8 (A5) is a draft PR held until after the video, like #40: `LLMUser` and `llm_user()` in
+  `sandbox/user.py` with a leak guard (quoted preferences, prompt-speak; one retry, then the default
+  answer), approvals still from `approves_escalations`, and `python -m steward.eval.leak_check` (PAID,
+  not run). 15 tests (150 pass). Open: the user's model calls aren't traced, so the experiment cost cap
+  (#40) doesn't count them; `experiment.py` has no `--user llm` yet; issue #19's "20 dev tasks" needs
+  more tasks and a live run. Next: item 9 (LLM filter) when Alex says go, or item 3 once P4a lands.

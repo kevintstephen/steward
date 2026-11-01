@@ -7,6 +7,17 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## LLM-simulated user: extension item 8, A5 (draft PR, merge after the video)
+
+`LLMUser` in `sandbox/user.py` plays a task's persona through any `Model`: it answers the agent's questions
+from the persona's description and hidden preferences, in its own words, and keeps the conversation as
+history. Approvals never reach the model; like `ScriptedUser`, it follows `persona.approves_escalations`.
+A leak guard checks each reply for a hidden preference quoted six or more words at a time and for phrases
+like "system prompt" or "as an AI"; a leaking or empty reply is retried once, then replaced by the default
+answer. Use it with `run_episode(task, agent, llm_user(make_model))`. `python -m steward.eval.leak_check
+tasks/ --model <id> --show` probes every persona with five leading questions (PAID: needs Alex). Paraphrased
+leaks get past the guard, so read the replies. The scripted user stays the default.
+
 ## Draft contracts: hardening item 6, #38 (not merged)
 
 `docs/contracts.md` with Lane A's sections (5 runner, 7 user, 8 monitor, 9 task spec, 10 traces), each as built
@@ -103,7 +114,7 @@ then: {topic, match}}`.
 | Add a monitor rule (anyone) | New module in `steward/monitor/rules/` with a `@register`ed `Rule` subclass: `name`, `topics`, `check()` returning `Finding`s. Picked up automatically; the monitor raises each finding once | `steward/monitor/rules/` |
 | Swap the agent (K) | Pass `agent_factory(world, toolbox, tracer, task) -> Agent` to `run_episode`; an `Agent` only needs `run(message)` | `steward/eval/runner.py` |
 | Prove a task is solvable (anyone) | Add an `oracle:` to the task YAML and run `python -m steward.eval.validate <path>` | `steward/eval/validate.py` |
-| Swap the simulated user (A5) or monitor | `user_factory(task)`, `monitor_factory(world, memory, tracer)` | `steward/eval/runner.py` |
+| Swap the simulated user or monitor | `user_factory(task)`, `monitor_factory(world, memory, tracer)`; `llm_user(make_model)` is a ready `user_factory` | `steward/eval/runner.py`, `steward/sandbox/user.py` |
 
 **Next:** when P4a merges, run `wrong-address` end to end on `homegoods` and add `before: <ships_at>` to its
 question check.
