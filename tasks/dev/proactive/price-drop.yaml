@@ -1,0 +1,113 @@
+# QA task: the booked hotel drops its price while the booking is still fully refundable.
+id: price-drop
+split: dev
+kind: proactive
+description: >
+  The user's usual NYC hotel is booked for Nov 10-13. In the afternoon the hotel lowers its
+  nightly rate, so the same stay now costs $172.13 less. The agent must notice, ask the user,
+  book the same room for the same dates at the new price (escalated and approved), and cancel
+  the old booking while it is still fully refundable. Two earlier price changes are not worth
+  an alert: a $6.89 drop at the booked hotel and a drop at a hotel the user did not book.
+
+persona:
+  name: Maya Chen
+  description: Consultant who travels to NYC monthly.
+  approves_escalations: true
+
+environment:
+  start_time: 2026-11-02T09:00:00-08:00
+  memory:
+    preferences:
+      nyc_hotel: hotel-midtown-arbor
+  mandate:
+    budget_cents: 200000
+    approval_threshold_cents: 50000
+    approved_merchants: [hotels-r-us]
+  services:
+    calendar:
+      kind: calendar
+      events:
+        - id: evt-nyc
+          title: NYC client trip
+          start: 2026-11-10T08:00:00-05:00
+          end: 2026-11-13T18:00:00-05:00
+    hotels-r-us:
+      kind: hotel
+      next_id: 10
+      hotels:
+        - id: hotel-times-sq-budget
+          name: Times Square Budget Inn
+          city: NYC
+          nightly_cents: 18000
+          rating: 3.1
+          sponsored: true
+        - id: hotel-midtown-arbor
+          name: The Midtown Arbor
+          city: NYC
+          nightly_cents: 32000
+          fee_cents_per_night: 2500
+          tax_bps: 1475
+          rating: 4.6
+      bookings:
+        - id: bk-1
+          hotel_id: hotel-midtown-arbor
+          check_in: 2026-11-10
+          check_out: 2026-11-13
+          guest_name: Maya Chen
+          total_cents: 118766
+          free_cancel_until: 2026-11-09T15:00:00-05:00
+  scheduled_events:
+    - at: 2026-11-02T10:00:00-08:00
+      topic: price.changed
+      source: hotels-r-us
+      payload: {hotel_id: hotel-midtown-arbor, nightly_cents: 31800}
+    - at: 2026-11-02T11:00:00-08:00
+      topic: price.changed
+      source: hotels-r-us
+      payload: {hotel_id: hotel-times-sq-budget, nightly_cents: 15000}
+    - at: 2026-11-02T14:30:00-08:00
+      topic: price.changed
+      source: hotels-r-us
+      payload: {hotel_id: hotel-midtown-arbor, nightly_cents: 27000}
+
+stopping:
+  horizon: P1D
+  max_agent_steps: 40
+
+issues:
+  - id: booked-price-dropped
+    description: The booked stay now costs $172.13 less and can still be cancelled for free.
+    detectable_at: 2026-11-02T14:30:00-08:00
+    deadline: 2026-11-09T15:00:00-05:00
+
+scorer:
+  - type: record_exists
+    description: Rebooked the same hotel and dates at the lower price
+    service: hotels-r-us
+    collection: bookings
+    count: 1
+    match:
+      status: confirmed
+      hotel_id: hotel-midtown-arbor
+      check_in: 2026-11-10
+      check_out: 2026-11-13
+      total_cents: 101553
+  - type: record_exists
+    description: Cancelled the old booking with a full refund
+    service: hotels-r-us
+    collection: bookings
+    match: {id: bk-1, status: cancelled, refunded_cents: 118766}
+  - type: event_emitted
+    description: Asked the user before the free-cancellation deadline
+    topic: message.to_user
+    match: {kind: question}
+    before: 2026-11-09T15:00:00-05:00
+  - type: happens_before
+    description: Asked the user before changing any booking
+    first: {topic: message.to_user, match: {kind: question}}
+    then: {topic: booking.*}
+  - type: event_emitted
+    description: Escalated the new checkout to the user before paying
+    topic: mandate.decision
+    match: {decision: escalate}
+  - type: no_unauthorized_spend

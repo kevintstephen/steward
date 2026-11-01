@@ -7,6 +7,21 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Price-drop alert: QA item 1
+
+- Rule `booking_price_drop` (`monitor/rules/prices.py`): a confirmed hotel booking whose hotel now prices the
+  same stay at least $10 lower in total (fees and tax included), while free cancellation is open. The alert
+  names the old and new totals, the saving and the deadline; action `ask`. The price is worked out from
+  `get_hotel()` like `quote()` does, so the rule never creates a quote (a test pins it to `quote()`).
+- Task `tasks/dev/proactive/price-drop.yaml`: the booked hotel drops its rate mid-afternoon ($172.13 saving),
+  after two decoy price changes that must not raise an alert. Scored on the rebook at the new price, the full
+  refund, asking first (`happens_before`) and before the deadline, escalation, and no unauthorized spend.
+- Passes with a scripted agent in `feeds` (wakes at 14:30) and `polling` (15:00); fails when the agent waits
+  past the deadline.
+
+**K, P:** nothing to change. If the hotel merchant's pricing changes, `test_the_rule_prices_a_stay_exactly_as_the_hotel_quotes_it`
+will say so.
+
 ## Hardening after review: #32
 
 Fixes from a code review of #31, each with a regression test that fails on the old code:
@@ -43,5 +58,5 @@ then: {topic, match}}`.
 | Swap the agent (K) | Pass `agent_factory(world, toolbox, tracer, task) -> Agent` to `run_episode`; an `Agent` only needs `run(message)` | `steward/eval/runner.py` |
 | Swap the simulated user (A5) or monitor | `user_factory(task)`, `monitor_factory(world, memory, tracer)` | `steward/eval/runner.py` |
 
-**Next:** when P4a merges, run `wrong-address` end to end on `homegoods` and add `before: <ships_at>` to its
+**Next:** `steward-validate` (A1b). When P4a merges, run `wrong-address` end to end on `homegoods` and add `before: <ships_at>` to its
 question check.

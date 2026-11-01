@@ -203,7 +203,8 @@ def test_polling_mode_ignores_events_and_feeds_ignores_unrelated_topics():
 def test_booking_that_never_matched_a_trip_is_left_alone():
     spec = TRIP_MOVED.model_dump(mode="json")
     spec["environment"]["services"]["hotels-r-us"]["bookings"][0]["check_in"] = "2026-11-11"
-    world, monitor = monitor_for(TaskSpec.model_validate(spec))
+    # Two nights still priced as three would also look like a price drop.
+    world, monitor = monitor_for(TaskSpec.model_validate(spec), rules=["booking_trip_mismatch"])
     assert monitor.on_tick(world.now()) == []
     world.advance_to(TRIP_MOVED.environment.scheduled_events[0].at)
     assert monitor.on_tick(world.now()) == []
