@@ -10,17 +10,16 @@ first, then `docs/midpoint.md` (interfaces, rules for agents), the "Revision 202
   rules monitor with `feeds`/`polling` and rules `order_wrong_address`, `booking_trip_mismatch`,
   `booking_price_drop` (A4a), trace printer (A3a, readable on proactive traces), task oracles and
   `python -m steward.eval.validate` (A1b), extension points, `happens_before`. 135 tests pass, no API calls.
-- **Queue:** items 1, 2, 4, 5 merged (#34–#37); item 6 is draft PR #38 (`contract-change`, waiting for all
-  three); item 3 waits for P4a; items 7–9 are for after the video.
+- **Queue:** items 1, 2, 4, 5 merged (#34–#37); item 6 is #38 (`contract-change`, ready for review, Kevin
+  requested); item 7 is draft #40 (merge after the video); item 3 waits for P4a; items 8–9 are for Week 8.
 - **Waiting on others:** #4 (plan revision with the three interfaces) has no review yet. P4a (Pranav's `homegoods`
   store and `wrong-address` task) and K1 (Kevin's live runs) have not landed. Kevin was asked on #4 about pulling
   the plugin registry (K0.4) forward.
 - **Dates:** code freeze Tue Nov 3, video due Wed Nov 4 end of day, async rebalance Thu Nov 5.
-- **Housekeeping for Alex:** these remote branches are fully merged and can be deleted: `a/A0-runner`,
-  `a/A1a-proactive-tasks`, `a/A4a-rules-monitor`, `a/A3a-trace-printer` (folded into #31), and `a/price-drop`,
-  `a/A1b-validate`, `a/trace-printer-proactive`, `a/runner-edge-cases`, `a/handoff-update` (unattended sessions
-  merge without `--delete-branch`). `testing/fakes.py` is frozen core in the plan's ownership map; it was added
-  in #31, so further changes to it go through a `contract-change` PR.
+- **Housekeeping for Alex:** Pranav is not a collaborator on the repo, so he can't be requested as a reviewer
+  (#38 needs all three). Merged branches were deleted on 2026-10-31; unattended sessions merge without
+  `--delete-branch`, so new merged branches pile up until Alex clears them. `testing/fakes.py` is frozen core in
+  the plan's ownership map; it was added in #31, so further changes to it go through a `contract-change` PR.
 
 ## Rules for an unattended session
 
@@ -133,3 +132,7 @@ an interface in `docs/midpoint.md` looks wrong. Never work around an interface.
   `contract-change`; not to be merged by Lane A). Queue done up to the video; items 7–9 wait for Week 8 and
   item 3 for P4a. Waiting on Alex: review #38 and send it to the team; the two runner questions under item 5;
   delete the merged branches above.
+- 2026-10-31 (with Alex, via Remote Control): #38 out of draft with Kevin as reviewer (Pranav can't be added:
+  not a collaborator); 9 merged remote branches deleted after checking each is in `main`; item 7 (A2) is
+  draft #40: `eval/metrics.py`, `eval/experiment.py`, 16 tests (151 pass), k=3 oracle report. Next: item 8
+  (LLM user, scripted tests only) when Alex says go, or item 3 once P4a lands.
