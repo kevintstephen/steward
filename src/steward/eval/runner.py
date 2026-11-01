@@ -126,7 +126,12 @@ class _Watch:
     def _record(self, triggers: list[Trigger]) -> None:
         for t in triggers:
             self.triggers.append(t)
-            attrs = {"steward.monitor.rule": t.rule, "steward.monitor.action": t.action}
+            attrs = {
+                "steward.monitor.rule": t.rule,
+                "steward.monitor.action": t.action,
+                "steward.monitor.event": t.event.topic if t.event else "tick",
+                "steward.monitor.text": t.text,
+            }
             with self.tracer.span(f"monitor.trigger {t.rule}", attrs):
                 self.world.emit(
                     "monitor.trigger",

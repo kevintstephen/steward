@@ -7,6 +7,17 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Trace printer on proactive traces: hardening item 4
+
+- A trigger line now says what set it off and what the monitor found:
+  `monitor booking_trip_mismatch → ask (on calendar.event_updated): Booking bk-1 at …`. The runner adds
+  `steward.monitor.event` (the topic, or `tick`) and `steward.monitor.text` to trigger spans (contract 10's
+  `steward.*` namespace, additive).
+- `monitor.error` spans print as `monitor error in rule X ✗: KeyError: 'check_in'` instead of a raw attribute
+  dump; several agent runs are numbered (`agent steward, run 2: …`); "1 step", not "1 steps".
+
+**K:** for the video's trace shots, `--full` shows each alert's whole text.
+
 ## Task oracles and `steward.eval.validate`: A1b (#15)
 
 - Optional `oracle:` in task YAML: the ideal agent turns, in the shape `ScriptedModel` takes. A step is a final

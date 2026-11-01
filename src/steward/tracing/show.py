@@ -3,9 +3,10 @@
     uv run python -m steward.tracing.show runs/<time>/<task-id>.trace.jsonl
     uv run python -m steward.tracing.show runs/<time>/<task-id>.trace.jsonl --full
 
-One line per span, nested as the spans were, each with its simulated time: agent runs, model
-calls (tokens and what the model said), tool calls (arguments and result), mandate decisions,
-approvals and monitor triggers. Long values are cut to fit the line unless --full is given.
+One line per span, nested as the spans were, each with its simulated time: agent runs (numbered
+when a proactive episode has several), model calls (tokens and what the model said), tool calls
+(arguments and result), mandate decisions, approvals, monitor triggers (what set them off and
+what they found) and monitor errors. Long values are cut to fit the line unless --full is given.
 """
 
 from __future__ import annotations
@@ -32,13 +33,15 @@ def render(spans: list[Span], width: int | None = WIDTH) -> str:
     for s in sorted(spans, key=lambda s: s.span_id):
         children.setdefault(s.parent_id, []).append(s)
     lines: list[str] = []
+    runs = [s.span_id for s in children.get(None, []) if _op(s) == "invoke_agent"]
 
     def walk(parent: int | None, indent: str) -> None:
         kids = children.get(parent, [])
         for i, span in enumerate(kids):
             last = i == len(kids) - 1
             branch = "" if parent is None else ("└─ " if last else "├─ ")
-            line = f"{_time(span.sim_start)}  {indent}{branch}{describe(span)}"
+            run = runs.index(span.span_id) + 1 if len(runs) > 1 and span.span_id in runs else None
+            line = f"{_time(span.sim_start)}  {indent}{branch}{describe(span, run)}"
             lines.append(line if width is None else _cut(line, width))
             walk(span.span_id, indent + ("" if parent is None else ("   " if last else "│  ")))
 
@@ -46,14 +49,17 @@ def render(spans: list[Span], width: int | None = WIDTH) -> str:
     return "\n".join(lines)
 
 
-def describe(span: Span) -> str:
-    """One line for a span: what happened, without its time or tree prefix."""
+def describe(span: Span, run: int | None = None) -> str:
+    """One line for a span: what happened, without its time or tree prefix. `run` numbers an
+    agent run among several."""
     a = span.attributes
-    op = a.get("gen_ai.operation.name")
+    op = _op(span)
     error = " ✗" if span.status == "error" else ""
     if op == "invoke_agent":
         stop, steps = a.get("steward.stop", "?"), a.get("steward.steps", "?")
-        return f"agent {a.get('gen_ai.agent.name', '')}: {stop} after {steps} steps{error}"
+        name = a.get("gen_ai.agent.name", "") + (f", run {run}" if run else "")
+        plural = "" if steps == 1 else "s"
+        return f"agent {name}: {stop} after {steps} step{plural}{error}"
     if op == "chat":
         tokens = (
             f" ({a['gen_ai.usage.input_tokens']} in, {a['gen_ai.usage.output_tokens']} out)"
@@ -78,11 +84,21 @@ def describe(span: Span) -> str:
     if span.name == "approval.request":
         return "user " + ("approved" if a.get("steward.approved") else "declined")
     if span.name.startswith("monitor.trigger"):
+        on = f" (on {a['steward.monitor.event']})" if "steward.monitor.event" in a else ""
+        text = f": {_compact(a['steward.monitor.text'])}" if "steward.monitor.text" in a else ""
+        rule, action = a.get("steward.monitor.rule", ""), a.get("steward.monitor.action", "")
+        return f"monitor {rule} → {action}{on}{text}"
+    if span.name.startswith("monitor.error"):
+        where = a.get("steward.monitor.where", span.name.removeprefix("monitor.error").strip())
         return (
-            f"monitor {a.get('steward.monitor.rule', '')} → {a.get('steward.monitor.action', '')}"
+            f"monitor error in {where} ✗: {a.get('error.type', '?')}: {a.get('error.message', '')}"
         )
     extra = ", ".join(f"{k}={_compact(v)}" for k, v in a.items())
     return f"{span.name}{error}" + (f" [{extra}]" if extra else "")
+
+
+def _op(span: Span) -> Any:
+    return span.attributes.get("gen_ai.operation.name")
 
 
 def _time(t: datetime | None) -> str:
