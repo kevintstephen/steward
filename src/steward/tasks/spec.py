@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 from pathlib import Path
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 
 import yaml
 from pydantic import AwareDatetime, BaseModel, Field, model_validator
@@ -59,6 +59,12 @@ class Issue(BaseModel):
     deadline: AwareDatetime = Field(description="After this it can no longer be fixed cleanly")
 
 
+OracleCall = tuple[str, dict[str, Any]]
+# One model turn: a final text, or tool calls as [name, args]. A string arg that is exactly
+# `$prev[i].field` (or `$prev[i]`) is replaced by that part of the previous step's i-th result.
+OracleStep = str | Annotated[list[OracleCall], Field(min_length=1)]
+
+
 class TaskSpec(BaseModel):
     id: str
     split: Literal["dev", "test"]
@@ -74,6 +80,11 @@ class TaskSpec(BaseModel):
         default_factory=list, description="Planted problems the agent should catch in time"
     )
     scorer: list[Check] = Field(min_length=1)
+    oracle: list[OracleStep] | None = Field(
+        default=None,
+        description="The ideal agent turns, played by `ScriptedModel`; checked by "
+        "`python -m steward.eval.validate`",
+    )
 
     @model_validator(mode="after")
     def _request_matches_kind(self) -> TaskSpec:

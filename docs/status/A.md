@@ -7,6 +7,22 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Task oracles and `steward.eval.validate`: A1b (#15)
+
+- Optional `oracle:` in task YAML: the ideal agent turns, in the shape `ScriptedModel` takes. A step is a final
+  text or a list of `[tool, args]` calls; an arg that is exactly `$prev[i].field` is filled from the previous
+  step's i-th result (e.g. `quote_id: "$prev[0].id"`).
+- `uv run python -m steward.eval.validate tasks/` plays every oracle through `run_episode` (proactive tasks under
+  `RulesMonitor`, in `feeds` and `polling` unless `--monitor` picks one). A run fails on a failed check, a tool
+  error, a `$prev` reference that doesn't resolve, or oracle steps that never ran; tasks without an oracle are
+  skipped. Exit code 1 on any failure.
+- Oracles added to `trip-moved` and `price-drop`; all 4 runs pass. `hotel-nyc-usual` has none: it is Kevin's
+  file outside Lane A's task folders (a test shows a direct-task oracle works).
+- No `steward-validate` console script: that needs a `pyproject.toml` entry (shared file).
+
+**K, P:** Touches a contract: no (additive, optional task field, like `issues`). Task authors can add an
+`oracle:` and run the validator to prove a new task is solvable.
+
 ## Price-drop alert: QA item 1
 
 - Rule `booking_price_drop` (`monitor/rules/prices.py`): a confirmed hotel booking whose hotel now prices the
@@ -56,7 +72,8 @@ then: {topic, match}}`.
 | Test against a store before yours lands (anyone) | `FakeOrderStore` (kind `fake-store`): the order interface and nothing else | `steward/testing/fakes.py` |
 | Add a monitor rule (anyone) | New module in `steward/monitor/rules/` with a `@register`ed `Rule` subclass: `name`, `topics`, `check()` returning `Finding`s. Picked up automatically; the monitor raises each finding once | `steward/monitor/rules/` |
 | Swap the agent (K) | Pass `agent_factory(world, toolbox, tracer, task) -> Agent` to `run_episode`; an `Agent` only needs `run(message)` | `steward/eval/runner.py` |
+| Prove a task is solvable (anyone) | Add an `oracle:` to the task YAML and run `python -m steward.eval.validate <path>` | `steward/eval/validate.py` |
 | Swap the simulated user (A5) or monitor | `user_factory(task)`, `monitor_factory(world, memory, tracer)` | `steward/eval/runner.py` |
 
-**Next:** `steward-validate` (A1b). When P4a merges, run `wrong-address` end to end on `homegoods` and add `before: <ships_at>` to its
+**Next:** when P4a merges, run `wrong-address` end to end on `homegoods` and add `before: <ships_at>` to its
 question check.
