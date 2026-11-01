@@ -121,3 +121,7 @@ an interface in `docs/midpoint.md` looks wrong. Never work around an interface.
 - 2026-10-31 (unattended): item 3 skipped: P4a (`homegoods`, `wrong-address`) is not on `main` yet.
 - 2026-10-31 (unattended): item 4, trace printer on proactive traces, done in #36: trigger
   lines show the source event and the alert text, readable `monitor.error` lines, numbered runs. 3 tests (130 pass). Next: item 5.
+- 2026-10-31 (unattended): item 5, runner edge cases, done in #37: 5 tests (135 pass), no runner change. For
+  Alex to decide (not changed): should wakes after the horizon be dropped, and should a last poll run at the
+  horizon? Both affect RQ3 numbers only for horizons that aren't whole hours or runs that overrun. Item 6
+  (draft contracts) is next.
