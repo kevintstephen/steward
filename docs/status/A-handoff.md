@@ -105,7 +105,7 @@ an interface in `docs/midpoint.md` looks wrong. Never work around an interface.
 ## Session log
 
 - 2026-10-31: #31 (Lane A midpoint) and #32 (review hardening) merged; this handoff written. Next: queue item 1.
-- 2026-10-31 (unattended): item 1, price-drop alert, done on `a/price-drop`: rule `booking_price_drop`, task
+- 2026-10-31 (unattended): item 1, price-drop alert, done in #34: rule `booking_price_drop`, task
   `price-drop`, 13 tests (114 pass). Calls made without Alex: alerts need a saving of at least $10
   (`MIN_SAVING_CENTS`); availability is not checked (the agent's quote finds out); the rule recomputes the
   price from `get_hotel()` instead of calling `quote()`, which would add a quote to the world. One old test in
