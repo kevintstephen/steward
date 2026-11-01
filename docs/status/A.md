@@ -7,6 +7,17 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## LLM filter: extension item 9, part of A4b (draft PR, merge after the video)
+
+`LLMFilterMonitor` in `monitor/llm_filter.py` wraps a monitor (normally `RulesMonitor`) and sends each
+trigger to a model. The model chooses ignore, notify, ask or act through a `decide` tool and gives a
+reason. The trigger's text passes through unchanged. If the model fails or answers badly, the rule's own
+action stands and a `monitor.error` is recorded. `run_episode(task, agent,
+monitor_factory=llm_filter(make_model, mode="feeds"))` is RQ3's `rules+llm` mode. The model call is a
+`chat` span inside a `monitor.filter` span, so cost accounting counts it, and the trace printer shows
+`filter <rule>: ask → notify: <reason>`. The prompt is a first draft and has not been checked on a live
+model.
+
 ## Draft contracts: hardening item 6, #38 (not merged)
 
 `docs/contracts.md` with Lane A's sections (5 runner, 7 user, 8 monitor, 9 task spec, 10 traces), each as built
@@ -103,6 +114,7 @@ then: {topic, match}}`.
 | Add a monitor rule (anyone) | New module in `steward/monitor/rules/` with a `@register`ed `Rule` subclass: `name`, `topics`, `check()` returning `Finding`s. Picked up automatically; the monitor raises each finding once | `steward/monitor/rules/` |
 | Swap the agent (K) | Pass `agent_factory(world, toolbox, tracer, task) -> Agent` to `run_episode`; an `Agent` only needs `run(message)` | `steward/eval/runner.py` |
 | Prove a task is solvable (anyone) | Add an `oracle:` to the task YAML and run `python -m steward.eval.validate <path>` | `steward/eval/validate.py` |
+| Put the LLM filter behind the rules (A) | `monitor_factory=llm_filter(make_model, mode=..., rules=...)` | `steward/monitor/llm_filter.py` |
 | Swap the simulated user (A5) or monitor | `user_factory(task)`, `monitor_factory(world, memory, tracer)` | `steward/eval/runner.py` |
 
 **Next:** when P4a merges, run `wrong-address` end to end on `homegoods` and add `before: <ships_at>` to its

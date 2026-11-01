@@ -136,3 +136,10 @@ an interface in `docs/midpoint.md` looks wrong. Never work around an interface.
   not a collaborator); 9 merged remote branches deleted after checking each is in `main`; item 7 (A2) is
   draft #40: `eval/metrics.py`, `eval/experiment.py`, 16 tests (151 pass), k=3 oracle report. Next: item 8
   (LLM user, scripted tests only) when Alex says go, or item 3 once P4a lands.
+- 2026-11-01 (with Alex, via Remote Control): Alex: hold #42 until after the video. Item 3 still waits
+  (no `homegoods` on `main`). Item 9 is a draft PR held the same way: `LLMFilterMonitor` and
+  `llm_filter()` in `monitor/llm_filter.py`, a `decide` tool, fallback to the rule's action with a
+  `monitor.error`, and a `monitor.filter` line in the trace printer. 11 tests (146 pass). Open: the
+  prompt has not been tried on a live model, and decisions don't see earlier alerts. #40, #42 and this
+  PR all add to the top of `A.md` and the end of this log, so whichever merges second needs a trivial
+  conflict fix. The queue is now done except item 3; next is the team's Week 8 plan.
