@@ -7,6 +7,19 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Runner edge cases: hardening item 5
+
+Tests only, no runner change. What they pin down (worth knowing when reading eval numbers):
+- A trigger exactly at the horizon still wakes the agent.
+- Polls run hourly from the start; none is added at the horizon. With a horizon that is not a whole number of
+  hours, polling mode misses a problem that appears after the last poll.
+- An agent run that starts before the horizon finishes past it, and triggers it raises still wake the agent
+  (up to `MAX_WAKES`), so actions after the horizon count in the grade.
+- In a direct task with a monitor, the first poll comes after the request run; a trigger raised during the
+  request wakes the agent once that run ends.
+- `MAX_WAKES` counts only waking triggers (`ignore` is recorded but never queued); triggers raised past the cap
+  are still recorded.
+
 ## Trace printer on proactive traces: hardening item 4
 
 - A trigger line now says what set it off and what the monitor found:

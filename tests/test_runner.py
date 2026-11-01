@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from test_agent import TASK, demo_script
@@ -57,15 +57,17 @@ def proactive_task(**overrides) -> TaskSpec:
 class StubMonitor:
     """Asks about every moved calendar event; optionally about every message to the user."""
 
-    def __init__(self, world, memory, tracer, nag=False, ignore=False):
+    def __init__(self, world, memory, tracer, nag=False, ignore=False, tick_only=False):
         self.seen: list[str] = []
         self.ticks: list[datetime] = []
         self.nag = nag
         self.ignore = ignore
+        self.tick_only = tick_only  # notice the move on the next poll instead of from the feed
+        self.reported = False
 
     def on_event(self, event):
         self.seen.append(event.topic)
-        if event.topic == "calendar.event_updated":
+        if event.topic == "calendar.event_updated" and not self.tick_only:
             action = "ignore" if self.ignore else "ask"
             return [Trigger(rule="trip_moved", event=event, action=action, text="The trip moved.")]
         if self.nag and event.topic == "message.to_user":
@@ -74,6 +76,9 @@ class StubMonitor:
 
     def on_tick(self, now):
         self.ticks.append(now)
+        if self.tick_only and "calendar.event_updated" in self.seen and not self.reported:
+            self.reported = True
+            return [Trigger(rule="trip_moved", action="ask", text="The trip moved.")]
         return []
 
 
@@ -197,3 +202,94 @@ def test_a_failing_monitor_is_reported_once_and_the_episode_goes_on():
     assert len(errors) == 1 and errors[0].payload["message"] == "bad rule"
     span = next(s for s in ep.tracer.spans if s.name.startswith("monitor.error"))
     assert span.status == "error" and span.attributes["error.type"] == "RuntimeError"
+
+
+# --- Edge cases ----------------------------------------------------------------------------
+
+
+def moved_at_horizon():
+    """The trip moves exactly at the horizon (12:20 on the first day)."""
+    task = proactive_task(stopping={"horizon": "PT3H20M"})
+    end = task.environment.start_time + task.stopping.horizon
+    assert task.environment.scheduled_events[0].at == end
+    return task, end
+
+
+def test_a_trigger_exactly_at_the_horizon_still_wakes_the_agent():
+    task, end = moved_at_horizon()
+    make, _ = stub()
+    ep = run_episode(task, tell_user(), monitor_factory=make)
+    assert [t.rule for t in ep.triggers] == ["trip_moved"]
+    assert len(ep.runs) == 1
+    assert f"Current time: {end.isoformat()}" in ep.agent.messages[0]["content"]
+
+
+def test_polling_misses_what_follows_the_last_poll_unless_a_poll_falls_on_the_horizon():
+    task, end = moved_at_horizon()  # 3h20m: the last hourly poll is at 12:00
+    make, monitors = stub(tick_only=True)
+    ep = run_episode(task, tell_user(), monitor_factory=make)
+    assert monitors[0].ticks[-1] == end - timedelta(minutes=20)
+    assert ep.triggers == [] and ep.runs == []  # polling misses what the last poll can't see
+    task = proactive_task(stopping={"horizon": "PT4H"})  # the 13:00 poll is the horizon
+    make, monitors = stub(tick_only=True)
+    ep = run_episode(task, tell_user(), monitor_factory=make)
+    end = task.environment.start_time + task.stopping.horizon
+    assert monitors[0].ticks[-1] == end and len(ep.runs) == 1
+    assert f"Current time: {end.isoformat()}" in ep.agent.messages[0]["content"]
+
+
+def test_an_agent_run_that_passes_the_horizon_finishes_and_the_episode_ends():
+    task, end = moved_at_horizon()
+    make, monitors = stub(nag=True)
+    # Two 30-second model steps per run: each run ends past the horizon and raises a nag.
+    model = ScriptedModel([[("message_user", {"text": "Heads up."})], "Done."] * (MAX_WAKES + 5))
+    ep = run_episode(task, model, monitor_factory=make)
+    assert ep.snapshot.now == end + 2 * MAX_WAKES * timedelta(seconds=30)
+    # Triggers raised past the horizon still wake the agent, up to the cap; no tick after it.
+    assert len(ep.runs) == MAX_WAKES and all(r.stop == "done" for r in ep.runs)
+    assert monitors[0].ticks[-1] == end - timedelta(minutes=20)  # the 12:00 poll
+
+
+def test_a_monitor_trigger_during_a_direct_request_wakes_the_agent_after_it():
+    make, monitors = stub(nag=True)
+    model = ScriptedModel(
+        [[("message_user", {"text": "Working on it."})], "Asked.", "Nothing to add."]
+    )
+    ep = run_episode(TASK, model, monitor_factory=make)
+    request, wake = ep.runs
+    assert request.messages[0]["content"].startswith(TASK.request)
+    assert wake.messages[0]["content"].startswith('<monitor_alert rule="nag" action="notify">')
+    # The request run took two 30-second steps; the first poll comes after it.
+    start = TASK.environment.start_time
+    assert (
+        f"Current time: {(start + timedelta(minutes=1)).isoformat()}" in wake.messages[0]["content"]
+    )
+    assert monitors[0].ticks[0] == start + timedelta(minutes=1)
+
+
+class Mixed:
+    """On every message to the user, raises one trigger of each action, in this order."""
+
+    ACTIONS = ("ignore", "notify", "ask", "act")
+
+    def __init__(self, world, memory, tracer):
+        pass
+
+    def on_event(self, event):
+        if event.topic not in ("calendar.event_updated", "message.to_user"):
+            return []
+        return [Trigger(rule=a, event=event, action=a, text=a) for a in self.ACTIONS]
+
+    def on_tick(self, now):
+        return []
+
+
+def test_max_wakes_counts_only_waking_triggers_and_keeps_recording_past_the_cap():
+    model = ScriptedModel([[("message_user", {"text": "Heads up."})], "Done."] * (MAX_WAKES + 5))
+    ep = run_episode(proactive_task(), model, monitor_factory=Mixed)
+    assert len(ep.runs) == MAX_WAKES
+    woken_by = [r.messages[0]["content"].split('"')[1] for r in ep.runs]
+    assert woken_by == (["notify", "ask", "act"] * 4)[:MAX_WAKES]  # in the order raised
+    # Each of the 10 runs messaged the user once: 11 rounds of 4 triggers, all recorded.
+    assert len(ep.triggers) == 4 * (MAX_WAKES + 1)
+    assert [t.action for t in ep.triggers[:4]] == list(Mixed.ACTIONS)
