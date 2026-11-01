@@ -114,7 +114,7 @@ an interface in `docs/midpoint.md` looks wrong. Never work around an interface.
   `ruff check`, so left alone. Next: item 2.
 - 2026-10-31 (unattended): merged #34 with `gh pr merge --merge` but without `--delete-branch` (deleting
   branches needs Alex): remote `a/price-drop` can be deleted with the others above.
-- 2026-10-31 (unattended): item 2, A1b, done on `a/A1b-validate`: optional `oracle:` field in `TaskSpec`,
+- 2026-10-31 (unattended): item 2, A1b, done in #35: optional `oracle:` field in `TaskSpec`,
   `python -m steward.eval.validate`, oracles for `trip-moved` and `price-drop` (4/4 runs pass), 13 tests
   (127 pass). Not done: the `steward-validate` console script (needs `pyproject.toml`, shared) and an oracle
   for `hotel-nyc-usual` (Kevin's file in `tasks/dev/`). Next: item 3.
