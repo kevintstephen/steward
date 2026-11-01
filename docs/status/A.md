@@ -7,6 +7,12 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Draft contracts: hardening item 6, #38 (not merged)
+
+`docs/contracts.md` with Lane A's sections (5 runner, 7 user, 8 monitor, 9 task spec, 10 traces), each as built
+with an example, and where the build differs from plan §3.1 marked. **K, P:** please review on #38;
+sections 1–4 and 6 are Kevin's.
+
 ## Runner edge cases: hardening item 5
 
 Tests only, no runner change. What they pin down (worth knowing when reading eval numbers):
