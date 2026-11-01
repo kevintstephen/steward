@@ -85,3 +85,72 @@ def test_failed_tool_and_monitor_trigger_and_unknown_spans():
     )
     assert describe(trigger) == "monitor booking_trip_mismatch → ask"
     assert describe(span("custom", status="error", k=1)) == "custom ✗ [k=1]"
+
+
+# --- Proactive traces ----------------------------------------------------------------------
+
+
+def proactive_trace(tmp_path, monitor_factory, task=None, model=None):
+    from test_proactive_tasks import TRIP_MOVED, rebook_script
+
+    path = tmp_path / "proactive.trace.jsonl"
+    ep = run_episode(task or TRIP_MOVED, model or rebook_script(), monitor_factory=monitor_factory)
+    ep.tracer.write_jsonl(path)
+    return path
+
+
+def test_a_trigger_shows_what_set_it_off_and_what_it_found(tmp_path, capsys):
+    from functools import partial
+
+    from steward.monitor import RulesMonitor
+
+    lines = render(load(proactive_trace(tmp_path, RulesMonitor)), width=None).splitlines()
+    assert lines[0].startswith(
+        "11-02 12:20:00  monitor booking_trip_mismatch → ask (on calendar.event_updated): "
+        "Booking bk-1 at hotels-r-us (The Midtown Arbor) is for 2026-11-10 to 2026-11-13"
+    )
+    assert lines[0].endswith("Free cancellation ends 2026-11-09T15:00:00-05:00.")
+    assert lines[1] == "11-02 12:20:00  agent steward: done after 5 steps"  # one run: no number
+
+    polling = partial(RulesMonitor, mode="polling")
+    main([str(proactive_trace(tmp_path, polling)), "--full"])
+    first = capsys.readouterr().out.splitlines()[2]
+    assert "(on tick): Booking bk-1" in first and first.endswith("05:00.")
+
+
+def test_several_runs_are_numbered(tmp_path):
+    from test_runner import proactive_task, stub
+
+    from steward.agent import ScriptedModel
+
+    model = ScriptedModel(
+        [[("message_user", {"text": "Your trip moved."})], "Told.", "Nothing more."]
+    )
+    path = proactive_trace(tmp_path, stub(nag=True)[0], proactive_task(), model)
+    lines = render(load(path), width=None).splitlines()
+    assert [line[16:] for line in lines if "agent steward" in line] == [
+        "agent steward, run 1: done after 2 steps",
+        "agent steward, run 2: done after 1 step",
+    ]
+    assert "│  └─ monitor nag → notify (on message.to_user): Again." in lines[4]
+
+
+def test_a_monitor_error_is_a_root_line_with_its_cause(tmp_path, monkeypatch):
+    from steward.monitor import RULES, Rule, RulesMonitor
+
+    class Exploding(Rule):
+        name = "exploding"
+        topics = ("calendar.",)
+
+        def check(self):
+            raise KeyError("check_in")
+
+    monkeypatch.setitem(RULES, Exploding.name, Exploding)
+
+    def monitor(world, memory, tracer):
+        return RulesMonitor(world, memory, tracer, rules=["exploding", "booking_trip_mismatch"])
+
+    lines = render(load(proactive_trace(tmp_path, monitor))).splitlines()
+    assert lines[0] == "11-02 09:00:00  monitor error in rule exploding ✗: KeyError: 'check_in'"
+    assert lines[1].startswith("11-02 12:20:00  monitor booking_trip_mismatch → ask")
+    assert len(lines[1]) == 120 and lines[1].endswith("…")
