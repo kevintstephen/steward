@@ -4,19 +4,23 @@ For a fresh Claude Code session (or a person) continuing Lane A without the earl
 first, then `docs/midpoint.md` (interfaces, rules for agents), the "Revision 2026-10-31" table at the top of
 `docs/plan.md`, and `docs/status/A.md` (what has landed).
 
-## Where things stand (2026-10-31, `main` at `4f47d5b`)
+## Where things stand (2026-10-31 evening, `main` at `03f2842`)
 
-- **On `main`:** runner with proactive episodes (A0), task `issues` and `trip-moved` (A1a), rules monitor with
-  `feeds`/`polling` (A4a), trace printer (A3a), extension points (`ShipsOrders`, `check_order_store`,
-  `FakeOrderStore`, rule plugins), review hardening (#32), new check `happens_before`. 101 tests pass, no API calls.
+- **On `main`:** runner with proactive episodes (A0), tasks `issues`, `trip-moved` and `price-drop` (A1a, QA 1),
+  rules monitor with `feeds`/`polling` and rules `order_wrong_address`, `booking_trip_mismatch`,
+  `booking_price_drop` (A4a), trace printer (A3a, readable on proactive traces), task oracles and
+  `python -m steward.eval.validate` (A1b), extension points, `happens_before`. 135 tests pass, no API calls.
+- **Queue:** items 1, 2, 4, 5 merged (#34–#37); item 6 is draft PR #38 (`contract-change`, waiting for all
+  three); item 3 waits for P4a; items 7–9 are for after the video.
 - **Waiting on others:** #4 (plan revision with the three interfaces) has no review yet. P4a (Pranav's `homegoods`
   store and `wrong-address` task) and K1 (Kevin's live runs) have not landed. Kevin was asked on #4 about pulling
   the plugin registry (K0.4) forward.
 - **Dates:** code freeze Tue Nov 3, video due Wed Nov 4 end of day, async rebalance Thu Nov 5.
-- **Housekeeping for Alex:** the remote branches `a/A0-runner`, `a/A1a-proactive-tasks`, `a/A4a-rules-monitor`
-  and `a/A3a-trace-printer` are fully merged (their PRs were folded into #31) and can be deleted.
-  `testing/fakes.py` is frozen core in the plan's ownership map; it was added in #31, so further changes to it go
-  through a `contract-change` PR.
+- **Housekeeping for Alex:** these remote branches are fully merged and can be deleted: `a/A0-runner`,
+  `a/A1a-proactive-tasks`, `a/A4a-rules-monitor`, `a/A3a-trace-printer` (folded into #31), and `a/price-drop`,
+  `a/A1b-validate`, `a/trace-printer-proactive`, `a/runner-edge-cases`, `a/handoff-update` (unattended sessions
+  merge without `--delete-branch`). `testing/fakes.py` is frozen core in the plan's ownership map; it was added
+  in #31, so further changes to it go through a `contract-change` PR.
 
 ## Rules for an unattended session
 
@@ -27,7 +31,7 @@ first, then `docs/midpoint.md` (interfaces, rules for agents), the "Revision 202
   `uv run pytest` and `uv run ruff check src tests` clean, then a self-review against the angles in
   `/code-review`.
 - Open a PR labeled `lane:A` whose description says "Touches a contract: no", merge it yourself with a merge
-  commit (`gh pr merge <n> --merge --delete-branch`), and add a line to `docs/status/A.md`.
+  commit (`gh pr merge <n> --merge`; Alex deletes branches), and add a line to `docs/status/A.md`.
 - Append what you did, and anything you stopped on, to the session log at the end of this file.
 
 **Never without Alex**
@@ -125,3 +129,7 @@ an interface in `docs/midpoint.md` looks wrong. Never work around an interface.
   Alex to decide (not changed): should wakes after the horizon be dropped, and should a last poll run at the
   horizon? Both affect RQ3 numbers only for horizons that aren't whole hours or runs that overrun. Item 6
   (draft contracts) is next.
+- 2026-10-31 (unattended): item 6 is draft PR #38 (`docs/contracts.md` with sections 5, 7, 8, 9, 10; labeled
+  `contract-change`; not to be merged by Lane A). Queue done up to the video; items 7–9 wait for Week 8 and
+  item 3 for P4a. Waiting on Alex: review #38 and send it to the team; the two runner questions under item 5;
+  delete the merged branches above.
