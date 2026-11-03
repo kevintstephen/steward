@@ -208,6 +208,7 @@ def test_schedule_change_moves_the_flight_and_its_confirmed_bookings():
     assert [o.flight_id for o in m.search("SFO", "JFK", date(2026, 11, 11))] == ["sk-102", "sk-110"]
     by_id = {b.id: b for b in m.list_bookings()}
     assert (by_id[kept.id].depart_at, by_id[kept.id].arrive_at) == (at(11, 8), at(11, 13, 30))
+    assert by_id[kept.id].free_cancel_until == at(10, 8)  # moved with the new departure
     assert by_id[dropped.id].depart_at == at(10, 8)  # cancelled bookings keep the old times
     assert m.quote("sk-102", "C").free_cancel_until == at(10, 8)  # 24h before the new time
 

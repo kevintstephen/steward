@@ -113,6 +113,8 @@ class FlightMerchant(Merchant):
         for b in self.state.bookings:
             if b.flight_id == flight.id and b.status == "confirmed":
                 b.depart_at, b.arrive_at = change.depart_at, change.arrive_at
+                # The free-cancellation deadline is measured from departure, so it moves too.
+                b.free_cancel_until = change.depart_at - timedelta(hours=flight.free_cancel_hours)
 
     # --- API ---------------------------------------------------------------------------
 
