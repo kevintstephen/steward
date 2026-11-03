@@ -28,10 +28,10 @@ def broken(tmp_path, edit, path=PRICE_DROP):
 def test_every_lane_a_oracle_passes_in_both_modes(capsys):
     assert main([str(TASKS)]) == 0
     out = capsys.readouterr().out
-    for task in ("price-drop", "trip-moved"):
+    for task in ("price-drop", "trip-moved", "wrong-address"):
         assert f"PASS  {task} (feeds)" in out and f"PASS  {task} (polling)" in out
     assert "SKIP  hotel-nyc-usual: no oracle" in out
-    assert "4/4 oracle runs passed; 1 skipped." in out
+    assert "6/6 oracle runs passed; 1 skipped." in out
 
 
 def test_a_bad_reference_names_the_step_and_what_was_there(tmp_path, capsys):
