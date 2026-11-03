@@ -99,13 +99,13 @@ def test_send_stores_to_sent_and_publishes_email_sent():
     w, mail = world()
     w.advance(timedelta(minutes=5))
     sent = mail.send(["jordan@example.com"], "Re: Dinner Friday?", "Yes, 7 works.")
-    assert (sent.id, sent.folder, sent.sender) == ("em-3", "sent", ME)  # skips seeded ids
+    assert (sent.id, sent.folder, sent.sender) == ("sent-1", "sent", ME)
     assert sent.at == T0 + timedelta(minutes=5)
     assert ids(mail.list_inbox()) == ["em-2", "em-1"]
     (event,) = w.bus.log
     assert (event.topic, event.source) == ("email.sent", "email")
     assert event.payload == {
-        "id": "em-3",
+        "id": "sent-1",
         "to": ["jordan@example.com"],
         "subject": "Re: Dinner Friday?",
         "body": "Yes, 7 works.",

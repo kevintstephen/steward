@@ -79,10 +79,12 @@ class Mailbox(Service):
         """Send an email from the user's address. It is stored in the sent folder."""
         if not to:
             raise ServiceError("invalid_recipient", "an email needs at least one recipient")
+        # Tasks choose the ids of seeded and scheduled mail; sent mail gets its own prefix so a
+        # later scheduled email can't arrive with an id the agent's mail already took.
         taken = {e.id for e in self.state.emails}
-        while f"em-{self.state.next_id}" in taken:  # skip ids used by seeded or received mail
+        while f"sent-{self.state.next_id}" in taken:
             self.state.next_id += 1
-        email_id = f"em-{self.state.next_id}"
+        email_id = f"sent-{self.state.next_id}"
         self.emit("email.sent", id=email_id, to=to, subject=subject, body=body)
         return self._email(email_id)
 
