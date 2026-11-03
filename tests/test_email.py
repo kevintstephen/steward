@@ -116,8 +116,35 @@ def test_send_rejects_an_empty_recipient_list_without_emitting():
     w, mail = world()
     with pytest.raises(ServiceError, match="invalid_recipient"):
         mail.send([], "Hi", "Hello")
+    with pytest.raises(ServiceError, match="invalid_recipient"):
+        mail.send(["jordan@example.com", " "], "Hi", "Hello")
     assert w.bus.log == []
     assert mail.state.emails[-1].id == "em-2"
+
+
+def test_sent_mail_is_found_by_its_recipient():
+    _w, mail = world()
+    sent = mail.send(["sam@example.com"], "Lunch", "Noon works.")
+    assert ids(mail.search("sam@")) == [sent.id]
+
+
+def test_emails_with_the_same_time_list_the_latest_arrival_first():
+    w, mail = world()
+    w.schedule(gate_change())
+    w.schedule(
+        gate_change().model_copy(update={"payload": {**gate_change().payload, "id": "em-gate-2"}})
+    )
+    w.advance(timedelta(hours=4))
+    assert ids(mail.list_inbox())[:2] == ["em-gate-2", "em-gate"]
+
+
+def test_scheduled_email_reusing_an_id_fails_loudly():
+    w, _mail = world()
+    w.schedule(
+        gate_change().model_copy(update={"payload": {**gate_change().payload, "id": "em-1"}})
+    )
+    with pytest.raises(ValueError, match="em-1"):
+        w.advance(timedelta(hours=4))
 
 
 def test_scheduled_email_arrives_in_the_inbox_at_its_time():

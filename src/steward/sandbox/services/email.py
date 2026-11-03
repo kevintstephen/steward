@@ -60,12 +60,13 @@ class Mailbox(Service):
         return _newest_first(inbox)
 
     def search(self, query: str) -> list[Email]:
-        """Emails in either folder whose sender, subject, or body contains `query` (any case)."""
+        """Emails in either folder whose sender, recipients, subject, or body contains `query`
+        (any case)."""
         q = query.casefold()
         hits = [
             e
             for e in self.state.emails
-            if q in e.sender.casefold() or q in e.subject.casefold() or q in e.body.casefold()
+            if any(q in text.casefold() for text in [e.sender, *e.to, e.subject, e.body])
         ]
         return _newest_first(hits)
 
@@ -77,7 +78,7 @@ class Mailbox(Service):
 
     def send(self, to: list[str], subject: str, body: str) -> Email:
         """Send an email from the user's address. It is stored in the sent folder."""
-        if not to:
+        if not to or any(not address.strip() for address in to):
             raise ServiceError("invalid_recipient", "an email needs at least one recipient")
         # Tasks choose the ids of seeded and scheduled mail; sent mail gets its own prefix so a
         # later scheduled email can't arrive with an id the agent's mail already took.
@@ -96,6 +97,9 @@ class Mailbox(Service):
     def _on_received(self, event: Event) -> None:
         if self._mine(event):
             p = event.payload
+            if any(e.id == p["id"] for e in self.state.emails):
+                # A task-authoring mistake: fail loudly rather than hold two emails with one id.
+                raise ValueError(f"email id {p['id']!r} is already in {self.name}")
             self.state.emails.append(
                 Email(
                     id=p["id"],
@@ -134,4 +138,5 @@ class Mailbox(Service):
 
 
 def _newest_first(emails: list[Email]) -> list[Email]:
-    return sorted(emails, key=lambda e: e.at, reverse=True)
+    # Oldest first (ties keep arrival order), then reversed, so the latest arrival leads a tie.
+    return sorted(emails, key=lambda e: e.at)[::-1]
