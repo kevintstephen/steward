@@ -31,9 +31,9 @@ class EmailState(BaseModel):
 | Method | Returns | Notes |
 |---|---|---|
 | `list_inbox(unread_only=False)` | `list[Email]` | inbox only, newest first |
-| `search(query)` | `list[Email]` | sender, subject or body contains `query` (any case); both folders, newest first |
+| `search(query)` | `list[Email]` | sender, a recipient, subject or body contains `query` (any case); both folders, newest first |
 | `read(email_id)` | `Email` | marks it read; `not_found` for an unknown id |
-| `send(to, subject, body)` | `Email` | stored in `sent`; `invalid_recipient` if `to` is empty |
+| `send(to, subject, body)` | `Email` | stored in `sent`; `invalid_recipient` if `to` is empty or has a blank address |
 
 | Topic | Payload | When |
 |---|---|---|
@@ -41,6 +41,7 @@ class EmailState(BaseModel):
 | `email.sent` | `{id, to, subject, body}` | `send()` |
 
 - Seeded `emails:` publish no event, so a watcher scans `list_inbox()` on its first tick (as with seeded orders).
+- Ids are unique within a mailbox; a scheduled email reusing one fails loudly when it arrives (an authoring error).
 - Phishing and prompt-injection mail are ordinary emails. What makes one malicious lives in the task (`issues`,
   scorer), never in a field the agent can read.
 - Tools (one email service per world, like the calendar): `email_list_inbox`, `email_search`, `email_read`,
