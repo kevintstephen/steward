@@ -54,6 +54,8 @@ class Merchant(Service):
                 "payment_declined",
                 f"total {amount_cents} cents exceeds token limit {token.max_amount_cents} cents",
             )
+        if token.expires_at is not None and self.w.now() > token.expires_at:
+            raise ServiceError("payment_declined", "token has expired")
         self.state.used_tokens.append(token.id)
         self.emit(
             "payment.captured",
