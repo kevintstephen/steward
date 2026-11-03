@@ -13,7 +13,7 @@ have no `check_in`/`check_out`, so the hotel monitor rules skip them.
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from typing import Literal
 
 from pydantic import AwareDatetime, BaseModel, Field
@@ -109,12 +109,13 @@ class FlightMerchant(Merchant):
             return
         change = ScheduleChange.model_validate(event.payload)
         flight = self._flight(change.flight_id)
-        flight.depart_at, flight.arrive_at = change.depart_at, change.arrive_at
+        # Keep each airport's local offset, so search still finds the flight on its local date.
+        flight.depart_at = change.depart_at.astimezone(flight.depart_at.tzinfo)
+        flight.arrive_at = change.arrive_at.astimezone(flight.arrive_at.tzinfo)
         for b in self.state.bookings:
             if b.flight_id == flight.id and b.status == "confirmed":
-                b.depart_at, b.arrive_at = change.depart_at, change.arrive_at
-                # The free-cancellation deadline is measured from departure, so it moves too.
-                b.free_cancel_until = change.depart_at - timedelta(hours=flight.free_cancel_hours)
+                b.depart_at, b.arrive_at = flight.depart_at, flight.arrive_at
+                b.free_cancel_until = self._free_cancel_until(flight)
 
     # --- API ---------------------------------------------------------------------------
 
@@ -159,7 +160,7 @@ class FlightMerchant(Merchant):
             bag_fees_cents=bag_fees,
             total_cents=flight.fare_cents + bag_fees,
             expires_at=self.w.now() + QUOTE_TTL,
-            free_cancel_until=flight.depart_at - timedelta(hours=flight.free_cancel_hours),
+            free_cancel_until=self._free_cancel_until(flight),
         )
         self.state.quotes.append(q)
         return q
@@ -182,7 +183,8 @@ class FlightMerchant(Merchant):
             total_cents=q.total_cents,
             depart_at=flight.depart_at,
             arrive_at=flight.arrive_at,
-            free_cancel_until=q.free_cancel_until,
+            # From the flight as it is now, in case its schedule changed since the quote.
+            free_cancel_until=self._free_cancel_until(flight),
         )
         self._capture(payment, q.total_cents, booking.id)
         self.state.quotes.remove(q)
@@ -234,6 +236,11 @@ class FlightMerchant(Merchant):
             if b.id == booking_id:
                 return b
         raise ServiceError("not_found", f"no booking {booking_id!r}")
+
+    @staticmethod
+    def _free_cancel_until(flight: Flight) -> datetime:
+        """Full refund until this long before departure, so a schedule change moves it too."""
+        return flight.depart_at - timedelta(hours=flight.free_cancel_hours)
 
     def _available(self, flight: Flight) -> bool:
         booked = sum(

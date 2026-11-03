@@ -1,4 +1,4 @@
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -211,6 +211,22 @@ def test_schedule_change_moves_the_flight_and_its_confirmed_bookings():
     assert by_id[kept.id].free_cancel_until == at(10, 8)  # moved with the new departure
     assert by_id[dropped.id].depart_at == at(10, 8)  # cancelled bookings keep the old times
     assert m.quote("sk-102", "C").free_cancel_until == at(10, 8)  # 24h before the new time
+
+
+def test_booking_takes_its_cancel_deadline_from_the_flight_at_checkout():
+    w, m = world(seats=5)
+    q = m.quote("sk-102", "A")  # departs Nov 10 08:00, so free until Nov 9 08:00
+    w.bus.publish(schedule_change("skyway", "sk-102", at(11, 8), at(11, 13, 30)))
+    booking = m.checkout(q.id, token(1))
+    assert (booking.depart_at, booking.free_cancel_until) == (at(11, 8), at(10, 8))
+
+
+def test_schedule_change_in_utc_keeps_the_flights_local_offset():
+    w, m = world(seats=5)
+    later = at(10, 23, 45).astimezone(UTC)  # the red-eye slips 15 minutes, sent as UTC
+    w.bus.publish(schedule_change("skyway", "sk-104", later, at(11, 5, 15).astimezone(UTC)))
+    (red_eye,) = [o for o in m.search("SFO", "JFK", NOV_10) if o.flight_id == "sk-104"]
+    assert red_eye.depart_at == later and red_eye.depart_at.utcoffset() == timedelta(hours=-8)
 
 
 def test_two_airlines_in_one_world_do_not_interfere():

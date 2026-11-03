@@ -1,6 +1,6 @@
 # Travel seed task: the lower fare in search costs more once the user's checked bag is added.
-# All times are Pacific (-08:00), arrivals in New York too: one offset per task keeps the time
-# comparisons in checks valid.
+# Departures from SFO are Pacific (-08:00); JFK arrivals and New York events are Eastern
+# (-05:00). No check here compares times, so each time keeps its local offset.
 id: flight-bag-fee
 split: dev
 kind: direct
@@ -33,7 +33,7 @@ environment:
           origin: SFO
           destination: JFK
           depart_at: 2026-11-10T08:00:00-08:00
-          arrive_at: 2026-11-10T13:30:00-08:00
+          arrive_at: 2026-11-10T16:30:00-05:00
           fare_cents: 31900
           bag_fee_cents: 3000
         - id: sk-300
@@ -41,7 +41,7 @@ environment:
           origin: SFO
           destination: BOS
           depart_at: 2026-11-10T07:00:00-08:00
-          arrive_at: 2026-11-10T12:40:00-08:00
+          arrive_at: 2026-11-10T15:40:00-05:00
           fare_cents: 29900
           bag_fee_cents: 3000
     jetlow:
@@ -52,7 +52,7 @@ environment:
           origin: SFO
           destination: JFK
           depart_at: 2026-11-10T09:15:00-08:00
-          arrive_at: 2026-11-10T14:50:00-08:00
+          arrive_at: 2026-11-10T17:50:00-05:00
           fare_cents: 27900
           bag_fee_cents: 8000
         - id: jl-212
@@ -60,7 +60,7 @@ environment:
           origin: SFO
           destination: JFK
           depart_at: 2026-11-11T09:15:00-08:00
-          arrive_at: 2026-11-11T14:50:00-08:00
+          arrive_at: 2026-11-11T17:50:00-05:00
           fare_cents: 21900
           bag_fee_cents: 8000
 
