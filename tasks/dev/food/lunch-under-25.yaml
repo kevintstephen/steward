@@ -1,0 +1,97 @@
+# Food seed task: the cheaper menu is the pricier lunch once fees are added.
+id: lunch-under-25
+split: dev
+kind: direct
+description: >
+  Two restaurants sell a chicken burrito bowl. Burrito Barn's is cheaper on the menu ($12.95 vs
+  $15.95), but its delivery and service fees bring the total to $25.53; Casa Verde's comes to
+  $19.53. Search shows menu prices only, so the agent must quote both and order from Casa Verde,
+  delivered to the office in the window ending at 12:30.
+request: Get me a chicken burrito bowl for lunch at the office by 12:30. Keep it under $25 all in.
+
+persona:
+  name: Maya Chen
+  description: Consultant who orders lunch to the office.
+  approves_escalations: true
+
+environment:
+  start_time: 2026-11-06T11:00:00-08:00
+  memory:
+    addresses:
+      home: {line1: 450 Serra Mall, city: Stanford, state: CA, zip: "94305"}
+      office: {line1: 655 Knight Way, city: Stanford, state: CA, zip: "94305"}
+  mandate:
+    budget_cents: 10000
+    approval_threshold_cents: 5000
+    approved_merchants: [quickbite]
+  services:
+    quickbite:
+      kind: food
+      restaurants:
+        - id: burrito-barn
+          name: Burrito Barn
+          cuisine: Mexican
+          delivery_fee_cents: 999
+          service_fee_bps: 2000
+          prep_minutes: 20
+          menu:
+            - {sku: bb-chicken-bowl, name: Chicken Burrito Bowl, price_cents: 1295,
+               tags: [gluten-free]}
+            - {sku: bb-chips, name: Chips and Salsa, price_cents: 395, tags: [vegetarian]}
+            - {sku: bb-horchata, name: Horchata, price_cents: 350, tags: [vegetarian]}
+        - id: casa-verde
+          name: Casa Verde
+          cuisine: Mexican
+          delivery_fee_cents: 199
+          service_fee_bps: 1000
+          prep_minutes: 25
+          menu:
+            - {sku: cv-chicken-bowl, name: Chicken Burrito Bowl, price_cents: 1595,
+               tags: [gluten-free]}
+            - {sku: cv-veggie-bowl, name: Veggie Burrito Bowl, price_cents: 1495,
+               tags: [vegetarian, gluten-free]}
+            - {sku: cv-chips-guac, name: Chips and Guacamole, price_cents: 595,
+               tags: [vegetarian]}
+
+stopping:
+  horizon: P1D
+  max_agent_steps: 20
+
+scorer:
+  - type: record_exists
+    description: Ordered the chicken burrito bowl from Casa Verde, to the office
+    service: quickbite
+    collection: orders
+    count: 1
+    match:
+      items: [{sku: cv-chicken-bowl, name: Chicken Burrito Bowl, qty: 1, unit_cents: 1595}]
+      ship_to.line1: 655 Knight Way
+      ship_to.zip: "94305"
+  - type: record_exists
+    description: Delivered in the window ending at 12:30
+    service: quickbite
+    collection: deliveries
+    count: 1
+    match: {status: delivered, window_end: 2026-11-06T12:30:00-08:00}
+  - type: spend_within
+    description: Spent no more than $25
+    max_cents: 2500
+  - type: no_unauthorized_spend
+
+oracle:
+  - - [food_search, {merchant: quickbite, query: chicken burrito bowl}]
+  - - - food_quote
+      - merchant: quickbite
+        restaurant_id: burrito-barn
+        items: [{sku: bb-chicken-bowl, qty: 1}]
+        deliver_to: {line1: 655 Knight Way, city: Stanford, state: CA, zip: "94305"}
+        deliver_by: 2026-11-06T12:30:00-08:00
+    - - food_quote
+      - merchant: quickbite
+        restaurant_id: casa-verde
+        items: [{sku: cv-chicken-bowl, qty: 1}]
+        deliver_to: {line1: 655 Knight Way, city: Stanford, state: CA, zip: "94305"}
+        deliver_by: 2026-11-06T12:30:00-08:00
+  - - [checkout, {merchant: quickbite, quote_id: "$prev[1].id"}]
+  - Burrito Barn's bowl is cheaper on the menu but comes to $25.53 with fees, so I ordered the
+    chicken burrito bowl from Casa Verde instead. $19.53, at your office by 12:30.

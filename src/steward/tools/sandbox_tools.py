@@ -9,10 +9,11 @@ from __future__ import annotations
 
 from datetime import date, datetime
 
-from pydantic import BaseModel, Field
+from pydantic import AwareDatetime, BaseModel, Field
 
 from steward.commerce.gateway import CommerceGateway
-from steward.sandbox.merchants import HomeGoods, HotelMerchant
+from steward.sandbox.merchants import FoodDelivery, HomeGoods, HotelMerchant
+from steward.sandbox.merchants.food import CartItem
 from steward.sandbox.orders import Address
 from steward.sandbox.services import Calendar, Memory
 from steward.sandbox.user import SimulatedUser
@@ -101,6 +102,22 @@ class AskUser(BaseModel):
 
 class MessageUser(BaseModel):
     text: str
+
+
+class FoodSearch(BaseModel):
+    merchant: str
+    query: str = Field(description="Text to find in restaurant names, cuisines, or menu items")
+
+
+class FoodQuote(BaseModel):
+    merchant: str
+    restaurant_id: str
+    items: list[CartItem] = Field(description="Menu items from this restaurant, by sku")
+    deliver_to: Address
+    deliver_by: AwareDatetime = Field(
+        description="Latest arrival, ISO 8601 with timezone offset; the window is the 30 "
+        "minutes before it"
+    )
 
 
 def _of_kind(world: World, cls: type[Service]) -> list[Service]:
@@ -253,6 +270,47 @@ def build_toolbox(
                 "Change where an order ships. Only possible until the order ships.",
                 OrderAddress,
                 lambda a: store(a.merchant).update_shipping_address(a.order_id, a.ship_to),
+            ),
+        ]
+
+    if _of_kind(world, FoodDelivery):
+
+        def food(name: str) -> FoodDelivery:
+            service = world.services.get(name)
+            if not isinstance(service, FoodDelivery):
+                raise ServiceError("unknown_merchant", f"no food delivery merchant named {name!r}")
+            return service
+
+        tools += [
+            Tool(
+                "food_search",
+                "Search a food delivery merchant for restaurants by name, cuisine, or menu "
+                "item. Shows menu prices only; get a quote for delivery and service fees.",
+                FoodSearch,
+                lambda a: food(a.merchant).search(a.query),
+            ),
+            Tool(
+                "food_quote",
+                "Get the total for items from one restaurant, including fees, delivered to an "
+                "address in the 30 minutes before deliver_by. Quotes expire after 30 minutes; "
+                "buy with checkout.",
+                FoodQuote,
+                lambda a: food(a.merchant).quote(
+                    a.restaurant_id, a.items, a.deliver_to, a.deliver_by
+                ),
+            ),
+            Tool(
+                "food_list_orders",
+                "List your food delivery orders: items, address, and when the courier leaves "
+                "(ships_at).",
+                MerchantRef,
+                lambda a: food(a.merchant).list_orders(),
+            ),
+            Tool(
+                "food_update_delivery_address",
+                "Change where a food order is delivered. Only possible until the courier leaves.",
+                OrderAddress,
+                lambda a: food(a.merchant).update_shipping_address(a.order_id, a.ship_to),
             ),
         ]
     return Toolbox(tools)

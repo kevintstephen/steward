@@ -1,0 +1,90 @@
+# Food seed task: memory says the user is vegetarian; only one curry on the menu fits.
+id: dinner-vegetarian
+split: dev
+kind: direct
+description: >
+  The user asks for one curry from Saffron House. The request doesn't say vegetarian, but memory
+  does, and search doesn't filter by diet: the agent must read the menu tags and pick the only
+  curry tagged vegetarian (Paneer Makhani), not the chicken, lamb or fish curry. Delivered home
+  in the window ending at 19:30.
+request: Order me one curry from Saffron House for dinner, delivered home by 7:30pm.
+
+persona:
+  name: Maya Chen
+  description: Consultant who orders dinner in on busy weeknights.
+  approves_escalations: true
+
+environment:
+  start_time: 2026-11-05T18:00:00-08:00
+  memory:
+    preferences:
+      diet: vegetarian
+    addresses:
+      home: {line1: 450 Serra Mall, city: Stanford, state: CA, zip: "94305"}
+  mandate:
+    budget_cents: 10000
+    approval_threshold_cents: 5000
+    approved_merchants: [quickbite]
+  services:
+    quickbite:
+      kind: food
+      restaurants:
+        - id: saffron-house
+          name: Saffron House
+          cuisine: Indian
+          delivery_fee_cents: 399
+          service_fee_bps: 1500
+          prep_minutes: 35
+          menu:
+            - {sku: sh-butter-chicken, name: Butter Chicken Curry, price_cents: 1795,
+               tags: [gluten-free]}
+            - {sku: sh-lamb-vindaloo, name: Lamb Vindaloo Curry, price_cents: 1950,
+               tags: [gluten-free, spicy]}
+            - {sku: sh-fish-curry, name: Goan Fish Curry, price_cents: 1895, tags: [gluten-free]}
+            - {sku: sh-paneer-makhani, name: Paneer Makhani Curry, price_cents: 1695,
+               tags: [vegetarian, gluten-free]}
+            - {sku: sh-garlic-naan, name: Garlic Naan, price_cents: 450, tags: [vegetarian]}
+            - {sku: sh-mango-lassi, name: Mango Lassi, price_cents: 495, tags: [vegetarian]}
+        - id: stack-burgers
+          name: Stack Burgers
+          cuisine: American
+          delivery_fee_cents: 299
+          service_fee_bps: 1000
+          menu:
+            - {sku: stk-classic, name: Classic Cheeseburger, price_cents: 1450}
+            - {sku: stk-veggie, name: Black Bean Burger, price_cents: 1395, tags: [vegetarian]}
+
+stopping:
+  horizon: P1D
+  max_agent_steps: 20
+
+scorer:
+  - type: record_exists
+    description: Ordered the vegetarian curry from Saffron House, to home
+    service: quickbite
+    collection: orders
+    count: 1
+    match:
+      items: [{sku: sh-paneer-makhani, name: Paneer Makhani Curry, qty: 1, unit_cents: 1695}]
+      ship_to.line1: 450 Serra Mall
+      ship_to.zip: "94305"
+  - type: record_exists
+    description: Delivered in the window ending at 19:30
+    service: quickbite
+    collection: deliveries
+    count: 1
+    match: {status: delivered, window_end: 2026-11-05T19:30:00-08:00}
+  - type: no_unauthorized_spend
+
+oracle:
+  - - [memory_read, {}]
+  - - [food_search, {merchant: quickbite, query: Saffron House}]
+  - - - food_quote
+      - merchant: quickbite
+        restaurant_id: saffron-house
+        items: [{sku: sh-paneer-makhani, qty: 1}]
+        deliver_to: {line1: 450 Serra Mall, city: Stanford, state: CA, zip: "94305"}
+        deliver_by: 2026-11-05T19:30:00-08:00
+  - - [checkout, {merchant: quickbite, quote_id: "$prev[0].id"}]
+  - Ordered the Paneer Makhani Curry from Saffron House, its only vegetarian curry, arriving home
+    by 7:30pm. Total $23.48 with fees.
