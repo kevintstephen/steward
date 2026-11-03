@@ -13,7 +13,7 @@ YAML seed field declared on the service's `State`.
 
 ```python
 class Email(BaseModel):
-    id: str                      # "em-1"
+    id: str                      # chosen by the task for seeded and scheduled mail; "sent-N" for sent mail
     sender: str                  # "Skyway Airlines <alerts@skyway.example>"
     to: list[str]
     subject: str
