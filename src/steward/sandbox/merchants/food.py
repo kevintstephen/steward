@@ -8,11 +8,12 @@ address and a 30-minute delivery window ending at `deliver_by`, and locks its to
 window, when the courier leaves the restaurant; until then the address can change.
 
 Merchant feed (scheduled in a task), with `source` set to this merchant's name:
-  delivery.delayed   {order_id, window_end}   the restaurant now promises a later window_end
+  delivery.delayed   {order_id, window_end}   the restaurant now promises a later window_end;
+                                              the courier's departure (ships_at) is unchanged
 
 Emits the payment events from `Merchant`, `order.placed`, `order.address_changed` and
 `order.shipped` from `ShipsOrders`, and `delivery.delivered {order_id, at, late}` at each
-delivery's window_end, where `late` means a delay pushed it past the original window_end.
+delivery's window_end, where `late` means it arrived after the time first promised.
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from typing import Any, Literal
 
-from pydantic import AwareDatetime, BaseModel, Field
+from pydantic import AwareDatetime, BaseModel, Field, model_validator
 
 from steward.commerce.payment import PaymentToken
 from steward.sandbox.events import Event
@@ -96,8 +97,17 @@ class Delivery(BaseModel):
     order_id: str
     window_start: AwareDatetime = Field(description="The order's ships_at: the courier leaves")
     window_end: AwareDatetime = Field(description="The promised latest arrival")
+    promised_by: AwareDatetime | None = Field(
+        default=None, description="The window_end first promised; a delay leaves it as it was"
+    )
     status: Literal["scheduled", "delivered"] = "scheduled"
     delivered_at: AwareDatetime | None = None
+
+    @model_validator(mode="after")
+    def _promised_by_defaults_to_window_end(self) -> Delivery:
+        if self.promised_by is None:
+            self.promised_by = self.window_end
+        return self
 
 
 class FoodState(MerchantState):
@@ -135,8 +145,17 @@ class FoodDelivery(ShipsOrders, Merchant):
         delivery = self._delivery(event.payload["order_id"])
         if delivery.status != "scheduled":
             return
-        # Event payloads are JSON, so the new time arrives as an ISO string.
-        delivery.window_end = datetime.fromisoformat(event.payload["window_end"])
+        # Event payloads are JSON, so the new time arrives as an ISO string; keep the world's offset.
+        new_end = datetime.fromisoformat(event.payload["window_end"]).astimezone(
+            self.w.now().tzinfo
+        )
+        if new_end <= delivery.window_end:
+            # A task-authoring mistake: fail loudly rather than deliver early or in the past.
+            raise ValueError(
+                f"delivery.delayed for {delivery.order_id} must move window_end later "
+                f"than {delivery.window_end.isoformat()}, not to {new_end.isoformat()}"
+            )
+        delivery.window_end = new_end
         self._schedule_delivery(delivery)
 
     # --- API ---------------------------------------------------------------------------
@@ -292,8 +311,7 @@ class FoodDelivery(ShipsOrders, Merchant):
             return
         delivery.status = "delivered"
         delivery.delivered_at = self.w.now()
-        # Every window starts 30 minutes long, so only a delay makes it longer.
-        late = delivery.window_end > delivery.window_start + DELIVERY_WINDOW
+        late = delivery.window_end > delivery.promised_by
         self.emit(
             DELIVERY_DELIVERED, order_id=delivery.order_id, at=delivery.delivered_at, late=late
         )

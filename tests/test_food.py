@@ -276,6 +276,48 @@ def test_a_delay_moves_the_window_end_and_delivers_once_late():
     assert food.get_order(order.id).ships_at == DINNER - timedelta(minutes=30)
 
 
+def test_a_delay_sent_in_utc_keeps_the_world_clocks_offset():
+    w, food = world()
+    order = buy(food)
+    later = DINNER + timedelta(minutes=20)
+    delay(w, order.id, later.astimezone(UTC))
+    w.advance(timedelta(hours=1))
+    assert food.list_deliveries()[0].window_end.isoformat() == later.isoformat()
+
+
+def test_a_delay_to_an_earlier_time_fails_loudly():
+    w, food = world()
+    order = buy(food)
+    delay(w, order.id, DINNER - timedelta(minutes=10))
+    with pytest.raises(ValueError, match="must move window_end later"):
+        w.advance(timedelta(hours=1))
+
+
+def test_a_long_seeded_window_delivered_on_time_is_not_late():
+    soon = T0 + timedelta(hours=1)
+    w, _food = world(
+        deliveries=[
+            {"order_id": "fd-1", "window_start": soon - timedelta(hours=1), "window_end": soon}
+        ]
+    )
+    w.advance_to(soon)
+    assert delivered(w) == [{"order_id": "fd-1", "at": soon.isoformat(), "late": False}]
+
+
+def test_the_agent_can_see_its_deliveries():
+    task = load_task(FOOD_TASKS / "dinner-usual.yaml")
+    model = ScriptedModel([[("food_list_deliveries", {"merchant": "quickbite"})], "Checked."])
+    ep = run_episode(task, model)
+    (result,) = [
+        block
+        for message in ep.runs[0].messages
+        if isinstance(message["content"], list)
+        for block in message["content"]
+        if block.get("type") == "tool_result"
+    ]
+    assert not result.get("is_error") and result["content"] == "[]"
+
+
 def test_a_delay_from_another_source_is_ignored():
     w, food = world()
     order = buy(food)

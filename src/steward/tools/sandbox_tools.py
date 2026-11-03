@@ -307,6 +307,13 @@ def build_toolbox(
                 lambda a: food(a.merchant).list_orders(),
             ),
             Tool(
+                "food_list_deliveries",
+                "List your food deliveries: the promised arrival window, any delay, and whether "
+                "each has arrived.",
+                MerchantRef,
+                lambda a: food(a.merchant).list_deliveries(),
+            ),
+            Tool(
                 "food_update_delivery_address",
                 "Change where a food order is delivered. Only possible until the courier leaves.",
                 OrderAddress,
