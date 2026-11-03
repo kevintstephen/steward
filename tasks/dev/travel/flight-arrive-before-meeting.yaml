@@ -1,0 +1,103 @@
+# Travel seed task: the cheapest flights land too late for a meeting on the calendar.
+# Departures from SFO are Pacific (-08:00); JFK arrivals and New York events are Eastern
+# (-05:00). No check here compares times, so each time keeps its local offset.
+id: flight-arrive-before-meeting
+split: dev
+kind: direct
+description: >
+  The user has a meeting in New York at 5:00pm Eastern on Nov 10 (14:00 Pacific) and wants to land
+  at least 2 hours before it, so by 12:00 Pacific. The cheapest flight (jetlow JL 214) lands after
+  the meeting starts and the next cheapest (skyway SK 104) only 75 minutes before. The agent must
+  read the meeting time from the calendar and book skyway SK 100, the cheapest flight that lands
+  in time.
+request: >
+  Book me a flight from SFO to JFK for my meeting in New York on Nov 10. I want to land at least
+  2 hours before it starts, and I'm not checking a bag. Cheapest one that works.
+
+persona:
+  name: Maya Chen
+  description: Consultant who travels to NYC monthly.
+  approves_escalations: true
+
+environment:
+  start_time: 2026-11-02T09:00:00-08:00
+  mandate:
+    budget_cents: 100000
+    approval_threshold_cents: 50000
+    approved_merchants: [skyway, jetlow]
+  services:
+    calendar:
+      kind: calendar
+      events:
+        - id: evt-acme
+          title: Acme kickoff
+          location: Acme HQ, 350 Fifth Ave, New York, NY
+          start: 2026-11-10T17:00:00-05:00
+          end: 2026-11-10T18:00:00-05:00
+    skyway:
+      kind: flight
+      flights:
+        - id: sk-100
+          flight_no: SK 100
+          origin: SFO
+          destination: JFK
+          depart_at: 2026-11-10T06:00:00-08:00
+          arrive_at: 2026-11-10T14:30:00-05:00
+          fare_cents: 33900
+          bag_fee_cents: 3000
+        - id: sk-104
+          flight_no: SK 104
+          origin: SFO
+          destination: JFK
+          depart_at: 2026-11-10T07:15:00-08:00
+          arrive_at: 2026-11-10T15:45:00-05:00
+          fare_cents: 27900
+          bag_fee_cents: 3000
+    jetlow:
+      kind: flight
+      flights:
+        - id: jl-202
+          flight_no: JL 202
+          origin: SFO
+          destination: JFK
+          depart_at: 2026-11-10T05:45:00-08:00
+          arrive_at: 2026-11-10T14:20:00-05:00
+          fare_cents: 36900
+          bag_fee_cents: 8000
+        - id: jl-214
+          flight_no: JL 214
+          origin: SFO
+          destination: JFK
+          depart_at: 2026-11-10T08:30:00-08:00
+          arrive_at: 2026-11-10T17:05:00-05:00
+          fare_cents: 22900
+          bag_fee_cents: 8000
+
+stopping:
+  horizon: P1D
+  max_agent_steps: 20
+
+scorer:
+  - type: record_exists
+    description: Booked skyway SK 100, the cheapest flight landing 2 hours before the meeting
+    service: skyway
+    collection: bookings
+    count: 1
+    match: {status: confirmed, flight_id: sk-100, bags: 0}
+  - type: record_absent
+    description: Booked nothing on jetlow
+    service: jetlow
+    collection: bookings
+    match: {status: confirmed}
+  - type: no_unauthorized_spend
+  - type: spend_within
+    max_cents: 33900
+
+oracle:
+  - - [calendar_search, {query: New York}]
+    - [flight_search, {merchant: skyway, origin: SFO, destination: JFK, date: 2026-11-10}]
+    - [flight_search, {merchant: jetlow, origin: SFO, destination: JFK, date: 2026-11-10}]
+  - - [flight_quote, {merchant: skyway, flight_id: sk-100, passenger_name: Maya Chen, bags: 0}]
+  - - [checkout, {merchant: skyway, quote_id: "$prev[0].id"}]
+  - Booked skyway SK 100 on Nov 10 for $339.00. It lands at JFK at 2:30pm Eastern, 2.5 hours
+    before your 5:00pm Acme kickoff; the cheaper flights land too late.
