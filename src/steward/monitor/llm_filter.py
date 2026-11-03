@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     from steward.agent.model import Model
 
 ACTIONS: tuple[str, ...] = get_args(Action)
+_MEMORY_KEYS = ("preferences", "addresses", "orders")
 
 FILTER_PROMPT = """\
 You screen alerts for a personal assistant that handles its user's errands: travel, \
@@ -79,8 +80,15 @@ class LLMFilterMonitor:
         self.model = model
         self.world = world
         self.tracer = tracer
-        self.system = FILTER_PROMPT.format(
-            memory=json.dumps(to_jsonable_python(memory), indent=2) if memory else "(nothing)"
+        self.memory = memory
+
+    @property
+    def system(self) -> str:
+        """The filter prompt with what memory holds now, so writes during the episode count."""
+        # A live memory view is an empty dict that answers `.get`, so read it key by key.
+        known = dict(self.memory) or {k: v for k in _MEMORY_KEYS if (v := self.memory.get(k))}
+        return FILTER_PROMPT.format(
+            memory=json.dumps(to_jsonable_python(known), indent=2) if known else "(nothing)"
         )
 
     def on_event(self, event: Event) -> list[Trigger]:

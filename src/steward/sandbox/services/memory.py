@@ -27,6 +27,15 @@ Preference = str | int | float | bool | None
 _ADDRESS_KEYS = ("line1", "city", "state", "zip")
 
 
+def _booking_summary(payload: dict[str, Any]) -> str:
+    """One line for a hotel stay or a flight; `booking.confirmed` comes from both kinds of merchant."""
+    if "hotel_id" in payload:
+        return f"{payload['hotel_id']} {payload['check_in']} to {payload['check_out']}"
+    if "flight_id" in payload:
+        return f"{payload['flight_id']} departs {payload['depart_at']}"
+    return str(payload["id"])
+
+
 class PastOrder(BaseModel):
     merchant: str
     id: str
@@ -163,7 +172,7 @@ class Memory(Service):
             kind="booking",
             status=str(payload.get("status", "confirmed")),
             total_cents=int(payload["total_cents"]),
-            summary=f"{payload['hotel_id']} {payload['check_in']} to {payload['check_out']}",
+            summary=_booking_summary(payload),
         )
 
     def _on_booking_cancelled(self, event: Event) -> None:

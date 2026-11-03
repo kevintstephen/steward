@@ -1,3 +1,4 @@
+import re
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -108,7 +109,10 @@ def test_the_cli_runs_oracles_free_and_refuses_claude_without_a_cap(tmp_path, ca
     tasks = str(Path(__file__).parent.parent / "tasks")
     assert main([tasks, "--k", "1", "--out", str(tmp_path / "o")]) == 0
     out = capsys.readouterr().out
-    assert "Skipped (no oracle): hotel-nyc-usual." in out and "2 episodes over 2 of 3" in out
+    assert "Skipped (no oracle): hotel-nyc-usual." in out
+    # Every task with an oracle ran, however many other lanes have added under tasks/.
+    ran, of = map(int, re.search(r"(\d+) episodes over \d+ of (\d+) tasks", out).groups())
+    assert ran == of - 1 >= 3
     with pytest.raises(SystemExit):
         main([tasks, "--agent", "claude", "--out", str(tmp_path / "c"), "--price-in", "1"])
     assert "--agent claude needs --cost-cap" in capsys.readouterr().err
