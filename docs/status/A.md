@@ -7,6 +7,16 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## `main` green again: #54 and #55 (Tue Nov 3)
+
+The #50–#52 merges left `main` failing at test collection with 0 of 15 oracle runs passing. Pranav's #54 restored
+the dropped wiring. #55 fixed the rest: flight bookings crashed the memory service (`KeyError: 'hotel_id'`), the LLM
+filter saw an empty memory, and a metrics test hard-coded the task count. Now 292 tests pass and 15 of 15 oracle runs
+pass.
+
+**K:** #55 changed `sandbox/services/memory.py`: `booking.confirmed` from a flight merchant now gets a flight
+summary. Hotels behave as before.
+
 ## LLM-simulated user: extension item 8, A5 (draft PR, merge after the video)
 
 `LLMUser` in `sandbox/user.py` plays a task's persona through any `Model`: it answers the agent's questions
