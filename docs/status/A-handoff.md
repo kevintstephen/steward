@@ -16,8 +16,8 @@ first, then `docs/midpoint.md` (interfaces, rules for agents), the "Revision 202
   store and `wrong-address` task) and K1 (Kevin's live runs) have not landed. Kevin was asked on #4 about pulling
   the plugin registry (K0.4) forward.
 - **Dates:** code freeze Tue Nov 3, video due Wed Nov 4 end of day, async rebalance Thu Nov 5.
-- **Housekeeping for Alex:** Pranav is not a collaborator on the repo, so he can't be requested as a reviewer
-  (#38 needs all three). Merged branches were deleted on 2026-10-31; unattended sessions merge without
+- **Housekeeping for Alex:** Pranav is not a collaborator on the repo; Alex decided (2026-11-01) that #38
+  needs only Kevin's review. Merged branches were deleted on 2026-10-31; unattended sessions merge without
   `--delete-branch`, so new merged branches pile up until Alex clears them. `testing/fakes.py` is frozen core in
   the plan's ownership map; it was added in #31, so further changes to it go through a `contract-change` PR.
 

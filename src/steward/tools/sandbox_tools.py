@@ -8,13 +8,13 @@ the commerce gateway; merchant tools never take payment details.
 from __future__ import annotations
 
 from datetime import date, datetime
-from typing import Any
 
 from pydantic import BaseModel, Field
 
 from steward.commerce.gateway import CommerceGateway
-from steward.sandbox.merchants import HotelMerchant
-from steward.sandbox.services import Calendar
+from steward.sandbox.merchants import HomeGoods, HotelMerchant
+from steward.sandbox.orders import Address
+from steward.sandbox.services import Calendar, Memory
 from steward.sandbox.user import SimulatedUser
 from steward.sandbox.world import Service, ServiceError, World
 from steward.tools.base import Tool, Toolbox
@@ -62,6 +62,39 @@ class MerchantRef(BaseModel):
     merchant: str
 
 
+class HomeGoodsSearch(BaseModel):
+    merchant: str
+    query: str = Field(description="Text to find in product names or categories")
+
+
+class HomeGoodsQuote(BaseModel):
+    merchant: str
+    sku: str
+    qty: int = Field(default=1, ge=1)
+    ship_to: Address
+
+
+class OrderAddress(BaseModel):
+    merchant: str
+    order_id: str
+    ship_to: Address
+
+
+class MemoryWrite(BaseModel):
+    preferences: dict[str, str | int | float | bool | None] | None = Field(
+        default=None,
+        description="Keys to merge into preferences. Omitted keys stay as they are.",
+    )
+    addresses: dict[str, Address] | None = Field(
+        default=None,
+        description="Addresses to merge, keyed by label (home, work). Omitted labels stay.",
+    )
+
+
+class MemorySearch(BaseModel):
+    query: str = Field(description="Text to find in preferences, addresses, or past orders")
+
+
 class AskUser(BaseModel):
     question: str = Field(description="One clear question for the user")
 
@@ -74,18 +107,38 @@ def _of_kind(world: World, cls: type[Service]) -> list[Service]:
     return [s for s in world.services.values() if isinstance(s, cls)]
 
 
+def _memory(world: World) -> Memory:
+    found = _of_kind(world, Memory)
+    if not found:
+        raise ServiceError("no_memory", "this world has no memory service")
+    return found[0]  # type: ignore[return-value]
+
+
 def build_toolbox(
     world: World,
     gateway: CommerceGateway,
     user: SimulatedUser,
-    memory: dict[str, Any],
 ) -> Toolbox:
+    memory = _memory(world)
     tools = [
         Tool(
             "memory_read",
             "Read what you know about the user: saved preferences, addresses, past orders.",
             NoArgs,
-            lambda _: memory,
+            lambda _: memory.read(),
+        ),
+        Tool(
+            "memory_write",
+            "Remember a preference or address for later. Merges into what you already know; "
+            "sections you omit are left unchanged.",
+            MemoryWrite,
+            lambda a: memory.write(preferences=a.preferences, addresses=a.addresses),
+        ),
+        Tool(
+            "memory_search",
+            "Search what you know: preferences, addresses, and past orders.",
+            MemorySearch,
+            lambda a: memory.search(a.query),
         ),
         Tool(
             "ask_user",
@@ -163,6 +216,43 @@ def build_toolbox(
                 "Cancel a hotel booking. Refunds depend on the hotel's cancellation window.",
                 BookingRef,
                 lambda a: hotel(a.merchant).cancel(a.booking_id),
+            ),
+        ]
+
+    if _of_kind(world, HomeGoods):
+
+        def store(name: str) -> HomeGoods:
+            service = world.services.get(name)
+            if not isinstance(service, HomeGoods):
+                raise ServiceError("unknown_merchant", f"no homegoods store named {name!r}")
+            return service
+
+        tools += [
+            Tool(
+                "homegoods_search",
+                "Search a household-goods store's catalog by product name or category.",
+                HomeGoodsSearch,
+                lambda a: store(a.merchant).search(a.query),
+            ),
+            Tool(
+                "homegoods_quote",
+                "Get the total for an item shipped to an address. Quotes expire after "
+                "30 minutes; buy with checkout.",
+                HomeGoodsQuote,
+                lambda a: store(a.merchant).quote(a.sku, a.qty, a.ship_to),
+            ),
+            Tool(
+                "homegoods_list_orders",
+                "List your orders with a household-goods store: items, address, and when "
+                "each ships.",
+                MerchantRef,
+                lambda a: store(a.merchant).list_orders(),
+            ),
+            Tool(
+                "homegoods_update_shipping_address",
+                "Change where an order ships. Only possible until the order ships.",
+                OrderAddress,
+                lambda a: store(a.merchant).update_shipping_address(a.order_id, a.ship_to),
             ),
         ]
     return Toolbox(tools)

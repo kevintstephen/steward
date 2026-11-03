@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import pytest
@@ -31,7 +32,9 @@ def test_every_lane_a_oracle_passes_in_both_modes(capsys):
     for task in ("price-drop", "trip-moved"):
         assert f"PASS  {task} (feeds)" in out and f"PASS  {task} (polling)" in out
     assert "SKIP  hotel-nyc-usual: no oracle" in out
-    assert "4/4 oracle runs passed; 1 skipped." in out
+    # Every run passed, however many tasks other lanes have added under tasks/.
+    passed, ran = map(int, re.search(r"(\d+)/(\d+) oracle runs passed", out).groups())
+    assert passed == ran >= 4
 
 
 def test_a_bad_reference_names_the_step_and_what_was_there(tmp_path, capsys):

@@ -7,16 +7,16 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
-## LLM filter: extension item 9, part of A4b (draft PR, merge after the video)
+## LLM-simulated user: extension item 8, A5 (draft PR, merge after the video)
 
-`LLMFilterMonitor` in `monitor/llm_filter.py` wraps a monitor (normally `RulesMonitor`) and sends each
-trigger to a model. The model chooses ignore, notify, ask or act through a `decide` tool and gives a
-reason. The trigger's text passes through unchanged. If the model fails or answers badly, the rule's own
-action stands and a `monitor.error` is recorded. `run_episode(task, agent,
-monitor_factory=llm_filter(make_model, mode="feeds"))` is RQ3's `rules+llm` mode. The model call is a
-`chat` span inside a `monitor.filter` span, so cost accounting counts it, and the trace printer shows
-`filter <rule>: ask → notify: <reason>`. The prompt is a first draft and has not been checked on a live
-model.
+`LLMUser` in `sandbox/user.py` plays a task's persona through any `Model`: it answers the agent's questions
+from the persona's description and hidden preferences, in its own words, and keeps the conversation as
+history. Approvals never reach the model; like `ScriptedUser`, it follows `persona.approves_escalations`.
+A leak guard checks each reply for a hidden preference quoted six or more words at a time and for phrases
+like "system prompt" or "as an AI"; a leaking or empty reply is retried once, then replaced by the default
+answer. Use it with `run_episode(task, agent, llm_user(make_model))`. `python -m steward.eval.leak_check
+tasks/ --model <id> --show` probes every persona with five leading questions (PAID: needs Alex). Paraphrased
+leaks get past the guard, so read the replies. The scripted user stays the default.
 
 ## Draft contracts: hardening item 6, #38 (not merged)
 

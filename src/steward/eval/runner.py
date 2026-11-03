@@ -25,6 +25,7 @@ from steward.eval.grader import GradeResult, grade
 from steward.monitor import Monitor, Trigger
 from steward.monitor.base import report_error
 from steward.sandbox.events import Event
+from steward.sandbox.services import Memory
 from steward.sandbox.user import ScriptedUser, SimulatedUser
 from steward.sandbox.world import World, WorldSnapshot
 from steward.tasks.spec import TaskSpec
@@ -145,6 +146,18 @@ class _Watch:
                 self.queue.append(t)
 
 
+def _ensure_memory(world: World, seed: dict[str, Any]) -> Memory:
+    """Register the task's memory, unless the world already has a memory service."""
+    existing = world.services.get("memory")
+    if isinstance(existing, Memory):
+        return existing
+    if existing is not None:
+        raise ValueError("service 'memory' is not a Memory service")
+    memory = Memory(seed)
+    world.register(memory)
+    return memory
+
+
 def _user(task: TaskSpec, user: UserFactory | SimulatedUser | None) -> SimulatedUser:
     if user is None:
         return ScriptedUser(task.persona)
@@ -162,18 +175,19 @@ def run_episode(
 ) -> Episode:
     """Run `task` once and grade it. A `Model` or a `SimulatedUser` may be passed directly."""
     world = task.build_world()
+    memory = _ensure_memory(world, task.environment.memory)
     tracer = Tracer(clock=world.now)
     user = _user(task, user_factory)
     gateway = CommerceGateway(
         world, MandateEngine(task.environment.mandate), Vault(), user.approve, tracer
     )
-    toolbox = build_toolbox(world, gateway, user, task.environment.memory)
+    toolbox = build_toolbox(world, gateway, user)
     is_model = not isinstance(agent_factory, type) and hasattr(agent_factory, "respond")
     make_agent = react_agent(agent_factory) if is_model else agent_factory  # type: ignore[arg-type]
     agent = make_agent(world, toolbox, tracer, task)  # type: ignore[operator]
     watch = None
     if monitor_factory is not None:
-        watch = _Watch(world, tracer, monitor_factory(world, task.environment.memory, tracer))
+        watch = _Watch(world, tracer, monitor_factory(world, memory.view(), tracer))
 
     runs: list[AgentResult] = []
     if task.kind == "direct":
