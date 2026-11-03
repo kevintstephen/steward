@@ -81,13 +81,12 @@ class HomeGoods(ShipsOrders, Merchant):
         return q
 
     def quote_amount(self, quote_id: str) -> int:
-        return self._quote(quote_id).total_cents
+        # Checked here too, so the gateway never asks the user to approve an expired quote.
+        return self._open_quote(quote_id).total_cents
 
     def checkout(self, quote_id: str, payment: PaymentToken) -> Order:
         """Charge the quoted total and place an order that ships `HANDLING_TIME` from now."""
-        q = self._quote(quote_id)
-        if self.w.now() > q.expires_at:
-            raise ServiceError("quote_expired", f"quote {quote_id} expired; request a new one")
+        q = self._open_quote(quote_id)
         order = Order(
             id=self._new_order_id(),
             items=[OrderItem(sku=q.sku, name=q.name, qty=q.qty, unit_cents=q.unit_cents)],
@@ -114,8 +113,12 @@ class HomeGoods(ShipsOrders, Merchant):
                 return p
         raise ServiceError("not_found", f"no product {sku!r}")
 
-    def _quote(self, quote_id: str) -> Quote:
+    def _open_quote(self, quote_id: str) -> Quote:
         for q in self.state.quotes:
             if q.id == quote_id:
+                if self.w.now() > q.expires_at:
+                    raise ServiceError(
+                        "quote_expired", f"quote {quote_id} expired; request a new one"
+                    )
                 return q
         raise ServiceError("not_found", f"no quote {quote_id!r}")

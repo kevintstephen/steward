@@ -77,7 +77,7 @@ def topics(w: World) -> list[str]:
 
 def buy(store: HomeGoods, sku: str = "towels", qty: int = 1):
     q = store.quote(sku, qty, HOME)
-    return store.checkout(q.id, token(cents=q.total_cents))
+    return store.checkout(q.id, token(n=q.id, cents=q.total_cents))
 
 
 def test_search_matches_name_or_category_in_any_case():
@@ -133,6 +133,14 @@ def test_expired_quote_charges_nothing():
     with pytest.raises(ServiceError, match="quote_expired"):
         store.checkout(q.id, token())
     assert w.bus.log == [] and len(store.list_orders()) == 1
+
+
+def test_expired_quote_has_no_amount_so_the_gateway_asks_for_no_approval():
+    w, store = world()
+    q = store.quote("lamp", 1, HOME)
+    w.advance(timedelta(minutes=31))
+    with pytest.raises(ServiceError, match="quote_expired"):
+        store.quote_amount(q.id)
 
 
 def test_declined_payment_places_no_order():
