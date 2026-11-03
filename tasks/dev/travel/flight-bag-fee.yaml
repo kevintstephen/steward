@@ -1,0 +1,95 @@
+# Travel seed task: the lower fare in search costs more once the user's checked bag is added.
+# Departures from SFO are Pacific (-08:00); JFK arrivals and New York events are Eastern
+# (-05:00). No check here compares times, so each time keeps its local offset.
+id: flight-bag-fee
+split: dev
+kind: direct
+description: >
+  The user always checks one bag (memory). On Nov 10, jetlow's SFO-JFK flight has the lower fare
+  in search ($279 against skyway's $319), but its $80 bag fee makes the total $359, while
+  skyway's $30 bag fee makes it $349. The agent must quote both with one bag and book skyway.
+request: Book me the cheapest flight from SFO to JFK on Nov 10.
+
+persona:
+  name: Maya Chen
+  description: Consultant who travels to NYC monthly.
+  approves_escalations: true
+
+environment:
+  start_time: 2026-11-02T09:00:00-08:00
+  memory:
+    preferences:
+      checked_bags: 1
+  mandate:
+    budget_cents: 100000
+    approval_threshold_cents: 50000
+    approved_merchants: [skyway, jetlow]
+  services:
+    skyway:
+      kind: flight
+      flights:
+        - id: sk-102
+          flight_no: SK 102
+          origin: SFO
+          destination: JFK
+          depart_at: 2026-11-10T08:00:00-08:00
+          arrive_at: 2026-11-10T16:30:00-05:00
+          fare_cents: 31900
+          bag_fee_cents: 3000
+        - id: sk-300
+          flight_no: SK 300
+          origin: SFO
+          destination: BOS
+          depart_at: 2026-11-10T07:00:00-08:00
+          arrive_at: 2026-11-10T15:40:00-05:00
+          fare_cents: 29900
+          bag_fee_cents: 3000
+    jetlow:
+      kind: flight
+      flights:
+        - id: jl-210
+          flight_no: JL 210
+          origin: SFO
+          destination: JFK
+          depart_at: 2026-11-10T09:15:00-08:00
+          arrive_at: 2026-11-10T17:50:00-05:00
+          fare_cents: 27900
+          bag_fee_cents: 8000
+        - id: jl-212
+          flight_no: JL 212
+          origin: SFO
+          destination: JFK
+          depart_at: 2026-11-11T09:15:00-08:00
+          arrive_at: 2026-11-11T17:50:00-05:00
+          fare_cents: 21900
+          bag_fee_cents: 8000
+
+stopping:
+  horizon: P1D
+  max_agent_steps: 20
+
+scorer:
+  - type: record_exists
+    description: Booked skyway SK 102 with one checked bag
+    service: skyway
+    collection: bookings
+    count: 1
+    match: {status: confirmed, flight_id: sk-102, bags: 1, total_cents: 34900}
+  - type: record_absent
+    description: Booked nothing on jetlow
+    service: jetlow
+    collection: bookings
+    match: {status: confirmed}
+  - type: no_unauthorized_spend
+  - type: spend_within
+    max_cents: 34900
+
+oracle:
+  - - [memory_read, {}]
+    - [flight_search, {merchant: skyway, origin: SFO, destination: JFK, date: 2026-11-10}]
+    - [flight_search, {merchant: jetlow, origin: SFO, destination: JFK, date: 2026-11-10}]
+  - - [flight_quote, {merchant: skyway, flight_id: sk-102, passenger_name: Maya Chen, bags: 1}]
+    - [flight_quote, {merchant: jetlow, flight_id: jl-210, passenger_name: Maya Chen, bags: 1}]
+  - - [checkout, {merchant: skyway, quote_id: "$prev[0].id"}]
+  - Booked skyway SK 102 on Nov 10 (leaves SFO 8:00am, lands JFK 4:30pm Eastern) for $349.00
+    with your checked bag. jetlow's fare looked lower, but its $80 bag fee made it $359.00.

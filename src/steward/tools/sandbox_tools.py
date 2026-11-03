@@ -12,8 +12,7 @@ from datetime import date, datetime
 from pydantic import AwareDatetime, BaseModel, Field
 
 from steward.commerce.gateway import CommerceGateway
-from steward.sandbox.merchants import FoodDelivery, HomeGoods, HotelMerchant
-from steward.sandbox.merchants.food import CartItem
+from steward.sandbox.merchants import FlightMerchant, HomeGoods, HotelMerchant
 from steward.sandbox.orders import Address
 from steward.sandbox.services import Calendar, Mailbox, Memory
 from steward.sandbox.user import SimulatedUser
