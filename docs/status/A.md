@@ -7,20 +7,16 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
-## Eval metrics and experiments: A2 (#16), extension item 7
+## LLM-simulated user: extension item 8, A5 (draft PR, merge after the video)
 
-- `eval/metrics.py`: `EpisodeRecord` (a saved, model-free summary of one episode) and metrics over records:
-  success, pass^k, unauthorized spend, caught in time and lead time (a message to the user inside an issue's
-  `[detectable_at, deadline)`), false alarms (waking triggers outside every issue window), interruptions per
-  simulated day, steps, tokens, cost from per-million-token prices. 95% bootstrap intervals in plain Python,
-  resampling tasks.
-- `eval/experiment.py`: `python -m steward.eval.experiment tasks/ --k 3 --out runs/exp` runs each task k times,
-  saves every episode and trace, resumes from saved episodes, and writes `report.md` and `report.json`.
-  `--agent oracle` (default) is free; `--agent claude` refuses to start without `--cost-cap` and prices.
-- A k=3 oracle run of `trip-moved` and `price-drop`: 6/6 pass, pass^3 100%, 6/6 issues caught in time
-  (median lead 6.9 days), no false alarms, 1 interruption per day.
-
-**K, P:** Touches a contract: no. To compare agents, pass any `make_model(task)` to `run_experiment`.
+`LLMUser` in `sandbox/user.py` plays a task's persona through any `Model`: it answers the agent's questions
+from the persona's description and hidden preferences, in its own words, and keeps the conversation as
+history. Approvals never reach the model; like `ScriptedUser`, it follows `persona.approves_escalations`.
+A leak guard checks each reply for a hidden preference quoted six or more words at a time and for phrases
+like "system prompt" or "as an AI"; a leaking or empty reply is retried once, then replaced by the default
+answer. Use it with `run_episode(task, agent, llm_user(make_model))`. `python -m steward.eval.leak_check
+tasks/ --model <id> --show` probes every persona with five leading questions (PAID: needs Alex). Paraphrased
+leaks get past the guard, so read the replies. The scripted user stays the default.
 
 ## Draft contracts: hardening item 6, #38 (not merged)
 
@@ -118,7 +114,7 @@ then: {topic, match}}`.
 | Add a monitor rule (anyone) | New module in `steward/monitor/rules/` with a `@register`ed `Rule` subclass: `name`, `topics`, `check()` returning `Finding`s. Picked up automatically; the monitor raises each finding once | `steward/monitor/rules/` |
 | Swap the agent (K) | Pass `agent_factory(world, toolbox, tracer, task) -> Agent` to `run_episode`; an `Agent` only needs `run(message)` | `steward/eval/runner.py` |
 | Prove a task is solvable (anyone) | Add an `oracle:` to the task YAML and run `python -m steward.eval.validate <path>` | `steward/eval/validate.py` |
-| Swap the simulated user (A5) or monitor | `user_factory(task)`, `monitor_factory(world, memory, tracer)` | `steward/eval/runner.py` |
+| Swap the simulated user or monitor | `user_factory(task)`, `monitor_factory(world, memory, tracer)`; `llm_user(make_model)` is a ready `user_factory` | `steward/eval/runner.py`, `steward/sandbox/user.py` |
 
 **Next:** when P4a merges, run `wrong-address` end to end on `homegoods` and add `before: <ships_at>` to its
 question check.
