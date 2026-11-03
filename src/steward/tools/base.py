@@ -48,6 +48,22 @@ class Toolbox:
     def schemas(self) -> list[dict[str, Any]]:
         return [t.schema() for t in self.tools.values()]
 
+    def subset(self, names: list[str]) -> Toolbox:
+        """Tools named in `names` that this toolbox has, in that order.
+
+        Names this toolbox does not have are skipped, so a specialist can ask for merchant
+        tools a particular task never registered.
+        """
+        picked: list[Tool] = []
+        seen: set[str] = set()
+        for name in names:
+            tool = self.tools.get(name)
+            if tool is None or name in seen:
+                continue
+            picked.append(tool)
+            seen.add(name)
+        return Toolbox(picked)
+
     def call(self, name: str, args: dict[str, Any]) -> ToolOutcome:
         tool = self.tools.get(name)
         if tool is None:

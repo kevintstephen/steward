@@ -16,12 +16,15 @@ from collections.abc import Callable
 
 from pydantic import BaseModel
 
+from steward.commerce.ledger import Ledger
 from steward.commerce.mandate import Checkout, Decision, MandateEngine
 from steward.commerce.payment import Authorization
 from steward.commerce.vault import Vault
 from steward.sandbox.merchants.base import Merchant
 from steward.sandbox.world import ServiceError, World
 from steward.tracing import Tracer
+
+_NOT_CHARGED = "The purchase was not made and nothing was charged."
 
 
 class ApprovalRequest(BaseModel):
@@ -48,6 +51,14 @@ class CommerceGateway:
         self.vault = vault
         self.approver = approver
         self.tracer = tracer or Tracer()
+        self._ensure_ledger()
+        self.engine.bind(self.world)
+
+    def _ensure_ledger(self) -> None:
+        """Register the mandate service unless the world already has one."""
+        if any(isinstance(service, Ledger) for service in self.world.services.values()):
+            return
+        self.world.register(Ledger())
 
     def merchant(self, name: str) -> Merchant:
         service = self.world.services.get(name)
@@ -76,7 +87,7 @@ class CommerceGateway:
 
         authorization: Authorization
         if result.decision == Decision.BLOCK:
-            raise ServiceError("blocked_by_mandate", result.reason)
+            raise ServiceError("blocked_by_mandate", f"{result.reason}. {_NOT_CHARGED}")
         if result.decision == Decision.ESCALATE:
             request = ApprovalRequest(
                 merchant=merchant_name, quote_id=quote_id, amount_cents=amount, reason=result.reason
@@ -87,12 +98,15 @@ class CommerceGateway:
                 span.update({"steward.approved": approved})
             self.world.emit("approval.decided", "user", quote_id=quote_id, approved=approved)
             if not approved:
-                raise ServiceError("declined_by_user", "the user did not approve this purchase")
+                raise ServiceError(
+                    "declined_by_user",
+                    f"the user did not approve this purchase. {_NOT_CHARGED}",
+                )
             authorization = "user"
         else:
             authorization = "rule"
 
-        token = self.vault.issue(merchant_name, amount, authorization)
+        token = self.vault.issue(merchant_name, amount, authorization, now=self.world.now())
         order = merchant.checkout(quote_id, token)
         self.engine.record_spend(Checkout(merchant=merchant_name, amount_cents=amount))
         return order

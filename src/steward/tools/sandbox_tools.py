@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 from steward.commerce.gateway import CommerceGateway
 from steward.sandbox.merchants import FlightMerchant, HomeGoods, HotelMerchant
 from steward.sandbox.orders import Address
-from steward.sandbox.services import Calendar, Memory
+from steward.sandbox.services import Calendar, Mailbox, Memory
 from steward.sandbox.user import SimulatedUser
 from steward.sandbox.world import Service, ServiceError, World
 from steward.tools.base import Tool, Toolbox
@@ -103,19 +103,22 @@ class MessageUser(BaseModel):
     text: str
 
 
-class FlightSearch(BaseModel):
-    merchant: str
-    origin: str = Field(description="IATA airport code, e.g. SFO")
-    destination: str = Field(description="IATA airport code, e.g. JFK")
-    # A bare annotation: pydantic cannot build a field named `date` of type `date` with Field().
-    date: date
+class EmailListInbox(BaseModel):
+    unread_only: bool = False
 
 
-class FlightQuote(BaseModel):
-    merchant: str
-    flight_id: str
-    passenger_name: str
-    bags: int = Field(default=0, ge=0, description="Checked bags; each adds the bag fee")
+class EmailSearch(BaseModel):
+    query: str = Field(description="Text to find in senders, subjects, or bodies")
+
+
+class EmailRef(BaseModel):
+    email_id: str
+
+
+class EmailSend(BaseModel):
+    to: list[str] = Field(description="Recipient email addresses")
+    subject: str
+    body: str
 
 
 def _of_kind(world: World, cls: type[Service]) -> list[Service]:
@@ -271,41 +274,33 @@ def build_toolbox(
             ),
         ]
 
-    if _of_kind(world, FlightMerchant):
-
-        def airline(name: str) -> FlightMerchant:
-            service = world.services.get(name)
-            if not isinstance(service, FlightMerchant):
-                raise ServiceError("unknown_merchant", f"no flight merchant named {name!r}")
-            return service
-
+    mailboxes = _of_kind(world, Mailbox)
+    if mailboxes:
+        mail: Mailbox = mailboxes[0]  # type: ignore[assignment]
         tools += [
             Tool(
-                "flight_search",
-                "Search an airline for flights between two airports departing on a date. Shows "
-                "base fares only; get a quote for the full price, including checked-bag fees.",
-                FlightSearch,
-                lambda a: airline(a.merchant).search(a.origin, a.destination, a.date),
+                "email_list_inbox",
+                "List emails in the user's inbox, newest first.",
+                EmailListInbox,
+                lambda a: mail.list_inbox(a.unread_only),
             ),
             Tool(
-                "flight_quote",
-                "Get the full price for one passenger on a flight, including checked-bag fees. "
-                "Quotes expire after 30 minutes; buy with checkout.",
-                FlightQuote,
-                lambda a: airline(a.merchant).quote(a.flight_id, a.passenger_name, a.bags),
+                "email_search",
+                "Find emails in the inbox or sent folder by sender, subject, or body text.",
+                EmailSearch,
+                lambda a: mail.search(a.query),
             ),
             Tool(
-                "flight_list_bookings",
-                "List bookings you have made with an airline, with their current departure and "
-                "arrival times.",
-                MerchantRef,
-                lambda a: airline(a.merchant).list_bookings(),
+                "email_read",
+                "Open an email by id and mark it read.",
+                EmailRef,
+                lambda a: mail.read(a.email_id),
             ),
             Tool(
-                "flight_cancel",
-                "Cancel a flight booking. Refunds depend on the airline's cancellation window.",
-                BookingRef,
-                lambda a: airline(a.merchant).cancel(a.booking_id),
+                "email_send",
+                "Send an email from the user's address.",
+                EmailSend,
+                lambda a: mail.send(a.to, a.subject, a.body),
             ),
         ]
     return Toolbox(tools)
