@@ -75,7 +75,7 @@ class Flight(BaseModel):
 |---|---|---|
 | `booking.confirmed` | the booking's fields | checkout |
 | `booking.cancelled` | `{booking_id, refunded_cents}` | cancel |
-| `flight.schedule_changed` | `{flight_id, depart_at, arrive_at}` | Merchant feed, scheduled in a task. The merchant updates the flight and copies the new times onto every confirmed booking for it. |
+| `flight.schedule_changed` | `{flight_id, depart_at, arrive_at}` | Merchant feed, scheduled in a task. The merchant updates the flight and, on every confirmed booking for it, the times and `free_cancel_until` (measured from the new departure). |
 
 - Bookings have no `check_in`/`check_out`, so the hotel rules skip them (as `docs/status/A.md` expects).
 - Tools: `flight_search`, `flight_quote`, `flight_list_bookings`, `flight_cancel`, each with a `merchant`
