@@ -15,7 +15,7 @@ from steward.commerce.gateway import CommerceGateway
 from steward.sandbox.merchants import FoodDelivery, HomeGoods, HotelMerchant
 from steward.sandbox.merchants.food import CartItem
 from steward.sandbox.orders import Address
-from steward.sandbox.services import Calendar, Memory
+from steward.sandbox.services import Calendar, Mailbox, Memory
 from steward.sandbox.user import SimulatedUser
 from steward.sandbox.world import Service, ServiceError, World
 from steward.tools.base import Tool, Toolbox
