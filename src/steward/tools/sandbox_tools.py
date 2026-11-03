@@ -91,6 +91,10 @@ class MemoryWrite(BaseModel):
     )
 
 
+class MemorySearch(BaseModel):
+    query: str = Field(description="Text to find in preferences, addresses, or past orders")
+
+
 class AskUser(BaseModel):
     question: str = Field(description="One clear question for the user")
 
@@ -129,6 +133,12 @@ def build_toolbox(
             "sections you omit are left unchanged.",
             MemoryWrite,
             lambda a: memory.write(preferences=a.preferences, addresses=a.addresses),
+        ),
+        Tool(
+            "memory_search",
+            "Search what you know: preferences, addresses, and past orders.",
+            MemorySearch,
+            lambda a: memory.search(a.query),
         ),
         Tool(
             "ask_user",
