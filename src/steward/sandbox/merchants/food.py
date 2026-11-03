@@ -33,7 +33,9 @@ DELIVERY_WINDOW = timedelta(minutes=30)
 
 DELIVERY_DELAYED = "delivery.delayed"
 DELIVERY_DELIVERED = "delivery.delivered"
-_DELIVERY_DUE = "delivery.due"  # internal: fires at a window_end; see _on_delivery_due
+# Internal: fires at a window_end (see _on_delivery_due). Kept out of `delivery.*` so watchers
+# of the public delivery feed never see it.
+_DELIVERY_DUE = "food.delivery_due"
 
 
 class MenuItem(BaseModel):
@@ -173,6 +175,8 @@ class FoodDelivery(ShipsOrders, Merchant):
         lines = [self._order_line(restaurant, CartItem.model_validate(i)) for i in items]
         if not lines:
             raise ServiceError("empty_order", "order at least one item")
+        # Same moment in the world clock's offset: graders compare times as ISO strings.
+        deliver_by = deliver_by.astimezone(self.w.now().tzinfo)
         window_start = deliver_by - DELIVERY_WINDOW
         self._check_lead_time(restaurant, window_start)
         subtotal = sum(line.unit_cents * line.qty for line in lines)

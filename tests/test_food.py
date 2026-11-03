@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -140,6 +140,12 @@ def test_quote_adds_delivery_and_service_fees_for_a_window_ending_at_deliver_by(
     assert q.ship_to == Address(**HOME)
     assert q.expires_at == T0 + timedelta(minutes=30)
     assert food.quote_amount(q.id) == 4_743
+
+
+def test_deliver_by_in_utc_is_stored_in_the_world_clocks_offset():
+    _w, food = world()
+    q = food.quote("pho", PHO, HOME, DINNER.astimezone(UTC))
+    assert q.window_end == DINNER and q.window_end.isoformat() == DINNER.isoformat()
 
 
 def test_service_fee_rounds_down_to_the_cent():
