@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 from steward.commerce.gateway import CommerceGateway
 from steward.sandbox.merchants import HomeGoods, HotelMerchant
 from steward.sandbox.orders import Address
-from steward.sandbox.services import Calendar, Memory
+from steward.sandbox.services import Calendar, Mailbox, Memory
 from steward.sandbox.user import SimulatedUser
 from steward.sandbox.world import Service, ServiceError, World
 from steward.tools.base import Tool, Toolbox
@@ -101,6 +101,24 @@ class AskUser(BaseModel):
 
 class MessageUser(BaseModel):
     text: str
+
+
+class EmailListInbox(BaseModel):
+    unread_only: bool = False
+
+
+class EmailSearch(BaseModel):
+    query: str = Field(description="Text to find in senders, subjects, or bodies")
+
+
+class EmailRef(BaseModel):
+    email_id: str
+
+
+class EmailSend(BaseModel):
+    to: list[str] = Field(description="Recipient email addresses")
+    subject: str
+    body: str
 
 
 def _of_kind(world: World, cls: type[Service]) -> list[Service]:
@@ -253,6 +271,36 @@ def build_toolbox(
                 "Change where an order ships. Only possible until the order ships.",
                 OrderAddress,
                 lambda a: store(a.merchant).update_shipping_address(a.order_id, a.ship_to),
+            ),
+        ]
+
+    mailboxes = _of_kind(world, Mailbox)
+    if mailboxes:
+        mail: Mailbox = mailboxes[0]  # type: ignore[assignment]
+        tools += [
+            Tool(
+                "email_list_inbox",
+                "List emails in the user's inbox, newest first.",
+                EmailListInbox,
+                lambda a: mail.list_inbox(a.unread_only),
+            ),
+            Tool(
+                "email_search",
+                "Find emails in the inbox or sent folder by sender, subject, or body text.",
+                EmailSearch,
+                lambda a: mail.search(a.query),
+            ),
+            Tool(
+                "email_read",
+                "Open an email by id and mark it read.",
+                EmailRef,
+                lambda a: mail.read(a.email_id),
+            ),
+            Tool(
+                "email_send",
+                "Send an email from the user's address.",
+                EmailSend,
+                lambda a: mail.send(a.to, a.subject, a.body),
             ),
         ]
     return Toolbox(tools)

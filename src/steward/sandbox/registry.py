@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from steward.sandbox.merchants import HomeGoods, HotelMerchant
-from steward.sandbox.services import Calendar, Memory
+from steward.sandbox.services import Calendar, Mailbox, Memory
 from steward.sandbox.world import Service
 
 SERVICES: dict[str, type[Service]] = {
@@ -13,5 +13,6 @@ SERVICES: dict[str, type[Service]] = {
         Memory,
         HotelMerchant,
         HomeGoods,
+        Mailbox,
     ]
 }
