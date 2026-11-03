@@ -114,7 +114,8 @@ then: {topic, match}}`.
 | Add a monitor rule (anyone) | New module in `steward/monitor/rules/` with a `@register`ed `Rule` subclass: `name`, `topics`, `check()` returning `Finding`s. Picked up automatically; the monitor raises each finding once | `steward/monitor/rules/` |
 | Swap the agent (K) | Pass `agent_factory(world, toolbox, tracer, task) -> Agent` to `run_episode`; an `Agent` only needs `run(message)` | `steward/eval/runner.py` |
 | Prove a task is solvable (anyone) | Add an `oracle:` to the task YAML and run `python -m steward.eval.validate <path>` | `steward/eval/validate.py` |
-| Swap the simulated user or monitor | `user_factory(task)`, `monitor_factory(world, memory, tracer)`; `llm_user(make_model)` is a ready `user_factory` | `steward/eval/runner.py`, `steward/sandbox/user.py` |
+| Put the LLM filter behind the rules (A) | `monitor_factory=llm_filter(make_model, mode=..., rules=...)` | `steward/monitor/llm_filter.py` |
+| Swap the simulated user (A5) or monitor | `user_factory(task)`, `monitor_factory(world, memory, tracer)` | `steward/eval/runner.py` |
 
 **Next:** when P4a merges, run `wrong-address` end to end on `homegoods` and add `before: <ships_at>` to its
 question check.

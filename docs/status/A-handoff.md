@@ -136,10 +136,10 @@ an interface in `docs/midpoint.md` looks wrong. Never work around an interface.
   not a collaborator); 9 merged remote branches deleted after checking each is in `main`; item 7 (A2) is
   draft #40: `eval/metrics.py`, `eval/experiment.py`, 16 tests (151 pass), k=3 oracle report. Next: item 8
   (LLM user, scripted tests only) when Alex says go, or item 3 once P4a lands.
-- 2026-11-01 (with Alex, via Remote Control): Alex: Pranav does not need adding, so #38 waits only on Kevin.
-  Item 8 (A5) is a draft PR held until after the video, like #40: `LLMUser` and `llm_user()` in
-  `sandbox/user.py` with a leak guard (quoted preferences, prompt-speak; one retry, then the default
-  answer), approvals still from `approves_escalations`, and `python -m steward.eval.leak_check` (PAID,
-  not run). 15 tests (150 pass). Open: the user's model calls aren't traced, so the experiment cost cap
-  (#40) doesn't count them; `experiment.py` has no `--user llm` yet; issue #19's "20 dev tasks" needs
-  more tasks and a live run. Next: item 9 (LLM filter) when Alex says go, or item 3 once P4a lands.
+- 2026-11-01 (with Alex, via Remote Control): Alex: hold #42 until after the video. Item 3 still waits
+  (no `homegoods` on `main`). Item 9 is a draft PR held the same way: `LLMFilterMonitor` and
+  `llm_filter()` in `monitor/llm_filter.py`, a `decide` tool, fallback to the rule's action with a
+  `monitor.error`, and a `monitor.filter` line in the trace printer. 11 tests (146 pass). Open: the
+  prompt has not been tried on a live model, and decisions don't see earlier alerts. #40, #42 and this
+  PR all add to the top of `A.md` and the end of this log, so whichever merges second needs a trivial
+  conflict fix. The queue is now done except item 3; next is the team's Week 8 plan.

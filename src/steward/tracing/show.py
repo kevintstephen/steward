@@ -5,8 +5,8 @@
 
 One line per span, nested as the spans were, each with its simulated time: agent runs (numbered
 when a proactive episode has several), model calls (tokens and what the model said), tool calls
-(arguments and result), mandate decisions, approvals, monitor triggers (what set them off and
-what they found) and monitor errors. Long values are cut to fit the line unless --full is given.
+(arguments and result), mandate decisions, approvals, LLM filter decisions, monitor triggers
+(what set them off and what they found) and monitor errors. Long values are cut to fit the line unless --full is given.
 """
 
 from __future__ import annotations
@@ -88,6 +88,13 @@ def describe(span: Span, run: int | None = None) -> str:
         text = f": {_compact(a['steward.monitor.text'])}" if "steward.monitor.text" in a else ""
         rule, action = a.get("steward.monitor.rule", ""), a.get("steward.monitor.action", "")
         return f"monitor {rule} → {action}{on}{text}"
+    if span.name.startswith("monitor.filter"):
+        rule = a.get("steward.monitor.rule", "")
+        suggested = a.get("steward.monitor.rule_action", "")
+        if "steward.monitor.action" not in a:
+            return f"filter {rule}: kept {suggested}"
+        reason = a.get("steward.monitor.reason", "")
+        return f"filter {rule}: {suggested} → {a['steward.monitor.action']}: {_compact(reason)}"
     if span.name.startswith("monitor.error"):
         where = a.get("steward.monitor.where", span.name.removeprefix("monitor.error").strip())
         return (
