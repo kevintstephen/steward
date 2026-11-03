@@ -1,1 +1,1 @@
-"""Commerce layer: merchant gateway, credential vault, and mandate engine."""
+"""Commerce layer: merchant gateway, credential vault, mandate engine, and spend ledger."""
