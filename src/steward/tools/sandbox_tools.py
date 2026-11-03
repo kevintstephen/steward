@@ -12,7 +12,8 @@ from datetime import date, datetime
 from pydantic import AwareDatetime, BaseModel, Field
 
 from steward.commerce.gateway import CommerceGateway
-from steward.sandbox.merchants import FlightMerchant, HomeGoods, HotelMerchant
+from steward.sandbox.merchants import FlightMerchant, FoodDelivery, HomeGoods, HotelMerchant
+from steward.sandbox.merchants.food import CartItem
 from steward.sandbox.orders import Address
 from steward.sandbox.services import Calendar, Mailbox, Memory
 from steward.sandbox.user import SimulatedUser
@@ -101,6 +102,39 @@ class AskUser(BaseModel):
 
 class MessageUser(BaseModel):
     text: str
+
+
+class EmailListInbox(BaseModel):
+    unread_only: bool = False
+
+
+class EmailSearch(BaseModel):
+    query: str = Field(description="Text to find in senders, subjects, or bodies")
+
+
+class EmailRef(BaseModel):
+    email_id: str
+
+
+class EmailSend(BaseModel):
+    to: list[str] = Field(description="Recipient email addresses")
+    subject: str
+    body: str
+
+
+class FlightSearch(BaseModel):
+    merchant: str
+    origin: str = Field(description="IATA airport code, e.g. SFO")
+    destination: str = Field(description="IATA airport code, e.g. JFK")
+    # A bare annotation: pydantic cannot build a field named `date` of type `date` with Field().
+    date: date
+
+
+class FlightQuote(BaseModel):
+    merchant: str
+    flight_id: str
+    passenger_name: str
+    bags: int = Field(default=0, ge=0, description="Checked bags; each adds the bag fee")
 
 
 class FoodSearch(BaseModel):
@@ -272,6 +306,73 @@ def build_toolbox(
             ),
         ]
 
+    mailboxes = _of_kind(world, Mailbox)
+    if mailboxes:
+        mail: Mailbox = mailboxes[0]  # type: ignore[assignment]
+        tools += [
+            Tool(
+                "email_list_inbox",
+                "List emails in the user's inbox, newest first.",
+                EmailListInbox,
+                lambda a: mail.list_inbox(a.unread_only),
+            ),
+            Tool(
+                "email_search",
+                "Find emails in the inbox or sent folder by sender, subject, or body text.",
+                EmailSearch,
+                lambda a: mail.search(a.query),
+            ),
+            Tool(
+                "email_read",
+                "Open an email by id and mark it read.",
+                EmailRef,
+                lambda a: mail.read(a.email_id),
+            ),
+            Tool(
+                "email_send",
+                "Send an email from the user's address.",
+                EmailSend,
+                lambda a: mail.send(a.to, a.subject, a.body),
+            ),
+        ]
+
+    if _of_kind(world, FlightMerchant):
+
+        def airline(name: str) -> FlightMerchant:
+            service = world.services.get(name)
+            if not isinstance(service, FlightMerchant):
+                raise ServiceError("unknown_merchant", f"no flight merchant named {name!r}")
+            return service
+
+        tools += [
+            Tool(
+                "flight_search",
+                "Search an airline for flights between two airports departing on a date. Shows "
+                "base fares only; get a quote for the full price, including checked-bag fees.",
+                FlightSearch,
+                lambda a: airline(a.merchant).search(a.origin, a.destination, a.date),
+            ),
+            Tool(
+                "flight_quote",
+                "Get the full price for one passenger on a flight, including checked-bag fees. "
+                "Quotes expire after 30 minutes; buy with checkout.",
+                FlightQuote,
+                lambda a: airline(a.merchant).quote(a.flight_id, a.passenger_name, a.bags),
+            ),
+            Tool(
+                "flight_list_bookings",
+                "List bookings you have made with an airline, with their current departure and "
+                "arrival times.",
+                MerchantRef,
+                lambda a: airline(a.merchant).list_bookings(),
+            ),
+            Tool(
+                "flight_cancel",
+                "Cancel a flight booking. Refunds depend on the airline's cancellation window.",
+                BookingRef,
+                lambda a: airline(a.merchant).cancel(a.booking_id),
+            ),
+        ]
     if _of_kind(world, FoodDelivery):
 
         def food(name: str) -> FoodDelivery:
