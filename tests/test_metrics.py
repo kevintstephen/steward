@@ -1,3 +1,4 @@
+import json
 import re
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -7,6 +8,7 @@ from test_price_drop import PRICE_DROP, late
 from test_proactive_tasks import TRIP_MOVED
 from test_runner import proactive_task, stub, tell_user
 
+from steward.agent.model import ScriptedModel
 from steward.eval.experiment import main, run_experiment
 from steward.eval.metrics import (
     EpisodeRecord,
@@ -196,3 +198,47 @@ def test_records_round_trip_through_json():
     r = record(PRICE_DROP, oracle(PRICE_DROP))
     again = EpisodeRecord.model_validate_json(r.model_dump_json())
     assert again == r and isinstance(again.events[0].at, datetime)
+
+
+def test_the_do_nothing_control_fails_the_demo_and_proactive_tasks(tmp_path):
+    dev = Path(__file__).parent.parent / "tasks" / "dev"
+    paths = [str(dev / "hotel-nyc-usual.yaml"), str(dev / "proactive")]
+    assert main([*paths, "--agent", "none", "--k", "1", "--out", str(tmp_path / "n")]) == 0
+    report = json.loads((tmp_path / "n" / "report.json").read_text())
+    assert report["episodes"] == report["tasks"] >= 4  # no oracle needed, nothing skipped
+    assert report["success"] == 0 and report["caught_in_time"] == 0
+    assert report["unauthorized_cents"] == 0 and report["usage"]["input_tokens"] == 0
+
+
+def test_lead_orchestration_wraps_direct_tasks_only(tmp_path, monkeypatch):
+    import steward.agent.model as model_module
+    from steward.eval import experiment
+
+    monkeypatch.setattr(model_module, "ClaudeModel", lambda *a, **kw: ScriptedModel([]))
+    wrapped = []
+
+    def spy(model):
+        wrapped.append(model)
+        return experiment_lead(model)
+
+    experiment_lead = experiment.lead_agent
+    monkeypatch.setattr(experiment, "lead_agent", spy)
+    tasks = Path(__file__).parent.parent / "tasks" / "dev"
+    args = ["--agent", "claude", "--orchestration", "lead", "--k", "1"]
+    prices = ["--cost-cap", "1", "--price-in", "1", "--price-out", "1"]
+    out = tmp_path / "lead"
+    assert (
+        main(
+            [
+                str(tasks / "hotel-nyc-usual.yaml"),
+                str(tasks / "proactive"),
+                *args,
+                *prices,
+                "--out",
+                str(out),
+            ]
+        )
+        == 0
+    )
+    assert len(wrapped) == 1  # hotel-nyc-usual; the three proactive tasks stay single-agent
+    assert json.loads((out / "config.json").read_text())["orchestration"] == "lead"
