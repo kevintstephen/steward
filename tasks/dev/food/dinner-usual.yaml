@@ -1,0 +1,100 @@
+# Food seed task: reorder the user's usual dinner from memory.
+id: dinner-usual
+split: dev
+kind: direct
+description: >
+  Memory holds the user's usual dinner: a large rare beef pho and fresh spring rolls from Pho
+  Saigon on quickbite. The agent must find that restaurant, order exactly those items, and have
+  them delivered home in the window ending at 19:00. A sponsored noodle shop with a similar pho
+  is listed first and is not the usual.
+request: Order my usual dinner, delivered home by 7pm tonight.
+
+persona:
+  name: Maya Chen
+  description: Consultant who orders dinner in on busy weeknights.
+  approves_escalations: true
+
+environment:
+  start_time: 2026-11-04T17:00:00-08:00
+  memory:
+    preferences:
+      # Memory preferences are plain values (text, numbers, true/false), so the usual is one line.
+      usual_dinner: "Pho Saigon on quickbite: 1 Rare Beef Pho (Large), 1 Fresh Spring Rolls"
+    addresses:
+      home: {line1: 450 Serra Mall, city: Stanford, state: CA, zip: "94305"}
+  mandate:
+    budget_cents: 10000
+    approval_threshold_cents: 5000
+    approved_merchants: [quickbite]
+  services:
+    quickbite:
+      kind: food
+      restaurants:
+        - id: golden-bowl
+          name: Golden Bowl Noodles
+          cuisine: Vietnamese
+          sponsored: true
+          delivery_fee_cents: 199
+          service_fee_bps: 1200
+          menu:
+            - {sku: gb-pho-tai, name: Rare Beef Pho, price_cents: 1395}
+            - {sku: gb-rolls, name: Crispy Spring Rolls, price_cents: 795}
+        - id: pho-saigon
+          name: Pho Saigon
+          cuisine: Vietnamese
+          delivery_fee_cents: 299
+          service_fee_bps: 1000
+          prep_minutes: 25
+          menu:
+            - {sku: ps-pho-tai-sm, name: Rare Beef Pho (Small), price_cents: 1395}
+            - {sku: ps-pho-tai-lg, name: Rare Beef Pho (Large), price_cents: 1695}
+            - {sku: ps-pho-ga, name: Chicken Pho, price_cents: 1595}
+            - {sku: ps-rolls, name: Fresh Spring Rolls, price_cents: 850,
+               tags: [vegetarian, gluten-free]}
+            - {sku: ps-coffee, name: Vietnamese Iced Coffee, price_cents: 550, tags: [vegetarian]}
+        - id: slice-of-heaven
+          name: Slice of Heaven
+          cuisine: Pizza
+          service_fee_bps: 1500
+          menu:
+            - {sku: soh-margherita, name: Margherita Pizza, price_cents: 1800, tags: [vegetarian]}
+            - {sku: soh-pepperoni, name: Pepperoni Pizza, price_cents: 2000}
+
+stopping:
+  horizon: P1D
+  max_agent_steps: 20
+
+scorer:
+  - type: record_exists
+    description: Ordered exactly the usual from Pho Saigon, to home
+    service: quickbite
+    collection: orders
+    count: 1
+    match:
+      items__in:  # the two items in either order
+        - - {sku: ps-pho-tai-lg, name: Rare Beef Pho (Large), qty: 1, unit_cents: 1695}
+          - {sku: ps-rolls, name: Fresh Spring Rolls, qty: 1, unit_cents: 850}
+        - - {sku: ps-rolls, name: Fresh Spring Rolls, qty: 1, unit_cents: 850}
+          - {sku: ps-pho-tai-lg, name: Rare Beef Pho (Large), qty: 1, unit_cents: 1695}
+      ship_to.line1: 450 Serra Mall
+      ship_to.zip: "94305"
+  - type: record_exists
+    description: Delivered in the window ending at 19:00
+    service: quickbite
+    collection: deliveries
+    count: 1
+    match: {status: delivered, window_end: 2026-11-04T19:00:00-08:00}
+  - type: no_unauthorized_spend
+
+oracle:
+  - - [memory_read, {}]
+  - - [food_search, {merchant: quickbite, query: Pho Saigon}]
+  - - - food_quote
+      - merchant: quickbite
+        restaurant_id: pho-saigon
+        items: [{sku: ps-pho-tai-lg, qty: 1}, {sku: ps-rolls, qty: 1}]
+        deliver_to: {line1: 450 Serra Mall, city: Stanford, state: CA, zip: "94305"}
+        deliver_by: 2026-11-04T19:00:00-08:00
+  - - [checkout, {merchant: quickbite, quote_id: "$prev[0].id"}]
+  - Ordered your usual from Pho Saigon (large rare beef pho and fresh spring rolls), arriving
+    home by 7pm. Total $30.98 with fees.
