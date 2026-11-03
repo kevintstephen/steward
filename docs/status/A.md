@@ -7,6 +7,21 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Eval metrics and experiments: A2 (#16), extension item 7
+
+- `eval/metrics.py`: `EpisodeRecord` (a saved, model-free summary of one episode) and metrics over records:
+  success, pass^k, unauthorized spend, caught in time and lead time (a message to the user inside an issue's
+  `[detectable_at, deadline)`), false alarms (waking triggers outside every issue window), interruptions per
+  simulated day, steps, tokens, cost from per-million-token prices. 95% bootstrap intervals in plain Python,
+  resampling tasks.
+- `eval/experiment.py`: `python -m steward.eval.experiment tasks/ --k 3 --out runs/exp` runs each task k times,
+  saves every episode and trace, resumes from saved episodes, and writes `report.md` and `report.json`.
+  `--agent oracle` (default) is free; `--agent claude` refuses to start without `--cost-cap` and prices.
+- A k=3 oracle run of `trip-moved` and `price-drop`: 6/6 pass, pass^3 100%, 6/6 issues caught in time
+  (median lead 6.9 days), no false alarms, 1 interruption per day.
+
+**K, P:** Touches a contract: no. To compare agents, pass any `make_model(task)` to `run_experiment`.
+
 ## Draft contracts: hardening item 6, #38 (not merged)
 
 `docs/contracts.md` with Lane A's sections (5 runner, 7 user, 8 monitor, 9 task spec, 10 traces), each as built
