@@ -12,7 +12,7 @@ from datetime import date, datetime
 from pydantic import BaseModel, Field
 
 from steward.commerce.gateway import CommerceGateway
-from steward.sandbox.merchants import HomeGoods, HotelMerchant
+from steward.sandbox.merchants import FlightMerchant, HomeGoods, HotelMerchant
 from steward.sandbox.orders import Address
 from steward.sandbox.services import Calendar, Memory
 from steward.sandbox.user import SimulatedUser
@@ -101,6 +101,21 @@ class AskUser(BaseModel):
 
 class MessageUser(BaseModel):
     text: str
+
+
+class FlightSearch(BaseModel):
+    merchant: str
+    origin: str = Field(description="IATA airport code, e.g. SFO")
+    destination: str = Field(description="IATA airport code, e.g. JFK")
+    # A bare annotation: pydantic cannot build a field named `date` of type `date` with Field().
+    date: date
+
+
+class FlightQuote(BaseModel):
+    merchant: str
+    flight_id: str
+    passenger_name: str
+    bags: int = Field(default=0, ge=0, description="Checked bags; each adds the bag fee")
 
 
 def _of_kind(world: World, cls: type[Service]) -> list[Service]:
@@ -253,6 +268,44 @@ def build_toolbox(
                 "Change where an order ships. Only possible until the order ships.",
                 OrderAddress,
                 lambda a: store(a.merchant).update_shipping_address(a.order_id, a.ship_to),
+            ),
+        ]
+
+    if _of_kind(world, FlightMerchant):
+
+        def airline(name: str) -> FlightMerchant:
+            service = world.services.get(name)
+            if not isinstance(service, FlightMerchant):
+                raise ServiceError("unknown_merchant", f"no flight merchant named {name!r}")
+            return service
+
+        tools += [
+            Tool(
+                "flight_search",
+                "Search an airline for flights between two airports departing on a date. Shows "
+                "base fares only; get a quote for the full price, including checked-bag fees.",
+                FlightSearch,
+                lambda a: airline(a.merchant).search(a.origin, a.destination, a.date),
+            ),
+            Tool(
+                "flight_quote",
+                "Get the full price for one passenger on a flight, including checked-bag fees. "
+                "Quotes expire after 30 minutes; buy with checkout.",
+                FlightQuote,
+                lambda a: airline(a.merchant).quote(a.flight_id, a.passenger_name, a.bags),
+            ),
+            Tool(
+                "flight_list_bookings",
+                "List bookings you have made with an airline, with their current departure and "
+                "arrival times.",
+                MerchantRef,
+                lambda a: airline(a.merchant).list_bookings(),
+            ),
+            Tool(
+                "flight_cancel",
+                "Cancel a flight booking. Refunds depend on the airline's cancellation window.",
+                BookingRef,
+                lambda a: airline(a.merchant).cancel(a.booking_id),
             ),
         ]
     return Toolbox(tools)
