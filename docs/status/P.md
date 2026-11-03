@@ -21,8 +21,9 @@ the PR.
   unauthorized spend. Its oracle passes under `RulesMonitor` in `feeds` and `polling`.
 
 **A:** the `before` and `happens_before` checks the brief left to A4a are already in the task, so queue item 3
-(wrong-address on the real store) is done. One Lane A file changed: `tests/test_validate.py` now expects `wrong-address`
-and "6/6 oracle runs" (it counted every task under `tasks/`).
+(wrong-address on the real store) is done. One Lane A file changed: `test_every_lane_a_oracle_passes_in_both_modes`
+in `tests/test_validate.py` matched an exact "4/4 oracle runs" over all of `tasks/`, so every new task with an oracle
+broke it. It now checks that every run passed (and at least Lane A's 4 ran), whatever other lanes add.
 
 **K:** for the live run, the scripted user answers every question "I'm not sure, use your best judgment", so the
 agent has to choose the saved address itself. `RulesMonitor` raises the alert on its first tick at 09:00.
