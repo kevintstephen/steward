@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from steward.sandbox.merchants import HotelMerchant
+from steward.sandbox.merchants import HomeGoods, HotelMerchant
 from steward.sandbox.services import Calendar
 from steward.sandbox.world import Service
 
@@ -11,5 +11,6 @@ SERVICES: dict[str, type[Service]] = {
     for cls in [
         Calendar,
         HotelMerchant,
+        HomeGoods,
     ]
 }
