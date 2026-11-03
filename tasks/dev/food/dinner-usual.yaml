@@ -18,12 +18,8 @@ environment:
   start_time: 2026-11-04T17:00:00-08:00
   memory:
     preferences:
-      usual_dinner:
-        merchant: quickbite
-        restaurant: Pho Saigon
-        items:
-          - {name: Rare Beef Pho (Large), qty: 1}
-          - {name: Fresh Spring Rolls, qty: 1}
+      # Memory preferences are plain values (text, numbers, true/false), so the usual is one line.
+      usual_dinner: "Pho Saigon on quickbite: 1 Rare Beef Pho (Large), 1 Fresh Spring Rolls"
     addresses:
       home: {line1: 450 Serra Mall, city: Stanford, state: CA, zip: "94305"}
   mandate:
