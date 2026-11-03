@@ -7,6 +7,14 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Midpoint demo plan and evals to date (Tue Nov 3)
+
+- `docs/status/A-demo.md`: the storyboard for the video, with a fallback for each step, and the four hooks the demo
+  runs on (live session API, iMessage bridge, UI components, Stripe test mode). **K, P:** confirm or correct.
+- `docs/status/A-evals.md`: free results. The oracle passes 11/11 tasks in both monitor modes; a do-nothing control
+  fails 11/12, and the one it passes, `flight-over-budget`, is a grader gap (**P**).
+- `steward.eval.experiment`: `--agent none` (the do-nothing control) and `--orchestration lead` (RQ1, direct tasks).
+
 ## `main` green again: #54 and #55 (Tue Nov 3)
 
 The #50–#52 merges left `main` failing at test collection with 0 of 15 oracle runs passing. Pranav's #54 restored

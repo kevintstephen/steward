@@ -9,7 +9,9 @@ Layout: `<out>/<task-id>/r<i>.episode.json` (an `EpisodeRecord`) and `r<i>.trace
 episodes are loaded, not rerun, so k can be raised later. The cost cap is checked before each new
 episode against the cost of every saved one, so it can be passed by at most one episode.
 `--agent oracle` plays each task's oracle (tasks without one are skipped) and costs nothing;
-`--agent claude` refuses to start without a cost cap and prices.
+`--agent none` answers "done" without calling a tool, a free control that every task should fail;
+`--agent claude` refuses to start without a cost cap and prices. `--orchestration lead` runs
+direct tasks with the lead agent and its specialists; proactive tasks keep the single agent.
 """
 
 from __future__ import annotations
@@ -24,14 +26,16 @@ from typing import Any
 
 from pydantic_core import to_jsonable_python
 
-from steward.agent.model import DEFAULT_MODEL, Model
+from steward.agent.lead import lead_agent
+from steward.agent.model import DEFAULT_MODEL, Model, ScriptedModel
 from steward.eval.metrics import EpisodeRecord, Prices, Summary, summarize
-from steward.eval.runner import run_episode
+from steward.eval.runner import AgentFactory, run_episode
 from steward.eval.validate import Oracle
 from steward.monitor import RulesMonitor
 from steward.tasks.spec import TaskSpec, load_task, load_tasks
 
-ModelFactory = Callable[[TaskSpec], Model]  # a fresh model per episode
+# A fresh model (or agent factory, e.g. the lead's) per episode.
+ModelFactory = Callable[[TaskSpec], Model | AgentFactory]
 
 
 @dataclass
@@ -170,7 +174,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--k", type=int, default=3, help="Repeats per task")
     parser.add_argument("--out", type=Path, required=True, help="Experiment folder (resumable)")
     parser.add_argument("--monitor", choices=["feeds", "polling"], default="feeds")
-    parser.add_argument("--agent", choices=["oracle", "claude"], default="oracle")
+    parser.add_argument("--agent", choices=["oracle", "none", "claude"], default="oracle")
+    parser.add_argument(
+        "--orchestration",
+        choices=["single", "lead"],
+        default="single",
+        help="For --agent claude; lead applies to direct tasks only",
+    )
     parser.add_argument("--model", default=DEFAULT_MODEL, help="For --agent claude")
     parser.add_argument("--effort", default="medium", help="For --agent claude")
     parser.add_argument("--cost-cap", type=float, help="USD; stops before the next episode")
@@ -192,17 +202,30 @@ def main(argv: Sequence[str] | None = None) -> int:
         tasks = [t for t in tasks if t.oracle is not None]
         config: dict[str, Any] = {"agent": "oracle"}
 
-        def make_model(task: TaskSpec) -> Model:
+        def make_model(task: TaskSpec) -> Model | AgentFactory:
             return Oracle(task.oracle or []).model()
+    elif args.agent == "none":
+        config = {"agent": "none"}
+
+        def make_model(task: TaskSpec) -> Model | AgentFactory:
+            return ScriptedModel([])
     else:
         if args.cost_cap is None or prices is None:
             parser.error("--agent claude needs --cost-cap, --price-in and --price-out")
         from steward.agent.model import ClaudeModel
 
-        config = {"agent": "claude", "model": args.model, "effort": args.effort}
+        config = {
+            "agent": "claude",
+            "model": args.model,
+            "effort": args.effort,
+            "orchestration": args.orchestration,
+        }
 
-        def make_model(task: TaskSpec) -> Model:
-            return ClaudeModel(args.model, effort=args.effort)
+        def make_model(task: TaskSpec) -> Model | AgentFactory:
+            model = ClaudeModel(args.model, effort=args.effort)
+            if args.orchestration == "lead" and task.kind == "direct":
+                return lead_agent(model)
+            return model
 
     run_experiment(
         tasks, make_model, args.k, args.out, args.monitor, prices, args.cost_cap, config, skipped
