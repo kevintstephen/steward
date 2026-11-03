@@ -107,6 +107,7 @@ class Delivery(BaseModel):
     order_id: str
     window_start: AwareDatetime  # = the order's ships_at
     window_end: AwareDatetime    # the promised latest arrival
+    promised_by: AwareDatetime   # the window_end first promised (defaults to window_end)
     status: Literal["scheduled", "delivered"] = "scheduled"
     delivered_at: AwareDatetime | None = None
 ```
@@ -121,11 +122,12 @@ class Delivery(BaseModel):
 | Topic | Payload | When |
 |---|---|---|
 | `order.*` | Interface 1 | as for every store |
-| `delivery.delayed` | `{order_id, window_end}` | Merchant feed, scheduled in a task: the restaurant now promises a later `window_end` |
-| `delivery.delivered` | `{order_id, at, late}` | At `window_end`; `late` is true if a delay pushed it past the original `window_end` |
+| `delivery.delayed` | `{order_id, window_end}` | Merchant feed, scheduled in a task: the restaurant now promises a later `window_end` (an earlier one fails loudly). The courier's departure, `ships_at`, does not move. |
+| `delivery.delivered` | `{order_id, at, late}` | At `window_end`; `late` is true if it arrives after `promised_by` |
 
-- Tools: `food_search`, `food_quote`, `food_list_orders`, `food_update_delivery_address`, each with a `merchant`
-  argument; purchases through `checkout`.
+- Times the agent or a feed sends are stored in the world clock's offset (graders compare times as ISO strings).
+- Tools: `food_search`, `food_quote`, `food_list_orders`, `food_list_deliveries`, `food_update_delivery_address`,
+  each with a `merchant` argument; purchases through `checkout`.
 
 ## Not yet defined (for the Thu Nov 5 check-in)
 
