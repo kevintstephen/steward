@@ -8,14 +8,13 @@ the commerce gateway; merchant tools never take payment details.
 from __future__ import annotations
 
 from datetime import date, datetime
-from typing import Any
 
 from pydantic import BaseModel, Field
 
 from steward.commerce.gateway import CommerceGateway
 from steward.sandbox.merchants import HomeGoods, HotelMerchant
 from steward.sandbox.orders import Address
-from steward.sandbox.services import Calendar
+from steward.sandbox.services import Calendar, Memory
 from steward.sandbox.user import SimulatedUser
 from steward.sandbox.world import Service, ServiceError, World
 from steward.tools.base import Tool, Toolbox
@@ -81,6 +80,17 @@ class OrderAddress(BaseModel):
     ship_to: Address
 
 
+class MemoryWrite(BaseModel):
+    preferences: dict[str, str | int | float | bool | None] | None = Field(
+        default=None,
+        description="Keys to merge into preferences. Omitted keys stay as they are.",
+    )
+    addresses: dict[str, Address] | None = Field(
+        default=None,
+        description="Addresses to merge, keyed by label (home, work). Omitted labels stay.",
+    )
+
+
 class AskUser(BaseModel):
     question: str = Field(description="One clear question for the user")
 
@@ -93,18 +103,32 @@ def _of_kind(world: World, cls: type[Service]) -> list[Service]:
     return [s for s in world.services.values() if isinstance(s, cls)]
 
 
+def _memory(world: World) -> Memory:
+    found = _of_kind(world, Memory)
+    if not found:
+        raise ServiceError("no_memory", "this world has no memory service")
+    return found[0]  # type: ignore[return-value]
+
+
 def build_toolbox(
     world: World,
     gateway: CommerceGateway,
     user: SimulatedUser,
-    memory: dict[str, Any],
 ) -> Toolbox:
+    memory = _memory(world)
     tools = [
         Tool(
             "memory_read",
             "Read what you know about the user: saved preferences, addresses, past orders.",
             NoArgs,
-            lambda _: memory,
+            lambda _: memory.read(),
+        ),
+        Tool(
+            "memory_write",
+            "Remember a preference or address for later. Merges into what you already know; "
+            "sections you omit are left unchanged.",
+            MemoryWrite,
+            lambda a: memory.write(preferences=a.preferences, addresses=a.addresses),
         ),
         Tool(
             "ask_user",
