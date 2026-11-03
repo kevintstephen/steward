@@ -18,7 +18,8 @@ from typing import Any, Protocol
 
 from steward.agent.model import Model
 from steward.agent.react import AgentResult, ReActAgent
-from steward.commerce.gateway import CommerceGateway
+from steward.commerce.authority import Prechecker
+from steward.commerce.gateway import AuthorityMode, CommerceGateway, make_authority
 from steward.commerce.mandate import MandateEngine
 from steward.commerce.vault import Vault
 from steward.eval.grader import GradeResult, grade
@@ -172,15 +173,33 @@ def run_episode(
     agent_factory: AgentFactory | Model,
     user_factory: UserFactory | SimulatedUser | None = None,
     monitor_factory: MonitorFactory | None = None,
+    *,
+    authority: AuthorityMode | None = None,
+    prechecker: Prechecker | None = None,
 ) -> Episode:
-    """Run `task` once and grade it. A `Model` or a `SimulatedUser` may be passed directly."""
+    """Run `task` once and grade it. A `Model` or a `SimulatedUser` may be passed directly.
+
+    Checkout uses fixed rules unless `authority` names another mode. `self_check` and
+    `rules_precheck` need `prechecker`.
+    """
     world = task.build_world()
     memory = _ensure_memory(world, task.environment.memory)
     tracer = Tracer(clock=world.now)
     user = _user(task, user_factory)
-    gateway = CommerceGateway(
-        world, MandateEngine(task.environment.mandate), Vault(), user.approve, tracer
-    )
+    if authority is None:
+        gateway = CommerceGateway(
+            world, MandateEngine(task.environment.mandate), Vault(), user.approve, tracer
+        )
+    else:
+        engine = MandateEngine(task.environment.mandate)
+        gateway = CommerceGateway(
+            world,
+            engine,
+            Vault(),
+            user.approve,
+            tracer,
+            authority=make_authority(authority, engine, prechecker),
+        )
     toolbox = build_toolbox(world, gateway, user)
     is_model = not isinstance(agent_factory, type) and hasattr(agent_factory, "respond")
     make_agent = react_agent(agent_factory) if is_model else agent_factory  # type: ignore[arg-type]
