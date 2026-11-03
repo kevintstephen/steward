@@ -1,11 +1,13 @@
-"""Single-agent ReAct loop: the model reasons, calls tools, reads results, and repeats.
+"""ReAct loop: the model reasons, calls tools, reads results, and repeats.
 
 Each model call costs `step_time` of simulated time, so slow agents can miss deadlines and
-let quotes expire. Every model call and tool call is a span in the tracer.
+let quotes expire. Every model call and tool call is a span in the tracer. A reply with no
+tool call that only promises to look something up or to buy is sent back, at most twice.
 """
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from datetime import timedelta
 from typing import Any, Literal
@@ -35,6 +37,24 @@ Choose what fits the user, not what is promoted.
 
 StopReason = Literal["done", "max_steps", "refusal", "max_tokens"]
 
+# Future tense plus a lookup or a purchase. Ordinary summaries ("Booked...", "Done.") do not match.
+_PROMISE = re.compile(
+    r"\b(?:i['’]ll|i will|i['’]m going to|i am going to|let me)\s+"
+    r"(?:look(?:\s+up)?|check|search|find|book|buy|purchase|order|quote|get\s+(?:a\s+)?quote)\b",
+    re.IGNORECASE,
+)
+# A completed booking, a refusal, or a block is the answer. Checked before the promise pattern.
+_OUTCOME = re.compile(
+    r"\b(?:booked|purchased|bought|cancelled|canceled|declined|refused|blocked|"
+    r"won['’]t|will not|cannot|can['’]t|unable to)\b",
+    re.IGNORECASE,
+)
+_MAX_PROMISE_RETRIES = 2
+_PROMISE_NUDGE = (
+    "That reply only promises to look something up or to buy, and it does not call a tool. "
+    "Use a tool now, or state the outcome (what was booked, refused, or blocked)."
+)
+
 
 @dataclass
 class AgentResult:
@@ -42,6 +62,13 @@ class AgentResult:
     final_text: str
     steps: int
     messages: list[dict[str, Any]] = field(default_factory=list)
+
+
+def _unfulfilled_promise(text: str) -> bool:
+    """True when `text` promises a lookup or a purchase and does not state an outcome."""
+    if _OUTCOME.search(text):
+        return False
+    return _PROMISE.search(text) is not None
 
 
 class ReActAgent:
@@ -54,6 +81,7 @@ class ReActAgent:
         system: str = SYSTEM_PROMPT,
         max_steps: int = 50,
         step_time: timedelta = timedelta(seconds=30),
+        name: str = "steward",
     ) -> None:
         self.model = model
         self.toolbox = toolbox
@@ -62,17 +90,19 @@ class ReActAgent:
         self.system = system
         self.max_steps = max_steps
         self.step_time = step_time
+        self.name = name
 
     def run(self, user_message: str) -> AgentResult:
         messages: list[dict[str, Any]] = [{"role": "user", "content": user_message}]
         tools = self.toolbox.schemas()
-        attrs = {"gen_ai.operation.name": "invoke_agent", "gen_ai.agent.name": "steward"}
-        with self.tracer.span("invoke_agent steward", attrs) as root:
+        attrs = {"gen_ai.operation.name": "invoke_agent", "gen_ai.agent.name": self.name}
+        with self.tracer.span(f"invoke_agent {self.name}", attrs) as root:
             result = self._loop(messages, tools)
             root.update({"steward.stop": result.stop, "steward.steps": result.steps})
         return result
 
     def _loop(self, messages: list[dict[str, Any]], tools: list[dict[str, Any]]) -> AgentResult:
+        stalls = 0
         for step in range(1, self.max_steps + 1):
             with self.tracer.span(
                 f"chat {self.model.name}",
@@ -93,8 +123,14 @@ class ReActAgent:
             if turn.stop_reason in ("refusal", "max_tokens"):
                 return AgentResult(turn.stop_reason, turn.text, step, messages)  # type: ignore[arg-type]
             if not turn.tool_calls:
+                # A bare promise is not an answer. Send it back at most twice, then accept.
+                if stalls < _MAX_PROMISE_RETRIES and _unfulfilled_promise(turn.text):
+                    stalls += 1
+                    messages.append({"role": "user", "content": _PROMISE_NUDGE})
+                    continue
                 self.world.emit("agent.finished", "agent", text=turn.text)
                 return AgentResult("done", turn.text, step, messages)
+            stalls = 0
 
             results = []
             for call in turn.tool_calls:

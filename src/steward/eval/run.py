@@ -2,6 +2,7 @@
 
     uv run steward-run tasks/dev/hotel-nyc-usual.yaml
     uv run steward-run tasks/dev --effort high
+    uv run steward-run tasks/dev/hotel-nyc-usual.yaml --agent lead
     uv run steward-run tasks/dev/proactive --monitor polling
 
 Writes runs/<timestamp>/<task-id>.trace.jsonl and .episode.json, and prints a pass/fail line
@@ -17,8 +18,9 @@ from datetime import datetime
 from functools import partial
 from pathlib import Path
 
-from steward.agent.model import DEFAULT_MODEL, ClaudeModel
-from steward.eval.runner import Episode, run_episode
+from steward.agent.lead import lead_agent
+from steward.agent.model import DEFAULT_MODEL, ClaudeModel, Model
+from steward.eval.runner import AgentFactory, Episode, run_episode
 from steward.monitor import RulesMonitor
 from steward.tasks.spec import load_task, load_tasks
 
@@ -36,6 +38,16 @@ def save(ep: Episode, out: Path) -> None:
     (out / f"{ep.task.id}.episode.json").write_text(json.dumps(summary, indent=2))
 
 
+def resolve_agent(choice: str, kind: str, model: Model) -> AgentFactory | Model:
+    """The lead factory for a direct task. Proactive tasks stay on the single agent.
+
+    The lead does not wake on monitor triggers; a proactive episode keeps the single agent.
+    """
+    if choice == "lead" and kind == "direct":
+        return lead_agent(model)
+    return model
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("paths", nargs="+", type=Path, help="Task YAML files or directories")
@@ -43,6 +55,12 @@ def main() -> None:
     parser.add_argument("--effort", default="medium")
     parser.add_argument("--no-fallbacks", action="store_true")
     parser.add_argument("--out", type=Path, default=Path("runs"))
+    parser.add_argument(
+        "--agent",
+        choices=["single", "lead"],
+        default="single",
+        help="Lead delegates to specialists. Proactive tasks always use the single agent.",
+    )
     parser.add_argument(
         "--monitor", choices=["feeds", "polling"], default="feeds", help="For proactive tasks"
     )
@@ -56,7 +74,8 @@ def main() -> None:
     passed = 0
     for task in tasks:
         monitor = partial(RulesMonitor, mode=args.monitor) if task.kind == "proactive" else None
-        ep = run_episode(task, model, monitor_factory=monitor)
+        agent = resolve_agent(args.agent, task.kind, model)
+        ep = run_episode(task, agent, monitor_factory=monitor)
         save(ep, out)
         passed += ep.grade.passed
         mark = "PASS" if ep.grade.passed else "FAIL"
