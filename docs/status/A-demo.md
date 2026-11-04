@@ -28,17 +28,18 @@ video uses the scripted user.
 **A (Alex)**
 - After K's prompt change, 2–4 live runs of the two tasks to confirm both pass (paid, a few dollars, with Alex's
   OK). The passing runs' files replace the samples below.
-- `steward-run --user imessage` once K's adapter exists (the runner already takes a user factory). Also a fixed
-  reply for the scripted user, so step 6 reads *"Yes, send it there"* rather than the default *"I'm not sure, use
-  your best judgment."*
+- Done: `steward-run --answer "Yes, send it there."` gives the scripted user a fixed reply, so step 6 doesn't read
+  *"I'm not sure, use your best judgment."* The samples use it. `steward-run --user imessage` loads K's adapter
+  (below), and `--user llm` plays the persona through the same model.
 - Video script, recording order and the report.
 
 **K (Kevin)**
 - **Before any live run:** the agent prompt in `agent/react.py` has to explain the `<monitor_alert>` wake-up message
   (Interface 2 in `docs/midpoint.md`): what notify, ask and act mean, and to ask before changing anything the user
   paid for. This is the one change the demo can't run live without.
-- Optional: an iMessage user implementing the existing protocol in `sandbox/user.py`, `approve(request) -> bool` and
-  `answer(question) -> str`, blocking until the reply arrives. Sending is AppleScript; reading replies needs
+- Optional: `steward/live/imessage.py` with `user_factory(task)`, returning a user that implements the existing
+  protocol in `sandbox/user.py`, `approve(request) -> bool` and `answer(question) -> str`, blocking until the reply
+  arrives. `steward-run --user imessage` picks it up with no other change. Sending is AppleScript; reading replies needs
   `chat.db` with Full Disk Access (setup in `docs/plan.md` §5). Sending only is fine for a cameo.
 
 **P (Pranav)**
@@ -69,7 +70,7 @@ ways), Stripe test mode, and a live UI on the same files and events.
 
 | When | What |
 |---|---|
-| Tue night | K: wake-up prompt merged. P: viewer skeleton on the samples. A: this plan, the samples, the fixed reply |
+| Tue night | K: wake-up prompt merged. P: viewer skeleton on the samples. A: done (this plan, the samples, `--answer`, `--user`) |
 | Wed 10:00 | A: live runs (with Alex's OK); passing files go to P |
 | Wed 14:00 | Segment cutoff: anything not working uses its fallback |
 | Wed 17:00 | Record; then edit and submit by end of day |

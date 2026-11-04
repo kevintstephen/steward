@@ -64,7 +64,7 @@
       "topic": "message.from_user",
       "source": "user",
       "payload": {
-        "text": "I'm not sure, use your best judgment."
+        "text": "Yes, send it there."
       }
     },
     {

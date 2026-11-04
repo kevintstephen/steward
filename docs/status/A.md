@@ -7,6 +7,12 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## `steward-run --user` and `--answer` (Tue Nov 3)
+
+`--answer TEXT` gives the scripted user a fixed reply to every question (the demo uses *"Yes, send it there."*).
+`--user llm` plays the persona through the run's model. `--user imessage` loads `user_factory(task)` from
+`steward.live.imessage`. **K:** that is the one name your iMessage adapter needs; nothing else changes.
+
 ## Demo plan scoped to what's built (Tue Nov 3, later)
 
 `docs/status/A-demo.md` is rewritten. Each step was checked with a scripted agent: both demo tasks pass, and the
