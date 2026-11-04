@@ -7,10 +7,16 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Demo plan scoped to what's built (Tue Nov 3, later)
+
+`docs/status/A-demo.md` is rewritten. Each step was checked with a scripted agent: both demo tasks pass, and the
+saved run files hold everything a replay UI needs. The live session API, two-way iMessage, Stripe and a live UI
+move to the final presentation. **P:** a static replay viewer, built on the sample files in
+`docs/status/A-demo-samples/`. **K:** the wake-up prompt before any live run, plus an optional iMessage cameo.
+
 ## Midpoint demo plan and evals to date (Tue Nov 3)
 
-- `docs/status/A-demo.md`: the storyboard for the video, with a fallback for each step, and the four hooks the demo
-  runs on (live session API, iMessage bridge, UI components, Stripe test mode). **K, P:** confirm or correct.
+- `docs/status/A-demo.md`: first draft of the demo plan, replaced by the scoped version above.
 - `docs/status/A-evals.md`: free results. The oracle passes 11/11 tasks in both monitor modes; a do-nothing control
   fails 11/12, and the one it passes, `flight-over-budget`, is a grader gap (**P**).
 - `steward.eval.experiment`: `--agent none` (the do-nothing control) and `--orchestration lead` (RQ1, direct tasks).
