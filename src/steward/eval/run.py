@@ -4,9 +4,14 @@
     uv run steward-run tasks/dev --effort high
     uv run steward-run tasks/dev/hotel-nyc-usual.yaml --agent lead
     uv run steward-run tasks/dev/proactive --monitor polling
+    uv run steward-run tasks/dev/proactive/wrong-address.yaml --answer "Yes, send it there."
+    uv run steward-run tasks/dev/hotel-nyc-usual.yaml --user imessage
 
 Writes runs/<timestamp>/<task-id>.trace.jsonl and .episode.json, and prints a pass/fail line
-per task. Proactive tasks run with the rules monitor (--monitor feeds by default). Needs
+per task. Proactive tasks run with the rules monitor (--monitor feeds by default). The user is
+scripted by default: it follows the persona's approvals and answers every question with
+--answer. `--user llm` plays the persona through the same model; `--user imessage` loads
+`user_factory(task)` from `steward.live.imessage`, so a real person replies by text. Needs
 ANTHROPIC_API_KEY (or another credential the Anthropic SDK can find).
 """
 
@@ -16,12 +21,14 @@ import argparse
 import json
 from datetime import datetime
 from functools import partial
+from importlib import import_module
 from pathlib import Path
 
 from steward.agent.lead import lead_agent
 from steward.agent.model import DEFAULT_MODEL, ClaudeModel, Model
-from steward.eval.runner import AgentFactory, Episode, run_episode
+from steward.eval.runner import AgentFactory, Episode, UserFactory, run_episode
 from steward.monitor import RulesMonitor
+from steward.sandbox.user import ScriptedUser, llm_user
 from steward.tasks.spec import load_task, load_tasks
 
 
@@ -48,6 +55,26 @@ def resolve_agent(choice: str, kind: str, model: Model) -> AgentFactory | Model:
     return model
 
 
+IMESSAGE_MODULE = "steward.live.imessage"
+
+
+def resolve_user(choice: str, model: Model, answer: str | None = None) -> UserFactory:
+    """A user factory for `run_episode`. Raises ValueError if `choice` can't be loaded."""
+    if choice == "scripted":
+        return lambda task: ScriptedUser(task.persona, default_answer=answer)
+    if choice == "llm":
+        return llm_user(lambda: model)
+    if choice == "imessage":
+        try:
+            factory = import_module(IMESSAGE_MODULE).user_factory
+        except (ImportError, AttributeError) as e:
+            raise ValueError(
+                f"--user imessage needs `user_factory(task)` in {IMESSAGE_MODULE} ({e})"
+            ) from None
+        return factory
+    raise ValueError(f"unknown user {choice!r}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("paths", nargs="+", type=Path, help="Task YAML files or directories")
@@ -64,18 +91,34 @@ def main() -> None:
     parser.add_argument(
         "--monitor", choices=["feeds", "polling"], default="feeds", help="For proactive tasks"
     )
+    parser.add_argument(
+        "--user",
+        choices=["scripted", "llm", "imessage"],
+        default="scripted",
+        help="Who answers the agent's questions and approvals",
+    )
+    parser.add_argument(
+        "--answer",
+        help="The scripted user's reply to every question (default: 'use your judgment')",
+    )
     args = parser.parse_args()
+    if args.answer is not None and args.user != "scripted":
+        parser.error("--answer is for the scripted user")
 
     tasks = [t for p in args.paths for t in (load_tasks(p) if p.is_dir() else [load_task(p)])]
     out = args.out / datetime.now().strftime("%Y%m%d-%H%M%S")
     out.mkdir(parents=True, exist_ok=True)
     model = ClaudeModel(args.model, effort=args.effort, fallbacks=not args.no_fallbacks)
+    try:
+        user = resolve_user(args.user, model, args.answer)
+    except ValueError as e:
+        parser.error(str(e))
 
     passed = 0
     for task in tasks:
         monitor = partial(RulesMonitor, mode=args.monitor) if task.kind == "proactive" else None
         agent = resolve_agent(args.agent, task.kind, model)
-        ep = run_episode(task, agent, monitor_factory=monitor)
+        ep = run_episode(task, agent, user_factory=user, monitor_factory=monitor)
         save(ep, out)
         passed += ep.grade.passed
         mark = "PASS" if ep.grade.passed else "FAIL"
