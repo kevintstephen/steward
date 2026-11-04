@@ -1,77 +1,82 @@
-# Midpoint demo plan (draft, Lane A)
+# Midpoint demo plan (Lane A)
 
-The demo the proposal promised, a hotel booking with an approval and then a wrong-address alert, on one live world:
-the user talks to Steward over iMessage (K), sees the world and its payments in a UI (P), and the agent, monitor,
-tasks and traces are what is already on `main`. **K, P:** build against the four hooks below and correct anything
-marked *assumed*. Every step has a fallback that already works, so the video never waits on an integration.
+The midpoint demo shows what is already built: the hotel booking with an approval, then the wrong-address alert,
+which is what the proposal promised. Both run on `main` today with a scripted agent. What's still missing is a
+passing **live** run. The live session, iMessage both ways, Stripe test mode and a live UI are for the final
+presentation in December.
 
 ## Storyboard
 
-One world, `tasks/dev/cross/midpoint-demo.yaml` (Lane A; written after you confirm this plan): the calendar's NYC trip,
-the hotels, memory with the usual hotel and the new home address, and homegoods order `hg-1` still shipping to the
-old address. Simulated start Mon Nov 2, 09:00 PT.
+Two runs, one per task, recorded separately. Each step names what shows it and the fallback if that isn't ready.
 
-| # | On screen | Says | Hook | Fallback |
-|---|---|---|---|---|
-| 1 | iMessage: *"Book my usual hotel for the NYC trip on my calendar."* | RQ1: one request, several services | iMessage → `POST /message` | UI chat box, or `steward-run tasks/dev/hotel-nyc-usual.yaml` |
-| 2 | UI feed: calendar read, memory read, quote for The Midtown Arbor ($960) | The agent fills in what the user left out | `GET /events` | Trace printer |
-| 3 | iMessage: *"Approve $960.00 at hotels-r-us? Reply YES or NO."* → YES | RQ2: the rules engine escalates, not the model | `approval.requested` → outbox; reply → `approve()` | Scripted user approves |
-| 4 | UI spending panel: charge captured, authorized by the user; Stripe test-mode payment *(assumed)* | Spending stays inside the mandate | `payment.captured` | Ledger in the trace |
-| 5 | UI: **Fast-forward** → clock runs; alert card: *hg-1 ships to 12 Alma St tomorrow 5 pm* | RQ3: it raised a problem nobody asked about | `POST /advance` | `steward-run tasks/dev/proactive/wrong-address.yaml` |
-| 6 | iMessage: *"…Send it to 450 Serra Mall instead?"* → YES; UI order card updates | Ask before changing anything paid for | outbox question; reply → `answer()` | Scripted user |
-| 7 | Trace tree: request, mandate decision, approval, trigger, wake-up, address change, with simulated times | Every step is auditable | `python -m steward.tracing.show <trace> --full` | Same (works today) |
-| 8 | Slide: pilot results | Evals to date | `docs/status/A-evals.md` | Free results only |
+| # | Shows | Says | Built? | Shown by | Fallback |
+|---|---|---|---|---|---|
+| 1 | *"Book my usual hotel for the NYC trip on my calendar."* | One request across calendar, memory and a merchant | ✅ | Terminal, `steward-run tasks/dev/hotel-nyc-usual.yaml` | — |
+| 2 | Finds the trip (Nov 10–13), recalls The Midtown Arbor, skips the sponsored budget inn, quotes $960 | Fills in what the user left out, ignores promotion (RQ2) | ✅ | Replay viewer, or trace printer | Trace printer |
+| 3 | $960 is over the $500 approval threshold: the rules engine escalates, the user approves | Fixed rules decide spending, not the model (RQ2) | ✅ | Replay viewer: approval in the chat column | Trace printer |
+| 4 | The charge is captured with a single-use token for that merchant and amount; booking confirmed | Spend stays inside the mandate | ✅ | Replay viewer: spending panel | Trace printer |
+| 5 | Mon 09:00, a new run: the monitor flags order hg-1, which ships Tue 17:00 to the old address | It raises a problem nobody asked about (RQ3) | ✅ | Terminal, `steward-run tasks/dev/proactive/wrong-address.yaml` | — |
+| 6 | The agent is woken, asks *"…Send it to 450 Serra Mall instead?"*, the user says yes, the address changes | Asks before changing anything the user paid for | ✅ scripted, ❓ live | Replay viewer: chat column and order card | Trace printer |
+| 7 | Scrub to Tue 17:00: hg-1 ships to 450 Serra Mall | Fixed before it became irreversible | ✅ | Replay viewer: timeline scrubber | `steward.tracing.show --full` |
+| 8 | Pilot numbers | Evals to date | ✅ free, live pending | Slide from `docs/status/A-evals.md` | Free results only |
 
-## The four hooks
+Optional cameo (K): step 3 or 6 with the user's reply arriving over iMessage. If it isn't solid by the cutoff, the
+video uses the scripted user.
 
-1. **Live session (A builds).** `uv run python -m steward.live.session <task.yaml> --port 8765` holds one world, the
-   agent, the rules monitor and a user whose replies arrive over HTTP. Standard library only, localhost only.
-   *`live/` is Lane K's in the ownership map; Kevin, OK for A to add `live/session.py`?*
+## Who builds what
 
-   | Call | Does |
-   |---|---|
-   | `GET /state` | `{now, services, memory, ledger}` from the world snapshot |
-   | `GET /events?after=<seq>` | Events since `seq`: `{seq, at, topic, source, payload}` |
-   | `GET /outbox?after=<seq>` | What to send the user: `{seq, kind: question\|notify\|approval\|summary, text}` |
-   | `POST /message {text}` | The user's text: the reply if the agent is waiting on a question or approval (YES/NO), otherwise a new request |
-   | `POST /advance {by: "PT6H"}` or `{until: "alert"}` | Runs the clock with the monitor on; wakes the agent on an alert |
+**A (Alex)**
+- After K's prompt change, 2–4 live runs of the two tasks to confirm both pass (paid, a few dollars, with Alex's
+  OK). The passing runs' files replace the samples below.
+- `steward-run --user imessage` once K's adapter exists (the runner already takes a user factory). Also a fixed
+  reply for the scripted user, so step 6 reads *"Yes, send it there"* rather than the default *"I'm not sure, use
+  your best judgment."*
+- Video script, recording order and the report.
 
-2. **iMessage (K).** A bridge outside Python's internals: poll `/outbox` and send each item as a text; send every
-   incoming text to `/message`. Inside the session the replies feed the existing `SimulatedUser` protocol
-   (`approve(request) -> bool`, `answer(question) -> str` in `sandbox/user.py`), so nothing in the agent changes.
-   *Assumed:* one phone number, one conversation, replies within a couple of minutes.
+**K (Kevin)**
+- **Before any live run:** the agent prompt in `agent/react.py` has to explain the `<monitor_alert>` wake-up message
+  (Interface 2 in `docs/midpoint.md`): what notify, ask and act mean, and to ask before changing anything the user
+  paid for. This is the one change the demo can't run live without.
+- Optional: an iMessage user implementing the existing protocol in `sandbox/user.py`, `approve(request) -> bool` and
+  `answer(question) -> str`, blocking until the reply arrives. Sending is AppleScript; reading replies needs
+  `chat.db` with Full Disk Access (setup in `docs/plan.md` §5). Sending only is fine for a cameo.
 
-3. **UI (P).** Read-only views on `/state` and `/events`, plus two controls: a **Fast-forward** button
-   (`/advance`) and a chat box (`/message`), which doubles as the iMessage fallback. Components, in demo order:
-   - Clock: simulated time, with Fast-forward and "to next alert"
-   - Activity feed: one line per event (`message.to_user` / `message.from_user`, `mandate.decision`,
-     `approval.requested` / `approval.decided`, `payment.captured`, `booking.confirmed`, `order.address_changed`,
-     `monitor.trigger`)
-   - Bookings and orders: hotel stays; homegoods orders with `ship_to` and a countdown to `ships_at`
-   - Spending: the mandate (budget, approval threshold), each charge with who authorized it, and the Stripe test id
-   - Alert card: rule, suggested action, deadline
-   - Optional: a link per step to the trace (the terminal printer is the fallback)
+**P (Pranav)**
+- **Replay viewer:** a static page that loads a run's two files. No server and no Python changes; it can't break
+  the demo. Build it against the samples in `docs/status/A-demo-samples/` (regenerate them with
+  `uv run python docs/status/A-demo-samples/make_samples.py`). Components:
+  - **Timeline scrubber** over simulated time (`events[].at`): play and jump-to-next-event. This is the
+    "fast-forward".
+  - **Chat column:** `message.to_user` (questions and notices), `message.from_user`, `approval.requested` and
+    `approval.decided`, and `agent.finished`'s summary.
+  - **Activity feed:** one line per event, plus tool calls from the trace (`execute_tool` spans with simulated
+    `sim_start`).
+  - **Bookings and orders:** `booking.confirmed`, `order.address_changed` and `order.shipped`, with `ship_to` and
+    the time left until `ships_at`.
+  - **Spending:** `mandate.decision` (decision and reason) and `payment.captured`.
+  - **Alert card:** `monitor.trigger` (rule, suggested action, text).
+  - **Grade:** `checks[]`, pass or fail with detail.
 
-4. **Payments (P).** Stripe **test mode** behind the existing path, with no change to `commerce/`: on
-   `payment.captured`, create a test-mode charge for that amount and emit `payment.processor_confirmed {payment_id,
-   processor_id}` for the UI. Test key in `.env` only, never a live key. No new dependency: the Stripe REST API
-   through `urllib` *(assumed; your call)*.
+**Files the viewer reads**
+- `<task>.episode.json`: `task_id`, `passed`, `checks[] {check, passed, detail}`, `runs[] {stop, steps,
+  final_text}`, `triggers[]`, and `events[] {at, topic, source, payload}`.
+- `<task>.trace.jsonl`: one span per line, `{span_id, parent_id, name, sim_start, sim_end, status, attributes}`.
 
-## Recording and cutoffs
+**For the final presentation, not now:** the live session (one world, the UI driving the clock, iMessage both
+ways), Stripe test mode, and a live UI on the same files and events.
 
-Record segment by segment and edit them together. Each segment uses the integrated version if it works at the
-cutoff, otherwise its fallback. Video length and requirements: *to confirm from the course page*.
+## Cutoffs
 
 | When | What |
 |---|---|
-| Tue night | K, P: confirm or correct the hooks (reply in the team thread, or edit this file in a PR). A: the session API with a fake world, so K and P can build against it tonight |
-| Wed 12:00 | First end-to-end run on the demo world |
+| Tue night | K: wake-up prompt merged. P: viewer skeleton on the samples. A: this plan, the samples, the fixed reply |
+| Wed 10:00 | A: live runs (with Alex's OK); passing files go to P |
 | Wed 14:00 | Segment cutoff: anything not working uses its fallback |
-| Wed 17:00 | Record; then edit, captions, submit by end of day |
+| Wed 17:00 | Record; then edit and submit by end of day |
 
 ## Open questions
 
-- **K:** OK for A to add `live/session.py`? Can the bridge poll a localhost URL, or does it need a callback?
-- **P:** UI stack, and is reading `/state` and `/events` enough? Stripe through `urllib`, or a dependency (that's a
-  `pyproject.toml` change)?
+- **K:** who makes the prompt change tonight, you or A with your OK? Is a send-only iMessage cameo realistic by
+  Wednesday at 2 pm?
+- **P:** stack for the viewer (one HTML file with inline JS is enough)? Are the samples missing anything?
 - **All:** video length and the report's required sections, from the course page.
