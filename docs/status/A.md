@@ -7,6 +7,11 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Midpoint report draft (Tue Nov 3)
+
+`docs/report/midpoint.md` covers the summary, what each lane built, changes since the proposal, evals to date, the
+demo, the second-half plan and risks. **K, P:** check your sections (2.1, 2.2) and fill the `[TODO]`s by Wed noon.
+
 ## `steward-run --user` and `--answer` (Tue Nov 3)
 
 `--answer TEXT` gives the scripted user a fixed reply to every question (the demo uses *"Yes, send it there."*).
