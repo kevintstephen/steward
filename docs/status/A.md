@@ -7,6 +7,16 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Live pilot on all 12 tasks (Wed Nov 4)
+
+The single agent passed 31/36 runs (86%, pass^3 83%), with no unauthorized spend and every issue caught in time. All 5
+failures were the agent declining to change a paid order when the user said "use your best judgment". Polling tied
+with feeds. The lead agent passed 6/24, but its specialists lack flight and food tools. Details are in
+`docs/status/A-evals.md` and report §4.
+- **K:** add the flight, food and email tools to the specialists in `agent/lead.py`. Also decide whether "use your
+  judgment" counts as consent.
+- **P:** `flight-over-budget` still passes for a do-nothing agent.
+
 ## First live runs: both demo tasks pass (Wed Nov 4)
 
 Claude Sonnet 5.5 through OpenRouter: hotel 3/3 and wrong address 2/3 at k = 3, about $0.015 per episode. Details and
