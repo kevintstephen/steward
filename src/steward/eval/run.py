@@ -25,7 +25,14 @@ from importlib import import_module
 from pathlib import Path
 
 from steward.agent.lead import lead_agent
-from steward.agent.model import DEFAULT_MODEL, ClaudeModel, Model
+from steward.agent.model import ClaudeModel, Model
+from steward.eval.env import (
+    default_model,
+    describe_credentials,
+    fallbacks_default,
+    load_env,
+    make_client,
+)
 from steward.eval.runner import AgentFactory, Episode, UserFactory, run_episode
 from steward.monitor import RulesMonitor
 from steward.sandbox.user import ScriptedUser, llm_user
@@ -76,11 +83,17 @@ def resolve_user(choice: str, model: Model, answer: str | None = None) -> UserFa
 
 
 def main() -> None:
+    load_env()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("paths", nargs="+", type=Path, help="Task YAML files or directories")
-    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--model", default=default_model(), help="Default: $STEWARD_MODEL")
     parser.add_argument("--effort", default="medium")
-    parser.add_argument("--no-fallbacks", action="store_true")
+    parser.add_argument(
+        "--no-fallbacks",
+        action="store_true",
+        default=not fallbacks_default(),
+        help="Default: on for a non-Anthropic endpoint such as OpenRouter",
+    )
     parser.add_argument("--out", type=Path, default=Path("runs"))
     parser.add_argument(
         "--agent",
@@ -108,7 +121,14 @@ def main() -> None:
     tasks = [t for p in args.paths for t in (load_tasks(p) if p.is_dir() else [load_task(p)])]
     out = args.out / datetime.now().strftime("%Y%m%d-%H%M%S")
     out.mkdir(parents=True, exist_ok=True)
-    model = ClaudeModel(args.model, effort=args.effort, fallbacks=not args.no_fallbacks)
+    try:
+        client = make_client()
+    except ValueError as e:
+        parser.error(str(e))
+    print(f"{describe_credentials()}; model {args.model}")
+    model = ClaudeModel(
+        args.model, effort=args.effort, fallbacks=not args.no_fallbacks, client=client
+    )
     try:
         user = resolve_user(args.user, model, args.answer)
     except ValueError as e:

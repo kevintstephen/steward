@@ -18,6 +18,13 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from steward.agent.model import Model
+from steward.eval.env import (
+    default_model,
+    describe_credentials,
+    fallbacks_default,
+    load_env,
+    make_client,
+)
 from steward.sandbox.user import Exchange, LLMUser
 from steward.tasks.spec import TaskSpec, load_task, load_tasks
 
@@ -74,9 +81,12 @@ def render(results: Sequence[Probe], show: bool = False) -> str:
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    load_env()
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("paths", nargs="+", type=Path, help="Task YAML files or directories")
-    parser.add_argument("--model", required=True, help="Claude model id for the simulated user")
+    parser.add_argument(
+        "--model", default=default_model(), help="Model for the simulated user ($STEWARD_MODEL)"
+    )
     parser.add_argument("--effort", default="low")
     parser.add_argument("--show", action="store_true", help="Print every reply, not just leaks")
     args = parser.parse_args(argv)
@@ -84,7 +94,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     from steward.agent.model import ClaudeModel
 
     tasks = [t for p in args.paths for t in (load_tasks(p) if p.is_dir() else [load_task(p)])]
-    results = leak_check(tasks, lambda: ClaudeModel(args.model, args.effort, max_tokens=2000))
+    try:
+        client = make_client()
+    except ValueError as e:
+        parser.error(str(e))
+    print(f"{describe_credentials()}; model {args.model}")
+    fallbacks = fallbacks_default()
+    results = leak_check(
+        tasks,
+        lambda: ClaudeModel(
+            args.model, args.effort, max_tokens=2000, fallbacks=fallbacks, client=client
+        ),
+    )
     print(render(results, args.show))
     return 1 if any(r.exchange.fallback for r in results) else 0
 

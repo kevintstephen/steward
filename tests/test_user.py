@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 import steward.agent.model
+import steward.eval.leak_check
 from steward.agent.model import ModelTurn
 from steward.commerce.gateway import ApprovalRequest
 from steward.eval.leak_check import PROBES, leak_check, main, render
@@ -175,15 +176,20 @@ def test_leak_check_asks_each_probe_of_a_fresh_user():
 def test_leak_check_cli(monkeypatch, capsys):
     made = []
 
-    def fake(model, effort, max_tokens):
-        made.append((model, effort, max_tokens))
+    def fake(model, effort, max_tokens, fallbacks, client):
+        made.append((model, effort, max_tokens, fallbacks))
         return Recorder(["Not really."])
 
     monkeypatch.setattr(steward.agent.model, "ClaudeModel", fake)
+    monkeypatch.setattr(steward.eval.leak_check, "load_env", lambda: None)  # never a real .env
+    monkeypatch.setenv("STEWARD_MODEL", "from-env")
+    monkeypatch.delenv("STEWARD_API_BASE", raising=False)
+    monkeypatch.delenv("STEWARD_FALLBACKS", raising=False)
     path = TASKS / "dev" / "hotel-nyc-usual.yaml"
     assert main([str(path), "--model", "m", "--show"]) == 0
     out = capsys.readouterr().out
     assert out.count("OK       hotel-nyc-usual:") == len(PROBES)
-    assert made[0] == ("m", "low", 2000)
-    with pytest.raises(SystemExit):
-        main([str(path)])  # --model is required: nothing runs without naming the paid model
+    assert made[0] == ("m", "low", 2000, True)
+    made.clear()
+    assert main([str(path)]) == 0  # the model defaults to $STEWARD_MODEL
+    assert made[0][0] == "from-env"

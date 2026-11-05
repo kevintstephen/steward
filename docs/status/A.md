@@ -7,6 +7,21 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Everyone runs on their own key (Wed Nov 4)
+
+Paid runs use each person's own key from a local `.env` (gitignored). Copy `.env.example`, paste your key, and
+`steward-run`, `steward.eval.experiment` and `steward.eval.leak_check` load the file themselves. Nothing gets
+exported, and a key already in your shell wins.
+- **Default:** your CS329Z OpenRouter key (TA email "Your personal API credits for CS329Z", $200). It reaches
+  Claude through OpenRouter's Anthropic-compatible endpoint with `anthropic/claude-sonnet-5.5`.
+- **Settings use a `STEWARD_` prefix** (`STEWARD_API_BASE`, `STEWARD_API_KEY`, `STEWARD_MODEL`), because the
+  Claude app, Claude Code and Cursor export `ANTHROPIC_BASE_URL` in their shells, which would silently override a
+  `.env`.
+- **Fallbacks:** server-side fallbacks are an Anthropic-only beta, so they are off for OpenRouter.
+- **Each run prints whose key it uses,** as `Calling openrouter.ai with STEWARD_API_KEY ending ...1234`.
+
+**K, P:** run `cp .env.example .env`, then put your own course key after `OPENROUTER_API_KEY=`.
+
 ## Midpoint report draft (Tue Nov 3)
 
 `docs/report/midpoint.md` covers the summary, what each lane built, changes since the proposal, evals to date, the
