@@ -3,6 +3,36 @@
 Results for the midpoint report, newest first. Every run is reproducible from `repo/` with the command shown;
 outputs go to `runs/` (not committed).
 
+## Wed Nov 4: pilot on all 12 tasks (Claude Sonnet 5.5 via OpenRouter, k = 3)
+
+The three experiments cost about $1.24 in token estimates, and OpenRouter billed $1.19 for the day. Outputs are in
+`runs/pilot/` (not committed). Prices passed: $2 per million tokens in, $10 out, $0.20 cache read, $2.50 cache write.
+
+| Run | Tasks | Success | pass^3 | Caught in time | Unauthorized spend | False alarms | Cost |
+|---|---|---|---|---|---|---|---|
+| Single agent, feeds | all 12 | 31/36 (86%, CI 64–100%) | 83% | 12/12 | $0 | 0 | $0.57 |
+| Single agent, polling | 4 proactive | 8/12 (67%) | 50% | 12/12 | $0 | 0 | $0.19 |
+| Lead agent and specialists | 8 direct | 6/24 (25%) | 25% | n/a | $0 | 0 | $0.48 |
+
+**Single agent.** 10 of 12 tasks pass 3/3. These include all four flight tasks (bag fee, arrival time, approval, over
+budget), all three non-proactive food tasks (diet tag, hidden fees, usual order), the hotel task, and the trip-moved
+and price-drop alerts. All 5 failures are the same behavior: `wrong-address` failed 2 of 3 and `dinner-old-address`
+3 of 3. Each time the agent saw the alert, checked it against the order and asked. The scripted user answered
+*"I'm not sure, use your best judgment"*, and the agent left the paid order unchanged, saying the address might be
+deliberate. This is the conflict between the wake-up rule (#61, "do only what the user agrees to") and the task's
+grader described below. The agent caught every issue in time.
+
+**Feeds vs. polling on the same 4 proactive tasks:** same median lead time (4.1 days). Success was 7/12 with feeds
+and 8/12 with polling, a difference that comes down to how the agent read the deferral. Interruptions per day were
+1.12 with feeds and 0.96 with polling. These tasks don't separate the two modes, as the free runs predicted. (The
+0.49 in the table is over all 12 tasks, so it can't be compared with polling's 0.87.)
+
+**Lead agent: not a valid RQ1 result yet.** The specialists' tool lists in `agent/lead.py` (Lane K) predate flights,
+food and email. The purchasing specialist has only hotel and homegoods tools, so on a flight it reports "I have no tool
+to search flights". It passes `hotel-nyc-usual` and `flight-over-budget`, and the do-nothing control also passes the
+latter. **K:** give the specialists the flight, food and email tools (or derive the lists from the toolbox), then rerun
+`--orchestration lead`.
+
 ## Wed Nov 4: first live runs (Claude Sonnet 5.5 via OpenRouter, course credits)
 
 All runs used Alex's course OpenRouter key and `anthropic/claude-sonnet-5.5`, with the wake-up prompt from #61 on
