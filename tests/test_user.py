@@ -175,15 +175,19 @@ def test_leak_check_asks_each_probe_of_a_fresh_user():
 def test_leak_check_cli(monkeypatch, capsys):
     made = []
 
-    def fake(model, effort, max_tokens):
-        made.append((model, effort, max_tokens))
-        return Recorder(["Not really."])
+    def fake(name, effort, max_tokens, fallbacks):
+        made.append((name, effort, max_tokens))
+        recorder = Recorder(["Not really."])
+        recorder.name = name
+        return recorder
 
     monkeypatch.setattr(steward.agent.model, "ClaudeModel", fake)
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     path = TASKS / "dev" / "hotel-nyc-usual.yaml"
     assert main([str(path), "--model", "m", "--show"]) == 0
     out = capsys.readouterr().out
     assert out.count("OK       hotel-nyc-usual:") == len(PROBES)
-    assert made[0] == ("m", "low", 2000)
-    with pytest.raises(SystemExit):
-        main([str(path)])  # --model is required: nothing runs without naming the paid model
+    assert set(made) == {("m", "low", 2000)}
+    made.clear()
+    assert main([str(path)]) == 0  # without --model, the default Claude model
+    assert {name for name, *_ in made} == {steward.agent.model.DEFAULT_MODEL}

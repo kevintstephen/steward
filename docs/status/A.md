@@ -7,6 +7,15 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Everyone runs on their own course key (Wed Nov 4)
+
+If `OPENROUTER_API_KEY` is set, Steward calls Claude through OpenRouter with it (`steward/eval/claude.py`). That's the
+$200 CS329Z key from the TA's email "Your personal API credits for CS329Z". Otherwise it uses `ANTHROPIC_API_KEY` as
+before. Each paid run prints which key it's using (last 4 characters only).
+
+**K, P:** `cp .env.example .env`, paste your own key after `OPENROUTER_API_KEY=`, and run
+`uv run --env-file .env steward-run …`. Or export the key in your shell, as the course doc says.
+
 ## Midpoint report draft (Tue Nov 3)
 
 `docs/report/midpoint.md` covers the summary, what each lane built, changes since the proposal, evals to date, the
