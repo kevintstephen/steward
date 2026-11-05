@@ -1,3 +1,4 @@
+from functools import partial
 from pathlib import Path
 
 import pytest
@@ -5,7 +6,10 @@ from pydantic import ValidationError
 from test_runner import stub
 
 from steward.agent import ScriptedModel
+from steward.agent.react import SYSTEM_PROMPT
 from steward.eval.runner import run_episode
+from steward.eval.validate import Oracle
+from steward.monitor import RulesMonitor
 from steward.tasks import load_task, load_tasks
 from steward.tasks.spec import TaskSpec
 
@@ -137,3 +141,23 @@ def test_happens_before_needs_the_first_event():
     ep = run_episode(TRIP_MOVED, rebook_script())  # never woken, so never asks
     result = check.evaluate(ep.snapshot)
     assert not result.passed and "no matching 'message.to_user'" in result.detail
+
+
+def test_a_woken_agent_is_told_how_to_handle_the_alert():
+    task = load_task(TASKS / "dev" / "proactive" / "wrong-address.yaml")
+    seen = []
+    model = Oracle(task.oracle).model()
+    respond = model.respond
+
+    def recording(system, messages, tools):
+        seen.append((system, messages[0]["content"]))
+        return respond(system, messages, tools)
+
+    model.respond = recording
+    ep = run_episode(task, model, monitor_factory=partial(RulesMonitor))
+    assert ep.grade.passed
+    system, first = seen[0]
+    assert first.startswith('<monitor_alert rule="order_wrong_address" action="ask">')
+    assert system == SYSTEM_PROMPT
+    for phrase in ("<monitor_alert>", "notify,", "ask,", "act,", "before the user agrees"):
+        assert phrase in system
