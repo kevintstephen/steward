@@ -7,6 +7,13 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## First live runs: both demo tasks pass (Wed Nov 4)
+
+Claude Sonnet 5.5 through OpenRouter: hotel 3/3 and wrong address 2/3 at k = 3, about $0.015 per episode. Details and
+the one failure are in `docs/status/A-evals.md`. **P:** the live run files for the viewer are in
+`docs/status/A-demo-samples/live/`. **K:** with "use your best judgment" as the reply, the agent sometimes declines
+to change the address, which follows the wake-up rule. Decide whether a deferral should count as consent.
+
 ## Everyone runs on their own course key (Wed Nov 4)
 
 If `OPENROUTER_API_KEY` is set, Steward calls Claude through OpenRouter with it (`steward/eval/claude.py`). That's the

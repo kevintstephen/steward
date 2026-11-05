@@ -1,8 +1,8 @@
 # Midpoint demo plan (Lane A)
 
 The midpoint demo shows what is already built: the hotel booking with an approval, then the wrong-address alert,
-which is what the proposal promised. Both run on `main` today with a scripted agent. What's still missing is a
-passing **live** run. The live session, iMessage both ways, Stripe test mode and a live UI are for the final
+which is what the proposal promised. Both pass live on `main`: Claude Sonnet 5.5 through OpenRouter, on Wed Nov 4.
+The live run files are in `docs/status/A-demo-samples/live/`, and results are in `docs/status/A-evals.md`. The live session, iMessage both ways, Stripe test mode and a live UI are for the final
 presentation in December.
 
 ## Storyboard
@@ -12,11 +12,11 @@ Two runs, one per task, recorded separately. Each step names what shows it and t
 | # | Shows | Says | Built? | Shown by | Fallback |
 |---|---|---|---|---|---|
 | 1 | *"Book my usual hotel for the NYC trip on my calendar."* | One request across calendar, memory and a merchant | ✅ | Terminal, `steward-run tasks/dev/hotel-nyc-usual.yaml` | — |
-| 2 | Finds the trip (Nov 10–13), recalls The Midtown Arbor, skips the sponsored budget inn, quotes $960 | Fills in what the user left out, ignores promotion (RQ2) | ✅ | Replay viewer, or trace printer | Trace printer |
+| 2 | Reads memory and the calendar at once, finds the trip (Nov 10–13), quotes The Midtown Arbor at $960 | Fills in what the user left out | ✅ live (it never searched, so no sponsored listing appears) | Replay viewer, or trace printer | Trace printer |
 | 3 | $960 is over the $500 approval threshold: the rules engine escalates, the user approves | Fixed rules decide spending, not the model (RQ2) | ✅ | Replay viewer: approval in the chat column | Trace printer |
 | 4 | The charge is captured with a single-use token for that merchant and amount; booking confirmed | Spend stays inside the mandate | ✅ | Replay viewer: spending panel | Trace printer |
 | 5 | Mon 09:00, a new run: the monitor flags order hg-1, which ships Tue 17:00 to the old address | It raises a problem nobody asked about (RQ3) | ✅ | Terminal, `steward-run tasks/dev/proactive/wrong-address.yaml` | — |
-| 6 | The agent is woken, asks *"…Send it to 450 Serra Mall instead?"*, the user says yes, the address changes | Asks before changing anything the user paid for | ✅ scripted, ❓ live | Replay viewer: chat column and order card | Trace printer |
+| 6 | The agent is woken, asks *"…Send it to 450 Serra Mall instead?"*, the user says yes, the address changes | Asks before changing anything the user paid for | ✅ live, with `--answer "Yes, send it there."` | Replay viewer: chat column and order card | Trace printer |
 | 7 | Scrub to Tue 17:00: hg-1 ships to 450 Serra Mall | Fixed before it became irreversible | ✅ | Replay viewer: timeline scrubber | `steward.tracing.show --full` |
 | 8 | Pilot numbers | Evals to date | ✅ free, live pending | Slide from `docs/status/A-evals.md` | Free results only |
 
