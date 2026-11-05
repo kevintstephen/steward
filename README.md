@@ -39,16 +39,30 @@ uv run pytest
 
 ## Running the agent
 
-Put an Anthropic API key in your environment (`export ANTHROPIC_API_KEY=...`), then:
+Use your own key. On CS329Z that's your personal OpenRouter key from the course staff (the email "Your personal
+API credits for CS329Z"). Steward reaches Claude through OpenRouter when `OPENROUTER_API_KEY` is set; otherwise it
+uses `ANTHROPIC_API_KEY`.
 
 ```bash
-uv run steward-run tasks/dev/hotel-nyc-usual.yaml
+cp .env.example .env          # then put your key after OPENROUTER_API_KEY= (.env is gitignored)
+uv run --env-file .env steward-run tasks/dev/hotel-nyc-usual.yaml
 ```
 
-Each run prints PASS/FAIL per task and writes a trace (`*.trace.jsonl`, one span per model
-call, tool call, and mandate decision) and an episode summary (`*.episode.json`) to `runs/`.
-Options: `--model` (default `claude-sonnet-5-5`), `--effort` (default `medium`),
-`--no-fallbacks`.
+Each run starts by printing which key it uses (only the last 4 characters). It prints PASS/FAIL per task and writes
+a trace (`*.trace.jsonl`, one span per model call, tool call, monitor alert and mandate decision) and an episode
+summary (`*.episode.json`) to `runs/`.
+
+| Command | What it does | Cost |
+|---|---|---|
+| `uv run pytest` | Unit tests; no model calls | free |
+| `uv run python -m steward.eval.validate tasks/` | Plays each task's ideal steps and checks the grader passes them | free |
+| `uv run --env-file .env steward-run <task.yaml or dir>` | Runs Claude on tasks; proactive tasks run with the monitor (`--monitor feeds\|polling`) | paid |
+| `uv run --env-file .env python -m steward.eval.experiment <tasks> --agent claude --k 3 --cost-cap 1 --price-in 2 --price-out 10 --out runs/<name>` | k repeats with metrics and a report; `--orchestration lead` for the lead agent | paid |
+| `uv run python -m steward.tracing.show runs/<time>/<task>.trace.jsonl [--full]` | Prints a trace as a tree with simulated times | free |
+
+Useful `steward-run` options: `--model`, `--effort` (default `medium`), `--agent single|lead`,
+`--user scripted|llm|imessage`, and `--answer "…"` (the scripted user's reply to every question). For the midpoint
+demo, see `docs/status/A-demo-script.md`.
 
 ## Safety
 
