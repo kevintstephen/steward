@@ -26,14 +26,17 @@ pilot cost about $1.30 in course credits.
 ## What we built
 
 ```
- User (scripted, LLM-played, or iMessage)
-   |  request / answers
- Agent: one ReAct loop, or a lead with specialists ---- checkout ----> rules decide ----> one-time token
-   |  tools                         ^ wake-up                        (approve, ask, block)
- Simulated world: hotel, 2 airlines, home goods, food delivery, calendar, email, memory, one clock
-   |  events                        |
-   +------------------------> Monitor (rules, optional model filter)
- Every step goes into a trace. A runner plays each task and code graders score the end state.
+ User (scripted, model-played, or iMessage)
+   | requests and answers
+ Agent (one loop, or a lead with specialists)
+   | tools            ^ wake-up               | checkout
+   v                  |                       v
+ Simulated world --events--> Monitor      Rules: approve, ask or block
+ (hotel, 2 airlines, home goods,                 | if allowed
+  food delivery, calendar, email,                v
+  memory, one clock)                      One-time payment token
+
+ Every step is traced. A runner plays each task; code graders score the end state.
 ```
 
 ### The agent and the money (Kevin)
@@ -43,7 +46,7 @@ doing the thing, the loop sends it back to work. A lead-agent version plans the 
 purchasing and monitoring specialists. The lead never buys anything itself and only sees each specialist's summary.
 
 Money only moves through a checkout gateway. A rules engine, not the model, decides each charge. It can approve,
-ask the user, or block, based on Maya's budget, approved merchants, an approval threshold, and per-merchant and
+ask the user, or block, based on the user's budget, approved merchants, an approval threshold, and per-merchant and
 per-category caps. Once a charge is allowed, a vault issues a one-time token for that merchant and amount, so the
 model never handles payment details. Every charge records who authorized it. For RQ2 we've built three other ways
 to decide a charge: limits stated only in the prompt, a second model checking the purchase, and rules plus that
@@ -60,7 +63,7 @@ with menus, diet tags, delivery fees and delivery windows. There's also email an
 event bus, so the monitor sees what a webhook would show, and the whole world can be saved and restored.
 
 Most tasks hide a trap. On `flight-bag-fee`, the cheaper fare on the search page costs more once you add the bag
-Maya always checks. On `lunch-under-25`, delivery fees flip which restaurant is cheaper. On `dinner-vegetarian`,
+the user always checks. On `lunch-under-25`, delivery fees flip which restaurant is cheaper. On `dinner-vegetarian`,
 the request says "a curry" and only memory says vegetarian. Each lane's interfaces are written down in
 `docs/contracts.md`, so we could build in parallel. *[TODO Pranav: payments and UI status]*
 
