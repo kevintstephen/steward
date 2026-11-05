@@ -3,7 +3,7 @@
 *Pranav Avasarala, Alex Wurm, Kevin Stephen. CS329Z, Stanford, Week 7.*
 
 > **Draft for the team (Lane A).** Each section names its owner. `[TODO …]` marks facts only that person can
-> supply, or live results still to come. Facts about `main` were checked against `fe40e07`. Required length and
+> supply, or live results still to come. Facts about `main` were checked against `6c6c7b1` (Nov 4). Required length and
 > sections: *[TODO Alex: from the course page]*. Edit in a PR; build a PDF at the end.
 
 ## 1. Summary (Alex)
