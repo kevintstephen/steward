@@ -1,0 +1,9 @@
+  Passed                      31 of 36 runs
+  Passed all 3 runs           10 of 12 tasks
+  Spent without permission    $0
+  Problems caught in time     12 of 12, no false alarms
+
+  The 5 misses were all the same: asked whether to fix an order's address, the user said
+  "use your best judgment", and the agent wouldn't change an order she'd paid for.
+
+  Source: docs/status/A-evals.md (pilot, Nov 4)
