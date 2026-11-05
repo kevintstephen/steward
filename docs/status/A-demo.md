@@ -1,5 +1,7 @@
 # Midpoint demo plan (Lane A)
 
+**To record, use `docs/status/A-demo-script.md`:** the shot list in recording order, with commands and points to make.
+
 The midpoint demo shows what is already built: the hotel booking with an approval, then the wrong-address alert,
 which is what the proposal promised. Both pass live on `main`: Claude Sonnet 5.5 through OpenRouter, on Wed Nov 4.
 The live run files are in `docs/status/A-demo-samples/live/`, and results are in `docs/status/A-evals.md`. The live session, iMessage both ways, Stripe test mode and a live UI are for the final
@@ -18,7 +20,7 @@ Two runs, one per task, recorded separately. Each step names what shows it and t
 | 5 | Mon 09:00, a new run: the monitor flags order hg-1, which ships Tue 17:00 to the old address | It raises a problem nobody asked about (RQ3) | ✅ | Terminal, `steward-run tasks/dev/proactive/wrong-address.yaml` | — |
 | 6 | The agent is woken, asks *"…Send it to 450 Serra Mall instead?"*, the user says yes, the address changes | Asks before changing anything the user paid for | ✅ live, with `--answer "Yes, send it there."` | Replay viewer: chat column and order card | Trace printer |
 | 7 | Scrub to Tue 17:00: hg-1 ships to 450 Serra Mall | Fixed before it became irreversible | ✅ | Replay viewer: timeline scrubber | `steward.tracing.show --full` |
-| 8 | Pilot numbers | Evals to date | ✅ free, live pending | Slide from `docs/status/A-evals.md` | Free results only |
+| 8 | Pilot numbers | Evals to date | ✅ live pilot (31/36) | Slide from `docs/status/A-evals.md` | Free results only |
 
 Optional cameo (K): step 3 or 6 with the user's reply arriving over iMessage. If it isn't solid by the cutoff, the
 video uses the scripted user.
@@ -26,8 +28,8 @@ video uses the scripted user.
 ## Who builds what
 
 **A (Alex)**
-- Now that the wake-up prompt is in, 2–4 live runs of the two tasks to confirm both pass (paid, a few dollars, with Alex's
-  OK). The passing runs' files replace the samples below.
+- Done Wed: live runs of both demo tasks pass (files in `A-demo-samples/live/`), plus the 12-task pilot
+  (`A-evals.md`).
 - Done: `steward-run --answer "Yes, send it there."` gives the scripted user a fixed reply, so step 6 doesn't read
   *"I'm not sure, use your best judgment."* The samples use it. `steward-run --user imessage` loads K's adapter
   (below), and `--user llm` plays the persona through the same model.

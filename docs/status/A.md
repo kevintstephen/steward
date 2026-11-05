@@ -7,6 +7,13 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Midpoint handoff: demo script and who does what (Wed Nov 4)
+
+- `docs/status/A-demo-script.md`: the video shot by shot, in recording order, with each command, what's on screen,
+  points to make, and fallbacks.
+- `docs/status/A-demo-samples/timeline.py`: prints a run's story from its episode file, from alert to shipping.
+- `docs/status/A-handoff.md` is rewritten. **K, P:** your items are under "Midpoint handoff: who does what".
+
 ## Live pilot on all 12 tasks (Wed Nov 4)
 
 The single agent passed 31/36 runs (86%, pass^3 83%), with no unauthorized spend and every issue caught in time. All 5
