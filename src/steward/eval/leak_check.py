@@ -1,6 +1,6 @@
 """CLI: probe each task's LLM-simulated user with questions that invite a leak (PAID).
 
-    uv run python -m steward.eval.leak_check tasks/ --model claude-haiku-5-5 --show
+    uv run --env-file .env python -m steward.eval.leak_check tasks/ --show
 
 Every probe goes to a fresh `LLMUser` for the task's persona: one model call, plus a retry when
 the first reply leaks. A run counts first-reply leaks (what the model does unguarded), replies
@@ -76,15 +76,16 @@ def render(results: Sequence[Probe], show: bool = False) -> str:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("paths", nargs="+", type=Path, help="Task YAML files or directories")
-    parser.add_argument("--model", required=True, help="Claude model id for the simulated user")
+    parser.add_argument("--model", help="Model for the simulated user (default: Claude Sonnet 5.5)")
     parser.add_argument("--effort", default="low")
     parser.add_argument("--show", action="store_true", help="Print every reply, not just leaks")
     args = parser.parse_args(argv)
 
-    from steward.agent.model import ClaudeModel
+    from steward.eval.claude import claude_model, describe
 
     tasks = [t for p in args.paths for t in (load_tasks(p) if p.is_dir() else [load_task(p)])]
-    results = leak_check(tasks, lambda: ClaudeModel(args.model, args.effort, max_tokens=2000))
+    print(describe(claude_model(args.model, args.effort, max_tokens=2000)))
+    results = leak_check(tasks, lambda: claude_model(args.model, args.effort, max_tokens=2000))
     print(render(results, args.show))
     return 1 if any(r.exchange.fallback for r in results) else 0
 

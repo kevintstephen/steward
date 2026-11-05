@@ -27,7 +27,7 @@ from typing import Any
 from pydantic_core import to_jsonable_python
 
 from steward.agent.lead import lead_agent
-from steward.agent.model import DEFAULT_MODEL, Model, ScriptedModel
+from steward.agent.model import Model, ScriptedModel
 from steward.eval.metrics import EpisodeRecord, Prices, Summary, summarize
 from steward.eval.runner import AgentFactory, run_episode
 from steward.eval.validate import Oracle
@@ -181,7 +181,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         default="single",
         help="For --agent claude; lead applies to direct tasks only",
     )
-    parser.add_argument("--model", default=DEFAULT_MODEL, help="For --agent claude")
+    parser.add_argument("--model", help="For --agent claude (default: Claude Sonnet 5.5)")
     parser.add_argument("--effort", default="medium", help="For --agent claude")
     parser.add_argument("--cost-cap", type=float, help="USD; stops before the next episode")
     parser.add_argument("--price-in", type=float, help="USD per million input tokens")
@@ -212,17 +212,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     else:
         if args.cost_cap is None or prices is None:
             parser.error("--agent claude needs --cost-cap, --price-in and --price-out")
-        from steward.agent.model import ClaudeModel
+        from steward.eval.claude import claude_model, describe
 
+        first = claude_model(args.model, effort=args.effort)
+        print(describe(first))
         config = {
             "agent": "claude",
-            "model": args.model,
+            "model": first.name,
             "effort": args.effort,
             "orchestration": args.orchestration,
         }
 
         def make_model(task: TaskSpec) -> Model | AgentFactory:
-            model = ClaudeModel(args.model, effort=args.effort)
+            model = claude_model(args.model, effort=args.effort)
             if args.orchestration == "lead" and task.kind == "direct":
                 return lead_agent(model)
             return model

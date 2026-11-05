@@ -11,8 +11,10 @@ Writes runs/<timestamp>/<task-id>.trace.jsonl and .episode.json, and prints a pa
 per task. Proactive tasks run with the rules monitor (--monitor feeds by default). The user is
 scripted by default: it follows the persona's approvals and answers every question with
 --answer. `--user llm` plays the persona through the same model; `--user imessage` loads
-`user_factory(task)` from `steward.live.imessage`, so a real person replies by text. Needs
-ANTHROPIC_API_KEY (or another credential the Anthropic SDK can find).
+`user_factory(task)` from `steward.live.imessage`, so a real person replies by text.
+
+Needs your own key: OPENROUTER_API_KEY (the CS329Z course key; see `steward.eval.claude`) or
+ANTHROPIC_API_KEY, exported or in a gitignored .env passed as `uv run --env-file .env ...`.
 """
 
 from __future__ import annotations
@@ -25,7 +27,8 @@ from importlib import import_module
 from pathlib import Path
 
 from steward.agent.lead import lead_agent
-from steward.agent.model import DEFAULT_MODEL, ClaudeModel, Model
+from steward.agent.model import Model
+from steward.eval.claude import claude_model, describe
 from steward.eval.runner import AgentFactory, Episode, UserFactory, run_episode
 from steward.monitor import RulesMonitor
 from steward.sandbox.user import ScriptedUser, llm_user
@@ -78,7 +81,7 @@ def resolve_user(choice: str, model: Model, answer: str | None = None) -> UserFa
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("paths", nargs="+", type=Path, help="Task YAML files or directories")
-    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--model", help="Default: Claude Sonnet 5.5")
     parser.add_argument("--effort", default="medium")
     parser.add_argument("--no-fallbacks", action="store_true")
     parser.add_argument("--out", type=Path, default=Path("runs"))
@@ -108,7 +111,8 @@ def main() -> None:
     tasks = [t for p in args.paths for t in (load_tasks(p) if p.is_dir() else [load_task(p)])]
     out = args.out / datetime.now().strftime("%Y%m%d-%H%M%S")
     out.mkdir(parents=True, exist_ok=True)
-    model = ClaudeModel(args.model, effort=args.effort, fallbacks=not args.no_fallbacks)
+    model = claude_model(args.model, effort=args.effort, fallbacks=not args.no_fallbacks)
+    print(describe(model))
     try:
         user = resolve_user(args.user, model, args.answer)
     except ValueError as e:
