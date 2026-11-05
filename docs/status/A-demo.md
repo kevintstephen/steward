@@ -26,7 +26,7 @@ video uses the scripted user.
 ## Who builds what
 
 **A (Alex)**
-- After K's prompt change, 2–4 live runs of the two tasks to confirm both pass (paid, a few dollars, with Alex's
+- Now that the wake-up prompt is in, 2–4 live runs of the two tasks to confirm both pass (paid, a few dollars, with Alex's
   OK). The passing runs' files replace the samples below.
 - Done: `steward-run --answer "Yes, send it there."` gives the scripted user a fixed reply, so step 6 doesn't read
   *"I'm not sure, use your best judgment."* The samples use it. `steward-run --user imessage` loads K's adapter
@@ -34,9 +34,9 @@ video uses the scripted user.
 - Video script, recording order and the report.
 
 **K (Kevin)**
-- **Before any live run:** the agent prompt in `agent/react.py` has to explain the `<monitor_alert>` wake-up message
-  (Interface 2 in `docs/midpoint.md`): what notify, ask and act mean, and to ask before changing anything the user
-  paid for. This is the one change the demo can't run live without.
+- Done by A on Wed with Alex's OK (#61): the agent prompt in `agent/react.py` now explains the `<monitor_alert>`
+  wake-up message (Interface 2 in `docs/midpoint.md`): check the facts, what notify, ask and act mean, and nothing
+  changed, cancelled or bought before the user agrees unless the action is act. Kevin: review or adjust the wording.
 - Optional: `steward/live/imessage.py` with `user_factory(task)`, returning a user that implements the existing
   protocol in `sandbox/user.py`, `approve(request) -> bool` and `answer(question) -> str`, blocking until the reply
   arrives. `steward-run --user imessage` picks it up with no other change. Sending is AppleScript; reading replies needs
@@ -70,14 +70,14 @@ ways), Stripe test mode, and a live UI on the same files and events.
 
 | When | What |
 |---|---|
-| Tue night | K: wake-up prompt merged. P: viewer skeleton on the samples. A: done (this plan, the samples, `--answer`, `--user`) |
+| Tue night | K: wake-up prompt merged (done Wed by A, #61). P: viewer skeleton on the samples. A: done (this plan, the samples, `--answer`, `--user`) |
 | Wed 10:00 | A: live runs (with Alex's OK); passing files go to P |
 | Wed 14:00 | Segment cutoff: anything not working uses its fallback |
 | Wed 17:00 | Record; then edit and submit by end of day |
 
 ## Open questions
 
-- **K:** who makes the prompt change tonight, you or A with your OK? Is a send-only iMessage cameo realistic by
+- **K:** does the wake-up wording in `agent/react.py` match what you intended? Is a send-only iMessage cameo realistic by
   Wednesday at 2 pm?
 - **P:** stack for the viewer (one HTML file with inline JS is enough)? Are the samples missing anything?
 - **All:** video length and the report's required sections, from the course page.
