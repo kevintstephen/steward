@@ -33,7 +33,9 @@ report draft is `docs/report/midpoint.md`. Background: `docs/midpoint.md` (inter
    `steward/live/imessage.py`, run with `steward-run --user imessage`.
 
 **Pranav (Lane P)**
-1. A static replay viewer built on `docs/status/A-demo-samples/live/` (components are listed in `A-demo.md`).
+1. A static replay viewer built on the run files in `docs/status/A-demo-samples/live/`. It needs a timeline you can
+   scrub (events have `at` times), the messages to and from the user, the charges with who authorized them, and the
+   orders and bookings. It appears as screen 5b in `A-demo-script.md`.
    `A-demo-samples/timeline.py` prints the same story as text.
 2. `flight-over-budget` passes for a do-nothing agent. Add a check that the agent told the user why.
 3. Report §2.2: fill in the payments and UI status.

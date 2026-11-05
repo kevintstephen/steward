@@ -7,6 +7,17 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Demo restructured for a three-person Zoom recording; report rewritten (Thu Nov 5)
+
+- **`docs/status/A-demo-script.md`** is now the single demo doc. It replaces `A-demo.md`.
+  - It's a run of show: each of us presents the part we built. Kevin covers the agent and the money, Pranav the
+    world and its traps, and Alex the monitor and the results.
+  - It gives draft lines, timings, Zoom setup, a 4-minute cut list and fixes for problems during recording.
+- **`demo.sh <1-8>`** shows one screen per step from saved live runs. There are no model calls during recording.
+  The saved runs now include the bag-fee run for Pranav's part.
+- **`docs/report/midpoint.md`** is rewritten in plain prose around what each of us built and what we learned. The
+  numbers are unchanged.
+
 ## Midpoint handoff: demo script and who does what (Wed Nov 4)
 
 - `docs/status/A-demo-script.md`: the video shot by shot, in recording order, with each command, what's on screen,
@@ -53,14 +64,14 @@ demo, the second-half plan and risks. **K, P:** check your sections (2.1, 2.2) a
 
 ## Demo plan scoped to what's built (Tue Nov 3, later)
 
-`docs/status/A-demo.md` is rewritten. Each step was checked with a scripted agent: both demo tasks pass, and the
+The demo plan (`docs/status/A-demo.md`, since folded into `A-demo-script.md`) is rewritten. Each step was checked with a scripted agent: both demo tasks pass, and the
 saved run files hold everything a replay UI needs. The live session API, two-way iMessage, Stripe and a live UI
 move to the final presentation. **P:** a static replay viewer, built on the sample files in
 `docs/status/A-demo-samples/`. **K:** the wake-up prompt before any live run, plus an optional iMessage cameo.
 
 ## Midpoint demo plan and evals to date (Tue Nov 3)
 
-- `docs/status/A-demo.md`: first draft of the demo plan, replaced by the scoped version above.
+- `docs/status/A-demo.md`: first draft of the demo plan (since folded into `A-demo-script.md`).
 - `docs/status/A-evals.md`: free results. The oracle passes 11/11 tasks in both monitor modes; a do-nothing control
   fails 11/12, and the one it passes, `flight-over-budget`, is a grader gap (**P**).
 - `steward.eval.experiment`: `--agent none` (the do-nothing control) and `--orchestration lead` (RQ1, direct tasks).
