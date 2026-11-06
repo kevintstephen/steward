@@ -246,7 +246,8 @@ function buildItems(run) {
     if (op === "chat") {
       const blocks = Array.isArray(a["steward.output"]) ? a["steward.output"] : [];
       const text = blocks.filter(b => b && b.type === "text").map(b => b.text).join(" ").trim();
-      if (text) items.push({ key: "s" + s.span_id, at: s.sim_start, rank: 1, kind: "said", text });
+      // Same rank as tools: within one simulated minute, the trace's order is the real order.
+      if (text) items.push({ key: "s" + s.span_id, at: s.sim_start, rank: 2, kind: "said", text });
     } else if (op === "execute_tool") {
       items.push({
         key: "s" + s.span_id, at: s.sim_start, rank: 2, kind: "tool", name: a["gen_ai.tool.name"],
@@ -617,7 +618,7 @@ async function replay(key) {
   if (scene) { delete S.runOf[scene.id]; pickScene(scene); }
   S.pollId++;
   const run = { ...data, mode: "replay", status: "done", key, pending: null, result: { passed: data.passed, checks: data.checks } };
-  S.head = -1; S.playing = true;
+  S.head = -1; S.playing = false;  // a presenter steps through it, so it waits for the first click
   setRun(run);
 }
 
