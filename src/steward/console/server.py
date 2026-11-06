@@ -1,8 +1,8 @@
 """The console's HTTP server: standard library only, and only ever on this machine.
 
-Because a Live run spends credits, requests must name this machine as their host (so a website
-can't reach the server by pointing its own domain here), and a POST from a browser must come from
-this page.
+Because a run can spend money, requests must name this machine as their host (so a website can't
+reach the server by pointing its own domain here), and a POST from a browser must come from this
+page.
 """
 
 from __future__ import annotations
@@ -13,11 +13,13 @@ from collections.abc import Callable
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from itertools import count
 from pathlib import Path
+from threading import Lock
 from typing import Any
 from urllib.parse import unquote
 
 from steward.console.scenes import ROOT, Scene, all_scenes
 from steward.console.session import Run, task_summary
+from steward.console.universal_checkout import REAL_PURCHASE_ENV, real_purchases_enabled
 
 HOST = "127.0.0.1"
 PAGE = Path(__file__).with_name("index.html")
@@ -41,6 +43,7 @@ class Console:
         self.scenes = {scene.id: scene for scene in all_scenes()}
         self.runs: dict[str, Run] = {}
         self._ids = count(1)
+        self._starting = Lock()
 
     def live_available(self) -> bool:
         return bool(os.environ.get("OPENROUTER_API_KEY") or os.environ.get("ANTHROPIC_API_KEY"))
@@ -49,6 +52,7 @@ class Console:
         return {
             "scenes": [_scene_json(s) for s in self.scenes.values()],
             "live_available": self.live_available(),
+            "real_enabled": real_purchases_enabled(),
             "running": {r.scene.id: r.id for r in self.runs.values() if r.status == "running"},
         }
 
@@ -61,12 +65,20 @@ class Console:
             raise BadRequest("mode must be free or live")
         if mode == "live" and not self.live_available():
             raise BadRequest("Live needs OPENROUTER_API_KEY: start with uv run --env-file .env")
-        try:
-            run = Run(str(next(self._ids)), scene, mode, self.runs_dir)
-        except ValueError as e:
-            raise BadRequest(str(e)) from None
-        self.runs[run.id] = run
-        run.start()
+        confirmed_buy = body.get("confirm") == "BUY"
+        if confirmed_buy and not real_purchases_enabled():
+            raise BadRequest(f"A real purchase needs {REAL_PURCHASE_ENV}=1 in .env")
+        with self._starting:  # so a double click can't start two purchases
+            if confirmed_buy and any(
+                r.charges_money and r.status == "running" for r in self.runs.values()
+            ):
+                raise BadRequest("A real purchase is still running. Wait for it to finish.")
+            try:
+                run = Run(str(next(self._ids)), scene, mode, self.runs_dir, confirmed_buy)
+            except ValueError as e:
+                raise BadRequest(str(e)) from None
+            self.runs[run.id] = run
+            run.start()
         return {"id": run.id}
 
     def run(self, run_id: str) -> Run:
@@ -123,6 +135,7 @@ def _scene_json(scene: Scene) -> dict[str, Any]:
         "blurb": scene.blurb,
         "replies": list(scene.replies),
         "featured": scene.featured,
+        "real": scene.real,
         "free": scene.scripted_steps() is not None,
         "task": task_summary(scene.task()),
     }

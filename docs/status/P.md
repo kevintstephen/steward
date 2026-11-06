@@ -4,6 +4,21 @@ A running digest for Kevin and Alex, newest first. Lane P merges its own PRs onc
 pass (`docs/midpoint.md`, rule 6); anything that touches a contract or another lane's file is called out here and in
 the PR.
 
+## Real-purchase scene through Crossmint (draft)
+
+- **What it adds:** `console/universal_checkout.py` and a "Real purchase" scene. Crossmint's browser agent drives the
+  store and stops at the payment step with the exact total. Steward's mandate then decides, and the user approves on
+  the page. Only the console registers this merchant and the task sits outside `tasks/`, so evals and CI can't reach
+  the network.
+- **Off by default:** without `STEWARD_REAL_PURCHASE=1` and a typed BUY, a run cancels at the payment step.
+- **Tried against real Crossmint, no card attached:** a $1 Adafruit sticker reached the payment step in about 55
+  seconds with an exact $8.57 total, then cancelled. Nothing was charged.
+- **Not done:** no payment has ever run. Saving a card is blocked because Crossmint production rejects logins from a
+  Stytch test project, so the next try is a Stytch live project. The item in `real-purchase.yaml` is a placeholder.
+- **Needs a team decision:** `docs/plan.md` says no real merchant sites or credentials.
+
+**Touches a contract:** no. **Touches another lane's file:** additive lines in `.env.example`.
+
 ## Demo console, `src/steward/console/`
 
 - **Run it:** `uv run python -m steward.console`, then open http://127.0.0.1:8329. Windows needs `--with tzdata` after

@@ -15,6 +15,12 @@ from typing import Any, Literal
 from steward.agent.model import Model
 from steward.commerce.gateway import ApprovalRequest
 from steward.console.scenes import Scene
+from steward.console.universal_checkout import (
+    CrossmintClient,
+    FakeCrossmint,
+    UniversalCheckout,
+    real_purchases_enabled,
+)
 from steward.eval.claude import claude_model
 from steward.eval.run import save
 from steward.eval.runner import Agent, react_agent, run_episode
@@ -88,7 +94,9 @@ def span_json(span: Any) -> dict[str, Any]:
 
 
 class Run:
-    def __init__(self, run_id: str, scene: Scene, mode: Mode, runs_dir: Path) -> None:
+    def __init__(
+        self, run_id: str, scene: Scene, mode: Mode, runs_dir: Path, confirmed_buy: bool = False
+    ) -> None:
         self.id = run_id
         self.scene = scene
         self.mode = mode
@@ -101,6 +109,16 @@ class Run:
         self.world: World | None = None
         self.tracer: Tracer | None = None
         self.model = self._make_model()
+        self.store: UniversalCheckout | None = None
+        self.charges_money = (
+            scene.real and mode == "live" and confirmed_buy and real_purchases_enabled()
+        )
+        # Free plays the whole purchase against the fake; Live pays only if `charges_money`.
+        self.client: CrossmintClient | FakeCrossmint | None = None
+        if scene.real:
+            self.client = FakeCrossmint() if mode == "free" else CrossmintClient.from_env()
+        if self.charges_money and not self.client.order_intent_id:
+            raise ValueError("A real purchase needs CROSSMINT_ORDER_INTENT_ID in .env")
 
     def _make_model(self) -> Model:
         if self.mode == "live":
@@ -115,6 +133,15 @@ class Run:
 
     def _make_agent(self, world: World, toolbox: Toolbox, tracer: Tracer, task: TaskSpec) -> Agent:
         self.world, self.tracer = world, tracer
+        if self.client is not None:
+            self.store = UniversalCheckout(
+                self.client,
+                cap_cents=task.environment.mandate.budget_cents,
+                real=self.mode == "free" or self.charges_money,
+                poll_seconds=0.0 if self.mode == "free" else 2.0,
+            )
+            world.register(self.store)
+            toolbox = Toolbox([*toolbox.tools.values(), *self.store.tools()])
         return react_agent(self.model)(world, toolbox, tracer, task)
 
     def _run(self) -> None:
@@ -138,6 +165,9 @@ class Run:
         except Exception as e:  # noqa: BLE001 - shown on the page; the server must stay up
             self.error = f"{type(e).__name__}: {e}"
             self.status = "error"
+        finally:
+            if self.store is not None:
+                self.store.cancel_open()
 
     def state(self) -> dict[str, Any]:
         world, tracer = self.world, self.tracer
@@ -153,5 +183,7 @@ class Run:
             "events": [e.model_dump(mode="json") for e in list(world.bus.log)] if world else [],
             "spans": [span_json(s) for s in list(tracer.spans)] if tracer else [],
             "pending": self.user.pending,
+            "charges_money": self.charges_money,
+            "live_view": self.store.live_view if self.store else None,
             "result": self.result,
         }

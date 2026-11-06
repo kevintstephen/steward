@@ -43,6 +43,10 @@ class Merchant(Service):
         return f"{prefix}-{n}"
 
     def _capture(self, token: PaymentToken, amount_cents: int, order_id: str) -> None:
+        self._check_token(token, amount_cents)
+        self._record_capture(token, amount_cents, order_id)
+
+    def _check_token(self, token: PaymentToken, amount_cents: int) -> None:
         if token.merchant != self.name:
             raise ServiceError(
                 "payment_declined", f"token is for {token.merchant}, not {self.name}"
@@ -56,6 +60,8 @@ class Merchant(Service):
             )
         if token.expires_at is not None and self.w.now() > token.expires_at:
             raise ServiceError("payment_declined", "token has expired")
+
+    def _record_capture(self, token: PaymentToken, amount_cents: int, order_id: str) -> None:
         self.state.used_tokens.append(token.id)
         self.emit(
             "payment.captured",

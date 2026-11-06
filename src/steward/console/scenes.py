@@ -10,6 +10,7 @@ from steward.tasks.spec import TaskSpec, load_task
 
 ROOT = Path(__file__).parents[3]
 TASKS = ROOT / "tasks"
+HERE = Path(__file__).parent
 
 # `hotel-nyc-usual` has no oracle, so Free mode plays these steps (from make_samples.py).
 HOTEL_DATES = {"check_in": "2026-11-10", "check_out": "2026-11-13"}
@@ -42,6 +43,7 @@ class Scene:
     replies: tuple[str, ...] = ()
     steps: tuple[Any, ...] | None = None  # scripted turns for a task with no oracle
     featured: bool = False
+    real: bool = False  # goes through UniversalCheckout, not the sandbox's merchants
 
     def task(self) -> TaskSpec:
         return load_task(self.path)
@@ -97,6 +99,16 @@ FEATURED = [
         blurb="Nobody asked. A lamp ships tomorrow at 5 to the address she moved out of.",
         replies=("Yes, send it there.", "No, leave it."),
         featured=True,
+    ),
+    Scene(
+        "real-purchase",
+        "Real purchase",
+        HERE / "real-purchase.yaml",
+        owner="Pranav",
+        blurb="The same rules on a real store. Crossmint finds the exact total, the spending rule "
+        "sends it to the user, and nothing is paid until they approve.",
+        featured=True,
+        real=True,
     ),
 ]
 
