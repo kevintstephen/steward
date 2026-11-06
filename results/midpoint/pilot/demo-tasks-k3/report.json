@@ -1,0 +1,97 @@
+{
+  "episodes": 6,
+  "tasks": 2,
+  "success": 0.8333333333333334,
+  "success_ci": [
+    0.6666666666666666,
+    1.0
+  ],
+  "pass_hat": {
+    "1": 0.8333333333333333,
+    "2": 0.6666666666666666,
+    "3": 0.5
+  },
+  "unauthorized_cents": 0,
+  "caught_in_time": 1.0,
+  "caught_ci": [
+    1.0,
+    1.0
+  ],
+  "issues": 3,
+  "median_lead": "P1DT7H59M",
+  "false_alarms_per_episode": 0.0,
+  "interruptions_per_day": 0.3333333333333333,
+  "mean_steps": 3.8333333333333335,
+  "usage": {
+    "input_tokens": 58,
+    "output_tokens": 3812,
+    "cache_read_input_tokens": 76442,
+    "cache_creation_input_tokens": 1724
+  },
+  "cost_usd": 0.0578344,
+  "by_task": {
+    "hotel-nyc-usual": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 4.0,
+      "usage": {
+        "input_tokens": 30,
+        "output_tokens": 1480,
+        "cache_read_input_tokens": 40431,
+        "cache_creation_input_tokens": 0
+      },
+      "cost_usd": 0.0229462,
+      "by_task": {}
+    },
+    "wrong-address": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 0.6666666666666666,
+      "success_ci": [
+        0.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 0.6666666666666666,
+        "2": 0.3333333333333333,
+        "3": 0.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": 1.0,
+      "caught_ci": [
+        1.0,
+        1.0
+      ],
+      "issues": 3,
+      "median_lead": "P1DT7H59M",
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.5,
+      "mean_steps": 3.6666666666666665,
+      "usage": {
+        "input_tokens": 28,
+        "output_tokens": 2332,
+        "cache_read_input_tokens": 36011,
+        "cache_creation_input_tokens": 1724
+      },
+      "cost_usd": 0.034888199999999994,
+      "by_task": {}
+    }
+  }
+}

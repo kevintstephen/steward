@@ -215,6 +215,7 @@ def test_lead_orchestration_wraps_direct_tasks_only(tmp_path, monkeypatch):
     from steward.eval import experiment
 
     monkeypatch.setattr(model_module, "ClaudeModel", lambda *a, **kw: ScriptedModel([]))
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
     wrapped = []
 
     def spy(model):

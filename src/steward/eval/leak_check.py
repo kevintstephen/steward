@@ -81,10 +81,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--show", action="store_true", help="Print every reply, not just leaks")
     args = parser.parse_args(argv)
 
-    from steward.eval.claude import claude_model, describe
+    from steward.eval.claude import MissingKeyError, claude_model, describe
 
     tasks = [t for p in args.paths for t in (load_tasks(p) if p.is_dir() else [load_task(p)])]
-    print(describe(claude_model(args.model, args.effort, max_tokens=2000)))
+    try:
+        print(describe(claude_model(args.model, args.effort, max_tokens=2000)))
+    except MissingKeyError as e:
+        parser.error(str(e))
     results = leak_check(tasks, lambda: claude_model(args.model, args.effort, max_tokens=2000))
     print(render(results, args.show))
     return 1 if any(r.exchange.fallback for r in results) else 0

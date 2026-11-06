@@ -28,7 +28,7 @@ from pathlib import Path
 
 from steward.agent.lead import lead_agent
 from steward.agent.model import Model
-from steward.eval.claude import claude_model, describe
+from steward.eval.claude import MissingKeyError, claude_model, describe
 from steward.eval.runner import AgentFactory, Episode, UserFactory, run_episode
 from steward.monitor import RulesMonitor
 from steward.sandbox.user import ScriptedUser, llm_user
@@ -109,14 +109,17 @@ def main() -> None:
         parser.error("--answer is for the scripted user")
 
     tasks = [t for p in args.paths for t in (load_tasks(p) if p.is_dir() else [load_task(p)])]
-    out = args.out / datetime.now().strftime("%Y%m%d-%H%M%S")
-    out.mkdir(parents=True, exist_ok=True)
-    model = claude_model(args.model, effort=args.effort, fallbacks=not args.no_fallbacks)
+    try:
+        model = claude_model(args.model, effort=args.effort, fallbacks=not args.no_fallbacks)
+    except MissingKeyError as e:
+        parser.error(str(e))
     print(describe(model))
     try:
         user = resolve_user(args.user, model, args.answer)
     except ValueError as e:
         parser.error(str(e))
+    out = args.out / datetime.now().strftime("%Y%m%d-%H%M%S")
+    out.mkdir(parents=True, exist_ok=True)
 
     passed = 0
     for task in tasks:

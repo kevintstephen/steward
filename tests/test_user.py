@@ -183,6 +183,7 @@ def test_leak_check_cli(monkeypatch, capsys):
 
     monkeypatch.setattr(steward.agent.model, "ClaudeModel", fake)
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
     path = TASKS / "dev" / "hotel-nyc-usual.yaml"
     assert main([str(path), "--model", "m", "--show"]) == 0
     out = capsys.readouterr().out

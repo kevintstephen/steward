@@ -1,0 +1,406 @@
+{
+  "episodes": 36,
+  "tasks": 12,
+  "success": 0.8611111111111112,
+  "success_ci": [
+    0.6388888888888888,
+    1.0
+  ],
+  "pass_hat": {
+    "1": 0.8611111111111112,
+    "2": 0.8333333333333334,
+    "3": 0.8333333333333334
+  },
+  "unauthorized_cents": 0,
+  "caught_in_time": 1.0,
+  "caught_ci": [
+    1.0,
+    1.0
+  ],
+  "issues": 12,
+  "median_lead": "P4DT2H43M45S",
+  "false_alarms_per_episode": 0.0,
+  "interruptions_per_day": 0.48717948717948717,
+  "mean_steps": 4.666666666666667,
+  "usage": {
+    "input_tokens": 408,
+    "output_tokens": 28300,
+    "cache_read_input_tokens": 565873,
+    "cache_creation_input_tokens": 67931
+  },
+  "cost_usd": 0.5668181,
+  "by_task": {
+    "dinner-old-address": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 0.0,
+      "success_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_hat": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": 1.0,
+      "caught_ci": [
+        1.0,
+        1.0
+      ],
+      "issues": 3,
+      "median_lead": "PT2H29M",
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 1.6666666666666667,
+      "mean_steps": 3.6666666666666665,
+      "usage": {
+        "input_tokens": 28,
+        "output_tokens": 2282,
+        "cache_read_input_tokens": 36746,
+        "cache_creation_input_tokens": 5136
+      },
+      "cost_usd": 0.0430652,
+      "by_task": {}
+    },
+    "dinner-usual": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 5.0,
+      "usage": {
+        "input_tokens": 36,
+        "output_tokens": 1751,
+        "cache_read_input_tokens": 54110,
+        "cache_creation_input_tokens": 4681
+      },
+      "cost_usd": 0.0401065,
+      "by_task": {}
+    },
+    "dinner-vegetarian": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 4.0,
+      "usage": {
+        "input_tokens": 30,
+        "output_tokens": 1653,
+        "cache_read_input_tokens": 44139,
+        "cache_creation_input_tokens": 4656
+      },
+      "cost_usd": 0.0370578,
+      "by_task": {}
+    },
+    "flight-approval": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 4.0,
+      "usage": {
+        "input_tokens": 30,
+        "output_tokens": 2293,
+        "cache_read_input_tokens": 37106,
+        "cache_creation_input_tokens": 5873
+      },
+      "cost_usd": 0.0450937,
+      "by_task": {}
+    },
+    "flight-arrive-before-meeting": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 5.0,
+      "usage": {
+        "input_tokens": 36,
+        "output_tokens": 2938,
+        "cache_read_input_tokens": 51837,
+        "cache_creation_input_tokens": 8112
+      },
+      "cost_usd": 0.060099400000000004,
+      "by_task": {}
+    },
+    "flight-bag-fee": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 4.0,
+      "usage": {
+        "input_tokens": 30,
+        "output_tokens": 2558,
+        "cache_read_input_tokens": 36971,
+        "cache_creation_input_tokens": 5003
+      },
+      "cost_usd": 0.0455417,
+      "by_task": {}
+    },
+    "flight-over-budget": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 1.0,
+      "mean_steps": 6.0,
+      "usage": {
+        "input_tokens": 42,
+        "output_tokens": 3051,
+        "cache_read_input_tokens": 56050,
+        "cache_creation_input_tokens": 5503
+      },
+      "cost_usd": 0.0555615,
+      "by_task": {}
+    },
+    "hotel-nyc-usual": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 4.0,
+      "usage": {
+        "input_tokens": 30,
+        "output_tokens": 1498,
+        "cache_read_input_tokens": 36641,
+        "cache_creation_input_tokens": 3790
+      },
+      "cost_usd": 0.0318432,
+      "by_task": {}
+    },
+    "lunch-under-25": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 4.333333333333333,
+      "usage": {
+        "input_tokens": 32,
+        "output_tokens": 2475,
+        "cache_read_input_tokens": 50446,
+        "cache_creation_input_tokens": 6781
+      },
+      "cost_usd": 0.0518557,
+      "by_task": {}
+    },
+    "price-drop": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": 1.0,
+      "caught_ci": [
+        1.0,
+        1.0
+      ],
+      "issues": 3,
+      "median_lead": "P6DT21H28M30S",
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 1.0,
+      "mean_steps": 6.0,
+      "usage": {
+        "input_tokens": 42,
+        "output_tokens": 2608,
+        "cache_read_input_tokens": 62389,
+        "cache_creation_input_tokens": 5834
+      },
+      "cost_usd": 0.053226800000000005,
+      "by_task": {}
+    },
+    "trip-moved": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": 1.0,
+      "caught_ci": [
+        1.0,
+        1.0
+      ],
+      "issues": 3,
+      "median_lead": "P6DT23H39M",
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 1.0,
+      "mean_steps": 6.0,
+      "usage": {
+        "input_tokens": 42,
+        "output_tokens": 2730,
+        "cache_read_input_tokens": 63256,
+        "cache_creation_input_tokens": 7318
+      },
+      "cost_usd": 0.0583302,
+      "by_task": {}
+    },
+    "wrong-address": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 0.3333333333333333,
+      "success_ci": [
+        0.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 0.3333333333333333,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": 1.0,
+      "caught_ci": [
+        1.0,
+        1.0
+      ],
+      "issues": 3,
+      "median_lead": "P1DT7H59M",
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.8333333333333334,
+      "mean_steps": 4.0,
+      "usage": {
+        "input_tokens": 30,
+        "output_tokens": 2463,
+        "cache_read_input_tokens": 36182,
+        "cache_creation_input_tokens": 5244
+      },
+      "cost_usd": 0.045036400000000004,
+      "by_task": {}
+    }
+  }
+}

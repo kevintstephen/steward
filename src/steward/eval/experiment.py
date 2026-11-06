@@ -212,9 +212,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     else:
         if args.cost_cap is None or prices is None:
             parser.error("--agent claude needs --cost-cap, --price-in and --price-out")
-        from steward.eval.claude import claude_model, describe
+        from steward.eval.claude import MissingKeyError, claude_model, describe
 
-        first = claude_model(args.model, effort=args.effort)
+        try:
+            first = claude_model(args.model, effort=args.effort)
+        except MissingKeyError as e:
+            parser.error(str(e))
         print(describe(first))
         config = {
             "agent": "claude",
