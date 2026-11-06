@@ -4,6 +4,20 @@ A running digest for Kevin and Alex, newest first. Lane P merges its own PRs onc
 pass (`docs/midpoint.md`, rule 6); anything that touches a contract or another lane's file is called out here and in
 the PR.
 
+## Demo console, `src/steward/console/`
+
+- **Run it:** `uv run python -m steward.console`, then open http://127.0.0.1:8329. Windows needs `--with tzdata` after
+  `uv run`. Live mode needs `--env-file .env` there too, with `OPENROUTER_API_KEY` set.
+- **Free** plays scripted steps with no model calls. **Live** runs Claude on the course key.
+- **On the page:** five featured scenes, every other task under "More tasks", any saved run (including
+  `A-demo-samples/live/`) and a Results tab. Questions and approvals are answered on the page, and a request with no
+  reply never approves.
+- **How it plugs in:** `WebUser` fills the simulated user's slot in `run_episode`, so the runner is unchanged. It uses
+  the standard library only. Runs save to the gitignored `runs/console/` in the same format as Alex's samples.
+- **Not tested yet:** Live mode through the console, and macOS. Free mode was clicked through in a browser on Windows.
+
+**Touches a contract:** no. **Touches another lane's file:** no.
+
 ## Midpoint: P4a, `homegoods` store and the `wrong-address` task (#5)
 
 - **Store** `sandbox/merchants/homegoods.py`: `HomeGoods(ShipsOrders, Merchant)`, kind `homegoods`. A 10-item

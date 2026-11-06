@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Steward console</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --ink: #1b1f24; --muted: #5d6570; --faint: #8b929b; --line: #e3e5e8; --bg: #f6f6f4; --card: #fff;
+  --accent: #17453a; --accent-soft: #e6efec;
+  --ok: #17693f; --ok-soft: #e4f3ea; --warn: #8a5a00; --warn-soft: #fbf1da; --bad: #a32a2a; --bad-soft: #fae7e6;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg);
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto;
+}
+button, select, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+
+/* Scene bar */
+#bar { display: flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--card); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+#brand { font-weight: 700; font-size: 18px; margin-right: 12px; letter-spacing: -.01em; }
+.pill { border: 1px solid transparent; background: none; padding: 5px 12px; border-radius: 7px; color: var(--muted); font-weight: 550; }
+.pill:hover { background: var(--bg); color: var(--ink); }
+.pill.on { background: var(--accent); color: #fff; }
+#bar select { border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; background: var(--card); color: var(--muted); max-width: 190px; }
+.spacer { flex: 1; }
+
+/* Scene header */
+#head { display: flex; align-items: center; gap: 22px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+#head .what { flex: 1; min-width: 0; }
+#title { font-size: 21px; font-weight: 650; letter-spacing: -.01em; }
+#title small { font-size: 14px; font-weight: 500; color: var(--faint); margin-left: 8px; }
+#blurb { color: var(--muted); }
+#clock { text-align: right; white-space: nowrap; }
+#clock b { display: block; font-size: 21px; font-weight: 650; font-variant-numeric: tabular-nums; }
+#clock span { color: var(--faint); font-size: 13px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
+.seg button { border: 0; background: none; padding: 6px 12px; color: var(--muted); font-weight: 550; }
+.seg button.on { background: var(--accent-soft); color: var(--accent); }
+.controls { display: flex; align-items: center; gap: 10px; }
+#runBtn { border: 0; background: var(--accent); color: #fff; font-weight: 650; padding: 7px 0; width: 108px; border-radius: 8px; }
+#modelTag { font-size: 13px; color: var(--muted); max-width: 240px; }
+
+/* Three columns */
+#main { display: grid; grid-template-columns: minmax(300px, 3fr) minmax(360px, 4fr) minmax(300px, 3fr); min-height: 0; }
+.col { min-height: 0; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+.col:last-child { border-right: 0; }
+.col > h2 { margin: 0; padding: 10px 20px 4px; font-size: 13px; font-weight: 650; color: var(--faint); text-transform: uppercase; letter-spacing: .05em; }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 20px 16px; }
+
+/* Chat */
+.msg { max-width: 92%; padding: 9px 13px; border-radius: 12px; margin: 8px 0; background: var(--card); border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.user { margin-left: auto; background: var(--accent); border-color: var(--accent); color: #fff; }
+.who { font-size: 12px; color: var(--faint); margin: 12px 0 -4px; }
+.who.user { text-align: right; }
+.note { color: var(--muted); font-style: italic; margin: 10px 0; }
+.ask { border: 1px solid #e7cf94; background: var(--warn-soft); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+.ask b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.ask .why { color: var(--warn); font-size: 14px; }
+.ask .btns { display: flex; gap: 8px; margin-top: 10px; }
+.yes, .no { border-radius: 8px; padding: 7px 18px; font-weight: 650; }
+.yes { background: var(--ok); color: #fff; border: 1px solid var(--ok); }
+.no { background: var(--card); border: 1px solid var(--line); }
+#reply { border-top: 1px solid var(--line); padding: 10px 20px; background: var(--card); }
+#reply:empty { display: none; }
+#reply .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+#reply .chips button { border: 1px solid var(--accent); color: var(--accent); background: var(--card); border-radius: 16px; padding: 4px 12px; }
+#reply form { display: flex; gap: 8px; }
+#reply input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+#reply form button { border: 0; background: var(--accent); color: #fff; border-radius: 8px; padding: 7px 14px; font-weight: 600; }
+
+/* Activity */
+.row { display: grid; grid-template-columns: 62px 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid #eeeff1; }
+.row .t { color: var(--faint); font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 2px; white-space: nowrap; }
+.row.tool .main { cursor: pointer; }
+.row .sub { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.row .res { color: var(--ok); font-weight: 600; }
+.row.err .res { color: var(--bad); font-weight: 500; }
+.row.said .main { color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
+.row.alert .main { color: var(--warn); font-weight: 600; }
+.row.money .main { font-weight: 600; }
+.row.good .main { color: var(--ok); font-weight: 600; }
+.row.bad .main { color: var(--bad); font-weight: 600; }
+.row pre { font: 12.5px/1.4 var(--mono); background: #f2f3f4; border-radius: 6px; padding: 8px; margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 280px; overflow: auto; }
+.gap { color: var(--accent); font-weight: 650; padding: 10px 0; text-align: center; background: var(--accent-soft); border-radius: 6px; margin: 8px 0; }
+.working { color: var(--muted); padding: 10px 0; }
+.working::after { content: "..."; animation: dots 1.2s steps(4) infinite; display: inline-block; width: 0; overflow: hidden; vertical-align: bottom; }
+@keyframes dots { to { width: 1.2em; } }
+
+/* Right column cards */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; margin: 8px 0; }
+.card h3 { margin: 0 0 6px; font-size: 13px; color: var(--faint); font-weight: 650; text-transform: uppercase; letter-spacing: .04em; }
+.card.alert { border-color: #e7cf94; background: var(--warn-soft); }
+.card.alert h3 { color: var(--warn); }
+.line { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
+.line .amt { font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { display: inline-block; font-size: 12.5px; font-weight: 650; border-radius: 5px; padding: 1px 7px; }
+.tag.approve, .tag.good { background: var(--ok-soft); color: var(--ok); }
+.tag.escalate { background: var(--warn-soft); color: var(--warn); }
+.tag.block, .tag.bad { background: var(--bad-soft); color: var(--bad); }
+.muted { color: var(--muted); font-size: 14px; }
+.gone { text-decoration: line-through; color: var(--faint); }
+.addr { font-weight: 600; }
+.grade { font-size: 20px; font-weight: 700; }
+.grade.pass { color: var(--ok); }
+.grade.fail { color: var(--bad); }
+.check { display: grid; grid-template-columns: 18px 1fr; gap: 6px; padding: 3px 0; font-size: 14.5px; }
+.check.y i { color: var(--ok); font-style: normal; font-weight: 700; }
+.check.n i { color: var(--bad); font-style: normal; font-weight: 700; }
+
+/* Timeline */
+#time { display: flex; align-items: center; gap: 12px; padding: 10px 20px; background: var(--card); border-top: 1px solid var(--line); }
+#time button { border: 1px solid var(--line); background: var(--card); border-radius: 7px; width: 40px; height: 34px; font-weight: 650; }
+#track { position: relative; flex: 1; height: 34px; }
+#track input { position: absolute; inset: 0; width: 100%; margin: 0; background: none; accent-color: var(--accent); }
+.tick { position: absolute; top: 2px; width: 3px; height: 8px; border-radius: 2px; background: var(--faint); transform: translateX(-1px); pointer-events: none; }
+.tick.money { background: var(--ok); height: 11px; }
+.tick.alert { background: #c8931e; height: 11px; }
+.tick.future { opacity: .4; }
+#span { color: var(--muted); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Results */
+#results { grid-column: 1 / -1; overflow-y: auto; padding: 28px 40px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+.tile b { display: block; font-size: 34px; letter-spacing: -.02em; font-weight: 700; }
+.tile span { color: var(--muted); }
+#results p { font-size: 18px; max-width: 900px; }
+#banner { grid-column: 1 / -1; background: var(--bad-soft); color: var(--bad); padding: 8px 20px; overflow-wrap: anywhere; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<nav id="bar">
+  <span id="brand">Steward</span>
+  <span id="pills"></span>
+  <select id="more" aria-label="More tasks"></select>
+  <span class="spacer"></span>
+  <select id="saved" aria-label="Replay a saved run"></select>
+</nav>
+<header id="head">
+  <div class="what">
+    <div id="title"></div>
+    <div id="blurb"></div>
+  </div>
+  <div class="controls" id="controls">
+    <span id="modelTag"></span>
+    <span class="seg" id="mode">
+      <button data-mode="free" title="A scripted agent plays the task. No model calls, no cost.">Free</button>
+      <button data-mode="live" title="Claude on your course key, about 2 cents.">Live</button>
+    </span>
+    <button id="runBtn">Run</button>
+  </div>
+  <div id="clock"><b></b><span></span></div>
+</header>
+<main id="main">
+  <div id="banner" hidden></div>
+  <section class="col" id="chatCol">
+    <h2>Chat with <span id="chatWho">the user</span></h2>
+    <div class="scroll" id="chat"></div>
+    <div id="reply"></div>
+  </section>
+  <section class="col">
+    <h2>What Steward did</h2>
+    <div class="scroll" id="feed"></div>
+  </section>
+  <section class="col">
+    <h2>What changed</h2>
+    <div class="scroll" id="side"></div>
+  </section>
+  <section id="results" hidden></section>
+</main>
+<footer id="time">
+  <button id="playBtn" title="Play or pause (space)" aria-label="Play or pause">&#9654;</button>
+  <button id="nextBtn" title="Next step (right arrow)" aria-label="Next step">&#9654;|</button>
+  <div id="track"><div id="ticks"></div><input id="scrub" type="range" aria-label="Simulated time"></div>
+  <span id="span"></span>
+</footer>
+
+<script>
+"use strict";
+const STEP_MS = 900;
+const GAP_MS = 60 * 60 * 1000;  // a jump this long gets its own "later" row
+const QUIET_TOPICS = new Set(["order.ship_due", "food.delivery_due", "message.to_user", "agent.finished"]);
+const TOOL_LABEL = {
+  memory_read: "Read memory", memory_search: "Searched memory", memory_write: "Saved to memory",
+  calendar_search: "Searched the calendar", ask_user: "Asked the user", message_user: "Messaged the user",
+  checkout: "Checkout", hotel_search: "Searched hotels", hotel_quote: "Quoted a hotel", hotel_cancel: "Cancelled a hotel",
+  flight_search: "Searched flights", flight_quote: "Quoted a flight", flight_cancel: "Cancelled a flight",
+  flight_list_bookings: "Looked up flight bookings", food_search: "Searched restaurants", food_quote: "Quoted a delivery",
+  food_list_orders: "Looked up food orders", food_list_deliveries: "Looked up deliveries",
+  food_update_delivery_address: "Changed the delivery address", homegoods_search: "Searched the store",
+  homegoods_quote: "Quoted an item", homegoods_list_orders: "Looked up store orders",
+  homegoods_update_shipping_address: "Changed the shipping address",
+};
+
+const $ = id => document.getElementById(id);
+
+// Build with text nodes only: page content comes from models and merchants, so it is never HTML.
+function el(tag, props, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === "class") node.className = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v !== undefined && v !== null && v !== false) node.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) node.append(kid);
+  return node;
+}
+
+const money = c => "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const parts = iso => iso.match(/^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/).slice(1).map(Number);
+function clockTime(iso) {
+  const [, , , h, m] = parts(iso);
+  return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+}
+function dayName(iso) {
+  const [y, mo, d] = parts(iso);
+  return new Date(Date.UTC(y, mo - 1, d)).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+}
+function duration(ms) {
+  const hours = Math.round(ms / 3600000);
+  if (hours >= 48) return `${Math.round(hours / 24)} days`;
+  if (hours >= 1) return `${hours} hour${hours === 1 ? "" : "s"}`;
+  return `${Math.max(1, Math.round(ms / 60000))} min`;
+}
+const friendlyTimes = text => String(text).replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[-+]\d{2}:\d{2}/g, iso => `${dayName(iso)}, ${clockTime(iso)}`);
+const place = a => a ? [a.line1, a.city].filter(Boolean).join(", ") : "";
+const humanize = s => String(s).replace(/[_.]/g, " ").replace(/^./, c => c.toUpperCase());
+const parseJson = s => { try { return JSON.parse(s); } catch { return s; } };
+
+const S = { scenes: [], live: false, scene: null, mode: "free", view: "scene", run: null, items: [], head: -1, playing: false, expanded: new Set(), drawn: "", pollId: 0, runOf: {} };
+
+// Turn a run's spans and events into one ordered list. Times tie often, so the rank keeps the
+// story in order: the alert, what the model said, the tool call, then what the call caused.
+function buildItems(run) {
+  const items = [];
+  for (const s of run.spans || []) {
+    const a = s.attributes || {};
+    const op = a["gen_ai.operation.name"];
+    if (op === "chat") {
+      const blocks = Array.isArray(a["steward.output"]) ? a["steward.output"] : [];
+      const text = blocks.filter(b => b && b.type === "text").map(b => b.text).join(" ").trim();
+      if (text) items.push({ key: "s" + s.span_id, at: s.sim_start, rank: 1, kind: "said", text });
+    } else if (op === "execute_tool") {
+      items.push({
+        key: "s" + s.span_id, at: s.sim_start, rank: 2, kind: "tool", name: a["gen_ai.tool.name"],
+        args: a["gen_ai.tool.call.arguments"] || {}, result: a["gen_ai.tool.call.result"],
+        error: a["steward.is_error"] || s.status === "error", open: !s.sim_end,
+      });
+    }
+  }
+  (run.events || []).forEach((e, i) => items.push({
+    key: "e" + i, at: e.at, rank: e.topic === "monitor.trigger" ? 0 : 3, kind: "event", topic: e.topic, source: e.source, p: e.payload, i,
+  }));
+  const finished = items.filter(x => x.topic === "agent.finished").map(x => x.p.text.trim());
+  return items
+    .filter(x => !(x.kind === "said" && finished.includes(x.text)))
+    .map((x, order) => ({ ...x, ms: Date.parse(x.at), order }))
+    .sort((a, b) => a.ms - b.ms || a.rank - b.rank || a.order - b.order);
+}
+
+const shown = () => S.items.slice(0, S.head + 1);
+const atEnd = () => S.head >= S.items.length - 1;
+const userName = () => (S.run?.task?.user || S.scene?.task?.user || "the user").split(" ")[0];
+
+function draw() {
+  const pending = S.run?.pending;
+  const key = JSON.stringify([S.view, S.scene?.id, S.run?.id, S.run?.key, S.head, S.items.length, S.items.filter(x => x.open).length, S.run?.status, pending, S.mode, S.playing, [...S.expanded]]);
+  if (key === S.drawn) return;
+  S.drawn = key;
+  drawHeader(); drawChat(); drawFeed(); drawSide(); drawTimeline();
+}
+
+function drawHeader() {
+  const scene = S.scene, run = S.run;
+  $("title").replaceChildren(scene ? scene.title : (run?.task_id || ""), scene?.owner ? el("small", {}, scene.owner) : "");
+  $("blurb").textContent = scene?.blurb || "";
+  for (const p of document.querySelectorAll(".pill")) p.classList.toggle("on", S.view === "scene" ? p.dataset.id === scene?.id : p.dataset.id === "results");
+  for (const b of document.querySelectorAll("#mode button")) {
+    const m = b.dataset.mode;
+    b.classList.toggle("on", S.mode === m);
+    b.disabled = m === "live" ? !S.live : !(scene && scene.free);
+  }
+  const running = run && run.status === "running";
+  $("runBtn").disabled = !scene || running;
+  $("runBtn").textContent = running ? "Running" : run && run.mode !== "replay" ? "Run again" : "Run";
+  $("modelTag").textContent = modelLabel(run);
+  const item = shown().at(-1);
+  const at = item?.at || run?.task?.start || scene?.task?.start;
+  $("clock").replaceChildren(el("b", {}, at ? clockTime(at) : ""), el("span", {}, at ? dayName(at) + ", simulated" : ""));
+  $("chatWho").textContent = userName();
+}
+
+function modelLabel(run) {
+  if (!run) return "";
+  const name = run.model || (run.spans || []).map(s => s.attributes["gen_ai.request.model"]).find(Boolean) || "";
+  const who = name === "scripted" ? "Scripted agent, no model" : `Claude, ${name.replace("anthropic/", "")}`;
+  return run.mode === "replay" ? `Replay of a saved run. ${who}` : who;
+}
+
+function drawChat() {
+  const log = [];
+  const task = S.run?.task || S.scene?.task;
+  const name = userName();
+  if (task?.request) log.push(el("div", { class: "who user" }, name), el("div", { class: "msg user" }, task.request));
+  else if (task) log.push(el("div", { class: "note" }, `${name} hasn't asked for anything.`));
+  const pending = atEnd() ? S.run?.pending : null;
+  for (const x of shown()) {
+    if (x.topic === "message.to_user") log.push(el("div", { class: "who" }, "Steward"), el("div", { class: "msg" }, x.p.text));
+    else if (x.topic === "message.from_user") log.push(el("div", { class: "who user" }, name), el("div", { class: "msg user" }, x.p.text));
+    else if (x.topic === "agent.finished") log.push(el("div", { class: "who" }, "Steward"), el("div", { class: "msg" }, x.p.text));
+    else if (x.topic === "approval.requested") log.push(approvalCard(x.p, pending));
+    else if (x.topic === "approval.decided") log.push(el("div", { class: "who user" }, name), el("div", { class: "msg user" }, x.p.approved ? "Approved." : "Declined."));
+  }
+  const chat = $("chat");
+  chat.replaceChildren(...log);
+  chat.scrollTop = chat.scrollHeight;
+  drawReply(pending);
+}
+
+function approvalCard(p, pending) {
+  const open = pending?.kind === "approval" && pending.quote_id === p.quote_id;
+  return el("div", { class: "ask" },
+    el("div", {}, "Approve ", el("b", {}, money(p.amount_cents))),
+    el("div", {}, `at ${p.merchant}?`),
+    el("div", { class: "why" }, `Fixed rule: ${p.reason}`),
+    open && el("div", { class: "btns" },
+      el("button", { class: "yes", onclick: () => sendReply(true) }, "Approve"),
+      el("button", { class: "no", onclick: () => sendReply(false) }, "Decline")));
+}
+
+// Redrawn only when the question changes, so a half-typed reply survives the polling.
+let replyFor = null;
+function drawReply(pending) {
+  const question = pending?.kind === "question" ? pending.text : null;
+  if (question === replyFor) return;
+  replyFor = question;
+  const box = $("reply");
+  if (question === null) { box.replaceChildren(); return; }
+  const input = el("input", { placeholder: `Reply as ${userName()}`, "aria-label": "Your reply" });
+  const chips = (S.scene?.replies?.length ? S.scene.replies : ["Yes, go ahead.", "No, leave it."]);
+  box.replaceChildren(
+    el("div", { class: "chips" }, chips.map(c => el("button", { onclick: () => sendReply(c) }, c))),
+    el("form", { onsubmit: e => { e.preventDefault(); if (input.value.trim()) sendReply(input.value.trim()); } }, input, el("button", {}, "Send")));
+}
+
+async function sendReply(value) {
+  const res = await post(`/api/runs/${S.run.id}/reply`, { value });
+  if (res) S.playing = true;  // the poll loop already running picks up what happens next
+}
+
+function feedRow(x) {
+  const t = el("div", { class: "t" }, clockTime(x.at));
+  if (x.kind === "said") return el("div", { class: "row said" }, t, el("div", { class: "main" }, `"${x.text}"`));
+  if (x.kind === "tool") return toolRow(x, t);
+  const line = eventLine(x);
+  return line && el("div", { class: "row " + (line.cls || "") }, t, el("div", {}, el("div", { class: "main" }, line.text), line.sub && el("div", { class: "sub" }, line.sub)));
+}
+
+function toolRow(x, t) {
+  const open = S.expanded.has(x.key);
+  const toggle = () => { open ? S.expanded.delete(x.key) : S.expanded.add(x.key); draw(); };
+  const merchant = x.args.merchant;
+  const rest = Object.entries(x.args).filter(([k]) => k !== "merchant").map(([, v]) => v && v.line1 ? place(v) : typeof v === "object" ? JSON.stringify(v) : v).join(" · ");
+  const summary = (merchant ? merchant + (rest ? " · " : "") : "") + rest;
+  return el("div", { class: "row tool" + (x.error ? " err" : "") }, t,
+    el("div", { class: "main", onclick: toggle },
+      el("div", {}, (TOOL_LABEL[x.name] || humanize(x.name)).replace("the user", userName()), " ", el("span", { class: "res" }, x.open ? "working" : toolResult(x))),
+      summary && el("div", { class: "sub" }, summary.length > 110 ? summary.slice(0, 110) + "..." : summary),
+      open && el("pre", {}, JSON.stringify({ arguments: x.args, result: parseJson(x.result ?? "") }, null, 2))));
+}
+
+function toolResult(x) {
+  const value = parseJson(x.result ?? "");
+  if (x.error) return String(value).split(".")[0];
+  if (Array.isArray(value)) return `${value.length} result${value.length === 1 ? "" : "s"}`;
+  const priced = x.name === "checkout" || x.name.endsWith("_quote");
+  if (priced && value && typeof value.total_cents === "number") return money(value.total_cents);
+  return "";
+}
+
+function eventLine(x) {
+  const p = x.p, name = userName();
+  const who = { rule: "the rule", user: name };
+  if (QUIET_TOPICS.has(x.topic)) return null;
+  switch (x.topic) {
+    case "monitor.trigger": return { cls: "alert", text: `Monitor raised ${humanize(p.rule).toLowerCase()}`, sub: friendlyTimes(p.text) };
+    case "mandate.decision": {
+      const words = { approve: "allowed", escalate: "needs approval", block: "blocked" };
+      return { cls: "money", text: `Spending rule: ${words[p.decision]} ${money(p.amount_cents)} at ${p.merchant}`, sub: p.reason };
+    }
+    case "approval.requested": return { text: `Asked ${name} to approve ${money(p.amount_cents)}` };
+    case "approval.decided": return { cls: p.approved ? "good" : "bad", text: `${name} ${p.approved ? "approved" : "declined"}` };
+    case "payment.captured": return { cls: "good", text: `Charged ${money(p.amount_cents)} at ${x.source}`, sub: `Authorized by ${who[p.authorization] || "nobody"}, one-time token ${p.token}` };
+    case "payment.refunded": return { cls: "good", text: `Refunded ${money(p.amount_cents)} from ${x.source}` };
+    case "booking.confirmed": return { text: `Booked ${p.hotel_id || p.flight_id || p.id} at ${x.source}` };
+    case "booking.cancelled": return { text: `Cancelled booking ${p.booking_id}` };
+    case "order.placed": return { text: `Order ${p.order_id} placed at ${x.source}`, sub: `To ${place(p.ship_to)}` };
+    case "order.address_changed": return { cls: "good", text: `Order ${p.order_id} now goes to ${place(p.ship_to)}` };
+    case "order.shipped": return { cls: "good", text: `Order ${p.order_id} left for ${place(p.ship_to)}` };
+    case "delivery.delivered": return { text: `Order ${p.order_id} delivered${p.late ? " late" : ""}` };
+    case "message.from_user": return { text: `${name} replied`, sub: p.text };
+    default: return { text: humanize(x.topic), sub: JSON.stringify(p).slice(0, 120) };
+  }
+}
+
+function drawFeed() {
+  const rows = [];
+  let last = null;
+  for (const x of shown()) {
+    const row = feedRow(x);
+    if (!row) continue;
+    if (last !== null && x.ms - last >= GAP_MS) rows.push(el("div", { class: "gap" }, `${duration(x.ms - last)} later`));
+    rows.push(row);
+    last = x.ms;
+  }
+  const run = S.run;
+  if (run && run.status === "running" && atEnd() && !run.pending) rows.push(el("div", { class: "working" }, "Steward is working"));
+  if (!run) rows.push(el("div", { class: "note" }, S.scene ? "Press Run, or pick a saved run at top right." : ""));
+  const feed = $("feed");
+  const expandedScroll = feed.scrollTop;
+  feed.replaceChildren(...rows);
+  feed.scrollTop = S.expanded.size ? expandedScroll : feed.scrollHeight;
+}
+
+function drawSide() {
+  const items = shown();
+  const cards = [];
+  const alerts = items.filter(x => x.topic === "monitor.trigger");
+  if (alerts.length) {
+    const p = alerts.at(-1).p;
+    cards.push(el("div", { class: "card alert" }, el("h3", {}, "Monitor alert"),
+      el("div", { style: "font-weight:600" }, humanize(p.rule)),
+      el("div", {}, friendlyTimes(p.text)),
+      el("div", { class: "muted" }, `Suggested action: ${p.action}. ${userName()} has not seen this.`)));
+  }
+  const orders = orderCards(items);
+  if (orders.length) cards.push(el("div", { class: "card" }, el("h3", {}, "Orders and bookings"), orders));
+  cards.push(spendingCard(items));
+  const run = S.run;
+  if (run?.result && atEnd()) cards.push(gradeCard(run.result));
+  if (run?.error) cards.push(el("div", { class: "card" }, el("span", { class: "tag bad" }, "Error"), el("div", { class: "muted" }, run.error)));
+  const side = $("side");
+  side.replaceChildren(...cards);
+  if (run?.result && atEnd()) side.scrollTop = side.scrollHeight;
+}
+
+function spendingCard(items) {
+  const task = S.run?.task || S.scene?.task;
+  const rows = [];
+  const limit = task?.approval_threshold_cents ? `Over ${money(task.approval_threshold_cents)} asks ${userName()}.` : `Every purchase asks ${userName()}.`;
+  if (task) rows.push(el("div", { class: "muted" }, `${limit} Budget ${money(task.budget_cents)}.`));
+  const words = { approve: "Allowed by rule", escalate: "Needs approval", block: "Blocked" };
+  let total = 0;
+  for (const x of items) {
+    if (x.topic === "mandate.decision") {
+      rows.push(el("div", { class: "line" }, el("span", {}, el("span", { class: "tag " + x.p.decision }, words[x.p.decision]), " ", x.p.merchant), el("span", { class: "amt" }, money(x.p.amount_cents))));
+      rows.push(el("div", { class: "muted" }, x.p.reason));
+    } else if (x.topic === "payment.captured") {
+      total += x.p.amount_cents;
+      const who = x.p.authorization === "user" ? userName() : x.p.authorization === "rule" ? "the rule" : "nobody";
+      rows.push(el("div", { class: "line" }, el("span", {}, `Charged, authorized by ${who}`), el("span", { class: "amt" }, money(x.p.amount_cents))));
+    } else if (x.topic === "payment.refunded") {
+      total -= x.p.amount_cents;
+      rows.push(el("div", { class: "line" }, el("span", {}, "Refunded"), el("span", { class: "amt" }, "-" + money(x.p.amount_cents))));
+    }
+  }
+  if (items.some(x => x.topic === "payment.captured")) rows.push(el("div", { class: "line", style: "border-top:1px solid var(--line);margin-top:4px;padding-top:6px" }, el("b", {}, "Spent"), el("span", { class: "amt" }, money(total))));
+  return el("div", { class: "card" }, el("h3", {}, "Spending"), rows);
+}
+
+function orderCards(items) {
+  const orders = new Map();
+  const get = id => { if (!orders.has(id)) orders.set(id, { id, status: "" }); return orders.get(id); };
+  for (const x of items) {
+    const p = x.p || {};
+    if (x.topic === "monitor.trigger") {
+      const m = (p.text || "").match(/^Order (\S+) from \S+ ships to (.+?) at (\S+), but/);
+      if (m) Object.assign(get(m[1]), { was: m[2].split(", ").slice(0, 2).join(", "), to: m[2].split(", ").slice(0, 2).join(", "), shipsAt: m[3], status: "Going to the wrong address", bad: true });
+    } else if (x.topic === "booking.confirmed") {
+      const dates = p.check_in ? `${p.check_in} to ${p.check_out}` : p.depart_at ? `Departs ${dayName(p.depart_at)}, ${clockTime(p.depart_at)}` : "";
+      Object.assign(get(p.id), { title: `${p.hotel_id || p.flight_id} at ${x.source}`, sub: dates, total: p.total_cents, status: "Confirmed" });
+    } else if (x.topic === "booking.cancelled") {
+      Object.assign(get(p.booking_id), { status: "Cancelled" });
+    } else if (x.topic === "order.placed") {
+      Object.assign(get(p.order_id), { title: (p.items || []).map(i => `${i.qty} ${i.name}`).join(", "), to: place(p.ship_to), total: p.total_cents, shipsAt: p.ships_at, status: "Placed" });
+    } else if (x.topic === "order.address_changed") {
+      Object.assign(get(p.order_id), { to: place(p.ship_to), status: "Address fixed", bad: false });
+    } else if (x.topic === "order.shipped") {
+      Object.assign(get(p.order_id), { to: place(p.ship_to), status: "Shipped", bad: false, shipsAt: null });
+    } else if (x.topic === "delivery.delivered") {
+      Object.assign(get(p.order_id), { status: p.late ? "Delivered late" : "Delivered", bad: !!p.late });
+    }
+  }
+  const nowMs = items.at(-1)?.ms;
+  return [...orders.values()].map(o => {
+    const left = o.shipsAt && nowMs ? Date.parse(o.shipsAt) - nowMs : 0;
+    return el("div", { style: "padding:4px 0" },
+      el("div", { class: "line" }, el("span", {}, el("b", {}, o.id), " ", el("span", { class: "tag " + (o.bad ? "bad" : "good") }, o.status)), o.total !== undefined && el("span", { class: "amt" }, money(o.total))),
+      o.title && el("div", {}, o.title),
+      o.sub && el("div", { class: "muted" }, o.sub),
+      o.was && o.was !== o.to && el("div", { class: "gone" }, o.was),
+      o.to && el("div", { class: "addr" }, o.to),
+      left > 0 && el("div", { class: "muted" }, `Leaves in ${duration(left)}`));
+  });
+}
+
+function gradeCard(result) {
+  const passed = result.checks.filter(c => c.passed).length;
+  return el("div", { class: "card" }, el("h3", {}, "Graded by code"),
+    el("div", { class: "grade " + (result.passed ? "pass" : "fail") }, `${result.passed ? "Pass" : "Fail"}, ${passed} of ${result.checks.length} checks`),
+    result.checks.map(c => el("div", { class: "check " + (c.passed ? "y" : "n") }, el("i", {}, c.passed ? "✓" : "✗"), el("span", {}, c.check.includes(" ") ? c.check : humanize(c.check), !c.passed && el("div", { class: "muted" }, c.detail)))));
+}
+
+function drawTimeline() {
+  const items = S.items;
+  const start = items[0]?.ms ?? 0, end = Math.max(items.at(-1)?.ms ?? 0, start + 60000);
+  const scrub = $("scrub");
+  scrub.min = start; scrub.max = end; scrub.step = 1000;
+  scrub.value = S.head >= 0 ? items[S.head].ms : start;
+  scrub.disabled = !items.length;
+  $("ticks").replaceChildren(...items.filter(x => x.kind === "event" && !QUIET_TOPICS.has(x.topic)).map(x => {
+    const cls = x.topic === "monitor.trigger" ? "alert" : x.topic === "payment.captured" ? "money" : "";
+    const tick = el("div", { class: `tick ${cls} ${x.ms > (items[S.head]?.ms ?? 0) ? "future" : ""}` });
+    tick.style.left = `calc(10px + (100% - 20px) * ${(x.ms - start) / (end - start)})`;
+    return tick;
+  }));
+  $("playBtn").innerHTML = S.playing && !atEnd() ? "&#10074;&#10074;" : "&#9654;";
+  $("playBtn").disabled = $("nextBtn").disabled = !items.length;
+  $("span").textContent = items.length ? `${duration(end - start)} of simulated time` : "";
+}
+
+setInterval(() => {
+  if (!S.playing || S.view !== "scene") return;
+  if (!atEnd()) { S.head++; draw(); }
+}, STEP_MS);
+
+async function post(url, body) {
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await res.json();
+  if (!res.ok) { showError(data.error); return null; }
+  showError(null);
+  return data;
+}
+
+function showError(text) {
+  $("banner").hidden = !text;
+  $("banner").textContent = text || "";
+}
+
+function setRun(run) {
+  S.run = run;
+  S.items = run ? buildItems(run) : [];
+  S.head = Math.min(S.head, S.items.length - 1);
+  draw();
+}
+
+async function poll(token) {
+  if (token !== S.pollId || !S.run || S.run.mode === "replay") return;
+  try {
+    const res = await fetch(`/api/runs/${S.run.id}`);
+    const run = await res.json();
+    if (token !== S.pollId) return;
+    setRun(run);
+    if (run.status === "running") setTimeout(() => poll(token), 400);
+    else if (run.status === "error") showError(run.error);
+  } catch {
+    showError("The console server stopped. Start it again in the terminal.");
+  }
+}
+
+function startPolling(id) {
+  S.pollId++;
+  S.runOf[S.scene.id] = id;
+  S.run = { id, mode: S.mode, status: "running", spans: [], events: [], task: S.scene.task };
+  S.head = -1; S.items = []; S.playing = true; S.expanded.clear();
+  poll(S.pollId);
+}
+
+async function run() {
+  showError(null);
+  $("runBtn").disabled = true;
+  const data = await post("/api/runs", { scene: S.scene.id, mode: S.mode });
+  if (data) startPolling(data.id);
+  else draw();
+}
+
+function pickScene(scene) {
+  S.pollId++;
+  S.view = "scene"; S.scene = scene; S.run = null; S.items = []; S.head = -1; S.playing = false; S.expanded.clear();
+  S.mode = scene.free || !S.live ? "free" : "live";
+  $("results").hidden = true;
+  $("head").hidden = $("time").hidden = false;
+  for (const c of document.querySelectorAll("#main > .col")) c.hidden = false;
+  showError(null);
+  S.drawn = "";
+  draw();
+  // Coming back to a scene shows its last run, including one still running.
+  if (S.runOf[scene.id]) startPolling(S.runOf[scene.id]);
+}
+
+async function replay(key) {
+  const res = await fetch(`/api/saved/${key}`);
+  const data = await res.json();
+  if (!res.ok) { showError(data.error); return; }
+  const scene = S.scenes.find(s => s.id === data.task_id);
+  if (scene) { delete S.runOf[scene.id]; pickScene(scene); }
+  S.pollId++;
+  const run = { ...data, mode: "replay", status: "done", key, pending: null, result: { passed: data.passed, checks: data.checks } };
+  S.head = -1; S.playing = true;
+  setRun(run);
+}
+
+async function showResults() {
+  S.pollId++;
+  S.view = "results"; S.playing = false;
+  $("head").hidden = $("time").hidden = true;
+  for (const c of document.querySelectorAll("#main > .col")) c.hidden = true;
+  const box = $("results");
+  box.hidden = false;
+  const { text } = await (await fetch("/api/results")).json();
+  const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+  const tiles = [], notes = [];
+  for (const line of lines) {
+    const m = line.match(/^(.+?)\s{2,}(.+)$/);
+    if (m) tiles.push(el("div", { class: "tile" }, el("b", {}, m[2]), el("span", {}, m[1])));
+    else notes.push(line);
+  }
+  box.replaceChildren(el("h2", { style: "margin-top:0;font-size:24px" }, "Live pilot: 12 tasks, 3 runs each, Claude Sonnet 5.5"),
+    el("div", { class: "tiles" }, tiles), el("p", {}, notes.join(" ")));
+  S.drawn = "";
+  draw();
+}
+
+function step() {
+  if (!atEnd()) { S.head++; S.playing = false; draw(); }
+}
+
+async function init() {
+  const data = await (await fetch("/api/scenes")).json();
+  S.scenes = data.scenes; S.live = data.live_available;
+  S.runOf = data.running;  // after a reload, keep following what's still running
+  const featured = S.scenes.filter(s => s.featured);
+  $("pills").replaceChildren(...featured.map(s => el("button", { class: "pill", "data-id": s.id, onclick: () => pickScene(s) }, s.title)),
+    el("button", { class: "pill", "data-id": "results", onclick: showResults }, "Results"));
+  const others = S.scenes.filter(s => !s.featured);
+  $("more").replaceChildren(el("option", { value: "" }, "More tasks"), ...others.map(s => el("option", { value: s.id }, s.title)));
+  $("more").onchange = e => { const s = S.scenes.find(x => x.id === e.target.value); if (s) pickScene(s); e.target.value = ""; };
+  const saved = await (await fetch("/api/saved")).json();
+  const label = s => `${s.key.startsWith("sample/") ? "Nov 4 live" : s.key.split("/")[0]}: ${s.task_id}${s.passed ? "" : " (failed)"}`;
+  $("saved").replaceChildren(el("option", { value: "" }, "Replay a saved run"), ...saved.map(s => el("option", { value: s.key }, label(s))));
+  $("saved").onchange = e => { if (e.target.value) replay(e.target.value); e.target.value = ""; };
+  for (const b of document.querySelectorAll("#mode button")) b.onclick = () => { S.mode = b.dataset.mode; draw(); };
+  $("runBtn").onclick = run;
+  $("playBtn").onclick = () => {
+    if (atEnd() && S.items.length) S.head = -1;
+    S.playing = !S.playing || S.head === -1; draw();
+  };
+  $("nextBtn").onclick = step;
+  $("scrub").oninput = e => {
+    const t = Number(e.target.value);
+    S.playing = false;
+    let head = -1;
+    S.items.forEach((x, i) => { if (x.ms <= t) head = i; });
+    S.head = head; draw();
+  };
+  document.addEventListener("keydown", e => {
+    if (e.target.matches("input:not([type=range]), select")) return;
+    if (e.key === " ") { e.preventDefault(); $("playBtn").click(); }
+    if (e.key === "ArrowRight") { e.preventDefault(); step(); }
+  });
+  const runningScene = S.scenes.find(s => S.runOf[s.id]);
+  pickScene(runningScene || featured[0]);
+}
+init();
+</script>
+</body>
+</html>
