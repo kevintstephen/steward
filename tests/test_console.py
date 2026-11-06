@@ -7,12 +7,13 @@ import threading
 import time
 import urllib.error
 import urllib.request
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
 
 from steward.commerce.gateway import ApprovalRequest
-from steward.console.server import Console, make_server
+from steward.console.server import BadRequest, Console, make_server
 from steward.console.session import NO_REPLY, WebUser
 
 
@@ -97,6 +98,47 @@ def test_a_proactive_run_asks_on_the_page_and_plays_out_to_the_courier(base):
     assert state["result"]["passed"] is True
     shipped = [e for e in state["events"] if e["topic"] == "order.shipped"]
     assert shipped[0]["payload"]["ship_to"]["line1"] == "450 Serra Mall"
+
+
+def test_the_real_purchase_scene_rehearses_end_to_end_on_the_fake_store(base):
+    run = start(base, "real-purchase")
+    state = wait_until(base, run, lambda s: s["pending"])
+    assert state["charges_money"] is False
+    assert state["pending"]["amount_cents"] == 847
+    assert state["pending"]["reason"] == "merchant not pre-approved"
+    call(f"{base}/api/runs/{run}/reply", {"value": True})
+    state = wait_until(base, run, lambda s: s["status"] != "running")
+    assert state["status"] == "done", state["error"]
+    assert state["result"]["passed"] is True
+    topics = [e["topic"] for e in state["events"]]
+    assert topics.index("approval.decided") < topics.index("payment.captured")
+    assert "universal.purchased" in topics
+
+
+def test_a_real_purchase_cant_be_requested_without_the_env_flag(base, monkeypatch):
+    monkeypatch.delenv("STEWARD_REAL_PURCHASE", raising=False)
+    body = {"scene": "real-purchase", "mode": "free", "confirm": "BUY"}
+    status, data = call(f"{base}/api/runs", body)
+    assert status == 400
+    assert "STEWARD_REAL_PURCHASE" in data["error"]
+
+
+def test_the_real_scene_is_not_a_task_that_evals_can_reach():
+    from steward.console.scenes import TASKS
+    from steward.tasks.spec import load_tasks
+
+    assert "real-purchase" not in [t.id for t in load_tasks(TASKS)]
+
+
+def test_a_second_real_purchase_is_refused_while_one_is_running(tmp_path, monkeypatch):
+    monkeypatch.setenv("STEWARD_REAL_PURCHASE", "1")
+    console = Console(runs_dir=tmp_path)
+    busy = SimpleNamespace(
+        charges_money=True, status="running", scene=SimpleNamespace(id="x"), id="1"
+    )
+    console.runs["1"] = busy
+    with pytest.raises(BadRequest, match="still running"):
+        console.start_run({"scene": "real-purchase", "mode": "free", "confirm": "BUY"})
 
 
 def test_a_run_in_progress_is_listed_so_a_reloaded_page_can_follow_it(base):

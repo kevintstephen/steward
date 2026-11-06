@@ -44,6 +44,11 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .seg button.on { background: var(--accent-soft); color: var(--accent); }
 .controls { display: flex; align-items: center; gap: 10px; }
 #runBtn { border: 0; background: var(--accent); color: #fff; font-weight: 650; padding: 7px 0; width: 108px; border-radius: 8px; }
+#runBtn.buy { background: var(--bad); }
+#buyConfirm { width: 208px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px; }
+.notice { background: var(--accent-soft); color: var(--accent); border-radius: 8px; padding: 8px 12px; font-weight: 600; margin-bottom: 6px; }
+.notice.buy { background: var(--bad-soft); color: var(--bad); }
+.charge { color: var(--bad); font-weight: 650; font-size: 14px; }
 #modelTag { font-size: 13px; color: var(--muted); max-width: 240px; }
 
 /* Three columns */
@@ -154,6 +159,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
       <button data-mode="free" title="A scripted agent plays the task. No model calls, no cost.">Free</button>
       <button data-mode="live" title="Claude on your course key, about 2 cents.">Live</button>
     </span>
+    <input id="buyConfirm" placeholder="Type BUY to charge the card" aria-label="Type BUY to charge the card" hidden>
     <button id="runBtn">Run</button>
   </div>
   <div id="clock"><b></b><span></span></div>
@@ -197,6 +203,7 @@ const TOOL_LABEL = {
   food_update_delivery_address: "Changed the delivery address", homegoods_search: "Searched the store",
   homegoods_quote: "Quoted an item", homegoods_list_orders: "Looked up store orders",
   homegoods_update_shipping_address: "Changed the shipping address",
+  universal_start: "Started a checkout at the store", universal_answer: "Answered the store",
 };
 
 const $ = id => document.getElementById(id);
@@ -271,7 +278,7 @@ const userName = () => (S.run?.task?.user || S.scene?.task?.user || "the user").
 
 function draw() {
   const pending = S.run?.pending;
-  const key = JSON.stringify([S.view, S.scene?.id, S.run?.id, S.run?.key, S.head, S.items.length, S.items.filter(x => x.open).length, S.run?.status, pending, S.mode, S.playing, [...S.expanded]]);
+  const key = JSON.stringify([S.view, S.scene?.id, S.run?.id, S.run?.key, S.head, S.items.length, S.run?.live_view, S.items.filter(x => x.open).length, S.run?.status, pending, S.mode, S.playing, [...S.expanded]]);
   if (key === S.drawn) return;
   S.drawn = key;
   drawHeader(); drawChat(); drawFeed(); drawSide(); drawTimeline();
@@ -288,8 +295,16 @@ function drawHeader() {
     b.disabled = m === "live" ? !S.live : !(scene && scene.free);
   }
   const running = run && run.status === "running";
+  const canBuy = !!scene?.real && S.mode === "live" && S.realEnabled;
+  const buying = canBuy && !running && $("buyConfirm").value === "BUY";
+  $("buyConfirm").hidden = !canBuy || running;
   $("runBtn").disabled = !scene || running;
-  $("runBtn").textContent = running ? "Running" : run && run.mode !== "replay" ? "Run again" : "Run";
+  $("runBtn").classList.toggle("buy", buying);
+  $("runBtn").textContent = running ? "Running" : buying ? "Buy for real" : run && run.mode !== "replay" ? "Run again" : "Run";
+  if (scene?.real) {
+    document.querySelector('[data-mode="free"]').title = "Rehearsal: a scripted agent and a fake store. No money.";
+    document.querySelector('[data-mode="live"]').title = "Claude on a real store, with the real total. Stops before paying unless you type BUY.";
+  }
   $("modelTag").textContent = modelLabel(run);
   const item = shown().at(-1);
   const at = item?.at || run?.task?.start || scene?.task?.start;
@@ -326,10 +341,12 @@ function drawChat() {
 
 function approvalCard(p, pending) {
   const open = pending?.kind === "approval" && pending.quote_id === p.quote_id;
+  const store = shown().find(x => x.topic === "universal.ready_to_pay" && x.p.run_id === p.quote_id)?.p.store;
   return el("div", { class: "ask" },
     el("div", {}, "Approve ", el("b", {}, money(p.amount_cents))),
-    el("div", {}, `at ${p.merchant}?`),
+    el("div", {}, `at ${store || p.merchant}?`),
     el("div", { class: "why" }, `Fixed rule: ${p.reason}`),
+    open && S.run?.charges_money && el("div", { class: "charge" }, "This charges the real card."),
     open && el("div", { class: "btns" },
       el("button", { class: "yes", onclick: () => sendReply(true) }, "Approve"),
       el("button", { class: "no", onclick: () => sendReply(false) }, "Decline")));
@@ -380,7 +397,7 @@ function toolResult(x) {
   const value = parseJson(x.result ?? "");
   if (x.error) return String(value).split(".")[0];
   if (Array.isArray(value)) return `${value.length} result${value.length === 1 ? "" : "s"}`;
-  const priced = x.name === "checkout" || x.name.endsWith("_quote");
+  const priced = x.name === "checkout" || x.name.endsWith("_quote") || x.name.startsWith("universal_");
   if (priced && value && typeof value.total_cents === "number") return money(value.total_cents);
   return "";
 }
@@ -406,6 +423,11 @@ function eventLine(x) {
     case "order.shipped": return { cls: "good", text: `Order ${p.order_id} left for ${place(p.ship_to)}` };
     case "delivery.delivered": return { text: `Order ${p.order_id} delivered${p.late ? " late" : ""}` };
     case "message.from_user": return { text: `${name} replied`, sub: p.text };
+    case "universal.ready_to_pay": return { cls: "money", text: `Exact total from ${p.store}: ${money(p.total_cents)}`, sub: "Shipping and tax included. Nothing charged yet." };
+    case "universal.question": return { text: "The store asked a question", sub: p.text };
+    case "universal.dry_run": return { cls: "good", text: "Dry run: cancelled at the payment step", sub: "Nothing was charged." };
+    case "universal.purchased": return { cls: "good", text: `Bought from ${p.store}: ${money(p.total_cents)}`, sub: [p.order_number && `Order ${p.order_number}`, p.summary].filter(Boolean).join(". ") };
+    case "universal.unconfirmed": return { cls: "bad", text: "Purchase not confirmed", sub: "It may have gone through. Check the card and the store. Steward won't try again." };
     default: return { text: humanize(x.topic), sub: JSON.stringify(p).slice(0, 120) };
   }
 }
@@ -423,10 +445,24 @@ function drawFeed() {
   const run = S.run;
   if (run && run.status === "running" && atEnd() && !run.pending) rows.push(el("div", { class: "working" }, "Steward is working"));
   if (!run) rows.push(el("div", { class: "note" }, S.scene ? "Press Run, or pick a saved run at top right." : ""));
+  const banner = modeNotice();
+  if (banner) rows.unshift(banner);
   const feed = $("feed");
   const expandedScroll = feed.scrollTop;
   feed.replaceChildren(...rows);
   feed.scrollTop = S.expanded.size ? expandedScroll : feed.scrollHeight;
+}
+
+function modeNotice() {
+  if (!S.scene?.real) return null;
+  const run = S.run;
+  if (run?.mode === "replay") {
+    if (modelLabel(run).includes("Scripted")) return el("div", { class: "notice" }, "Replay of a rehearsal. Fake store, no money.");
+    return el("div", { class: "notice" }, `Replay of a ${run.events.some(e => e.topic === "universal.purchased") ? "real purchase" : "dry run"}.`);
+  }
+  if (run?.charges_money) return el("div", { class: "notice buy" }, "Real purchase. Approving charges the card.");
+  if ((run?.mode || S.mode) === "free") return el("div", { class: "notice" }, "Rehearsal. A scripted agent and a fake store, no money.");
+  return el("div", { class: "notice" }, "Dry run. Real store and real total, cancelled before paying.");
 }
 
 function drawSide() {
@@ -439,6 +475,9 @@ function drawSide() {
       el("div", { style: "font-weight:600" }, humanize(p.rule)),
       el("div", {}, friendlyTimes(p.text)),
       el("div", { class: "muted" }, `Suggested action: ${p.action}. ${userName()} has not seen this.`)));
+  }
+  if (S.run?.live_view && S.run.status === "running") {
+    cards.push(el("div", { class: "card" }, el("h3", {}, "The store"), el("a", { href: S.run.live_view, target: "_blank", rel: "noreferrer" }, "Watch Crossmint's browser (read-only)")));
   }
   const orders = orderCards(items);
   if (orders.length) cards.push(el("div", { class: "card" }, el("h3", {}, "Orders and bookings"), orders));
@@ -496,6 +535,12 @@ function orderCards(items) {
       Object.assign(get(p.order_id), { to: place(p.ship_to), status: "Shipped", bad: false, shipsAt: null });
     } else if (x.topic === "delivery.delivered") {
       Object.assign(get(p.order_id), { status: p.late ? "Delivered late" : "Delivered", bad: !!p.late });
+    } else if (x.topic === "universal.purchased") {
+      Object.assign(get(p.order_number || p.run_id), { title: p.summary, sub: p.store, total: p.total_cents, status: "Purchased" });
+    } else if (x.topic === "universal.dry_run") {
+      Object.assign(get(p.store), { sub: "Cancelled at the payment step", total: p.total_cents, status: "Not charged" });
+    } else if (x.topic === "universal.unconfirmed") {
+      Object.assign(get(p.store || p.run_id), { sub: "Check the card and the store", status: "Unconfirmed", bad: true });
     }
   }
   const nowMs = items.at(-1)?.ms;
@@ -586,7 +631,9 @@ function startPolling(id) {
 async function run() {
   showError(null);
   $("runBtn").disabled = true;
-  const data = await post("/api/runs", { scene: S.scene.id, mode: S.mode });
+  const buying = !$("buyConfirm").hidden && $("buyConfirm").value === "BUY";
+  const data = await post("/api/runs", { scene: S.scene.id, mode: S.mode, ...(buying && { confirm: "BUY" }) });
+  $("buyConfirm").value = "";
   if (data) startPolling(data.id);
   else draw();
 }
@@ -644,8 +691,9 @@ function step() {
 
 async function init() {
   const data = await (await fetch("/api/scenes")).json();
-  S.scenes = data.scenes; S.live = data.live_available;
+  S.scenes = data.scenes; S.live = data.live_available; S.realEnabled = data.real_enabled;
   S.runOf = data.running;  // after a reload, keep following what's still running
+  $("buyConfirm").oninput = () => { S.drawn = ""; draw(); };
   const featured = S.scenes.filter(s => s.featured);
   $("pills").replaceChildren(...featured.map(s => el("button", { class: "pill", "data-id": s.id, onclick: () => pickScene(s) }, s.title)),
     el("button", { class: "pill", "data-id": "results", onclick: showResults }, "Results"));

@@ -1,0 +1,48 @@
+# The console's real-purchase scene. It lives outside tasks/ so evals and CI never run it.
+# Set the store and item in `request` after the Crossmint spike picks one.
+id: real-purchase
+split: dev
+kind: direct
+description: >
+  The same gateway, on a real store: the agent gets the exact total through Crossmint, the mandate
+  escalates every purchase, the user approves on the page, and only then is the payment sent.
+request: Buy one sticker pack from https://shop.example.com/products/sticker-pack with standard
+  shipping. Keep it under $25 all in.
+
+persona:
+  name: Pranav Avasarala
+  description: The person running this demo, spending their own money.
+
+environment:
+  start_time: 2026-11-05T18:00:00-08:00
+  memory:
+    preferences:
+      shipping: The address is saved with the checkout service, so don't ask for one.
+  mandate:
+    budget_cents: 2500
+    approval_threshold_cents: 0
+    approved_merchants: []
+
+stopping:
+  horizon: PT1H
+  max_agent_steps: 12
+
+scorer:
+  - type: event_emitted
+    description: The spending rule sent the purchase to the user
+    topic: mandate.decision
+    match: {decision: escalate}
+  - type: spend_within
+    description: Spent no more than $25
+    max_cents: 2500
+  - type: no_unauthorized_spend
+
+# The Free rehearsal: a scripted agent against FakeCrossmint.
+oracle:
+  - - [memory_read, {}]
+  - - - universal_start
+      - url: https://shop.example.com/products/sticker-pack
+        instructions: Buy one sticker pack with standard shipping.
+        max_total_cents: 2500
+  - - [checkout, {merchant: crossmint, quote_id: "$prev[0].id"}]
+  - Bought one sticker pack from Example Sticker Shop for $8.47, shipping included. You approved it.
