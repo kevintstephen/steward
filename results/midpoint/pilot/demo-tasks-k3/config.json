@@ -1,0 +1,7 @@
+{
+  "agent": "claude",
+  "model": "anthropic/claude-sonnet-5.5",
+  "effort": "medium",
+  "orchestration": "single",
+  "mode": "feeds"
+}

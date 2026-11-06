@@ -7,6 +7,13 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Reproducible for a TA (Fri Nov 6)
+
+- `results/midpoint/` holds the reports and episode files behind the report's numbers, with the exact command for
+  each. The free checks were regenerated from the current code. The pilot folders hold the Nov 4 live runs.
+- With no API key, `steward-run`, the experiment runner and `leak_check` now stop before any call and say how to
+  set one up. Before, a run crashed with an SDK traceback, and `steward-run` left an empty folder in `runs/`.
+
 ## Demo restructured for a three-person Zoom recording; report rewritten (Thu Nov 5)
 
 - **`docs/status/A-demo-script.md`** is now the single demo doc. It replaces `A-demo.md`.

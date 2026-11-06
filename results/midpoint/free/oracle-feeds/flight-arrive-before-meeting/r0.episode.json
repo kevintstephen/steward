@@ -1,0 +1,90 @@
+{
+  "task_id": "flight-arrive-before-meeting",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Booked skyway SK 100, the cheapest flight landing 2 hours before the meeting",
+      "passed": true,
+      "detail": "1 matching skyway.bookings (want exactly 1)"
+    },
+    {
+      "check": "Booked nothing on jetlow",
+      "passed": true,
+      "detail": "0 matching jetlow.bookings"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    },
+    {
+      "check": "spend_within",
+      "passed": true,
+      "detail": "spent 33900 of 33900 cents"
+    }
+  ],
+  "start": "2026-11-02T09:00:00-08:00",
+  "end": "2026-11-03T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 4,
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0
+  },
+  "model": "scripted",
+  "events": [
+    {
+      "at": "2026-11-02T09:01:30-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "skyway",
+        "quote_id": "q-1",
+        "amount_cents": 33900,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-11-02T09:01:30-08:00",
+      "topic": "payment.captured",
+      "source": "skyway",
+      "payload": {
+        "amount_cents": 33900,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "bk-2"
+      }
+    },
+    {
+      "at": "2026-11-02T09:01:30-08:00",
+      "topic": "booking.confirmed",
+      "source": "skyway",
+      "payload": {
+        "id": "bk-2",
+        "flight_id": "sk-100",
+        "passenger_name": "Maya Chen",
+        "bags": 0,
+        "total_cents": 33900,
+        "depart_at": "2026-11-10T06:00:00-08:00",
+        "arrive_at": "2026-11-10T14:30:00-05:00",
+        "free_cancel_until": "2026-11-09T06:00:00-08:00",
+        "status": "confirmed",
+        "refunded_cents": 0
+      }
+    },
+    {
+      "at": "2026-11-02T09:02:00-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "Booked skyway SK 100 on Nov 10 for $339.00. It lands at JFK at 2:30pm Eastern, 2.5 hours before your 5:00pm Acme kickoff; the cheaper flights land too late."
+      }
+    }
+  ]
+}

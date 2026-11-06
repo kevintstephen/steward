@@ -1,8 +1,10 @@
 import re
 from pathlib import Path
 
+import pytest
+
 from steward.agent.model import DEFAULT_MODEL
-from steward.eval.claude import OPENROUTER_MODEL, claude_model, describe
+from steward.eval.claude import OPENROUTER_MODEL, MissingKeyError, claude_model, describe
 
 EXAMPLE = Path(__file__).parent.parent / ".env.example"
 
@@ -32,3 +34,30 @@ def test_the_committed_example_holds_no_key():
     text = EXAMPLE.read_text()
     assert not re.search(r"sk-(?:or|ant)-", text)
     assert all(line.endswith("=") for line in text.splitlines() if "_KEY=" in line)
+
+
+def test_no_key_fails_before_any_call_with_what_to_do(monkeypatch, capsys):
+    for name in ("OPENROUTER_API_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
+        monkeypatch.delenv(name, raising=False)
+    with pytest.raises(MissingKeyError, match="Copy .env.example to .env"):
+        claude_model()
+    from steward.eval.experiment import main
+
+    tasks = str(Path(__file__).parent.parent / "tasks" / "dev" / "hotel-nyc-usual.yaml")
+    with pytest.raises(SystemExit):
+        main(
+            [
+                tasks,
+                "--agent",
+                "claude",
+                "--cost-cap",
+                "1",
+                "--price-in",
+                "1",
+                "--price-out",
+                "1",
+                "--out",
+                "unused",
+            ]
+        )
+    assert "No API key set" in capsys.readouterr().err
