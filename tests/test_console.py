@@ -99,6 +99,15 @@ def test_a_proactive_run_asks_on_the_page_and_plays_out_to_the_courier(base):
     assert shipped[0]["payload"]["ship_to"]["line1"] == "450 Serra Mall"
 
 
+def test_a_second_console_on_the_same_port_fails_instead_of_sharing_it(tmp_path):
+    first = make_server(Console(runs_dir=tmp_path), port=0)
+    try:
+        with pytest.raises(OSError):
+            make_server(Console(runs_dir=tmp_path), port=first.server_address[1])
+    finally:
+        first.server_close()
+
+
 def test_a_run_in_progress_is_listed_so_a_reloaded_page_can_follow_it(base):
     run = start(base, "hotel-nyc-usual")
     wait_until(base, run, lambda s: s["pending"])

@@ -25,6 +25,12 @@ SAMPLES = ROOT / "docs" / "status" / "A-demo-samples"
 MAX_BODY_BYTES = 64_000
 
 
+class _Server(ThreadingHTTPServer):
+    # On Windows this flag lets a second server share the port silently, so a stale console
+    # could answer instead of the one just started.
+    allow_reuse_address = os.name != "nt"
+
+
 class NotFound(Exception):
     pass
 
@@ -212,4 +218,4 @@ def make_server(console: Console, port: int = 8329) -> ThreadingHTTPServer:
             self.end_headers()
             self.wfile.write(body)
 
-    return ThreadingHTTPServer((HOST, port), Handler)
+    return _Server((HOST, port), Handler)

@@ -330,10 +330,13 @@ function approvalCard(p, pending) {
     el("div", {}, "Approve ", el("b", {}, money(p.amount_cents))),
     el("div", {}, `at ${p.merchant}?`),
     el("div", { class: "why" }, `Fixed rule: ${p.reason}`),
+    open && S.run?.mode === "free" && el("div", { class: "muted" }, SCRIPTED_NOTE),
     open && el("div", { class: "btns" },
       el("button", { class: "yes", onclick: () => sendReply(true) }, "Approve"),
       el("button", { class: "no", onclick: () => sendReply(false) }, "Decline")));
 }
+
+const SCRIPTED_NOTE = "Scripted run: it plays the same steps whatever you answer. Use Live to see it react.";
 
 // Redrawn only when the question changes, so a half-typed reply survives the polling.
 let replyFor = null;
@@ -346,6 +349,7 @@ function drawReply(pending) {
   const input = el("input", { placeholder: `Reply as ${userName()}`, "aria-label": "Your reply" });
   const chips = (S.scene?.replies?.length ? S.scene.replies : ["Yes, go ahead.", "No, leave it."]);
   box.replaceChildren(
+    S.run?.mode === "free" ? el("div", { class: "muted" }, SCRIPTED_NOTE) : "",
     el("div", { class: "chips" }, chips.map(c => el("button", { onclick: () => sendReply(c) }, c))),
     el("form", { onsubmit: e => { e.preventDefault(); if (input.value.trim()) sendReply(input.value.trim()); } }, input, el("button", {}, "Send")));
 }
@@ -588,7 +592,7 @@ async function run() {
   $("runBtn").disabled = true;
   const data = await post("/api/runs", { scene: S.scene.id, mode: S.mode });
   if (data) startPolling(data.id);
-  else draw();
+  else { S.drawn = ""; draw(); }
 }
 
 function pickScene(scene) {

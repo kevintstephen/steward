@@ -17,10 +17,14 @@ def main() -> None:
     except ZoneInfoNotFoundError:
         raise SystemExit("Windows needs time zone data: uv run --with tzdata ...") from None
     console = Console()
+    try:
+        server = make_server(console, args.port)
+    except OSError:
+        raise SystemExit(f"Port {args.port} is in use: stop the other console or pass --port.") from None
     print(f"Steward console: http://{HOST}:{args.port}  (Ctrl-C to stop)")
     if not console.live_available():
         print("Live mode is off: no OPENROUTER_API_KEY. Start with `uv run --env-file .env ...`.")
-    make_server(console, args.port).serve_forever()
+    server.serve_forever()
 
 
 if __name__ == "__main__":

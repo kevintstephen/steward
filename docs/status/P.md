@@ -15,6 +15,7 @@ the PR.
 - **How it plugs in:** `WebUser` fills the simulated user's slot in `run_episode`, so the runner is unchanged. It uses
   the standard library only. Runs save to the gitignored `runs/console/` in the same format as Alex's samples.
 - **Not tested yet:** Live mode through the console, and macOS. Free mode was clicked through in a browser on Windows.
+- **Known issues:** the `/code-review` findings left open are listed on #71. None affect replaying a saved run.
 
 **Touches a contract:** no. **Touches another lane's file:** no.
 
