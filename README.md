@@ -1,10 +1,18 @@
 # Steward
 
-An open-source proactive personal agent with built-in evaluation and oversight.
+An open-source personal agent for errands, especially ones that cost money, with built-in evaluation and oversight.
 
-Steward runs everyday errands, especially purchases, and raises problems before its user notices them. It ships with a sandbox of about 200 tasks and a tracing layer that records every step, used to study orchestration, spending authority, and proactivity.
+You ask Steward to book a trip or order dinner. It fills in what you left out from your calendar and memory, and it
+can only spend within limits you set. It also watches for problems you didn't ask about, like an order going to an
+address you moved out of, and raises them while there's still time. Everything runs in a simulated world (a hotel,
+two airlines, a home-goods store, a food-delivery app, calendar, email and memory on one clock), so nothing real is
+bought.
 
 CS329Z: Engineering AI Agents, Stanford University. Pranav Avasarala, Alex Wurm, Kevin Stephen.
+
+**Status (midpoint, Nov 2026):** 12 tasks, 5 simulated merchants, a single agent and a lead agent with specialists,
+a rules-based spending gate, a monitor, code graders and traces. The midpoint report is in
+`docs/report/midpoint.md`, and the runs behind its numbers are in `results/midpoint/`.
 
 ## Research questions
 
@@ -12,57 +20,103 @@ CS329Z: Engineering AI Agents, Stanford University. Pranav Avasarala, Alex Wurm,
 - **RQ2 (Authority).** Where should spending limits live (prompt, LLM self-check, or fixed rules), and which best resists sponsored offers, prompt injections, hidden fees, and fake scarcity?
 - **RQ3 (Initiative).** Can the agent raise issues it was not asked about before they become irreversible, without over-notifying, and do event feeds beat periodic checks?
 
-## Layout
+## Quick start (free, about 5 minutes)
 
-```
-src/steward/
-  agent/      single ReAct loop, and the orchestrator + sub-agents (calendar/email, purchasing, monitoring)
-  memory/     preferences, addresses, past orders
-  tools/      calendar, email, and messaging tools (synthetic for eval, MCP for the demo)
-  commerce/   merchant gateway, credential vault, mandate engine
-  monitor/    merchant/calendar/inbox event watching and the ignore/notify/ask/act filter
-  tracing/    OpenTelemetry GenAI spans for every model call, tool call, handoff, and mandate decision
-  sandbox/    simulated clock, event bus, and snapshot-able world state; then ~8 simulated
-              merchants (MCP API + webhooks + HTML storefront) and synthetic calendar, email, messaging
-  tasks/      task spec schema (request, environment, stopping criteria, scorer) and loader
-  eval/       code graders, LLM judge, metrics (success, pass^k, unauthorized spend, ...)
-tasks/        task YAML files; dev/ and test/ splits
-tests/        unit tests
-```
-
-## Setup
+You need git and [uv](https://docs.astral.sh/uv/), which installs the right Python (3.11+) for you.
 
 ```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh    # or: brew install uv
+git clone https://github.com/kevintstephen/steward.git
+cd steward
 uv sync
-uv run pytest
 ```
 
-## Running the agent
-
-Use your own key. On CS329Z that's your personal OpenRouter key from the course staff (the email "Your personal
-API credits for CS329Z"). Steward reaches Claude through OpenRouter when `OPENROUTER_API_KEY` is set; otherwise it
-uses `ANTHROPIC_API_KEY`.
+These commands need no API key and cost nothing:
 
 ```bash
-cp .env.example .env          # then put your key after OPENROUTER_API_KEY= (.env is gitignored)
+uv run pytest                                      # 302 unit tests, no model calls
+uv run python -m steward.eval.validate tasks/      # replays each task's ideal steps: "15/15 oracle runs passed"
+uv run python -m steward.tracing.show docs/status/A-demo-samples/live/wrong-address.trace.jsonl
+```
+
+The last command prints a saved live run as a tree. The monitor flags an order shipping to an old address, the agent
+checks the order, asks the user, and fixes it.
+
+## Set up an API key (for live runs)
+
+Use your own key; `.env` is gitignored, so it stays on your machine.
+
+```bash
+cp .env.example .env
+```
+
+Put your key in `.env`:
+- **CS329Z students and staff:** your personal OpenRouter key from the course (the email "Your personal API credits
+  for CS329Z") goes after `OPENROUTER_API_KEY=`. Steward then calls Claude Sonnet 5.5 through OpenRouter.
+- **Otherwise:** an Anthropic key goes after `ANTHROPIC_API_KEY=`.
+
+Pass the file to every paid command with `uv run --env-file .env …`. Each run starts by printing which key it uses
+(last 4 characters only). Without a key, it stops before any call and says what to do. To check your remaining
+OpenRouter credit (free):
+
+```bash
+set -a; . ./.env; set +a; curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_API_KEY"
+```
+
+## Run the agent
+
+```bash
 uv run --env-file .env steward-run tasks/dev/hotel-nyc-usual.yaml
 ```
 
-Each run starts by printing which key it uses (only the last 4 characters). It prints PASS/FAIL per task and writes
-a trace (`*.trace.jsonl`, one span per model call, tool call, monitor alert and mandate decision) and an episode
-summary (`*.episode.json`) to `runs/`.
+This takes about 10 seconds and costs about 1.5 cents. It prints PASS or FAIL and writes the run to
+`runs/<time>/`: a trace (`*.trace.jsonl`, one entry per model call, tool call, monitor alert and spending decision)
+and an episode file (`*.episode.json`, the grader's checks and every event in the world). View the trace with
+`uv run python -m steward.tracing.show runs/<time>/hotel-nyc-usual.trace.jsonl`.
 
-| Command | What it does | Cost |
+Other things to try:
+- `tasks/dev/proactive/wrong-address.yaml --answer "Yes, send it there."`: a proactive task. The monitor wakes the
+  agent, and the scripted user answers its question.
+- `tasks/dev` runs all 12 tasks (about 20 cents).
+- Options:
+  - `--agent lead`: the lead agent with specialists
+  - `--monitor polling`: hourly checks instead of reacting to each event
+  - `--user llm`: a model plays the user
+  - `--model`, `--effort`
+
+## Reproduce the midpoint results
+
+`results/midpoint/README.md` has the exact command behind every number in the report, and the saved reports to
+compare against. In short:
+
+| Report claim | Command | Cost |
 |---|---|---|
-| `uv run pytest` | Unit tests; no model calls | free |
-| `uv run python -m steward.eval.validate tasks/` | Plays each task's ideal steps and checks the grader passes them | free |
-| `uv run --env-file .env steward-run <task.yaml or dir>` | Runs Claude on tasks; proactive tasks run with the monitor (`--monitor feeds\|polling`) | paid |
-| `uv run --env-file .env python -m steward.eval.experiment <tasks> --agent claude --k 3 --cost-cap 1 --price-in 2 --price-out 10 --out runs/<name>` | k repeats with metrics and a report; `--orchestration lead` for the lead agent | paid |
-| `uv run python -m steward.tracing.show runs/<time>/<task>.trace.jsonl [--full]` | Prints a trace as a tree with simulated times | free |
+| Every task with a scripted ideal run passes (11/11) | `uv run python -m steward.eval.experiment tasks --agent oracle --k 1 --out runs/oracle` | free |
+| A do-nothing agent fails 11 of 12 | `uv run python -m steward.eval.experiment tasks --agent none --k 1 --out runs/do-nothing` | free |
+| Live pilot: single agent 31/36, $0 unauthorized spend | `uv run --env-file .env python -m steward.eval.experiment tasks --agent claude --k 3 --price-in 2 --price-out 10 --price-cache-read 0.2 --price-cache-write 2.5 --cost-cap 1 --out runs/pilot` | about $0.60 |
+| Polling, lead agent and demo tasks | see `results/midpoint/README.md` | about $0.75 in all |
 
-Useful `steward-run` options: `--model`, `--effort` (default `medium`), `--agent single|lead`,
-`--user scripted|llm|imessage`, and `--answer "…"` (the scripted user's reply to every question). For the midpoint
-demo, see `docs/status/A-demo-script.md`.
+The free checks reproduce exactly. Live runs vary from run to run, so expect numbers close to ours, not identical.
+`--cost-cap` stops before the next run once the cap is reached. Use a new `--out` folder each time: an existing one
+resumes from its saved runs instead of running again.
+
+## What's in the repo
+
+```
+src/steward/
+  agent/      the ReAct agent, the lead agent with specialists, the model client
+  commerce/   checkout gateway, spending rules (mandate), one-time payment tokens (vault), ledger, authority modes
+  sandbox/    simulated world: clock, event bus, merchants (hotel, airlines, home goods, food), calendar, email,
+              memory, simulated users
+  monitor/    rules that watch the world (wrong address, moved trip, price drop), optional model filter
+  eval/       runner, graders, metrics, experiment runner, oracle validation, CLIs
+  tracing/    traces and the trace printer
+  tasks/      task format and loader
+tasks/dev/    the 12 tasks (YAML)
+tests/        unit tests (no model calls)
+results/      saved results behind the report
+docs/         midpoint report, interfaces (contracts.md), team plan and status notes
+```
 
 ## Safety
 
