@@ -6,8 +6,8 @@ the PR.
 
 ## Demo console, `src/steward/console/`
 
-- **Run it:** `uv run python -m steward.console`, then open http://127.0.0.1:8329. Windows needs `--with tzdata` after
-  `uv run`. Live mode needs `--env-file .env` there too, with `OPENROUTER_API_KEY` set.
+- **Run it:** `uv run python -m steward.console`, then open http://127.0.0.1:8329. Live mode needs `--env-file .env` after
+  `uv run`, with `OPENROUTER_API_KEY` set.
 - **Free** plays scripted steps with no model calls. **Live** runs Claude on the course key.
 - **On the page:** five featured scenes, every other task under "More tasks", any saved run (including
   `A-demo-samples/live/`) and a Results tab. Questions and approvals are answered on the page, and a request with no
