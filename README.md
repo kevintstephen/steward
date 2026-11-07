@@ -32,7 +32,8 @@ uv sync
 ```
 
 On Windows, install uv from PowerShell instead: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
-The other commands are the same.
+The other commands are the same. Keep the clone's folder path under about 130 characters: one dependency has a very
+long filename, and Windows limits paths to 260.
 
 These commands need no API key and cost nothing:
 
