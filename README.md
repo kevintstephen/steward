@@ -31,10 +31,13 @@ cd steward
 uv sync
 ```
 
+On Windows, install uv from PowerShell instead: `powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"`.
+The other commands are the same.
+
 These commands need no API key and cost nothing:
 
 ```bash
-uv run pytest                                      # 302 unit tests, no model calls
+uv run pytest                                      # unit tests, no model calls
 uv run python -m steward.eval.validate tasks/      # replays each task's ideal steps: "15/15 oracle runs passed"
 uv run python -m steward.tracing.show docs/status/A-demo-samples/live/wrong-address.trace.jsonl
 ```
@@ -57,7 +60,7 @@ Put your key in `.env`:
 
 Pass the file to every paid command with `uv run --env-file .env …`. Each run starts by printing which key it uses
 (last 4 characters only). Without a key, it stops before any call and says what to do. To check your remaining
-OpenRouter credit (free):
+OpenRouter credit (free, in bash or Git Bash):
 
 ```bash
 set -a; . ./.env; set +a; curl -s https://openrouter.ai/api/v1/key -H "Authorization: Bearer $OPENROUTER_API_KEY"
@@ -83,6 +86,21 @@ Other things to try:
   - `--monitor polling`: hourly checks instead of reacting to each event
   - `--user llm`: a model plays the user
   - `--model`, `--effort`
+
+## Replay the demo (free)
+
+The midpoint video was recorded on a local web page. It needs no key.
+
+```bash
+uv run python -m steward.console    # then open http://127.0.0.1:8329
+```
+
+Pick a run labeled "Nov 4 live" from the "Replay a saved run" menu and step through it with the ▶| button. These
+are real Claude runs saved on Nov 4. The Results tab shows the pilot numbers.
+
+The Run button plays a scene. Free mode uses scripted steps and makes no model calls. Live mode runs Claude on your
+key, about 2 cents a scene, if you start the page with `uv run --env-file .env python -m steward.console`. Live mode
+is new and hasn't had a full test yet, so use `steward-run` above for a dependable live run.
 
 ## Reproduce the midpoint results
 
@@ -111,6 +129,7 @@ src/steward/
   monitor/    rules that watch the world (wrong address, moved trip, price drop), optional model filter
   eval/       runner, graders, metrics, experiment runner, oracle validation, CLIs
   tracing/    traces and the trace printer
+  console/    the local demo page
   tasks/      task format and loader
 tasks/dev/    the 12 tasks (YAML)
 tests/        unit tests (no model calls)
