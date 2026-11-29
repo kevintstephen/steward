@@ -14,6 +14,8 @@ from typing import Any, Literal
 
 from steward.agent.model import Model
 from steward.commerce.gateway import ApprovalRequest
+from steward.commerce.policy import PolicySeed
+from steward.commerce.rules_book import RulesBook
 from steward.console.scenes import Scene
 from steward.eval.claude import claude_model
 from steward.eval.run import save
@@ -87,13 +89,31 @@ def span_json(span: Any) -> dict[str, Any]:
     return {**span.model_dump(mode="json", exclude={"attributes"}), "attributes": attributes}
 
 
+def on_rules(task: TaskSpec, seed: PolicySeed) -> TaskSpec:
+    """`task` with the user's own rules and spending in place of its own."""
+    env = task.environment.model_copy(update={"policy": seed, "mandate": seed.rules.as_mandate()})
+    return task.model_copy(update={"environment": env})
+
+
 class Run:
-    def __init__(self, run_id: str, scene: Scene, mode: Mode, runs_dir: Path) -> None:
+    def __init__(
+        self,
+        run_id: str,
+        scene: Scene,
+        mode: Mode,
+        runs_dir: Path,
+        book: RulesBook | None = None,
+    ) -> None:
         self.id = run_id
         self.scene = scene
         self.mode = mode
         self.runs_dir = runs_dir
         self.task = scene.task()
+        # With a book, the run uses a copy of the user's rules; what they decide comes back after.
+        self.book = book
+        self.seed = book.seed() if book is not None else None
+        if self.seed is not None:
+            self.task = on_rules(self.task, self.seed)
         self.user = WebUser()
         self.status: Literal["running", "done", "error"] = "running"
         self.error: str | None = None
@@ -134,6 +154,8 @@ class Run:
                 "checks": [c.model_dump() for c in episode.grade.checks],
                 "saved": out.name,
             }
+            if self.book is not None and self.seed is not None and self.world is not None:
+                self.result["my_rules"] = self.book.absorb(self.world, self.seed)
             self.status = "done"
         except Exception as e:  # noqa: BLE001 - shown on the page; the server must stay up
             self.error = f"{type(e).__name__}: {e}"
@@ -154,4 +176,5 @@ class Run:
             "spans": [span_json(s) for s in list(tracer.spans)] if tracer else [],
             "pending": self.user.pending,
             "result": self.result,
+            "my_rules": self.book is not None,
         }

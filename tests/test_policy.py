@@ -249,3 +249,15 @@ def test_names_are_lower_cased_so_a_seed_cannot_miss_by_case():
 def test_an_unknown_timezone_is_refused_when_the_policy_loads():
     with pytest.raises(ValidationError, match="unknown timezone"):
         Policy(timezone="Mars/Olympus_Mons")
+
+
+def test_fields_sent_unchanged_are_left_out_of_the_sentence():
+    change = SetCategory(
+        category="household",
+        budget_cents=10_000,
+        max_item_cents=None,
+        period="month",
+        always_ask=False,
+        approval_threshold_cents=7_500,
+    )
+    assert describe_change(base(), change) == "household: ask above default ($50.00) -> $75.00"

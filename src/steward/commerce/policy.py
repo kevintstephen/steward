@@ -241,6 +241,20 @@ class SetCategory(_Change):
     always_ask: bool | None = None
 
 
+class RemoveCategory(_Change):
+    """Drop a category's own rules; its items then use the defaults."""
+
+    kind: Literal["remove_category"] = "remove_category"
+    category: str
+
+
+class SetDefaultThreshold(_Change):
+    """The approval threshold for categories without their own."""
+
+    kind: Literal["set_default_threshold"] = "set_default_threshold"
+    approval_threshold_cents: int = Field(ge=0)
+
+
 class SetMonthlyTotal(_Change):
     kind: Literal["set_monthly_total"] = "set_monthly_total"
     monthly_total_cents: int | None = Field(ge=0, description="null removes the monthly total")
@@ -290,6 +304,8 @@ class Undo(_Change):
 
 PolicyChange = Annotated[
     SetCategory
+    | RemoveCategory
+    | SetDefaultThreshold
     | SetMonthlyTotal
     | MerchantRule
     | NeverBuy
@@ -313,6 +329,10 @@ def apply_change(policy: Policy, change: _Change, now: datetime) -> Policy:
                 continue
             setattr(rule, field, value)
         p.categories[change.category.casefold()] = CategoryRule.model_validate(rule.model_dump())
+    elif isinstance(change, RemoveCategory):
+        p.categories.pop(change.category.casefold(), None)
+    elif isinstance(change, SetDefaultThreshold):
+        p.approval_threshold_cents = change.approval_threshold_cents
     elif isinstance(change, SetMonthlyTotal):
         p.monthly_total_cents = change.monthly_total_cents
     elif isinstance(change, MerchantRule):
@@ -350,6 +370,8 @@ def describe_change(policy: Policy, change: _Change) -> str:
         for field in sorted(change.model_fields_set - {"kind", "category"}):
             new = getattr(change, field)
             before = getattr(old, field)
+            if new == before or (new is None and field in ("period", "always_ask")):
+                continue  # sent but unchanged: leave it out of the sentence
             if field == "budget_cents":
                 parts.append(f"budget {_limit(before)} -> {_limit(new)}")
             elif field == "approval_threshold_cents":
@@ -364,6 +386,13 @@ def describe_change(policy: Policy, change: _Change) -> str:
             elif field == "always_ask" and new is not None:
                 parts.append("always ask first" if new else "stop always asking")
         return f"{change.category.casefold()}: " + ", ".join(parts or ["no change"])
+    if isinstance(change, RemoveCategory):
+        return f"remove the rules for {change.category.casefold()}"
+    if isinstance(change, SetDefaultThreshold):
+        return (
+            f"ask above {dollars(policy.approval_threshold_cents)} -> "
+            f"{dollars(change.approval_threshold_cents)} by default"
+        )
     if isinstance(change, SetMonthlyTotal):
         return (
             f"monthly total {_limit(policy.monthly_total_cents)} -> "

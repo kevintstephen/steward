@@ -2,6 +2,22 @@
 
 A running digest for Pranav and Alex, newest first.
 
+## My rules page in the console (same branch)
+
+- **My rules** tab in `python -m steward.console`: each category's budget, spent and left this
+  period; edit budgets, thresholds, per-item caps and "always ask" inline; add or remove
+  categories; default threshold, monthly total, never-buy, store rules and temporary limits;
+  proposals from the agent waiting for you (Confirm / Decline); version history with undo; and
+  the spending recorded so far. Edits there are the user's own (channel `settings`), so large
+  raises apply.
+- Saved in `runs/console/my-rules.db` (gitignored) via `commerce/rules_book.py`. New change
+  kinds: `set_default_threshold`, `remove_category`.
+- **Use my rules** beside Run: the task runs on a copy of your rules and spending. Afterwards
+  its purchases, the rule changes you confirmed in the chat, and any proposals still waiting
+  come back to My rules. Grades still use the task's own checks, so a run can fail on your
+  rules.
+- Touches Pranav's console files (`index.html`, `server.py`, `session.py`): additive only.
+
 ## Spending limits by category (branch `k/spending-policy`, not merged)
 
 Step 1 of the assistant plan: the agent knows the user's limits per category and acts on them,

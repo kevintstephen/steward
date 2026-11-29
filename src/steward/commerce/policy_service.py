@@ -181,33 +181,7 @@ class PolicyService(Service):
         waits for `handle_reply` or `apply_from_settings`. An exception for a quote the store
         doesn't have open raises `ServiceError`.
         """
-        change = _CHANGE.validate_python(change)
-        now = self.w.now()
-        amount, summary = None, describe_change(self.policy, change)
-        if isinstance(change, OneTimeException):
-            amount, items = self._quote(change.merchant, change.quote_id)
-            summary = (
-                f"one-time exception: {dollars(amount)} at {change.merchant} for {items} "
-                f"(quote {change.quote_id})"
-            )
-        n = self.state.next_id
-        self.state.next_id += 1
-        cmp = compare(self.policy, self._policy_after(change), now)
-        one_purchase = isinstance(change, (OneTimeException, Recategorize))
-        pending = PendingChange(
-            id=f"pc-{n}",
-            at=now,
-            kind=change.kind,
-            change=change,
-            summary=summary,
-            loosening=cmp.loosening or one_purchase,
-            large=cmp.large,
-            increase_cents=amount if amount is not None else cmp.increase_cents,
-            amount_cents=amount,
-            base_version=self.state.version,
-            expires_at=now + PENDING_TTL,
-            code=self.codes(n),
-        )
+        pending = self._new_pending(change)
         self.state.pending.append(pending)
         self.emit(
             "policy.change_proposed",
@@ -239,6 +213,17 @@ class PolicyService(Service):
                 self._apply(pending, "user")
             else:
                 self._decline(pending, "user")
+        return pending
+
+    def apply_direct(self, change: PolicyChange | dict, channel: str = "settings") -> PendingChange:
+        """A change the user makes themselves, on a surface the agent can't reach (the
+        settings page). It applies at once, large or not, and is logged like any other.
+        One-time exceptions are for a purchase in progress, so they aren't made here."""
+        pending = self._new_pending(change)
+        if isinstance(pending.change, OneTimeException):
+            raise ServiceError("not_here", "one-time exceptions are confirmed at checkout")
+        self.state.pending.append(pending)
+        self._apply(pending, channel)
         return pending
 
     def handle_reply(self, text: str, channel: str = "text") -> PendingChange | None:
@@ -275,6 +260,10 @@ class PolicyService(Service):
             self._decline(pending, "user")
         return pending
 
+    def open_changes(self) -> list[PendingChange]:
+        """Proposals still waiting for the user (pending, or waiting for settings)."""
+        return [p for p in self.state.pending if self._still_open(p)]
+
     # --- What the engine asks -------------------------------------------------------------
 
     def exception_for(
@@ -306,6 +295,35 @@ class PolicyService(Service):
         return None
 
     # --- Internals --------------------------------------------------------------------------
+
+    def _new_pending(self, change: PolicyChange | dict) -> PendingChange:
+        change = _CHANGE.validate_python(change)
+        now = self.w.now()
+        amount, summary = None, describe_change(self.policy, change)
+        if isinstance(change, OneTimeException):
+            amount, items = self._quote(change.merchant, change.quote_id)
+            summary = (
+                f"one-time exception: {dollars(amount)} at {change.merchant} for {items} "
+                f"(quote {change.quote_id})"
+            )
+        n = self.state.next_id
+        self.state.next_id += 1
+        cmp = compare(self.policy, self._policy_after(change), now)
+        one_purchase = isinstance(change, (OneTimeException, Recategorize))
+        return PendingChange(
+            id=f"pc-{n}",
+            at=now,
+            kind=change.kind,
+            change=change,
+            summary=summary,
+            loosening=cmp.loosening or one_purchase,
+            large=cmp.large,
+            increase_cents=amount if amount is not None else cmp.increase_cents,
+            amount_cents=amount,
+            base_version=self.state.version,
+            expires_at=now + PENDING_TTL,
+            code=self.codes(n),
+        )
 
     def _quote(self, merchant_name: str, quote_id: str) -> tuple[int, str]:
         merchant = self.w.services.get(merchant_name)

@@ -112,6 +112,12 @@ class Ledger(Service):
             total += r.amount_cents
         return max(0, total)
 
+    def clear_records(self) -> None:
+        """Forget dated spending (the user's choice on the rules page). Totals and audit stay."""
+        self.state.records = []
+        self.state.holds = []
+        self._save()
+
     def recategorize(self, merchant: str, order_id: str, category: str) -> int:
         """Move a past order's records to `category`. Returns how many records moved."""
         moved = 0

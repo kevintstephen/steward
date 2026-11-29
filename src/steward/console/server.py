@@ -16,8 +16,13 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
+from pydantic import ValidationError
+
+from steward.commerce.rules_book import RulesBook
+from steward.commerce.store import SqliteStore
 from steward.console.scenes import ROOT, Scene, all_scenes
 from steward.console.session import Run, task_summary
+from steward.sandbox.world import ServiceError
 
 HOST = "127.0.0.1"
 PAGE = Path(__file__).with_name("index.html")
@@ -47,6 +52,8 @@ class Console:
         self.scenes = {scene.id: scene for scene in all_scenes()}
         self.runs: dict[str, Run] = {}
         self._ids = count(1)
+        # The user's own rules, saved next to the console's runs (gitignored).
+        self.book = RulesBook(SqliteStore(runs_dir / "my-rules.db"))
 
     def live_available(self) -> bool:
         return bool(os.environ.get("OPENROUTER_API_KEY") or os.environ.get("ANTHROPIC_API_KEY"))
@@ -67,8 +74,9 @@ class Console:
             raise BadRequest("mode must be free or live")
         if mode == "live" and not self.live_available():
             raise BadRequest("Live needs OPENROUTER_API_KEY: start with uv run --env-file .env")
+        book = self.book if body.get("my_rules") is True else None
         try:
-            run = Run(str(next(self._ids)), scene, mode, self.runs_dir)
+            run = Run(str(next(self._ids)), scene, mode, self.runs_dir, book=book)
         except ValueError as e:
             raise BadRequest(str(e)) from None
         self.runs[run.id] = run
@@ -116,6 +124,36 @@ class Console:
             "spans": [json.loads(line) for line in lines if line.strip()],
             "task": task_summary(scene.task()) if scene else None,
         }
+
+    # --- My rules ---------------------------------------------------------------------------
+
+    def rules(self) -> dict[str, Any]:
+        return self.book.view()
+
+    def rules_change(self, body: dict[str, Any]) -> dict[str, Any]:
+        change = body.get("change")
+        if not isinstance(change, dict):
+            raise BadRequest("send {change: {...}}")
+        return self._rules_call(lambda: self.book.change(change))
+
+    def rules_decide(self, change_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        confirm = body.get("confirm")
+        if not isinstance(confirm, bool):
+            raise BadRequest("send {confirm: true} or {confirm: false}")
+        return self._rules_call(lambda: self.book.decide(change_id, confirm))
+
+    def rules_clear_spending(self) -> dict[str, Any]:
+        return self.book.clear_spending()
+
+    @staticmethod
+    def _rules_call(call: Callable[[], dict[str, Any]]) -> dict[str, Any]:
+        try:
+            return call()
+        except ValidationError as e:
+            problems = "; ".join(f"{'.'.join(map(str, x['loc']))}: {x['msg']}" for x in e.errors())
+            raise BadRequest(f"that change isn't valid: {problems}") from None
+        except ServiceError as e:
+            raise BadRequest(e.message) from None
 
     def results(self) -> dict[str, str]:
         return {"text": (SAMPLES / "pilot-results.txt").read_text(encoding="utf-8")}
@@ -169,6 +207,8 @@ def make_server(console: Console, port: int = 8329) -> ThreadingHTTPServer:
                 self._send_json(200, console.saved_list())
             elif path == "/api/results":
                 self._send_json(200, console.results())
+            elif path == "/api/rules":
+                self._send_json(200, console.rules())
             elif parts[:2] == ["api", "saved"] and len(parts) >= 3:
                 self._send_json(200, console.saved_run(unquote("/".join(parts[2:]))))
             elif parts[:2] == ["api", "runs"] and len(parts) == 3:
@@ -188,6 +228,12 @@ def make_server(console: Console, port: int = 8329) -> ThreadingHTTPServer:
                 self._send_json(200, console.start_run(body))
             elif parts[:2] == ["api", "runs"] and len(parts) == 4 and parts[3] == "reply":
                 self._send_json(200, console.reply(parts[2], body))
+            elif parts == ["api", "rules", "change"]:
+                self._send_json(200, console.rules_change(body))
+            elif parts[:3] == ["api", "rules", "waiting"] and len(parts) == 4:
+                self._send_json(200, console.rules_decide(parts[3], body))
+            elif parts == ["api", "rules", "clear-spending"]:
+                self._send_json(200, console.rules_clear_spending())
             else:
                 raise NotFound(self.path)
 
