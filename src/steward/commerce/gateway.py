@@ -3,7 +3,8 @@
 checkout(merchant, quote_id):
   1. read the quote's total from the merchant
   2. ask the authority (fixed rules by default) and emit `mandate.decision`
-  3. block -> refuse; escalate -> ask the user, emitting `approval.requested` / `approval.decided`
+  3. block -> refuse; escalate -> ask the user, emitting `approval.requested` / `approval.decided`,
+     unless `approved` already carries the user's say-so for this exact merchant, quote and amount
   4. have the vault mint a single-use token for exactly that merchant and amount
   5. pass the token to the merchant's checkout and record the spend
 

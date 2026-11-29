@@ -18,7 +18,7 @@ from collections.abc import Callable
 from datetime import datetime
 from typing import Any
 
-from steward.commerce.ledger import Ledger
+from steward.commerce.ledger import Ledger, SpendRecord
 from steward.commerce.policy import (
     KNOWN_CATEGORIES,
     CategoryRule,
@@ -64,6 +64,8 @@ class RulesBook:
         self.starter = starter or STARTER_RULES
         self.clock = clock
         self._lock = threading.Lock()
+        # Held around a purchase from a chat: read the spending, charge, record it.
+        self.purchase_lock = threading.Lock()
 
     def _open(self) -> tuple[World, PolicyService, Ledger, PolicyEngine]:
         """Fresh services over the store, on today's clock. The first open saves the starter."""
@@ -152,6 +154,14 @@ class RulesBook:
                 history=[r.model_copy() for r in ledger.state.records],
             )
 
+    def add_spending(self, records: list[SpendRecord]) -> None:
+        """Record purchases now, not at the end of a run (a chat's checkout)."""
+        if not records:
+            return
+        with self._lock:
+            _, _, ledger, _ = self._open()
+            ledger.record_charge([r.model_copy() for r in records])
+
     def absorb(self, run_world: World, seed: PolicySeed) -> dict[str, int]:
         """Bring back what happened in a run that used `seed`: new purchases and refunds, rule
         changes the user confirmed in the chat, and proposals still waiting. Exceptions and
@@ -169,11 +179,17 @@ class RulesBook:
             if new_records:
                 ledger.record_charge([r.model_copy() for r in new_records])
             for p in run_service.state.pending:
-                if p.kind in ("exception", "recategorize"):
+                # Exceptions and recategorizing were for the run's own purchases. An undo in a
+                # run undid the run's copy, not these rules, so it isn't carried over.
+                if p.kind in ("exception", "recategorize", "undo"):
                     continue
                 if p.status == "applied" and p.channel == "user":
-                    service.apply_direct(p.change, "chat")
-                    changes += 1
+                    # Re-checked against the rules now: a change that has become a large raise
+                    # since the run started waits for the settings page.
+                    if service.replay(p.change, "chat").status == "applied":
+                        changes += 1
+                    else:
+                        waiting += 1
                 elif p.status in ("pending", "needs_settings"):
                     service.propose(p.change)
                     waiting += 1

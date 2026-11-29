@@ -169,7 +169,8 @@ class PolicyService(Service):
     def reset(self, policy: Policy) -> None:
         """Start over from `policy` as version 1, with no proposals: a chat turn on a copy of
         the user's saved rules (`RulesBook.seed`), whose outcome `RulesBook.absorb` brings back."""
-        self.state = PolicyState(policy=policy.model_copy(deep=True))
+        next_id = self.state.next_id  # ids stay unique across turns, so old cards can't match
+        self.state = PolicyState(policy=policy.model_copy(deep=True), next_id=next_id)
         self.state.version = 1
         self.state.versions.append(
             PolicyVersion(
@@ -239,6 +240,27 @@ class PolicyService(Service):
         if isinstance(pending.change, OneTimeException):
             raise ServiceError("not_here", "one-time exceptions are confirmed at checkout")
         self.state.pending.append(pending)
+        self._apply(pending, channel)
+        return pending
+
+    def replay(self, change: PolicyChange | dict, channel: str) -> PendingChange:
+        """Apply a change the user already confirmed elsewhere (in a chat, on a copy of these
+        rules), re-checked against the rules as they are now. If it now counts as large, it
+        waits for the settings page instead of applying."""
+        pending = self._new_pending(change)
+        self.state.pending.append(pending)
+        if pending.large:
+            pending.status = "needs_settings"
+            self.emit(
+                "policy.change_proposed",
+                id=pending.id,
+                kind=pending.kind,
+                summary=pending.summary,
+                loosening=pending.loosening,
+                large=True,
+            )
+            self._save()
+            return pending
         self._apply(pending, channel)
         return pending
 

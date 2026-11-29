@@ -2,6 +2,25 @@
 
 A running digest for Pranav and Alex, newest first.
 
+## Sandbox chat (same branch)
+
+Phase 1 of the "Steward Chat: single-item purchase" design doc.
+- **Chat** tab in the console (needs a model key, like Live runs). Ask for something; Steward
+  checks memory and limits, asks your size if it doesn't know it, quotes one item, and shows a
+  card with the total (item, tax, shipping), the budget it counts against, and a product link.
+  **Buy** charges it; **Not now**, typing while the card is open, or no answer charges nothing.
+  The feed and What changed panel show each step.
+- Safety by design: the chat toolbox has no `checkout` and no `ask_user`. Only the server, on
+  the Buy click, calls `gateway.checkout(approved=...)`, which must match the merchant, quote
+  and current total. Rules still apply; a block stands. Purchases are recorded against your
+  saved spending at once, under a lock, so two chats can't spend the same budget.
+- `console/chat.py` (session), `sandbox/merchants/apparel.py` (clothing store, catalog
+  modeled on Uniqlo outerwear, prices made up; kind `apparel`, registered in
+  `sandbox/registry.py`: frozen core, additive), `ReActAgent.continue_` (multi-turn),
+  `PolicyService.replay` (a chat-confirmed change re-checked against your rules now).
+- Touches Pranav's files: the new merchant, `index.html`, `server.py`. Frozen core:
+  `registry.py` (one line).
+
 ## My rules page in the console (same branch)
 
 - **My rules** tab in `python -m steward.console`: each category's budget, spent and left this

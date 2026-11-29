@@ -118,9 +118,11 @@ class ReActAgent:
     def continue_(self, user_message: str) -> AgentResult:
         """Like `run`, but the conversation carries on: a chat calls this once per message.
 
-        Tool results from earlier turns are shortened, so a long chat stays within the
-        model's context; the latest turns keep theirs whole.
+        Tool results older than the last `KEEP_WHOLE_RESULTS` are shortened, so a long chat
+        stays within the model's context. A turn that stopped on a tool call (an error, or the
+        model ran out of tokens) gets error results for it first, so the history stays valid.
         """
+        _answer_dangling_tool_calls(self.history)
         _add_user_text(self.history, user_message)
         _shorten_old_results(self.history)
         tools = self.toolbox.schemas()
@@ -196,6 +198,38 @@ class ReActAgent:
 
 KEEP_WHOLE_RESULTS = 8  # the most recent tool results a chat keeps in full
 SHORT_RESULT_CHARS = 300
+
+
+def _block_field(block: Any, name: str) -> Any:
+    return block.get(name) if isinstance(block, dict) else getattr(block, name, None)
+
+
+def _answer_dangling_tool_calls(history: list[dict[str, Any]]) -> None:
+    """If the conversation ends on the assistant's tool calls, answer each with an error."""
+    if not history or history[-1]["role"] != "assistant":
+        return
+    content = history[-1]["content"]
+    calls = (
+        [b for b in content if _block_field(b, "type") == "tool_use"]
+        if isinstance(content, list)
+        else []
+    )
+    if not calls:
+        return
+    history.append(
+        {
+            "role": "user",
+            "content": [
+                {
+                    "type": "tool_result",
+                    "tool_use_id": _block_field(b, "id"),
+                    "content": "not run: the turn ended before this call finished",
+                    "is_error": True,
+                }
+                for b in calls
+            ],
+        }
+    )
 
 
 def _add_user_text(history: list[dict[str, Any]], text: str) -> None:

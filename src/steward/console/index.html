@@ -472,8 +472,8 @@ function policyCard(p, pending) {
     p.kind === "confirm" && el("div", { class: "why" }, "Steward can only propose this. Nothing changes unless you confirm."),
     open && S.run?.mode === "free" && el("div", { class: "muted" }, SCRIPTED_NOTE),
     open && el("div", { class: "btns" },
-      el("button", { class: "yes", onclick: () => sendReply(true) }, "Confirm"),
-      el("button", { class: "no", onclick: () => sendReply(false) }, "Decline")));
+      el("button", { class: "yes", onclick: () => sendReply(true, p.id) }, "Confirm"),
+      el("button", { class: "no", onclick: () => sendReply(false, p.id) }, "Decline")));
 }
 
 const SCRIPTED_NOTE = "Scripted run: it plays the same steps whatever you answer. Use Live to see it react.";
@@ -495,9 +495,9 @@ function drawReply(pending) {
     el("form", { onsubmit: e => { e.preventDefault(); if (input.value.trim()) sendReply(input.value.trim()); } }, input, el("button", {}, "Send")));
 }
 
-async function sendReply(value) {
+async function sendReply(value, id) {
   const url = S.view === "chat" ? `/api/chat/${S.run.id}/reply` : `/api/runs/${S.run.id}/reply`;
-  const res = await post(url, { value });
+  const res = await post(url, id === undefined ? { value } : { value, id });
   if (res) S.playing = true;  // the poll loop already running picks up what happens next
 }
 

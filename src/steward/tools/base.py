@@ -76,6 +76,8 @@ class Toolbox:
             result = tool.handler(params)
         except ServiceError as e:
             return ToolOutcome(f"{e.code}: {e.message}", is_error=True)
+        except Exception as e:  # noqa: BLE001 - a broken tool must still answer its call
+            return ToolOutcome(f"tool_failed: {type(e).__name__}: {e}", is_error=True)
         if isinstance(result, str):
             return ToolOutcome(result)
         return ToolOutcome(json.dumps(to_jsonable_python(result)))

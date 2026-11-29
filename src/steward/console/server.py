@@ -112,7 +112,7 @@ class Console:
         return {"ok": True}
 
     def chat_reply(self, chat_id: str, body: dict[str, Any]) -> dict[str, Any]:
-        if not self.chat(chat_id).reply(body.get("value")):
+        if not self.chat(chat_id).reply(body.get("value"), body.get("id")):
             raise BadRequest("nothing is waiting for that answer")
         return {"ok": True}
 

@@ -13,15 +13,21 @@ from typing import Any
 
 import pytest
 
-from steward.agent.react import KEEP_WHOLE_RESULTS, _shorten_old_results
+from steward.agent.model import ModelTurn
+from steward.agent.react import (
+    KEEP_WHOLE_RESULTS,
+    _answer_dangling_tool_calls,
+    _shorten_old_results,
+)
 from steward.commerce.gateway import ApprovalRequest
 from steward.commerce.rules_book import RulesBook
 from steward.commerce.store import MemoryStore
-from steward.console.chat import ChatSession
+from steward.console.chat import ChatSession, OfferArgs
 from steward.console.server import Console, make_server
 from steward.eval.validate import Oracle
 from steward.sandbox.merchants.apparel import UNIQLO_SANDBOX
 from steward.sandbox.world import ServiceError
+from steward.tools.base import Tool, Toolbox
 
 PT = timezone(timedelta(hours=-8))
 NOW = datetime(2026, 11, 29, 9, tzinfo=PT)
@@ -205,11 +211,13 @@ def test_a_blocked_purchase_can_go_through_once_with_a_confirmed_exception():
     chat.decide(chat.offer.id, True)  # blocked: over the $50 cap for one item
     wait(lambda: chat.pending is not None)
     assert "one-time exception: $84.14" in chat.pending["reason"]
-    assert chat.reply(True)
+    assert not chat.reply(True, "pc-404")  # only the open card's id answers it
+    assert chat.reply(True, chat.pending["quote_id"])
     wait(lambda: chat.offer is not None and chat.offer.id == "offer-2")
     chat.decide("offer-2", True)
     wait(lambda: chat.status == "idle")
     assert [p["authorization"] for p in payments(chat)] == ["user"]
+    assert chat.policy.state.exceptions[0].used_at is not None  # used up
     assert book.view()["policy"]["categories"]["clothing"]["max_item_cents"] == 5_000
 
 
@@ -359,3 +367,146 @@ def test_chat_without_a_model_says_how_to_start_one(tmp_path, monkeypatch):
 def test_the_page_offers_the_chat_tab():
     page = (Path(__file__).resolve().parent.parent / "src/steward/console/index.html").read_text()
     assert '"chat", onclick: showChat' in page and "decideOffer" in page
+
+
+# --- Found in review --------------------------------------------------------------------------
+
+
+class FailsAfter:
+    """Plays scripted steps, then raises, as an API outage mid-turn would."""
+
+    name = "scripted"
+
+    def __init__(self, steps, fail_at):
+        self.inner, self.calls, self.fail_at = Oracle(steps).model(), 0, fail_at
+
+    def respond(self, system, messages, tools) -> ModelTurn:
+        self.calls += 1
+        if self.calls == self.fail_at:
+            raise RuntimeError("overloaded")
+        return self.inner.respond(system, messages, tools)
+
+
+def test_a_purchase_is_kept_even_if_the_turn_then_fails():
+    book = RulesBook(MemoryStore(), clock=lambda: NOW)
+    chat = ChatSession(
+        "t",
+        FailsAfter([[QUOTE], [OFFER], "Done.", "Hi again."], fail_at=3),
+        book,
+        clock=lambda: NOW,
+    )
+    chat.send("Buy me a jacket")
+    wait(lambda: chat.offer is not None)
+    chat.decide(chat.offer.id, True)
+    wait(lambda: chat.status == "error")
+    clothing = next(r for r in book.view()["status"]["categories"] if r["category"] == "clothing")
+    assert clothing["spent_cents"] == JACKET_TOTAL
+    chat.send("hello?")  # the chat still works, and its history is still valid
+    wait(lambda: chat.status == "idle")
+    assert chat.error is None
+
+
+def test_a_turn_that_stopped_on_a_tool_call_gets_error_results_first():
+    history = [
+        {"role": "user", "content": "hi"},
+        {
+            "role": "assistant",
+            "content": [{"type": "tool_use", "id": "t1", "name": "x", "input": {}}],
+        },
+    ]
+    _answer_dangling_tool_calls(history)
+    assert history[-1]["content"][0]["tool_use_id"] == "t1"
+    assert history[-1]["content"][0]["is_error"] is True
+
+
+def test_a_tool_that_crashes_answers_with_an_error():
+    def broken(_):
+        raise RuntimeError("boom")
+
+    out = Toolbox([Tool("x", "x", OfferArgs, broken)]).call("x", {"merchant": "m", "quote_id": "q"})
+    assert out.is_error and "RuntimeError: boom" in out.content
+
+
+def change_card_steps(budget):
+    change = [
+        "propose_policy_change",
+        {"change": {"kind": "set_category", "category": "clothing", "budget_cents": budget}},
+    ]
+    return [[change], "Done."]
+
+
+def test_cards_from_earlier_turns_cannot_answer_a_new_change():
+    chat = chat_with(change_card_steps(15_000) + change_card_steps(12_000))
+    chat.send("cap clothing at $150")
+    wait(lambda: chat.pending is not None)
+    first = chat.pending["quote_id"]
+    chat.reply(True, first)
+    wait(lambda: chat.status == "idle")
+    chat.send("make it $120")
+    wait(lambda: chat.pending is not None)
+    assert chat.pending["quote_id"] != first
+    assert not chat.reply(True, first)
+    assert chat.reply(True, chat.pending["quote_id"])
+    wait(lambda: chat.status == "idle")
+
+
+def user_says(chat) -> list[str]:
+    """Every text the user sent the agent, in order."""
+    out = []
+    for m in chat.agent.history:
+        if m["role"] != "user":
+            continue
+        if isinstance(m["content"], str):
+            out.append(m["content"])
+        else:
+            out += [b["text"] for b in m["content"] if b.get("type") == "text"]
+    return out
+
+
+def test_typing_during_a_rule_change_card_declines_it_and_becomes_the_next_message():
+    chat = chat_with(change_card_steps(15_000) + ["OK, I'll leave it."])
+    chat.send("cap clothing at $150")
+    wait(lambda: chat.pending is not None)
+    chat.send("actually, leave my budget alone")
+    wait(lambda: chat.status == "idle")
+    said = user_says(chat)
+    assert [t.split("\n")[0] for t in said] == [
+        "cap clothing at $150",
+        "actually, leave my budget alone",
+    ]
+    assert tool_result(chat, "declined")["status"] == "declined"
+    assert chat.book.view()["version"] == 1
+
+
+def test_undo_is_refused_in_a_chat():
+    chat = chat_with([])
+    out = chat.toolbox.call("propose_policy_change", {"change": {"kind": "undo"}})
+    assert out.is_error and "My rules" in out.content
+
+
+def test_a_change_confirmed_in_chat_that_became_large_waits_on_my_rules():
+    book = RulesBook(MemoryStore(), clock=lambda: NOW)
+    chat = chat_with(change_card_steps(25_000), book)  # $200 -> $250: small, confirmable
+    chat.send("raise clothing to $250")
+    wait(lambda: chat.pending is not None)
+    book.change({"kind": "set_category", "category": "clothing", "budget_cents": 5_000})
+    chat.reply(True, chat.pending["quote_id"])
+    wait(lambda: chat.status == "idle")
+    v = book.view()
+    assert v["policy"]["categories"]["clothing"]["budget_cents"] == 5_000  # $50 -> $250 is large
+    assert [w["summary"] for w in v["waiting"]] == ["clothing: budget $50.00 -> $250.00"]
+
+
+def test_two_chats_cannot_both_spend_the_same_budget():
+    book = RulesBook(MemoryStore(), clock=lambda: NOW)
+    book.change({"kind": "set_category", "category": "clothing", "budget_cents": 10_000})
+    a, b = chat_with(BUY_STEPS, book), chat_with(BUY_STEPS, book)
+    a.send("jacket")
+    b.send("jacket")
+    wait(lambda: a.offer is not None and b.offer is not None)  # both started at $0 spent
+    a.decide(a.offer.id, True)
+    wait(lambda: a.status == "idle")
+    b.decide(b.offer.id, True)
+    wait(lambda: b.status == "idle")
+    assert len(payments(a)) == 1 and payments(b) == []
+    assert "clothing budget: $84.14 of $100.00" in tool_result(b, "not_bought")["reason"]

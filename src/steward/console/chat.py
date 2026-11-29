@@ -9,7 +9,9 @@ which puts a card on the page and waits. Only your Buy click, handled here and n
 agent, calls the gateway, with your approval for that exact store, quote and amount. Not now,
 or a message sent while the card is open, declines.
 
-The world runs on the real clock and holds a sandbox clothing store and memory. Memory (your
+The world follows the real clock (synced at each turn and before each checkout) and holds a
+sandbox clothing store and memory. A purchase is recorded against your saved spending the
+moment it's made, so two chats can't both spend the same budget. Memory (your
 sizes, your address) is saved with your rules, so the next chat knows it.
 """
 
@@ -18,7 +20,7 @@ from __future__ import annotations
 import json
 import threading
 from collections.abc import Callable
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Literal
 
@@ -116,17 +118,19 @@ class ChatSession:
         self.offer_timeout = offer_timeout
         self.chats_dir = chats_dir
         self.user_name = user_name
+        # Everything the page and the turn thread both touch is guarded by this condition.
+        self._cv = threading.Condition()
         self.status: Status = "idle"
         self.error: str | None = None
         self.offer: Offer | None = None
         self._decision: tuple[str, str] | None = None
-        self._offer_changed = threading.Condition()
         # A spending-rule change Steward proposed (a one-time exception, a new budget) waits
         # here for Confirm or Decline on the page, like a task run's approvals.
         self.pending: dict[str, Any] | None = None
         self._approval: bool | None = None
-        self._turn_lock = threading.Lock()
+        self._queued: list[str] = []  # typed while a rule-change card was open
         self._offers = 0
+        self._seed = None
 
         self.world = World(clock())
         self.tracer = Tracer(clock=self.world.now)
@@ -147,7 +151,7 @@ class ChatSession:
             self.world, self.engine, Vault(), lambda request: False, self.tracer
         )
         base = build_toolbox(self.world, self.gateway, self)
-        tools = [t for t in base.tools.values() if t.name not in NOT_IN_CHAT]
+        tools = [_chat_safe(t) for t in base.tools.values() if t.name not in NOT_IN_CHAT]
         tools.append(
             Tool(
                 "offer_purchase",
@@ -160,102 +164,141 @@ class ChatSession:
             )
         )
         self.toolbox = Toolbox(tools)
+        # No simulated time per step: the world follows the real clock, synced at each turn
+        # and before each checkout.
         self.agent = ReActAgent(
-            model, self.toolbox, self.world, self.tracer, system=CHAT_PROMPT, max_steps=25
+            model,
+            self.toolbox,
+            self.world,
+            self.tracer,
+            system=CHAT_PROMPT,
+            max_steps=25,
+            step_time=timedelta(0),
         )
 
     # --- What the page does -----------------------------------------------------------------
 
     def send(self, text: str) -> None:
-        """A message from the user. While a card is open it answers the card (declining it)."""
+        """A message from the user. While a card is open it answers the card: an offer gets
+        declined with these words; a rule change gets declined and the words become the next
+        message."""
         text = text.strip()
         if not text:
             raise ValueError("empty message")
-        with self._offer_changed:
+        with self._cv:
             if self.offer is not None and self._decision is None:
                 self.world.emit("message.from_user", "user", text=text)
                 self._decision = ("decline", text)
-                self._offer_changed.notify_all()
+                self._cv.notify_all()
                 return
             if self.pending is not None and self._approval is None:
                 self.world.emit("message.from_user", "user", text=text)
                 self._approval = False
-                self._offer_changed.notify_all()
+                self._queued.append(text)
+                self._cv.notify_all()
                 return
-        if self.status == "working":
-            raise ValueError("Steward is still answering; wait for its reply")
-        self.status = "working"
-        self.error = None
+            if self.status in ("working", "waiting"):
+                raise ValueError("Steward is still answering; wait for its reply")
+            self.status = "working"
+            self.error = None
         threading.Thread(
-            target=self._turn, args=(text,), name=f"chat-{self.id}", daemon=True
+            target=self._turns, args=(text,), name=f"chat-{self.id}", daemon=True
         ).start()
 
     def decide(self, offer_id: str, buy: bool) -> bool:
         """The click on a card. False if that card isn't the open one or was already answered."""
-        with self._offer_changed:
+        with self._cv:
             if self.offer is None or self.offer.id != offer_id or self._decision is not None:
                 return False
             self._decision = ("buy" if buy else "decline", "")
-            self._offer_changed.notify_all()
+            self._cv.notify_all()
             return True
 
-    def reply(self, value: Any) -> bool:
-        """Confirm or Decline on a rule-change card. False if none is open."""
-        with self._offer_changed:
-            if self.pending is None or self._approval is not None or not isinstance(value, bool):
+    def reply(self, value: Any, change_id: Any = None) -> bool:
+        """Confirm or Decline on a rule-change card. False unless that card is the open one."""
+        with self._cv:
+            if (
+                self.pending is None
+                or self._approval is not None
+                or not isinstance(value, bool)
+                or self.pending.get("quote_id") != change_id
+            ):
                 return False
             self._approval = value
-            self._offer_changed.notify_all()
+            self._cv.notify_all()
             return True
 
     # The user, as the toolbox sees it: only rule-change confirmations reach here in a chat.
     def approve(self, request: ApprovalRequest) -> bool:
-        with self._offer_changed:
+        with self._cv:
             self.pending, self._approval = {"kind": "approval", **request.model_dump()}, None
-        self.status = "waiting"
-        with self._offer_changed:
-            self._offer_changed.wait_for(lambda: self._approval is not None, self.offer_timeout)
+            self.status = "waiting"
+            self._cv.wait_for(lambda: self._approval is not None, self.offer_timeout)
             said_yes = self._approval is True
             self.pending, self._approval = None, None
-        self.status = "working"
+            self.status = "working"
         return said_yes
 
     def answer(self, question: str) -> str:
         return "(In a chat, ask in your reply instead.)"
 
     def state(self) -> dict[str, Any]:
+        with self._cv:
+            offer, pending, status, error = self.offer, self.pending, self.status, self.error
         return {
             "id": self.id,
             "mode": "chat",
             "model": self.model.name,
-            "status": self.status,
-            "error": self.error,
-            "offer": self.offer.model_dump() if self.offer else None,
-            "pending": self.pending,
+            "status": status,
+            "error": error,
+            "offer": offer.model_dump() if offer else None,
+            "pending": pending,
             "task": {"user": self.user_name, "start": self.world.now().isoformat()},
             "now": self.world.now().isoformat(),
             "events": [e.model_dump(mode="json") for e in list(self.world.bus.log)],
             "spans": [_span_json(s) for s in list(self.tracer.spans)],
         }
 
-    # --- A turn --------------------------------------------------------------------------------
+    # --- Turns ---------------------------------------------------------------------------------
 
-    def _turn(self, text: str) -> None:
-        with self._turn_lock:
-            try:
-                self.world.advance_to(max(self.world.now(), self.clock()))
-                seed = self.book.seed()
-                self.policy.reset(seed.rules)
-                self.ledger.set_records(seed.history)
-                self.world.emit("message.from_user", "user", text=text)
-                self.agent.continue_(f"{text}\n\n{self._context()}")
-                self.book.absorb(self.world, seed)
-                self.book.store.put(MEMORY_KEY, self.memory.dump_state())
-                self._save()
-                self.status = "idle"
-            except Exception as e:  # noqa: BLE001 - shown on the page; the chat stays usable
+    def _turns(self, text: str) -> None:
+        """Run this message's turn, then any message typed while a rule-change card was open."""
+        announce = True
+        while True:
+            ok = self._turn(text, announce)
+            with self._cv:
+                if ok and self._queued:
+                    text, announce = self._queued.pop(0), False  # already shown on the page
+                    self.status = "working"
+                    continue
+                self._queued.clear()
+                if ok:
+                    self.status = "idle"
+                return
+
+    def _turn(self, text: str, announce: bool) -> bool:
+        """One turn. What was bought or confirmed is written back even if the turn fails."""
+        self._sync_clock()
+        self._seed = self.book.seed()
+        self.policy.reset(self._seed.rules)
+        self.ledger.set_records(self._seed.history)
+        if announce:
+            self.world.emit("message.from_user", "user", text=text)
+        try:
+            self.agent.continue_(f"{text}\n\n{self._context()}")
+            return True
+        except Exception as e:  # noqa: BLE001 - shown on the page; the chat stays usable
+            with self._cv:
                 self.error = f"{type(e).__name__}: {e}"
                 self.status = "error"
+            return False
+        finally:
+            self.book.absorb(self.world, self._seed)
+            self.book.store.put(MEMORY_KEY, self.memory.dump_state())
+            self._save()
+
+    def _sync_clock(self) -> None:
+        self.world.advance_to(max(self.world.now(), self.clock()))
 
     def _context(self) -> str:
         return (
@@ -269,22 +312,19 @@ class ChatSession:
     # --- The offer card --------------------------------------------------------------------------
 
     def _offer(self, a: OfferArgs) -> dict[str, Any]:
-        if self.offer is not None:
-            raise ServiceError("offer_open", "one offer at a time; wait for the user's answer")
         offer = self._make_offer(a)
-        with self._offer_changed:
-            self.offer, self._decision = offer, None
-        self.status = "waiting"
+        with self._cv:
+            if self.offer is not None:
+                raise ServiceError("offer_open", "one offer at a time; wait for the user's answer")
+            self.offer, self._decision, self.status = offer, None, "waiting"
         self.world.emit("offer.presented", "steward", **offer.model_dump())
-        with self._offer_changed:
-            self._offer_changed.wait_for(lambda: self._decision is not None, self.offer_timeout)
+        with self._cv:
+            self._cv.wait_for(lambda: self._decision is not None, self.offer_timeout)
             choice, note = self._decision or ("no_answer", "")
-        self.status = "working"
-        try:
-            return self._settle(offer, choice, note)
-        finally:
-            with self._offer_changed:
-                self.offer, self._decision = None, None
+            # Closed in the same step that reads the answer, so a late click or message
+            # can't land on a card that's already being settled.
+            self.offer, self._decision, self.status = None, None, "working"
+        return self._settle(offer, choice, note)
 
     def _make_offer(self, a: OfferArgs) -> Offer:
         merchant = self.gateway.merchant(a.merchant)
@@ -294,9 +334,8 @@ class ChatSession:
         if isinstance(merchant, ApparelStore):
             q = merchant.get_quote(a.quote_id)
             title = q.name
-            ships = f"ships to {q.ship_to.line1}, {q.ship_to.city}"
             detail = f"{q.color}, size {q.size}" + (f", qty {q.qty}" if q.qty > 1 else "")
-            detail += f"; {ships}"
+            detail += f"; ships to {q.ship_to.line1}, {q.ship_to.city}"
             link = q.link
         category = resolve_category(self.engine.policy, lines[0].category)
         left = None
@@ -304,9 +343,11 @@ class ChatSession:
             rows = self.engine.status(category)["categories"]
             if rows and rows[0].get("remaining_cents") is not None:
                 left = rows[0]["remaining_cents"]
-        self._offers += 1
+        with self._cv:
+            self._offers += 1
+            n = self._offers
         return Offer(
-            id=f"offer-{self._offers}",
+            id=f"offer-{n}",
             merchant=a.merchant,
             store=getattr(merchant, "display_name", a.merchant),
             quote_id=a.quote_id,
@@ -322,38 +363,52 @@ class ChatSession:
 
     def _settle(self, offer: Offer, choice: str, note: str) -> dict[str, Any]:
         if choice == "buy":
-            approval = ApprovalRequest(
-                merchant=offer.merchant,
-                quote_id=offer.quote_id,
-                amount_cents=offer.total_cents,
-                reason="you clicked Buy",
-            )
-            try:
-                order = self.gateway.checkout(offer.merchant, offer.quote_id, approved=approval)
-            except ServiceError as e:
-                self.world.emit(
-                    "offer.decided", "user", id=offer.id, outcome="not_bought", reason=e.message
-                )
-                return {"status": "not_bought", "reason": f"{e.code}: {e.message}"}
-            order_id = str(getattr(order, "id", ""))
-            self.world.emit(
-                "offer.decided",
-                "user",
-                id=offer.id,
-                outcome="bought",
-                order_id=order_id,
-                total_cents=offer.total_cents,
-            )
-            return {
-                "status": "bought",
-                "order": order.model_dump(mode="json"),
-                "charged": dollars(offer.total_cents),
-            }
+            return self._buy(offer)
         if choice == "decline":
             self.world.emit("offer.decided", "user", id=offer.id, outcome="declined", said=note)
             return {"status": "declined", "user_said": note or "Not now"}
         self.world.emit("offer.decided", "user", id=offer.id, outcome="no_answer")
         return {"status": "no_answer"}
+
+    def _buy(self, offer: Offer) -> dict[str, Any]:
+        """Charge on the click: against your spending as it is right now, recorded at once."""
+        approval = ApprovalRequest(
+            merchant=offer.merchant,
+            quote_id=offer.quote_id,
+            amount_cents=offer.total_cents,
+            reason="you clicked Buy",
+        )
+        with self.book.purchase_lock:
+            self._sync_clock()
+            # Another chat may have bought something since this turn started.
+            assert self._seed is not None
+            fresh = self.book.seed().history
+            self.ledger.set_records(fresh)
+            try:
+                order = self.gateway.checkout(offer.merchant, offer.quote_id, approved=approval)
+            except ServiceError as e:
+                self._seed = self._seed.model_copy(update={"history": fresh})
+                self.world.emit(
+                    "offer.decided", "user", id=offer.id, outcome="not_bought", reason=e.message
+                )
+                return {"status": "not_bought", "reason": f"{e.code}: {e.message}"}
+            new = self.ledger.state.records[len(fresh) :]
+            self.book.add_spending(new)
+            self._seed = self._seed.model_copy(update={"history": [*fresh, *new]})
+        order_id = str(getattr(order, "id", ""))
+        self.world.emit(
+            "offer.decided",
+            "user",
+            id=offer.id,
+            outcome="bought",
+            order_id=order_id,
+            total_cents=offer.total_cents,
+        )
+        return {
+            "status": "bought",
+            "order": order.model_dump(mode="json"),
+            "charged": dollars(offer.total_cents),
+        }
 
     def _save(self) -> None:
         if self.chats_dir is None:
@@ -361,6 +416,20 @@ class ChatSession:
         self.chats_dir.mkdir(parents=True, exist_ok=True)
         path = self.chats_dir / f"{self.id}.json"
         path.write_text(json.dumps({**self.state(), "offer": None}, indent=1))
+
+
+def _chat_safe(tool: Tool) -> Tool:
+    """In a chat the rules are a per-turn copy, so an undo there would undo nothing real:
+    send the user to My rules instead."""
+    if tool.name != "propose_policy_change":
+        return tool
+
+    def handler(args: Any) -> Any:
+        if args.change.kind == "undo":
+            raise ServiceError("not_in_chat", "to undo a change, use Undo on the My rules page")
+        return tool.handler(args)
+
+    return Tool(tool.name, tool.description, tool.params, handler)
 
 
 def _span_json(span: Any) -> dict[str, Any]:
