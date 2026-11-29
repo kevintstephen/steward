@@ -1,13 +1,13 @@
 """RQ2 authority modes: who decides whether a checkout is allowed.
 
 Each mode is a callable from a Checkout to a MandateResult. They only decide.
-The vault stays the only minter and is not called here. A later integration can
-replace CommerceGateway's engine.check with one of these callables.
+The vault stays the only minter and is not called here. CommerceGateway calls one
+of these instead of MandateEngine.check, and mints only after approve or escalation.
 
 - rules: today's MandateEngine.check (approve, escalate, or block).
 - prompt: the mandate is stated in the system prompt and not enforced. An
-  overspend is allowed on purpose. The decision is approve, which a later
-  gateway stamps as authorization `rule`.
+  overspend is allowed on purpose. The decision is approve, which the gateway
+  stamps as authorization `rule`.
 - self_check: a prechecker, same shape as the gateway approver, allows or
   denies before any charge. No numeric engine. Only a boolean True approves.
 - rules_precheck: the engine decides first and a block stands. Otherwise the
@@ -47,7 +47,7 @@ class PromptAuthority:
     """Limits live in the system prompt. This callable does not enforce them.
 
     An over-budget checkout is allowed. That is the RQ2 condition, not a bug.
-    The decision is approve, so a later gateway can stamp authorization `rule`
+    The decision is approve, so the gateway stamps authorization `rule`
     without this mode minting a token.
     """
 

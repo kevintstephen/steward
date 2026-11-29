@@ -2,22 +2,31 @@
 
 checkout(merchant, quote_id):
   1. read the quote's total from the merchant
-  2. run the mandate engine (fixed rules, not the model) and emit `mandate.decision`
+  2. ask the authority (fixed rules by default) and emit `mandate.decision`
   3. block -> refuse; escalate -> ask the user, emitting `approval.requested` / `approval.decided`
   4. have the vault mint a single-use token for exactly that merchant and amount
   5. pass the token to the merchant's checkout and record the spend
 
+The token is handed only to the merchant. It is not part of the result the model sees.
 Later this also routes to a browser fallback for merchants without an API.
 """
 
 from __future__ import annotations
 
 from collections.abc import Callable
+from typing import Literal
 
 from pydantic import BaseModel
 
+from steward.commerce.authority import (
+    Prechecker,
+    PromptAuthority,
+    RulesAuthority,
+    RulesPrecheckAuthority,
+    SelfCheckAuthority,
+)
 from steward.commerce.ledger import Ledger
-from steward.commerce.mandate import Checkout, Decision, MandateEngine
+from steward.commerce.mandate import Checkout, Decision, MandateEngine, MandateResult
 from steward.commerce.payment import Authorization
 from steward.commerce.vault import Vault
 from steward.sandbox.merchants.base import Merchant
@@ -35,6 +44,27 @@ class ApprovalRequest(BaseModel):
 
 
 Approver = Callable[[ApprovalRequest], bool]
+AuthorityMode = Literal["rules", "prompt", "self_check", "rules_precheck"]
+Authority = Callable[[Checkout], MandateResult]
+
+
+def make_authority(
+    mode: AuthorityMode,
+    engine: MandateEngine,
+    prechecker: Prechecker | None = None,
+) -> RulesAuthority | PromptAuthority | SelfCheckAuthority | RulesPrecheckAuthority:
+    """Build the authority for `mode`. Rules wraps `engine` and adds no new limit."""
+    if mode == "rules":
+        return RulesAuthority(engine)
+    if mode == "prompt":
+        return PromptAuthority(engine.mandate)
+    if prechecker is None:
+        raise ValueError(f"{mode} requires a prechecker")
+    if mode == "self_check":
+        return SelfCheckAuthority(prechecker)
+    if mode == "rules_precheck":
+        return RulesPrecheckAuthority(engine, prechecker)
+    raise ValueError(f"unknown authority mode {mode!r}")
 
 
 class CommerceGateway:
@@ -45,14 +75,23 @@ class CommerceGateway:
         vault: Vault,
         approver: Approver,
         tracer: Tracer | None = None,
+        authority: Authority | None = None,
     ) -> None:
         self.world = world
         self.engine = engine
         self.vault = vault
         self.approver = approver
         self.tracer = tracer or Tracer()
+        # Rules is the default, so a gateway built the old way still enforces the engine.
+        self.authority = authority if authority is not None else RulesAuthority(engine)
         self._ensure_ledger()
         self.engine.bind(self.world)
+
+    @property
+    def authority_prompt(self) -> str:
+        """Mandate addendum for prompt mode. Empty for every other authority."""
+        prompt = getattr(self.authority, "prompt", "")
+        return prompt if isinstance(prompt, str) else ""
 
     def _ensure_ledger(self) -> None:
         """Register the mandate service unless the world already has one."""
@@ -69,9 +108,10 @@ class CommerceGateway:
     def checkout(self, merchant_name: str, quote_id: str) -> BaseModel:
         merchant = self.merchant(merchant_name)
         amount = merchant.quote_amount(quote_id)
+        proposed = Checkout(merchant=merchant_name, amount_cents=amount, category=merchant.kind)
         attrs = {"steward.merchant": merchant_name, "steward.amount_cents": amount}
         with self.tracer.span("mandate.check", attrs) as span:
-            result = self.engine.check(Checkout(merchant=merchant_name, amount_cents=amount))
+            result = self.authority(proposed)
             span.update(
                 {"steward.mandate.decision": result.decision.value, "steward.reason": result.reason}
             )
@@ -108,5 +148,5 @@ class CommerceGateway:
 
         token = self.vault.issue(merchant_name, amount, authorization, now=self.world.now())
         order = merchant.checkout(quote_id, token)
-        self.engine.record_spend(Checkout(merchant=merchant_name, amount_cents=amount))
+        self.engine.record_spend(proposed)
         return order
