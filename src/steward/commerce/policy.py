@@ -18,9 +18,9 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, tzinfo
 from typing import Annotated, Literal
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from steward.commerce.ledger import SpendRecord
 from steward.commerce.mandate import Mandate
@@ -127,6 +127,23 @@ class Policy(BaseModel):
         default=2.0, gt=1, description="A raise past this multiple must be made in settings"
     )
 
+    @model_validator(mode="after")
+    def _normalize(self) -> Policy:
+        # Category names compare in lower case everywhere, so "Electronics" in a seed still binds.
+        self.categories = {k.strip().casefold(): v for k, v in self.categories.items()}
+        self.never_buy = {c.strip().casefold() for c in self.never_buy}
+        self.category_map = {
+            k.strip().casefold(): v.strip().casefold() for k, v in self.category_map.items()
+        }
+        for t in self.temporary:
+            t.category = t.category.strip().casefold()
+        if self.timezone:
+            try:
+                ZoneInfo(self.timezone)
+            except (ZoneInfoNotFoundError, ValueError) as e:
+                raise ValueError(f"unknown timezone {self.timezone!r}") from e
+        return self
+
     def rule(self, category: str) -> CategoryRule:
         return self.categories.get(category, CategoryRule())
 
@@ -137,6 +154,11 @@ class Policy(BaseModel):
     def active_temporary(self, category: str, now: datetime) -> TemporaryLimit | None:
         live = [t for t in self.temporary if t.category == category and t.starts <= now < t.until]
         return live[-1] if live else None
+
+    def budget_now(self, category: str, now: datetime) -> int | None:
+        """The budget in force for `category` at `now`: a temporary limit, else the usual one."""
+        temp = self.active_temporary(category, now)
+        return temp.budget_cents if temp is not None else self.rule(category).budget_cents
 
     def tz(self, now: datetime) -> tzinfo:
         if self.timezone:
@@ -387,45 +409,59 @@ class Comparison(BaseModel):
     increase_cents: int = Field(description="The largest raise of any one limit, in cents")
 
 
-def _limits(p: Policy) -> dict[tuple[str, ...], int | None]:
-    out: dict[tuple[str, ...], int | None] = {
-        ("monthly_total",): p.monthly_total_cents,
-        ("lifetime",): p.budget_cents,
-        ("default_threshold",): p.approval_threshold_cents,
-    }
-    for name, rule in p.categories.items():
-        out[("budget", name)] = rule.budget_cents
-        out[("threshold", name)] = p.threshold(name)
-        out[("max_item", name)] = rule.max_item_cents
-    return out
-
-
 def compare(old: Policy, new: Policy, now: datetime) -> Comparison:
     """Whether `new` loosens `old`, and whether any raise is large enough to need settings.
 
-    Removing a limit counts as a large raise. Thresholds for `large` come from `old`, so a
-    change can't lower the bar it is measured against.
+    Every limit is compared as it applies at `now`: a category the old policy doesn't list
+    still had the default threshold, and a budget under a temporary limit is that limit.
+    Removing a limit, making a budget's period shorter, or changing which budget category a
+    store word counts against all count as large. Thresholds for `large` come from `old`, so
+    a change can't lower the bar it is measured against.
     """
     loosening, large, increase = False, False, 0
-    before, after = _limits(old), _limits(new)
-    for key in before.keys() | after.keys():
-        b, a = before.get(key), after.get(key)
-        if b is None or (a is not None and a <= b):
-            continue  # no limit before, or not raised
+
+    def raised(before: int | None, after: int | None) -> None:
+        nonlocal loosening, large, increase
+        if before is None or (after is not None and after <= before):
+            return  # no limit before, or not raised
         loosening = True
-        if a is None:
+        if after is None:
             large = True
-            continue
-        raise_by = a - b
-        increase = max(increase, raise_by)
-        if raise_by > old.large_increase_cents or (b == 0 or a / b > old.large_increase_ratio):
+            return
+        increase = max(increase, after - before)
+        if (
+            after - before > old.large_increase_cents
+            or before == 0
+            or after / before > old.large_increase_ratio
+        ):
             large = True
-    for name, rule in new.categories.items():
-        was = old.rule(name)
-        if was.always_ask and not rule.always_ask:
+
+    raised(old.monthly_total_cents, new.monthly_total_cents)
+    raised(old.budget_cents, new.budget_cents)
+    raised(old.approval_threshold_cents, new.approval_threshold_cents)
+    names = set(old.categories) | set(new.categories)
+    names |= {t.category for t in [*old.temporary, *new.temporary]}
+    for name in names:
+        was, now_rule = old.rule(name), new.rule(name)
+        raised(old.budget_now(name, now), new.budget_now(name, now))
+        raised(old.threshold(name), new.threshold(name))
+        raised(was.max_item_cents, now_rule.max_item_cents)
+        if was.always_ask and not now_rule.always_ask:
             loosening = True
-        if _PERIOD_ORDER[rule.period] < _PERIOD_ORDER[was.period] and rule.budget_cents:
-            loosening = True  # the same budget over a shorter period allows more spending
+        if (
+            now_rule.budget_cents is not None
+            and _PERIOD_ORDER[now_rule.period] < _PERIOD_ORDER[was.period]
+        ):
+            loosening = large = True  # the same budget over a shorter period allows more
+    words = set(DEFAULT_CATEGORY_MAP) | set(old.category_map) | set(new.category_map) | names
+    for word in words:
+        before, after = resolve_category(old, word), resolve_category(new, word)
+        if before != after:
+            # A word that couldn't be placed (so always asked) now can: looser. A word that
+            # counted against one category now counts against another: it can slip out
+            # from under that category's limits, so it's large too.
+            loosening = True
+            large = large or before is not None
     if old.blocked_merchants - new.blocked_merchants:
         loosening = True
     if old.always_ask_merchants - new.always_ask_merchants:
@@ -436,16 +472,4 @@ def compare(old: Policy, new: Policy, now: datetime) -> Comparison:
         new.approved_merchants is None or new.approved_merchants - old.approved_merchants
     ):
         loosening = True
-    for t in new.temporary:
-        if t in old.temporary or t.until <= now:
-            continue
-        usual = old.rule(t.category).budget_cents
-        if usual is not None and t.budget_cents > usual:
-            loosening = True
-            raise_by = t.budget_cents - usual
-            increase = max(increase, raise_by)
-            if raise_by > old.large_increase_cents or (
-                usual == 0 or t.budget_cents / usual > old.large_increase_ratio
-            ):
-                large = True
     return Comparison(loosening=loosening, large=large, increase_cents=increase)

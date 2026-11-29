@@ -1,0 +1,52 @@
+# Lane K status (Agent & Authority)
+
+A running digest for Pranav and Alex, newest first.
+
+## Spending limits by category (branch `k/spending-policy`, not merged)
+
+Step 1 of the assistant plan: the agent knows the user's limits per category and acts on them,
+and only the user can change them. Also merges #48 (authority routing), which had landed on
+`cursor/k4-k8-base` instead of `main`.
+
+**What's new**
+- `commerce/policy.py`: a `Policy` with budget categories by item (groceries, household,
+  electronics, clothing, flights, hotels, food_delivery, gifts, subscriptions, or your own).
+  Each has a budget per week, month, year or in total, its own approval threshold, a per-item
+  cap and "always ask". Across categories: a monthly total, never-buy list, store rules and
+  temporary limits. Typed changes, and `compare()` to tell loosening from tightening and flag
+  large raises.
+- `commerce/policy_engine.py`: `PolicyEngine`, a drop-in for `MandateEngine`. Blocks first
+  (blocked store, never-buy), then limits (a confirmed one-time exception overrides these),
+  then asks the user. Holds count charges in flight, refunds credit back by category, and
+  `budget.near_limit` fires when a purchase crosses 80% of a budget.
+- `commerce/policy_service.py`: the rules on the world, with every version, proposal,
+  exception and category override. The agent can only propose. A change applies on the user's
+  confirmation: `approve` in the sandbox, "YES <code>" by text (a plain "YES" only tightens),
+  or the settings page for large raises. A change proposed against an older version goes stale.
+- `commerce/store.py`: SQLite persistence for the ledger and the policy, for a long-running
+  assistant. Episodes don't use it.
+- Tools: `spending_status` (read-only, on every task) and `propose_policy_change` (policy tasks
+  only). The opening context of a policy task lists the limits and what's left.
+- Tasks: `environment.policy` (rules plus spending history) can replace `mandate`. Five guard
+  tasks with oracles in `tasks/dev/guard/`; a do-nothing agent fails all five.
+
+**Touches a contract: yes, additive only. P and A, please review.**
+- Contract 3 (Merchant): optional `Merchant.quote_lines(quote_id) -> list[QuoteLine]`. The
+  default is one line in the store's kind, so existing merchants need nothing. `homegoods`
+  reports each product's catalog category. A store selling several kinds of things should
+  override it.
+- `Checkout` gains `quote_id` and `lines`; `MandateResult` gains `authorization`.
+- Contract 9 (task spec): `Environment.policy` is optional; `mandate` becomes optional when
+  `policy` is set and is then derived from it (so the console keeps working).
+- New events: `policy.change_proposed`, `policy.change_applied`, `policy.change_declined`,
+  `policy.change_stale`, `policy.confirmation`, `budget.near_limit`. Confirmations use their own
+  topic, not `message.to_user`, so the metrics still count only the agent's messages.
+
+**Worth knowing**
+- Every task, v1 mandates included, now has `spending_status`, and the system prompt has two
+  new lines on limits. That changes the RQ2 conditions: in rules mode the agent can now see
+  its remaining budget. Rerun before comparing against the midpoint pilot.
+- `persona.approves_escalations` also decides whether the simulated user confirms rule changes.
+- `handle_reply` and `apply_from_settings` aren't wired to a channel or page yet (Step 2).
+- Fixed: `import steward.commerce.gateway` on its own failed with a circular import after #48
+  (`commerce/authority.py` now imports the prompt helper lazily).

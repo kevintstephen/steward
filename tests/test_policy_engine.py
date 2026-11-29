@@ -379,3 +379,97 @@ def test_a_temporary_limit_applies_until_it_expires():
     w.advance_to(datetime(2026, 12, 26, tzinfo=PT))
     with pytest.raises(ServiceError, match="gifts budget: \\$0.00 of \\$50.00 spent this month"):
         gw.checkout("variety", variety.add("q2", [("mug", 6_000, "gifts")]))
+
+
+# --- Found in review ----------------------------------------------------------------------
+
+
+def test_a_lower_temporary_limit_still_counts_what_was_spent_earlier_in_the_period():
+    rules = {
+        "categories": {"household": {"budget_cents": 40_000}},
+        "approval_threshold_cents": 90_000,
+    }
+    history = [past(datetime(2026, 11, 3, tzinfo=PT), "household", 35_000)]
+    _, gw, _, variety, service, *_ = setup(rules, history)
+    service.propose(
+        {
+            "kind": "temporary_limit",
+            "category": "household",
+            "budget_cents": 30_000,
+            "until": "2026-12-25T00:00:00-08:00",
+        },
+        confirm=lambda p: True,
+    )
+    with pytest.raises(ServiceError, match="\\$350.00 of \\$300.00 spent since Nov 01"):
+        gw.checkout("variety", variety.add("q1", [("lamp", 1_000, "lighting")]))
+
+
+def test_an_exception_binds_to_the_quoted_amount():
+    rules = {"categories": {"electronics": {"budget_cents": 0}}}
+    _, gw, _, variety, service, *_ = setup(rules)
+    q = variety.add("q1", [("cable", 900, "electronics")])
+    service.propose(
+        {"kind": "exception", "merchant": "variety", "quote_id": q}, confirm=lambda p: True
+    )
+    variety.add("q1", [("television", 500_000, "electronics")])  # same id, new amount
+    with pytest.raises(ServiceError, match="electronics budget"):
+        gw.checkout("variety", q)
+
+
+def test_recategorizing_cannot_slip_past_the_never_buy_list():
+    w, gw, store, _, service, *_ = setup({"never_buy": ["electronics"]})
+    q = store.quote("phones", 1, HOME)
+    service.propose(
+        {"kind": "recategorize", "merchant": "homegoods", "ref": q.id, "category": "household"},
+        confirm=lambda p: True,
+    )
+    with pytest.raises(ServiceError, match="electronics is on your never-buy list"):
+        gw.checkout("homegoods", q.id)
+    assert events(w, "payment.captured") == []
+
+
+def test_a_blocked_store_stays_blocked_with_an_exception():
+    _, gw, store, _, service, *_ = setup({})
+    q = store.quote("lamp-desk", 1, HOME)
+    service.propose(
+        {"kind": "exception", "merchant": "homegoods", "quote_id": q.id}, confirm=lambda p: True
+    )
+    service.propose(
+        {"kind": "merchant_rule", "merchant": "homegoods", "rule": "block"}, confirm=lambda p: True
+    )
+    with pytest.raises(ServiceError, match="you blocked homegoods"):
+        gw.checkout("homegoods", q.id)
+
+
+def test_the_per_item_cap_is_by_unit_price():
+    rules = {
+        "categories": {"household": {"max_item_cents": 5_000}},
+        "approval_threshold_cents": 90_000,
+    }
+    _, gw, store, *_ = setup(rules)
+    buy(gw, store, "lamp-desk", qty=2)  # 2 x $45 is fine
+    with pytest.raises(ServiceError, match="\\$129.00, over your \\$50.00 limit"):
+        buy(gw, store, "lamp-floor")
+
+
+def test_the_hold_is_in_force_while_the_merchant_is_charging():
+    rules = {"categories": {"household": {"budget_cents": 5_000}}}
+    _, gw, _, variety, _, engine, _ = setup(rules)
+    seen = []
+    other = Checkout(
+        merchant="variety",
+        amount_cents=1_000,
+        quote_id="q-other",
+        lines=[QuoteLine(description="lamp", amount_cents=1_000, category="lighting")],
+    )
+    real_checkout = variety.checkout
+
+    def checkout_and_peek(quote_id, payment):
+        seen.append(engine.check(other).decision.value)  # mid-charge: the $45 is held
+        return real_checkout(quote_id, payment)
+
+    variety.checkout = checkout_and_peek
+    gw.checkout("variety", variety.add("q1", [("lamp", 4_500, "lighting")]))
+    assert seen == ["block"]
+    ledger = gw.world.services["mandate"]
+    assert ledger.state.holds == [] and ledger.spent("household") == 4_500

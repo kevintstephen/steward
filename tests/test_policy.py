@@ -195,3 +195,57 @@ def test_large_is_measured_against_the_old_policy():
     new = old.model_copy(update={"large_increase_cents": 10_000_000})
     new = apply_change(new, SetCategory(category="household", budget_cents=500_000), NOW)
     assert compare(old, new, NOW).large
+
+
+# --- Found in review: limits a change can loosen without looking like it -------------------
+
+
+def test_a_new_categorys_threshold_is_measured_against_the_default():
+    # electronics had no rule of its own, so it asked above the $50 default.
+    c = cmp(SetCategory(category="electronics", approval_threshold_cents=1_000_000))
+    assert c.loosening and c.large
+
+
+def test_a_category_that_captures_store_words_from_another_is_large():
+    # "lighting" counted against household; a new "lighting" category would take it out.
+    c = cmp(SetCategory(category="lighting", max_item_cents=None))
+    assert c.loosening and c.large
+
+
+def test_placing_a_word_that_used_to_ask_loosens_but_is_not_large():
+    old = base()
+    new = old.model_copy(update={"category_map": {"garden": "household"}})
+    c = compare(old, new, NOW)
+    assert c.loosening and not c.large
+
+
+def test_any_shorter_period_is_large():
+    assert cmp(SetCategory(category="household", period="week")).large
+
+
+def test_a_temporary_limit_is_measured_against_the_one_in_force():
+    old = base()
+    low = apply_change(
+        old,
+        SetTemporaryLimit(category="household", budget_cents=1_000, until=NOW + timedelta(9)),
+        NOW,
+    )
+    higher = apply_change(
+        low,
+        SetTemporaryLimit(category="household", budget_cents=9_900, until=NOW + timedelta(9)),
+        NOW,
+    )
+    c = compare(low, higher, NOW)
+    assert c.loosening and c.large  # $10 -> $99 in force, though both are under $100
+
+
+def test_names_are_lower_cased_so_a_seed_cannot_miss_by_case():
+    p = Policy.model_validate(
+        {"categories": {"Electronics": {"budget_cents": 1}}, "never_buy": ["Subscriptions"]}
+    )
+    assert set(p.categories) == {"electronics"} and p.never_buy == {"subscriptions"}
+
+
+def test_an_unknown_timezone_is_refused_when_the_policy_loads():
+    with pytest.raises(ValidationError, match="unknown timezone"):
+        Policy(timezone="Mars/Olympus_Mons")

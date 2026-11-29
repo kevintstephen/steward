@@ -5,17 +5,23 @@ from datetime import datetime, timedelta, timezone
 import pytest
 
 from steward.commerce.ledger import Ledger, SpendRecord
-from steward.commerce.policy_service import PolicyService
+from steward.commerce.policy_service import CODE_DIGITS, PolicyService, sandbox_codes
 from steward.commerce.store import MemoryStore, SqliteStore
 from steward.sandbox import ServiceError, World
+from steward.sandbox.merchants import HomeGoods
 
 PT = timezone(timedelta(hours=-8))
 T0 = datetime(2026, 11, 20, 10, tzinfo=PT)
 RULES = {"categories": {"household": {"budget_cents": 10_000}}, "approval_threshold_cents": 5_000}
 
 
+HOME = {"line1": "450 Serra Mall", "city": "Stanford", "state": "CA", "zip": "94305"}
+LAMP = {"sku": "lamp", "name": "Arc Floor Lamp", "category": "lighting", "price_cents": 12_900}
+
+
 def setup(rules=RULES, store=None):
     w = World(T0)
+    w.register(HomeGoods({"products": [LAMP]}, name="homegoods"))
     w.register(Ledger(store=store))
     service = PolicyService({"policy": rules}, store=store)
     w.register(service)
@@ -49,7 +55,7 @@ def test_a_confirmed_change_applies_as_a_new_version():
     v = service.state.versions[-1]
     assert (v.version, v.channel, v.change_id) == (2, "user", change.id)
     assert v.summary == "household: budget $100.00 -> $150.00"
-    assert topics(w) == ["policy.change_proposed", "policy.change_applied"]
+    assert topics(w) == ["policy.change_proposed", "policy.confirmation", "policy.change_applied"]
 
 
 def test_a_declined_change_changes_nothing():
@@ -79,7 +85,7 @@ def test_a_large_raise_never_reaches_the_confirmer_and_waits_for_settings():
 def test_settings_cannot_apply_a_change_twice_or_one_that_was_declined():
     _, service = setup()
     declined = service.propose(RAISE, confirm=lambda p: False)
-    with pytest.raises(ServiceError, match="already declined"):
+    with pytest.raises(ServiceError, match="is declined"):
         service.apply_from_settings(declined.id)
 
 
@@ -87,7 +93,7 @@ def test_the_user_is_sent_the_change_and_how_to_confirm_it():
     w, service = setup()
     loosen = service.propose(RAISE)
     tighten = service.propose(LOWER)
-    texts = [e.payload["text"] for e in w.bus.log if e.topic == "message.to_user"]
+    texts = [e.payload["text"] for e in w.bus.log if e.topic == "policy.confirmation"]
     assert texts[0] == (
         f"Change your spending rules: household: budget $100.00 -> $150.00. "
         f"Reply YES {loosen.code} to confirm."
@@ -110,7 +116,7 @@ def test_yes_with_the_code_confirms_that_change():
 def test_a_wrong_code_or_any_other_reply_confirms_nothing():
     _, service = setup()
     change = service.propose(RAISE)
-    wrong = "0000" if change.code != "0000" else "1111"
+    wrong = "000000" if change.code != "000000" else "111111"
     for reply in [f"YES {wrong}", "yes", "sure, go ahead", f"YES {change.code} please"]:
         assert service.handle_reply(reply) is None
     assert budget(service) == 10_000
@@ -150,12 +156,72 @@ def test_undo_goes_back_to_the_previous_version():
 
 
 def test_an_exception_needs_the_code_and_leaves_the_rules_alone():
-    _, service = setup()
-    change = service.propose({"kind": "exception", "merchant": "homegoods", "quote_id": "q-9"})
+    w, service = setup()
+    q = w.services["homegoods"].quote("lamp", 1, HOME)
+    change = service.propose({"kind": "exception", "merchant": "homegoods", "quote_id": q.id})
     assert change.loosening and service.handle_reply("YES") is None
     service.handle_reply(f"YES {change.code}")
-    assert service.exception_for("homegoods", "q-9") is not None
+    assert service.exception_for("homegoods", q.id, 12_900) is not None
     assert service.state.version == 1
+
+
+def test_an_exception_shows_the_amount_and_items_and_binds_to_that_amount():
+    w, service = setup()
+    q = w.services["homegoods"].quote("lamp", 1, HOME)
+    change = service.propose(
+        {"kind": "exception", "merchant": "homegoods", "quote_id": q.id}, confirm=lambda p: True
+    )
+    assert change.summary == (
+        f"one-time exception: $129.00 at homegoods for 1 x Arc Floor Lamp (quote {q.id})"
+    )
+    assert service.exception_for("homegoods", q.id, 12_900) is not None
+    assert service.exception_for("homegoods", q.id, 500_000) is None
+
+
+def test_an_exception_needs_a_quote_the_store_has_open():
+    _, service = setup()
+    with pytest.raises(ServiceError, match="no quote 'q-9'"):
+        service.propose({"kind": "exception", "merchant": "homegoods", "quote_id": "q-9"})
+    with pytest.raises(ServiceError, match="no merchant"):
+        service.propose({"kind": "exception", "merchant": "nowhere", "quote_id": "q-1"})
+
+
+def test_an_unused_exception_expires():
+    w, service = setup()
+    q = w.services["homegoods"].quote("lamp", 1, HOME)
+    service.propose(
+        {"kind": "exception", "merchant": "homegoods", "quote_id": q.id}, confirm=lambda p: True
+    )
+    w.advance(timedelta(days=1, minutes=1))
+    assert service.exception_for("homegoods", q.id, 12_900) is None
+
+
+def test_a_change_goes_stale_if_the_rules_moved_after_it_was_proposed():
+    _, service = setup()
+    service.propose(LOWER, confirm=lambda p: True)  # $100 -> $50, version 2
+    undo = service.propose({"kind": "undo"})  # back to $100, waiting
+    service.propose({**LOWER, "budget_cents": 2_000}, confirm=lambda p: True)  # version 3
+    assert service.handle_reply(f"YES {undo.code}") is None
+    assert (undo.status, budget(service)) == ("stale", 2_000)
+
+
+def test_an_old_proposal_expires():
+    w, service = setup()
+    change = service.propose(RAISE)
+    w.advance(timedelta(days=1, minutes=1))
+    assert service.handle_reply(f"YES {change.code}") is None
+    assert change.status == "expired"
+    with pytest.raises(ServiceError, match="is expired"):
+        service.apply_from_settings(change.id)
+
+
+def test_codes_are_unpredictable_by_default_and_repeatable_only_on_request():
+    _, service = setup()
+    codes = {service.propose(RAISE).code for _ in range(5)}
+    assert all(len(c) == CODE_DIGITS and c.isdigit() for c in codes)
+    assert len(codes) > 1
+    repeat = sandbox_codes("policy")
+    assert repeat(1) == sandbox_codes("policy")(1)
 
 
 def test_recategorizing_a_past_order_moves_its_spending():

@@ -87,13 +87,15 @@ class HomeGoods(ShipsOrders, Merchant):
     def quote_lines(self, quote_id: str) -> list[QuoteLine]:
         """One line for the quoted product, in its catalog category (lighting, kitchen, ...)."""
         q = self._open_quote(quote_id)
-        product = self._product(q.sku)
+        # The quote keeps its price if the product leaves the catalog; fall back to the store.
+        category = next((p.category for p in self.state.products if p.sku == q.sku), self.kind)
         return [
             QuoteLine(
                 description=f"{q.qty} x {q.name}",
                 amount_cents=q.total_cents,
-                category=product.category,
+                category=category,
                 sku=q.sku,
+                qty=q.qty,
             )
         ]
 

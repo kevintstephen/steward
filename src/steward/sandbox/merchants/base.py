@@ -28,9 +28,10 @@ class QuoteLine(BaseModel):
     """
 
     description: str
-    amount_cents: int = Field(ge=0)
+    amount_cents: int = Field(ge=0, description="The whole line: unit price times qty")
     category: str
     sku: str = ""
+    qty: int = Field(default=1, ge=1)
 
 
 class Merchant(Service):

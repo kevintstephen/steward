@@ -5,13 +5,15 @@ tasks and setups that use a `Policy` instead of a v1 mandate.
 
 Order of checks, first match wins:
 
-1. Hard blocks, which nothing overrides: a blocked store; a category on the never-buy list.
+1. Hard blocks, which nothing overrides: a blocked store; a line whose category, or whose
+   store's own category before any recategorizing, is on the never-buy list.
 2. Limit blocks, which a one-time exception the user confirmed overrides: the total budget,
    the monthly total, a category's budget for its period (or a temporary limit in force),
-   and the cap on any one item.
-3. Escalations (the user is asked), skipped when an exception is granted: a line the
-   policy can't place in a category; a store not on the approved list; a store or
-   category marked "always ask"; a category's amount over its approval threshold.
+   and the cap on any one item (by unit price).
+3. Escalations (the user is asked): a line the policy can't place in a category; a store
+   not on the approved list; a store or category marked "always ask"; a category's amount
+   over its approval threshold. A granted exception skips these too: the user confirmed
+   that exact quote, at that amount, with its items shown, which is the approval.
 4. Otherwise approve.
 
 Spending counts charges less refunds plus holds (charges in flight), per category, in the
@@ -111,11 +113,15 @@ class PolicyEngine:
 
         if checkout.merchant in p.blocked_merchants:
             return _block(f"you blocked {checkout.merchant}")
-        for category in by_category:
+        # Checked against the store's own category too, so recategorizing can't dodge it.
+        natural = {resolve_category(p, line.category) for line, _ in lines}
+        for category in [*by_category, *sorted(c for c in natural if c)]:
             if category in p.never_buy:
                 return _block(f"{category} is on your never-buy list")
 
-        granted = self.service.exception_for(checkout.merchant, checkout.quote_id)
+        granted = self.service.exception_for(
+            checkout.merchant, checkout.quote_id, checkout.amount_cents
+        )
         limit = self._limit_block(checkout, lines, by_category, now)
         if limit is not None:
             if granted is not None:
@@ -194,9 +200,11 @@ class PolicyEngine:
             if category is None:
                 continue
             cap = p.rule(category).max_item_cents
-            if cap is not None and line.amount_cents > cap:
+            unit = -(-line.amount_cents // line.qty)  # per item, rounded up
+            if cap is not None and unit > cap:
+                each = " each" if line.qty > 1 else ""
                 return (
-                    f"{line.description} is {dollars(line.amount_cents)}, over your "
+                    f"{line.description} is {dollars(unit)}{each}, over your "
                     f"{dollars(cap)} limit for one {category} item"
                 )
         return None
@@ -204,12 +212,16 @@ class PolicyEngine:
     def _budget(self, category: str, now: datetime) -> _Budget | None:
         p = self.policy
         assert self.ledger is not None
+        rule = p.rule(category)
         temp = p.active_temporary(category, now)
         if temp is not None:
-            start, end, budget = temp.starts, temp.until, temp.budget_cents
-            words = f"since {temp.starts:%b %d} (temporary limit until {temp.until:%b %d})"
+            # Count from the start of the usual period the limit began in, so spending
+            # earlier in that period still counts: a lower temporary limit can't add room.
+            start, _ = period_window(rule.period, temp.starts, p.tz(temp.starts))
+            end, budget = temp.until, temp.budget_cents
+            since = f"since {start:%b %d}" if start is not None else "in total"
+            words = f"{since} (temporary limit until {temp.until:%b %d})"
         else:
-            rule = p.rule(category)
             if rule.budget_cents is None:
                 return None
             start, end = period_window(rule.period, now, p.tz(now))
@@ -293,7 +305,7 @@ class PolicyEngine:
         before = {c: self._budget(c, now) for c in categories}
         before_total = self._month_spent(now)
         self.ledger.record_charge(records)
-        self.service.use_exception(checkout.merchant, checkout.quote_id)
+        self.service.use_exception(checkout.merchant, checkout.quote_id, checkout.amount_cents)
         ratio = self.policy.near_limit_ratio
         for c in categories:
             was = before[c]
