@@ -18,7 +18,6 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from steward.agent.authority_prompts import mandate_prompt
 from steward.commerce.mandate import Checkout, Decision, Mandate, MandateEngine, MandateResult
 
 # Same shape as gateway.Approver: a callable that returns bool. A non-boolean
@@ -56,6 +55,11 @@ class PromptAuthority:
 
     @property
     def prompt(self) -> str:
+        # Imported here: steward.agent imports the tools, which import the gateway, which
+        # imports this module. A top-level import makes `import steward.commerce.gateway`
+        # fail when nothing else has loaded steward.agent first.
+        from steward.agent.authority_prompts import mandate_prompt
+
         return mandate_prompt(self.mandate)
 
     def __call__(self, checkout: Checkout) -> MandateResult:

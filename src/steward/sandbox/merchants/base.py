@@ -20,6 +20,19 @@ class MerchantState(BaseModel):
     next_id: int = 1
 
 
+class QuoteLine(BaseModel):
+    """One line of a quote, for spending limits by category.
+
+    `category` is the store's own word for what the line is ("lighting", "flight"); the
+    spending policy maps it to a budget category. Lines should add up to `quote_amount`.
+    """
+
+    description: str
+    amount_cents: int = Field(ge=0)
+    category: str
+    sku: str = ""
+
+
 class Merchant(Service):
     """Every merchant prices a purchase as a quote, then charges it at checkout.
 
@@ -36,6 +49,20 @@ class Merchant(Service):
     @abstractmethod
     def checkout(self, quote_id: str, payment: PaymentToken) -> BaseModel:
         """Charge the quote and return the order (booking, delivery, ...)."""
+
+    def quote_lines(self, quote_id: str) -> list[QuoteLine]:
+        """What the quote buys, line by line. Optional: by default, one line in the store's kind.
+
+        A store that sells several kinds of thing overrides this so each line can count
+        against its own budget category.
+        """
+        return [
+            QuoteLine(
+                description=f"{self.name} {self.kind}",
+                amount_cents=self.quote_amount(quote_id),
+                category=self.kind,
+            )
+        ]
 
     def _new_id(self, prefix: str) -> str:
         n = self.state.next_id

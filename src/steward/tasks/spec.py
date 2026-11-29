@@ -13,6 +13,7 @@ import yaml
 from pydantic import AwareDatetime, BaseModel, Field, model_validator
 
 from steward.commerce.mandate import Mandate
+from steward.commerce.policy import PolicySeed
 from steward.eval.checks import Check
 from steward.sandbox.events import Event
 from steward.sandbox.world import Service, World
@@ -42,7 +43,23 @@ class Environment(BaseModel):
     memory: dict[str, Any] = Field(
         default_factory=dict, description="What the agent already knows: preferences, addresses"
     )
-    mandate: Mandate
+    mandate: Mandate = Field(
+        default=None,  # type: ignore[assignment]  # filled from `policy` when absent
+        description="v1 spending limits. A task with `policy` may leave this out.",
+    )
+    policy: PolicySeed | None = Field(
+        default=None,
+        description="Spending limits by category (`steward.commerce.policy`), with spending "
+        "already done. When set, checkout uses the policy engine instead of the mandate.",
+    )
+
+    @model_validator(mode="after")
+    def _limits(self) -> Environment:
+        if self.mandate is None:
+            if self.policy is None:
+                raise ValueError("environment needs a mandate or a policy")
+            self.mandate = self.policy.rules.as_mandate()
+        return self
 
 
 class Stopping(BaseModel):

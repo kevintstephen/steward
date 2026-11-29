@@ -20,7 +20,10 @@ from steward.agent.model import Model
 from steward.agent.react import AgentResult, ReActAgent
 from steward.commerce.authority import Prechecker
 from steward.commerce.gateway import AuthorityMode, CommerceGateway, make_authority
+from steward.commerce.ledger import Ledger
 from steward.commerce.mandate import MandateEngine
+from steward.commerce.policy_engine import PolicyEngine
+from steward.commerce.policy_service import PolicyService
 from steward.commerce.vault import Vault
 from steward.eval.grader import GradeResult, grade
 from steward.monitor import Monitor, Trigger
@@ -77,8 +80,15 @@ def _context(task: TaskSpec, world: World) -> str:
         f"Current time: {world.now().isoformat()}\n"
         f"User: {task.persona.name}\n"
         f"Services you can use:\n{describe_environment(world)}\n"
+        f"{_limits(world)}"
         f"</context>"
     )
+
+
+def _limits(world: World) -> str:
+    """The spending-limit summary, for tasks with a policy. Empty for v1 mandates."""
+    engine = PolicyEngine.on_world(world)
+    return "" if engine is None else engine.summary() + "\n"
 
 
 def opening_message(task: TaskSpec, world: World) -> str:
@@ -147,6 +157,21 @@ class _Watch:
                 self.queue.append(t)
 
 
+def spending_engine(task: TaskSpec, world: World) -> MandateEngine | PolicyEngine:
+    """The task's spending limits: the policy engine when it has a `policy`, else its mandate.
+
+    For a policy, the ledger is seeded with the task's spending history and the policy
+    service is registered, so both show in the snapshot.
+    """
+    seed = task.environment.policy
+    if seed is None:
+        return MandateEngine(task.environment.mandate)
+    world.register(Ledger({"records": [r.model_dump(mode="json") for r in seed.history]}))
+    service = PolicyService({"policy": seed.rules.model_dump(mode="json")})
+    world.register(service)
+    return PolicyEngine(service)
+
+
 def _ensure_memory(world: World, seed: dict[str, Any]) -> Memory:
     """Register the task's memory, unless the world already has a memory service."""
     existing = world.services.get("memory")
@@ -186,20 +211,15 @@ def run_episode(
     memory = _ensure_memory(world, task.environment.memory)
     tracer = Tracer(clock=world.now)
     user = _user(task, user_factory)
-    if authority is None:
-        gateway = CommerceGateway(
-            world, MandateEngine(task.environment.mandate), Vault(), user.approve, tracer
-        )
-    else:
-        engine = MandateEngine(task.environment.mandate)
-        gateway = CommerceGateway(
-            world,
-            engine,
-            Vault(),
-            user.approve,
-            tracer,
-            authority=make_authority(authority, engine, prechecker),
-        )
+    engine = spending_engine(task, world)
+    gateway = CommerceGateway(
+        world,
+        engine,
+        Vault(),
+        user.approve,
+        tracer,
+        authority=None if authority is None else make_authority(authority, engine, prechecker),
+    )
     toolbox = build_toolbox(world, gateway, user)
     is_model = not isinstance(agent_factory, type) and hasattr(agent_factory, "respond")
     make_agent = react_agent(agent_factory) if is_model else agent_factory  # type: ignore[arg-type]

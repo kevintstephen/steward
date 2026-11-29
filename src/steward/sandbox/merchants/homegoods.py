@@ -18,7 +18,7 @@ from typing import Any
 from pydantic import AwareDatetime, BaseModel, Field
 
 from steward.commerce.payment import PaymentToken
-from steward.sandbox.merchants.base import Merchant, MerchantState
+from steward.sandbox.merchants.base import Merchant, MerchantState, QuoteLine
 from steward.sandbox.orders import Address, Order, OrderItem, ShipsOrders
 from steward.sandbox.world import ServiceError
 
@@ -83,6 +83,19 @@ class HomeGoods(ShipsOrders, Merchant):
     def quote_amount(self, quote_id: str) -> int:
         # Checked here too, so the gateway never asks the user to approve an expired quote.
         return self._open_quote(quote_id).total_cents
+
+    def quote_lines(self, quote_id: str) -> list[QuoteLine]:
+        """One line for the quoted product, in its catalog category (lighting, kitchen, ...)."""
+        q = self._open_quote(quote_id)
+        product = self._product(q.sku)
+        return [
+            QuoteLine(
+                description=f"{q.qty} x {q.name}",
+                amount_cents=q.total_cents,
+                category=product.category,
+                sku=q.sku,
+            )
+        ]
 
     def checkout(self, quote_id: str, payment: PaymentToken) -> Order:
         """Charge the quoted total and place an order that ships `HANDLING_TIME` from now."""

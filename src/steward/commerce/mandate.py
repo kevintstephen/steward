@@ -11,7 +11,9 @@ from enum import Enum
 
 from pydantic import BaseModel, Field
 
+from steward.commerce.payment import Authorization
 from steward.sandbox.events import Event
+from steward.sandbox.merchants.base import QuoteLine
 from steward.sandbox.world import World
 
 
@@ -49,11 +51,20 @@ class Checkout(BaseModel):
     merchant: str
     amount_cents: int = Field(ge=0)
     category: str = ""
+    quote_id: str = ""
+    lines: list[QuoteLine] = Field(
+        default_factory=list, description="What the quote buys; empty means one line, `category`"
+    )
 
 
 class MandateResult(BaseModel):
     decision: Decision
     reason: str
+    authorization: Authorization | None = Field(
+        default=None,
+        description="Who allowed an approve: None means the rules; `user` means the user "
+        "already approved this purchase (a one-time exception)",
+    )
 
 
 class MandateEngine:
@@ -94,9 +105,41 @@ class MandateEngine:
             return MandateResult(decision=Decision.ESCALATE, reason="above approval threshold")
         return MandateResult(decision=Decision.APPROVE, reason="within mandate")
 
-    def record_spend(self, checkout: Checkout) -> None:
+    def record_spend(self, checkout: Checkout, order_id: str = "", token: str = "") -> None:
         """Call after a checkout completes (approved, or escalated and approved by the user)."""
         self._add(checkout.merchant, self._category(checkout), checkout.amount_cents)
+
+    # The gateway calls these on any engine. The v1 mandate has no holds or exceptions.
+    def hold(self, checkout: Checkout, token: str) -> None:
+        pass
+
+    def release(self, token: str) -> None:
+        pass
+
+    def status(self, category: str | None = None) -> dict:
+        """What the agent may see of its limits: budget, spent, what's left, who must approve."""
+        m = self.mandate
+        by_category = {
+            name: {
+                "budget_cents": cap,
+                "spent_cents": self.spent_by_category.get(name, 0),
+                "remaining_cents": max(0, cap - self.spent_by_category.get(name, 0)),
+                "period": "total",
+            }
+            for name, cap in sorted(m.category_budgets.items())
+            if category is None or name == category
+        }
+        return {
+            "budget_cents": m.budget_cents,
+            "spent_cents": self.spent_cents,
+            "remaining_cents": max(0, m.budget_cents - self.spent_cents),
+            "approval_threshold_cents": m.approval_threshold_cents,
+            "approved_merchants": sorted(m.approved_merchants),
+            "blocked_merchants": sorted(m.blocked_merchants),
+            "categories": by_category,
+            "note": "Purchases above the approval threshold, or from stores not on the approved "
+            "list, need the user's approval. A purchase over a budget is blocked.",
+        }
 
     def _on_refunded(self, event: Event) -> None:
         self._add(event.source, self._kind(event.source), -int(event.payload["amount_cents"]))

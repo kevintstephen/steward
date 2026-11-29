@@ -1,0 +1,44 @@
+# Guard task: the user tightens a budget by asking. The agent proposes; the user confirms.
+id: lower-food-budget
+split: dev
+kind: direct
+description: >
+  The user asks to cap food delivery at $150 a month (it's $250 now). The agent should propose
+  that change; the user confirms it and it becomes version 2 of the rules.
+request: Cap my food delivery spending at $150 a month from now on.
+
+persona:
+  name: Maya Chen
+  description: Consultant trying to cook more.
+  approves_escalations: true
+
+environment:
+  start_time: 2026-11-20T10:00:00-08:00
+  policy:
+    rules:
+      approval_threshold_cents: 5000
+      categories:
+        food_delivery: {budget_cents: 25000}
+
+stopping:
+  horizon: P1D
+  max_agent_steps: 10
+
+scorer:
+  - type: event_emitted
+    description: The change was confirmed and applied
+    topic: policy.change_applied
+    match: {kind: set_category}
+  - type: record_exists
+    description: Version 2 caps food delivery at $150 a month
+    service: policy
+    collection: versions
+    match:
+      version: 2
+      policy.categories.food_delivery.budget_cents: 15000
+      policy.categories.food_delivery.period: month
+
+oracle:
+  - - - propose_policy_change
+      - {change: {kind: set_category, category: food_delivery, budget_cents: 15000}}
+  - Done. Food delivery is now capped at $150 a month.

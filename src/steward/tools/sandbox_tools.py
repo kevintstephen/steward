@@ -12,6 +12,7 @@ from datetime import date, datetime
 from pydantic import AwareDatetime, BaseModel, Field
 
 from steward.commerce.gateway import CommerceGateway
+from steward.commerce.policy_tools import policy_tools
 from steward.sandbox.merchants import FlightMerchant, FoodDelivery, HomeGoods, HotelMerchant
 from steward.sandbox.merchants.food import CartItem
 from steward.sandbox.orders import Address
@@ -210,6 +211,7 @@ def build_toolbox(
             CheckoutArgs,
             lambda a: gateway.checkout(a.merchant, a.quote_id),
         ),
+        *policy_tools(gateway, user.approve),
     ]
 
     calendars = _of_kind(world, Calendar)

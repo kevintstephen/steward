@@ -14,7 +14,7 @@ Later this also routes to a browser fallback for merchants without an API.
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Literal
+from typing import TYPE_CHECKING, Literal
 
 from pydantic import BaseModel
 
@@ -32,6 +32,9 @@ from steward.commerce.vault import Vault
 from steward.sandbox.merchants.base import Merchant
 from steward.sandbox.world import ServiceError, World
 from steward.tracing import Tracer
+
+if TYPE_CHECKING:
+    from steward.commerce.policy_engine import PolicyEngine
 
 _NOT_CHARGED = "The purchase was not made and nothing was charged."
 
@@ -71,7 +74,7 @@ class CommerceGateway:
     def __init__(
         self,
         world: World,
-        engine: MandateEngine,
+        engine: MandateEngine | PolicyEngine,
         vault: Vault,
         approver: Approver,
         tracer: Tracer | None = None,
@@ -108,7 +111,13 @@ class CommerceGateway:
     def checkout(self, merchant_name: str, quote_id: str) -> BaseModel:
         merchant = self.merchant(merchant_name)
         amount = merchant.quote_amount(quote_id)
-        proposed = Checkout(merchant=merchant_name, amount_cents=amount, category=merchant.kind)
+        proposed = Checkout(
+            merchant=merchant_name,
+            amount_cents=amount,
+            category=merchant.kind,
+            quote_id=quote_id,
+            lines=merchant.quote_lines(quote_id),
+        )
         attrs = {"steward.merchant": merchant_name, "steward.amount_cents": amount}
         with self.tracer.span("mandate.check", attrs) as span:
             result = self.authority(proposed)
@@ -144,9 +153,16 @@ class CommerceGateway:
                 )
             authorization = "user"
         else:
-            authorization = "rule"
+            # An approve can carry the user's earlier say-so (a one-time exception).
+            authorization = result.authorization or "rule"
 
         token = self.vault.issue(merchant_name, amount, authorization, now=self.world.now())
-        order = merchant.checkout(quote_id, token)
-        self.engine.record_spend(proposed)
+        # The charge counts against limits while the merchant works, and stops if it fails.
+        self.engine.hold(proposed, token.id)
+        try:
+            order = merchant.checkout(quote_id, token)
+        except BaseException:
+            self.engine.release(token.id)
+            raise
+        self.engine.record_spend(proposed, order_id=str(getattr(order, "id", "")), token=token.id)
         return order
