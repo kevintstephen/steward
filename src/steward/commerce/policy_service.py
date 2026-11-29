@@ -220,6 +220,7 @@ class PolicyService(Service):
         if pending.large:
             pending.status = "needs_settings"
             self._tell(
+                pending,
                 "notify",
                 f"Steward proposed a change to your spending rules: {pending.summary}. It's a "
                 "large increase, so it can only be made on the settings page.",
@@ -228,7 +229,9 @@ class PolicyService(Service):
             return pending
         reply = f"YES {pending.code}" if pending.loosening else "YES"
         self._tell(
-            "confirm", f"Change your spending rules: {pending.summary}. Reply {reply} to confirm."
+            pending,
+            "confirm",
+            f"Change your spending rules: {pending.summary}. Reply {reply} to confirm.",
         )
         self._save()
         if confirm is not None:
@@ -396,9 +399,10 @@ class PolicyService(Service):
         self.emit("policy.change_declined", id=pending.id, kind=pending.kind)
         self._save()
 
-    def _tell(self, kind: str, text: str) -> None:
+    def _tell(self, pending: PendingChange, kind: str, text: str) -> None:
         # Its own topic, not message.to_user, so metrics count only the agent's messages.
-        self.emit("policy.confirmation", kind=kind, text=text)
+        # `id` lets a page match the confirmation to the approval it is waiting on.
+        self.emit("policy.confirmation", id=pending.id, kind=kind, text=text)
 
     def _find(self, change_id: str) -> PendingChange:
         for p in self.state.pending:

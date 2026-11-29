@@ -186,10 +186,11 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 "use strict";
 const STEP_MS = 900;
 const GAP_MS = 60 * 60 * 1000;  // a jump this long gets its own "later" row
-const QUIET_TOPICS = new Set(["order.ship_due", "food.delivery_due", "message.to_user", "agent.finished"]);
+const QUIET_TOPICS = new Set(["order.ship_due", "food.delivery_due", "message.to_user", "agent.finished", "policy.confirmation"]);
 const TOOL_LABEL = {
   memory_read: "Read memory", memory_search: "Searched memory", memory_write: "Saved to memory",
   calendar_search: "Searched the calendar", ask_user: "Asked the user", message_user: "Messaged the user",
+  spending_status: "Checked spending limits", propose_policy_change: "Proposed a spending-rule change",
   checkout: "Checkout", hotel_search: "Searched hotels", hotel_quote: "Quoted a hotel", hotel_cancel: "Cancelled a hotel",
   flight_search: "Searched flights", flight_quote: "Quoted a flight", flight_cancel: "Cancelled a flight",
   flight_list_bookings: "Looked up flight bookings", food_search: "Searched restaurants", food_quote: "Quoted a delivery",
@@ -318,6 +319,9 @@ function drawChat() {
     else if (x.topic === "agent.finished") log.push(el("div", { class: "who" }, "Steward"), el("div", { class: "msg" }, x.p.text));
     else if (x.topic === "approval.requested") log.push(approvalCard(x.p, pending));
     else if (x.topic === "approval.decided") log.push(el("div", { class: "who user" }, name), el("div", { class: "msg user" }, x.p.approved ? "Approved." : "Declined."));
+    else if (x.topic === "policy.confirmation") log.push(policyCard(x.p, pending));
+    else if (x.topic === "policy.change_applied" && x.p.channel === "user") log.push(el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Confirmed."));
+    else if (x.topic === "policy.change_declined") log.push(el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Declined."));
   }
   const chat = $("chat");
   chat.replaceChildren(...log);
@@ -334,6 +338,20 @@ function approvalCard(p, pending) {
     open && S.run?.mode === "free" && el("div", { class: "muted" }, SCRIPTED_NOTE),
     open && el("div", { class: "btns" },
       el("button", { class: "yes", onclick: () => sendReply(true) }, "Approve"),
+      el("button", { class: "no", onclick: () => sendReply(false) }, "Decline")));
+}
+
+// A spending-rule change the agent proposed. Only the user's answer here applies it.
+function policyCard(p, pending) {
+  const open = p.kind === "confirm" && pending?.kind === "approval" && pending.quote_id === p.id;
+  const text = p.text.replace(/ Reply YES.*$/, "");
+  return el("div", { class: "ask" },
+    el("div", {}, el("b", {}, p.kind === "confirm" ? "Confirm a spending-rule change?" : "Spending-rule change needs settings")),
+    el("div", {}, text),
+    p.kind === "confirm" && el("div", { class: "why" }, "Steward can only propose this. Nothing changes unless you confirm."),
+    open && S.run?.mode === "free" && el("div", { class: "muted" }, SCRIPTED_NOTE),
+    open && el("div", { class: "btns" },
+      el("button", { class: "yes", onclick: () => sendReply(true) }, "Confirm"),
       el("button", { class: "no", onclick: () => sendReply(false) }, "Decline")));
 }
 
@@ -411,6 +429,11 @@ function eventLine(x) {
     case "order.shipped": return { cls: "good", text: `Order ${p.order_id} left for ${place(p.ship_to)}` };
     case "delivery.delivered": return { text: `Order ${p.order_id} delivered${p.late ? " late" : ""}` };
     case "message.from_user": return { text: `${name} replied`, sub: p.text };
+    case "policy.change_proposed": return { cls: "money", text: `Steward proposed a spending-rule change${p.large ? " (large: settings only)" : ""}`, sub: p.summary };
+    case "policy.change_applied": return { cls: "good", text: `Spending rules changed (version ${p.version})`, sub: p.summary };
+    case "policy.change_declined": return { cls: "bad", text: "Spending-rule change declined" };
+    case "policy.change_stale": return { cls: "bad", text: "Spending-rule change dropped: the rules changed since it was proposed" };
+    case "budget.near_limit": return { cls: "alert", text: `${humanize(p.category)} budget ${Math.round(100 * p.spent_cents / p.budget_cents)}% used`, sub: `${money(p.spent_cents)} of ${money(p.budget_cents)} ${p.period}` };
     default: return { text: humanize(x.topic), sub: JSON.stringify(p).slice(0, 120) };
   }
 }
