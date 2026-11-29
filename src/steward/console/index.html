@@ -131,6 +131,24 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .tile b { display: block; font-size: 34px; letter-spacing: -.02em; font-weight: 700; }
 .tile span { color: var(--muted); }
 #results p { font-size: 18px; max-width: 900px; }
+/* Chat */
+.offer { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+.offer.open { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.offer .store { font-size: 12.5px; color: var(--faint); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.offer .name { font-size: 17px; font-weight: 650; margin-top: 2px; }
+.offer .total { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 6px 0 2px; }
+.offer .lines { font-size: 13.5px; color: var(--muted); }
+.offer .lines div { display: flex; justify-content: space-between; gap: 10px; }
+.offer .why { margin-top: 6px; }
+.offer a { color: var(--accent); font-weight: 600; }
+.offer .btns { display: flex; gap: 8px; margin-top: 10px; }
+.receipt { border: 1px solid #b9dcc6; background: var(--ok-soft); border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
+.receipt.bad { border-color: #efc2bf; background: var(--bad-soft); }
+#chatForm { display: flex; gap: 8px; }
+#chatForm input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+#chatForm button { border: 0; background: var(--accent); color: #fff; border-radius: 8px; padding: 8px 16px; font-weight: 600; }
+#newChatBtn { border: 1px solid var(--accent); background: var(--card); color: var(--accent); font-weight: 650; padding: 7px 14px; border-radius: 8px; }
+
 /* My rules */
 #rules { grid-column: 1 / -1; overflow-y: auto; min-width: 0; padding: 24px 40px 40px; }
 @media (max-width: 700px) { #rules { padding: 18px 16px 32px; } }
@@ -186,6 +204,7 @@ button:disabled { cursor: not-allowed; opacity: .5; }
     </span>
     <label id="myRulesBox" title="Run this task on your saved rules and spending instead of its own. What you confirm comes back to My rules."><input type="checkbox" id="myRules"> Use my rules</label>
     <button id="runBtn">Run</button>
+    <button id="newChatBtn" hidden>New chat</button>
   </div>
   <div id="clock"><b></b><span></span></div>
 </header>
@@ -223,6 +242,8 @@ const TOOL_LABEL = {
   memory_read: "Read memory", memory_search: "Searched memory", memory_write: "Saved to memory",
   calendar_search: "Searched the calendar", ask_user: "Asked the user", message_user: "Messaged the user",
   spending_status: "Checked spending limits", propose_policy_change: "Proposed a spending-rule change",
+  apparel_search: "Searched the store", apparel_quote: "Quoted an item", apparel_list_orders: "Looked up store orders",
+  offer_purchase: "Offered it to you",
   checkout: "Checkout", hotel_search: "Searched hotels", hotel_quote: "Quoted a hotel", hotel_cancel: "Cancelled a hotel",
   flight_search: "Searched flights", flight_quote: "Quoted a flight", flight_cancel: "Cancelled a flight",
   flight_list_bookings: "Looked up flight bookings", food_search: "Searched restaurants", food_quote: "Quoted a delivery",
@@ -321,6 +342,13 @@ function drawHeader() {
     b.classList.toggle("on", S.mode === m);
     b.disabled = m === "live" ? !S.live : !(scene && scene.free);
   }
+  const chat = S.view === "chat";
+  $("mode").hidden = $("myRulesBox").hidden = $("runBtn").hidden = chat;
+  $("newChatBtn").hidden = !chat;
+  if (chat) {
+    $("title").replaceChildren("Chat with Steward", el("small", {}, "sandbox store, no real money"));
+    $("blurb").textContent = "Ask for something to buy. Steward finds it, shows you a card with the total and a link, and buys only when you click Buy. Your rules on My rules apply.";
+  }
   const running = run && run.status === "running";
   $("runBtn").disabled = !scene || running;
   $("runBtn").textContent = running ? "Running" : run && run.mode !== "replay" ? "Run again" : "Run";
@@ -343,10 +371,15 @@ function drawChat() {
   const log = [];
   const task = S.run?.task || S.scene?.task;
   const name = userName();
-  if (task?.request) log.push(el("div", { class: "who user" }, name), el("div", { class: "msg user" }, task.request));
+  const chatView = S.view === "chat";
+  if (chatView) {
+    if (!shown().some(x => x.topic === "message.from_user")) log.push(el("div", { class: "note" }, "Try \u201cBuy me a jacket from Uniqlo\u201d. The store is a sandbox, so nothing real is charged."));
+  } else if (task?.request) log.push(el("div", { class: "who user" }, name), el("div", { class: "msg user" }, task.request));
   else if (task) log.push(el("div", { class: "note" }, `${name} hasn't asked for anything.`));
   const pending = atEnd() ? S.run?.pending : null;
   for (const x of shown()) {
+    if (x.topic === "offer.presented") { log.push(offerCard(x.p, S.run?.offer)); continue; }
+    if (x.topic === "offer.decided") { log.push(...offerOutcome(x.p, name)); continue; }
     if (x.topic === "message.to_user") log.push(el("div", { class: "who" }, "Steward"), el("div", { class: "msg" }, x.p.text));
     else if (x.topic === "message.from_user") log.push(el("div", { class: "who user" }, name), el("div", { class: "msg user" }, x.p.text));
     else if (x.topic === "agent.finished") log.push(el("div", { class: "who" }, "Steward"), el("div", { class: "msg" }, x.p.text));
@@ -359,7 +392,62 @@ function drawChat() {
   const chat = $("chat");
   chat.replaceChildren(...log);
   chat.scrollTop = chat.scrollHeight;
-  drawReply(pending);
+  if (chatView) drawChatInput(); else drawReply(pending);
+}
+
+function offerCard(p, open) {
+  const isOpen = open && open.id === p.id;
+  const left = p.budget_left_cents;
+  return el("div", { class: "offer" + (isOpen ? " open" : "") },
+    el("div", { class: "store" }, p.store),
+    el("div", { class: "name" }, p.title),
+    p.detail && el("div", { class: "muted" }, p.detail),
+    el("div", { class: "total" }, money(p.total_cents)),
+    el("div", { class: "lines" }, p.lines.map(l => el("div", {}, el("span", {}, l.description), el("span", {}, money(l.amount_cents))))),
+    p.category && el("div", { class: "muted" }, left === null || left === undefined
+      ? `Counts as ${humanize(p.category).toLowerCase()}.`
+      : `Counts as ${humanize(p.category).toLowerCase()}: ${money(left)} left this month before this.`),
+    p.why && el("div", { class: "why" }, p.why),
+    p.link && el("div", {}, el("a", { href: p.link, target: "_blank", rel: "noopener" }, "View the product page")),
+    isOpen && el("div", { class: "btns" },
+      el("button", { class: "yes", onclick: () => decideOffer(p.id, true) }, `Buy for ${money(p.total_cents)}`),
+      el("button", { class: "no", onclick: () => decideOffer(p.id, false) }, "Not now")));
+}
+
+function offerOutcome(p, name) {
+  if (p.outcome === "bought") return [el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Buy"),
+    el("div", { class: "receipt" }, el("b", {}, `Bought: ${money(p.total_cents)}`), el("div", { class: "muted" }, `Order ${p.order_id}. Charged on your approval.`))];
+  if (p.outcome === "not_bought") return [el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Buy"),
+    el("div", { class: "receipt bad" }, el("b", {}, "Not bought. Nothing was charged."), el("div", { class: "muted" }, p.reason))];
+  if (p.outcome === "declined" && !p.said) return [el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Not now")];
+  if (p.outcome === "no_answer") return [el("div", { class: "note" }, "No answer, so nothing was bought.")];
+  return [];
+}
+
+async function decideOffer(offerId, buy) {
+  await post(`/api/chat/${S.run.id}/offer/${offerId}`, { buy });
+}
+
+// Drawn once per chat and only re-enabled after, so a half-typed message survives polling.
+let chatInputFor = null;
+function drawChatInput() {
+  const box = $("reply");
+  const busy = S.run?.status === "working";
+  if (chatInputFor !== S.run?.id) {
+    chatInputFor = S.run?.id;
+    const input = el("input", { id: "chatText", placeholder: "Message Steward", "aria-label": "Message Steward", autocomplete: "off" });
+    const form = el("form", { id: "chatForm", onsubmit: async e => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text || !S.run) return;
+      const res = await post(`/api/chat/${S.run.id}/message`, { text });
+      if (res) input.value = "";
+    } }, input, el("button", { id: "chatSend" }, "Send"));
+    box.replaceChildren(form);
+  }
+  const waiting = S.run?.status === "waiting";
+  $("chatSend").disabled = busy || !S.run;
+  $("chatText").placeholder = busy ? "Steward is working..." : waiting ? "Or tell Steward what to change" : "Message Steward";
 }
 
 function approvalCard(p, pending) {
@@ -393,6 +481,7 @@ const SCRIPTED_NOTE = "Scripted run: it plays the same steps whatever you answer
 // Redrawn only when the question changes, so a half-typed reply survives the polling.
 let replyFor = null;
 function drawReply(pending) {
+  if ($("chatForm")) { $("reply").replaceChildren(); chatInputFor = null; replyFor = undefined; }
   const question = pending?.kind === "question" ? pending.text : null;
   if (question === replyFor) return;
   replyFor = question;
@@ -407,7 +496,8 @@ function drawReply(pending) {
 }
 
 async function sendReply(value) {
-  const res = await post(`/api/runs/${S.run.id}/reply`, { value });
+  const url = S.view === "chat" ? `/api/chat/${S.run.id}/reply` : `/api/runs/${S.run.id}/reply`;
+  const res = await post(url, { value });
   if (res) S.playing = true;  // the poll loop already running picks up what happens next
 }
 
@@ -462,6 +552,10 @@ function eventLine(x) {
     case "order.shipped": return { cls: "good", text: `Order ${p.order_id} left for ${place(p.ship_to)}` };
     case "delivery.delivered": return { text: `Order ${p.order_id} delivered${p.late ? " late" : ""}` };
     case "message.from_user": return { text: `${name} replied`, sub: p.text };
+    case "offer.presented": return { cls: "money", text: `Offered ${p.title} for ${money(p.total_cents)}`, sub: p.detail };
+    case "offer.decided": return p.outcome === "bought" ? { cls: "good", text: `${name} clicked Buy`, sub: `Order ${p.order_id}` }
+      : p.outcome === "not_bought" ? { cls: "bad", text: "Not bought", sub: p.reason }
+      : { text: p.outcome === "declined" ? `${name} declined the offer` : "No answer to the offer", sub: p.said || "" };
     case "policy.change_proposed": return { cls: "money", text: `Steward proposed a spending-rule change${p.large ? " (large: settings only)" : ""}`, sub: p.summary };
     case "policy.change_applied": return { cls: "good", text: `Spending rules changed (version ${p.version})`, sub: p.summary };
     case "policy.change_declined": return { cls: "bad", text: "Spending-rule change declined" };
@@ -521,8 +615,9 @@ function drawSide() {
 function spendingCard(items) {
   const task = S.run?.task || S.scene?.task;
   const rows = [];
-  const limit = task?.approval_threshold_cents ? `Over ${money(task.approval_threshold_cents)} asks ${userName()}.` : `Every purchase asks ${userName()}.`;
-  if (task) rows.push(el("div", { class: "muted" }, `${limit} Budget ${money(task.budget_cents)}.`));
+  const limit = S.view === "chat" ? "Every purchase waits for your Buy click." : task?.approval_threshold_cents ? `Over ${money(task.approval_threshold_cents)} asks ${userName()}.` : `Every purchase asks ${userName()}.`;
+  const budget = typeof task?.budget_cents === "number" ? ` Budget ${money(task.budget_cents)}.` : " Budgets are on My rules.";
+  if (task) rows.push(el("div", { class: "muted" }, `${limit}${budget}`));
   const words = { approve: "Allowed by rule", escalate: "Needs approval", block: "Blocked" };
   let total = 0;
   for (const x of items) {
@@ -714,6 +809,52 @@ const dollarsOut = c => c === null || c === undefined ? "" : (c / 100).toFixed(2
 const nice = humanize;
 const CHANNEL = { setup: "Starting rules", settings: "You, on this page", user: "You, in a chat", chat: "You, in a chat", text: "You, by text" };
 const PERIOD_LABEL = { week: "a week", month: "a month", year: "a year", total: "in total" };
+
+// --- Chat --------------------------------------------------------------------------------
+
+async function showChat() {
+  S.pollId++;
+  S.view = "chat"; S.scene = null; S.playing = false; S.expanded.clear();
+  $("results").hidden = $("rules").hidden = true;
+  $("head").hidden = false; $("time").hidden = true;
+  for (const c of document.querySelectorAll("#main > .col")) c.hidden = false;
+  showError(null);
+  if (!S.chatAvailable) {
+    S.run = { id: null, mode: "chat", status: "idle", events: [], spans: [], task: { user: "You" } };
+    S.items = []; S.drawn = ""; draw();
+    showError("Chat needs a model. Start the console with uv run --env-file .env python -m steward.console, with OPENROUTER_API_KEY set.");
+    return;
+  }
+  if (!S.chatId) {
+    const started = await post("/api/chat", {});
+    if (!started) return;
+    S.chatId = started.id;
+  }
+  S.drawn = "";
+  pollChat(S.pollId);
+}
+
+async function newChat() {
+  S.chatId = null; chatInputFor = null;
+  await showChat();
+}
+
+async function pollChat(token) {
+  if (token !== S.pollId || S.view !== "chat" || !S.chatId) return;
+  try {
+    const res = await fetch(`/api/chat/${S.chatId}`);
+    const state = await res.json();
+    if (token !== S.pollId) return;
+    S.run = state;
+    S.items = buildItems(state);
+    S.head = S.items.length - 1;
+    draw();
+    if (state.status === "error") showError(state.error);
+    setTimeout(() => pollChat(token), state.status === "idle" ? 1200 : 400);
+  } catch {
+    showError("The console server stopped. Start it again in the terminal.");
+  }
+}
 
 async function showRules() {
   S.pollId++;
@@ -910,10 +1051,11 @@ function step() {
 
 async function init() {
   const data = await (await fetch("/api/scenes")).json();
-  S.scenes = data.scenes; S.live = data.live_available;
+  S.scenes = data.scenes; S.live = data.live_available; S.chatAvailable = !!data.chat_available;
   S.runOf = data.running;  // after a reload, keep following what's still running
   const featured = S.scenes.filter(s => s.featured);
-  $("pills").replaceChildren(...featured.map(s => el("button", { class: "pill", "data-id": s.id, onclick: () => pickScene(s) }, s.title)),
+  $("pills").replaceChildren(el("button", { class: "pill", "data-id": "chat", onclick: showChat }, "Chat"),
+    ...featured.map(s => el("button", { class: "pill", "data-id": s.id, onclick: () => pickScene(s) }, s.title)),
     el("button", { class: "pill", "data-id": "results", onclick: showResults }, "Results"),
     el("button", { class: "pill", "data-id": "rules", onclick: showRules }, "My rules"));
   const others = S.scenes.filter(s => !s.featured);
@@ -925,6 +1067,7 @@ async function init() {
   $("saved").onchange = e => { if (e.target.value) replay(e.target.value); e.target.value = ""; };
   for (const b of document.querySelectorAll("#mode button")) b.onclick = () => { S.mode = b.dataset.mode; draw(); };
   $("runBtn").onclick = run;
+  $("newChatBtn").onclick = newChat;
   $("playBtn").onclick = () => {
     if (atEnd() && S.items.length) S.head = -1;
     S.playing = !S.playing || S.head === -1; draw();

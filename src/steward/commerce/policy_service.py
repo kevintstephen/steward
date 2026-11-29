@@ -166,6 +166,22 @@ class PolicyService(Service):
             )
             self._save()
 
+    def reset(self, policy: Policy) -> None:
+        """Start over from `policy` as version 1, with no proposals: a chat turn on a copy of
+        the user's saved rules (`RulesBook.seed`), whose outcome `RulesBook.absorb` brings back."""
+        self.state = PolicyState(policy=policy.model_copy(deep=True))
+        self.state.version = 1
+        self.state.versions.append(
+            PolicyVersion(
+                version=1,
+                at=self.w.now(),
+                channel="setup",
+                summary="your saved rules",
+                policy=policy.model_copy(deep=True),
+            )
+        )
+        self._save()
+
     @property
     def policy(self) -> Policy:
         return self.state.policy

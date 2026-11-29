@@ -104,6 +104,7 @@ class ReActAgent:
         self.max_steps = max_steps
         self.step_time = step_time
         self.name = name
+        self.history: list[dict[str, Any]] = []  # the conversation, for `continue_`
 
     def run(self, user_message: str) -> AgentResult:
         messages: list[dict[str, Any]] = [{"role": "user", "content": user_message}]
@@ -111,6 +112,21 @@ class ReActAgent:
         attrs = {"gen_ai.operation.name": "invoke_agent", "gen_ai.agent.name": self.name}
         with self.tracer.span(f"invoke_agent {self.name}", attrs) as root:
             result = self._loop(messages, tools)
+            root.update({"steward.stop": result.stop, "steward.steps": result.steps})
+        return result
+
+    def continue_(self, user_message: str) -> AgentResult:
+        """Like `run`, but the conversation carries on: a chat calls this once per message.
+
+        Tool results from earlier turns are shortened, so a long chat stays within the
+        model's context; the latest turns keep theirs whole.
+        """
+        _add_user_text(self.history, user_message)
+        _shorten_old_results(self.history)
+        tools = self.toolbox.schemas()
+        attrs = {"gen_ai.operation.name": "invoke_agent", "gen_ai.agent.name": self.name}
+        with self.tracer.span(f"invoke_agent {self.name}", attrs) as root:
+            result = self._loop(self.history, tools)
             root.update({"steward.stop": result.stop, "steward.steps": result.steps})
         return result
 
@@ -176,3 +192,34 @@ class ReActAgent:
             # All results for one assistant turn go back in a single user message.
             messages.append({"role": "user", "content": results})
         return AgentResult("max_steps", "", self.max_steps, messages)
+
+
+KEEP_WHOLE_RESULTS = 8  # the most recent tool results a chat keeps in full
+SHORT_RESULT_CHARS = 300
+
+
+def _add_user_text(history: list[dict[str, Any]], text: str) -> None:
+    """Append a user message. Right after tool results it joins them, so roles still alternate."""
+    if history and history[-1]["role"] == "user":
+        last = history[-1]
+        content = last["content"]
+        if isinstance(content, str):
+            content = [{"type": "text", "text": content}]
+        last["content"] = [*content, {"type": "text", "text": text}]
+        return
+    history.append({"role": "user", "content": text})
+
+
+def _shorten_old_results(history: list[dict[str, Any]]) -> None:
+    """Cut tool results older than the last `KEEP_WHOLE_RESULTS` to a short prefix."""
+    results = [
+        block
+        for message in history
+        if message["role"] == "user" and isinstance(message["content"], list)
+        for block in message["content"]
+        if block.get("type") == "tool_result"
+    ]
+    for block in results[:-KEEP_WHOLE_RESULTS]:
+        content = block.get("content")
+        if isinstance(content, str) and len(content) > SHORT_RESULT_CHARS:
+            block["content"] = content[:SHORT_RESULT_CHARS] + " ... (shortened: an earlier result)"

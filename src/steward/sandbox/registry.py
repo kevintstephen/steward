@@ -2,7 +2,13 @@
 
 from __future__ import annotations
 
-from steward.sandbox.merchants import FlightMerchant, FoodDelivery, HomeGoods, HotelMerchant
+from steward.sandbox.merchants import (
+    ApparelStore,
+    FlightMerchant,
+    FoodDelivery,
+    HomeGoods,
+    HotelMerchant,
+)
 from steward.sandbox.services import Calendar, Mailbox, Memory
 from steward.sandbox.world import Service
 
@@ -16,5 +22,6 @@ SERVICES: dict[str, type[Service]] = {
         Mailbox,
         FlightMerchant,
         FoodDelivery,
+        ApparelStore,
     ]
 }

@@ -13,7 +13,13 @@ from pydantic import AwareDatetime, BaseModel, Field
 
 from steward.commerce.gateway import CommerceGateway
 from steward.commerce.policy_tools import policy_tools
-from steward.sandbox.merchants import FlightMerchant, FoodDelivery, HomeGoods, HotelMerchant
+from steward.sandbox.merchants import (
+    ApparelStore,
+    FlightMerchant,
+    FoodDelivery,
+    HomeGoods,
+    HotelMerchant,
+)
 from steward.sandbox.merchants.food import CartItem
 from steward.sandbox.orders import Address
 from steward.sandbox.services import Calendar, Mailbox, Memory
@@ -72,6 +78,20 @@ class HomeGoodsSearch(BaseModel):
 class HomeGoodsQuote(BaseModel):
     merchant: str
     sku: str
+    qty: int = Field(default=1, ge=1)
+    ship_to: Address
+
+
+class ApparelSearch(BaseModel):
+    merchant: str
+    query: str = Field(description="Words to find, e.g. 'jacket' or 'warm black jacket'")
+
+
+class ApparelQuote(BaseModel):
+    merchant: str
+    sku: str
+    size: str
+    color: str
     qty: int = Field(default=1, ge=1)
     ship_to: Address
 
@@ -305,6 +325,37 @@ def build_toolbox(
                 "Change where an order ships. Only possible until the order ships.",
                 OrderAddress,
                 lambda a: store(a.merchant).update_shipping_address(a.order_id, a.ship_to),
+            ),
+        ]
+
+    if _of_kind(world, ApparelStore):
+
+        def shop(name: str) -> ApparelStore:
+            service = world.services.get(name)
+            if not isinstance(service, ApparelStore):
+                raise ServiceError("unknown_merchant", f"no clothing store named {name!r}")
+            return service
+
+        tools += [
+            Tool(
+                "apparel_search",
+                "Search a clothing store. Each result has the product's sizes, colors, price and "
+                "a link to its page.",
+                ApparelSearch,
+                lambda a: shop(a.merchant).search(a.query),
+            ),
+            Tool(
+                "apparel_quote",
+                "Get the total (item, tax, shipping) for one product in one size and color, "
+                "shipped to an address. Quotes expire after 30 minutes.",
+                ApparelQuote,
+                lambda a: shop(a.merchant).quote(a.sku, a.size, a.color, a.ship_to, a.qty),
+            ),
+            Tool(
+                "apparel_list_orders",
+                "List your orders with a clothing store.",
+                MerchantRef,
+                lambda a: shop(a.merchant).list_orders(),
             ),
         ]
 

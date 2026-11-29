@@ -108,9 +108,30 @@ class CommerceGateway:
             raise ServiceError("unknown_merchant", f"no merchant named {name!r}")
         return service
 
-    def checkout(self, merchant_name: str, quote_id: str) -> BaseModel:
+    def checkout(
+        self, merchant_name: str, quote_id: str, approved: ApprovalRequest | None = None
+    ) -> BaseModel:
+        """Buy `quote_id` if the rules allow it.
+
+        `approved` is the user's say-so given before checkout (a Buy click on an offer). It must
+        name this merchant, quote and amount; it then answers an escalation without asking
+        again, and the charge is recorded as the user's. A block still stands.
+        """
         merchant = self.merchant(merchant_name)
         amount = merchant.quote_amount(quote_id)
+        if approved is not None and (approved.merchant, approved.quote_id) != (
+            merchant_name,
+            quote_id,
+        ):
+            raise ServiceError(
+                "approval_mismatch", f"that approval was for another purchase. {_NOT_CHARGED}"
+            )
+        if approved is not None and approved.amount_cents != amount:
+            raise ServiceError(
+                "price_changed",
+                f"the total is now {amount} cents, not the {approved.amount_cents} cents the "
+                f"user approved. {_NOT_CHARGED}",
+            )
         proposed = Checkout(
             merchant=merchant_name,
             amount_cents=amount,
@@ -137,16 +158,18 @@ class CommerceGateway:
         authorization: Authorization
         if result.decision == Decision.BLOCK:
             raise ServiceError("blocked_by_mandate", f"{result.reason}. {_NOT_CHARGED}")
-        if result.decision == Decision.ESCALATE:
+        if approved is not None:
+            authorization = "user"  # the user approved this exact purchase already
+        elif result.decision == Decision.ESCALATE:
             request = ApprovalRequest(
                 merchant=merchant_name, quote_id=quote_id, amount_cents=amount, reason=result.reason
             )
             self.world.emit("approval.requested", "gateway", **request.model_dump())
             with self.tracer.span("approval.request", {"steward.reason": result.reason}) as span:
-                approved = self.approver(request)
-                span.update({"steward.approved": approved})
-            self.world.emit("approval.decided", "user", quote_id=quote_id, approved=approved)
-            if not approved:
+                said_yes = self.approver(request)
+                span.update({"steward.approved": said_yes})
+            self.world.emit("approval.decided", "user", quote_id=quote_id, approved=said_yes)
+            if not said_yes:
                 raise ServiceError(
                     "declined_by_user",
                     f"the user did not approve this purchase. {_NOT_CHARGED}",

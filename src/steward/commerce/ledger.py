@@ -112,6 +112,12 @@ class Ledger(Service):
             total += r.amount_cents
         return max(0, total)
 
+    def set_records(self, records: list[SpendRecord]) -> None:
+        """Replace the dated spending (a chat turn starting from the saved spending)."""
+        self.state.records = [r.model_copy() for r in records]
+        self.state.holds = []
+        self._save()
+
     def clear_records(self) -> None:
         """Forget dated spending (the user's choice on the rules page). Totals and audit stay."""
         self.state.records = []

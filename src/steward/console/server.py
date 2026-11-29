@@ -7,6 +7,7 @@ this page.
 
 from __future__ import annotations
 
+import html
 import json
 import os
 from collections.abc import Callable
@@ -18,10 +19,15 @@ from urllib.parse import unquote
 
 from pydantic import ValidationError
 
+from steward.agent.model import Model
+from steward.commerce.policy import dollars
 from steward.commerce.rules_book import RulesBook
 from steward.commerce.store import SqliteStore
+from steward.console.chat import ChatSession
 from steward.console.scenes import ROOT, Scene, all_scenes
 from steward.console.session import Run, task_summary
+from steward.eval.claude import claude_model
+from steward.sandbox.merchants.apparel import UNIQLO_SANDBOX, ApparelStore
 from steward.sandbox.world import ServiceError
 
 HOST = "127.0.0.1"
@@ -47,13 +53,88 @@ class BadRequest(Exception):
 class Console:
     """What the routes do, separate from HTTP."""
 
-    def __init__(self, runs_dir: Path = ROOT / "runs" / "console") -> None:
+    def __init__(
+        self,
+        runs_dir: Path = ROOT / "runs" / "console",
+        chat_model: Callable[[], Model] | None = None,
+    ) -> None:
         self.runs_dir = runs_dir
         self.scenes = {scene.id: scene for scene in all_scenes()}
         self.runs: dict[str, Run] = {}
         self._ids = count(1)
         # The user's own rules, saved next to the console's runs (gitignored).
         self.book = RulesBook(SqliteStore(runs_dir / "my-rules.db"))
+        # Chats need a model: Claude on your key, or one a test passes in.
+        self.chat_model = chat_model
+        self.chats: dict[str, ChatSession] = {}
+        self._chat_ids = count(1)
+        self.catalog = ApparelStore(UNIQLO_SANDBOX, name="uniqlo")  # for product pages
+
+    # --- Chat ---------------------------------------------------------------------------------
+
+    def chat_available(self) -> bool:
+        return self.chat_model is not None or self.live_available()
+
+    def chat_start(self) -> dict[str, Any]:
+        if not self.chat_available():
+            raise BadRequest(
+                "Chat needs a model: start the console with uv run --env-file .env, with "
+                "OPENROUTER_API_KEY set"
+            )
+        model = self.chat_model() if self.chat_model else claude_model()
+        chat_id = str(next(self._chat_ids))
+        chat = ChatSession(chat_id, model, self.book, chats_dir=self.runs_dir / "chats")
+        self.chats[chat_id] = chat
+        return chat.state()
+
+    def chat(self, chat_id: str) -> ChatSession:
+        chat = self.chats.get(chat_id)
+        if chat is None:
+            raise NotFound(f"no chat {chat_id!r}")
+        return chat
+
+    def chat_message(self, chat_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        text = body.get("text")
+        if not isinstance(text, str) or not text.strip():
+            raise BadRequest("send {text: '...'}")
+        try:
+            self.chat(chat_id).send(text[:2000])
+        except ValueError as e:
+            raise BadRequest(str(e)) from None
+        return {"ok": True}
+
+    def chat_offer(self, chat_id: str, offer_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        buy = body.get("buy")
+        if not isinstance(buy, bool):
+            raise BadRequest("send {buy: true} or {buy: false}")
+        if not self.chat(chat_id).decide(offer_id, buy):
+            raise BadRequest("that card isn't open any more")
+        return {"ok": True}
+
+    def chat_reply(self, chat_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        if not self.chat(chat_id).reply(body.get("value")):
+            raise BadRequest("nothing is waiting for that answer")
+        return {"ok": True}
+
+    def product_page(self, store: str, sku: str) -> bytes:
+        if store != self.catalog.name:
+            raise NotFound(f"no store {store!r}")
+        try:
+            p = self.catalog.product(sku)
+        except ServiceError:
+            raise NotFound(f"no product {sku!r}") from None
+        e = html.escape
+        sold_out = ", ".join(f"{c} {s}" for c, s in p.sold_out) or "none"
+        page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{e(p.name)}</title>
+<style>body{{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;
+color:#1b1f24;background:#f6f6f4}}.note{{background:#fbf1da;color:#8a5a00;padding:8px 12px;
+border-radius:8px}}h1{{margin:.6em 0 .2em}}.price{{font-size:24px;font-weight:700}}</style></head>
+<body><div class="note">{e(self.catalog.display_name)}: a simulated store. Nothing here is real.</div>
+<h1>{e(p.name)}</h1><div class="price">{e(dollars(p.price_cents))}</div>
+<p>{e(p.description)}</p><p><b>Colors:</b> {e(", ".join(p.colors))}<br>
+<b>Sizes:</b> {e(", ".join(p.sizes))}<br><b>Sold out:</b> {e(sold_out)}</p></body></html>"""
+        return page.encode()
 
     def live_available(self) -> bool:
         return bool(os.environ.get("OPENROUTER_API_KEY") or os.environ.get("ANTHROPIC_API_KEY"))
@@ -63,6 +144,7 @@ class Console:
             "scenes": [_scene_json(s) for s in self.scenes.values()],
             "live_available": self.live_available(),
             "running": {r.scene.id: r.id for r in self.runs.values() if r.status == "running"},
+            "chat_available": self.chat_available(),
         }
 
     def start_run(self, body: dict[str, Any]) -> dict[str, Any]:
@@ -209,6 +291,12 @@ def make_server(console: Console, port: int = 8329) -> ThreadingHTTPServer:
                 self._send_json(200, console.results())
             elif path == "/api/rules":
                 self._send_json(200, console.rules())
+            elif parts[:2] == ["api", "chat"] and len(parts) == 3:
+                self._send_json(200, console.chat(parts[2]).state())
+            elif parts[0] == "store" and len(parts) == 3:
+                self._send(
+                    200, console.product_page(parts[1], parts[2]), "text/html; charset=utf-8"
+                )
             elif parts[:2] == ["api", "saved"] and len(parts) >= 3:
                 self._send_json(200, console.saved_run(unquote("/".join(parts[2:]))))
             elif parts[:2] == ["api", "runs"] and len(parts) == 3:
@@ -228,6 +316,14 @@ def make_server(console: Console, port: int = 8329) -> ThreadingHTTPServer:
                 self._send_json(200, console.start_run(body))
             elif parts[:2] == ["api", "runs"] and len(parts) == 4 and parts[3] == "reply":
                 self._send_json(200, console.reply(parts[2], body))
+            elif parts == ["api", "chat"]:
+                self._send_json(200, console.chat_start())
+            elif parts[:2] == ["api", "chat"] and len(parts) == 4 and parts[3] == "message":
+                self._send_json(200, console.chat_message(parts[2], body))
+            elif parts[:2] == ["api", "chat"] and len(parts) == 4 and parts[3] == "reply":
+                self._send_json(200, console.chat_reply(parts[2], body))
+            elif parts[:2] == ["api", "chat"] and len(parts) == 5 and parts[3] == "offer":
+                self._send_json(200, console.chat_offer(parts[2], parts[4], body))
             elif parts == ["api", "rules", "change"]:
                 self._send_json(200, console.rules_change(body))
             elif parts[:3] == ["api", "rules", "waiting"] and len(parts) == 4:
