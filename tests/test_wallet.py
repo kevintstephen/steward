@@ -339,3 +339,142 @@ def test_other_websites_cannot_turn_on_real_money(base):
     )
     assert status == 403
     assert not call(f"{base}/api/wallet")[1]["real_money"]
+
+
+# --- Found in review: one decision at the click, and money that may have moved -------------
+
+
+class Hooked(FakeCrossmint):
+    """A fake whose reads and payments can run a hook, to act in the gap before paying."""
+
+    def __init__(self, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self.on_read = None
+        self.on_pay = None
+        self.order_intent_id = "intent-secret-5555"
+        self.paid_with: list[str] = []
+
+    def read(self, run_id: str) -> dict[str, Any]:
+        if self.on_read is not None:
+            self.on_read()
+        return super().read(run_id)
+
+    def pay(self, run_id: str, request_id: str) -> None:
+        self.paid_with.append(self.order_intent_id)
+        if self.on_pay is not None:
+            self.on_pay()
+        super().pay(run_id, request_id)
+
+
+def open_offer(c: ChatSession) -> None:
+    c.send("Buy this sticker pack: " + URL)
+    wait(lambda: c.offer is not None)
+
+
+def click(c: ChatSession) -> None:
+    c.decide(c.offer.id, True)
+    wait(lambda: c.status in ("idle", "error"))
+
+
+def test_a_dry_run_card_never_pays_even_if_real_money_comes_on_before_the_click():
+    w = wallet()
+    c, fake = chat(w)
+    open_offer(c)
+    assert c.offer.real is False
+    w.set_real(True, "BUY")
+    click(c)
+    assert fake.payments == [] and decided(c)["outcome"] == "dry_run"
+
+
+def test_real_money_turned_on_during_the_last_check_does_not_pay():
+    w = wallet(real=True)
+    fake = Hooked()
+    c, _ = chat(w, fake)
+    open_offer(c)
+    w.set_real(False)  # off at the click
+    fake.on_read = lambda: w.set_real(True, "BUY")  # back on while the total is re-read
+    click(c)
+    assert fake.payments == []
+
+
+def test_real_money_turned_off_during_the_last_check_stops_the_payment():
+    w = wallet(real=True)
+    fake = Hooked()
+    c, _ = chat(w, fake)
+    open_offer(c)
+    fake.on_read = lambda: w.set_real(False)
+    click(c)
+    assert fake.payments == [] and decided(c)["outcome"] == "dry_run"
+
+
+def test_an_overcharge_is_recorded_and_pauses_real_purchases():
+    w = wallet(real=True)
+    fake = FakeCrossmint()
+    fake.after_payment = fake.receipt("19.99")
+    c, _ = chat(w, fake)
+    buy(c)
+    assert w.real_spent_this_month() == 1_999
+    assert w.view()["paused"] and "$19.99" in w.view()["pause_reason"]
+
+
+def test_an_unknown_outcome_counts_against_real_spending():
+    w = wallet(real=True)
+    fake = FakeCrossmint(after_payment={"runId": "run-1", "status": "running"})
+    c, _ = chat(w, fake)
+    c.real_store.timeout_seconds = 0.0
+    buy(c)
+    assert w.real_spent_this_month() == 847
+
+
+def test_a_real_purchase_needs_a_known_budget_category():
+    w = wallet(real=True)
+    no_category = ["real_store_start", {**START[1], "category": ""}]
+    c, fake = chat(w, steps=[[no_category], [OFFER], "Done."])
+    buy(c)
+    assert fake.payments == [] and decided(c)["outcome"] == "not_bought"
+    assert "needs a budget category" in decided(c)["reason"]
+    assert fake.cancelled == ["run-1"]
+
+
+def test_a_payment_in_flight_pauses_real_purchases_until_it_settles():
+    w = wallet(real=True)
+    fake = Hooked()
+    seen = []
+    fake.on_pay = lambda: seen.append((w.view()["paused"], w.view()["pause_reason"]))
+    c, _ = chat(w, fake)
+    buy(c)
+    assert seen == [(True, "a payment is in flight for checkout run-1")]
+    assert not w.view()["paused"]  # lifted once the order was confirmed
+
+
+def test_the_card_on_file_when_paying_is_the_one_charged():
+    w = wallet(real=True)
+    fake = Hooked()
+    c, _ = chat(w, fake)
+    open_offer(c)
+    w.set_card(**{**IDS, "order_intent_id": "intent-new-7777"})
+    w.set_real(True, "BUY")
+    click(c)
+    assert fake.paid_with == ["intent-new-7777"]
+
+
+def test_clearing_spending_keeps_real_purchases():
+    w = wallet(real=True)
+    c, _ = chat(w)
+    buy(c)
+    w.book.add_spending(
+        [SpendRecord(at=NOW, merchant="uniqlo", category="clothing", amount_cents=500)]
+    )
+    assert [r["real"] for r in w.book.clear_spending()["spending"]] == [True]
+
+
+def test_the_card_shows_the_stores_web_address():
+    w = wallet(real=True)
+    c, _ = chat(w)
+    offer = buy(c, yes=False)
+    assert "(shop.example.com)" in offer["detail"]
+
+
+def test_the_page_refuses_missing_ids(base):
+    status, _ = call(f"{base}/api/wallet/card", {**IDS, "order_intent_id": None})
+    assert status == 400 and not call(f"{base}/api/wallet")[1]["ready"]

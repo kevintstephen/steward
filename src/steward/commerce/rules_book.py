@@ -138,9 +138,10 @@ class RulesBook:
         return self.view()
 
     def clear_spending(self) -> dict[str, Any]:
+        """Forget sandbox spending. Real purchases stay: they count against real-money caps."""
         with self._lock:
             _, _, ledger, _ = self._open()
-            ledger.clear_records()
+            ledger.set_records([r for r in ledger.state.records if r.real])
         return self.view()
 
     # --- Runs on the book's rules -------------------------------------------------------------

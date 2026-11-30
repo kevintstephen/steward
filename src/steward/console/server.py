@@ -137,11 +137,13 @@ class Console:
         w = self.wallet
         try:
             if action == "card":
+                # Passed as sent: the wallet refuses anything that isn't a non-empty string.
+                label = body.get("card_label", "")
                 return w.set_card(
-                    str(body.get("crossmint_user_id", "")),
-                    str(body.get("buyer_profile_id", "")),
-                    str(body.get("order_intent_id", "")),
-                    str(body.get("card_label", "")),
+                    body.get("crossmint_user_id"),  # type: ignore[arg-type]
+                    body.get("buyer_profile_id"),  # type: ignore[arg-type]
+                    body.get("order_intent_id"),  # type: ignore[arg-type]
+                    label if isinstance(label, str) else "",
                 )
             if action == "remove":
                 return w.remove_card()

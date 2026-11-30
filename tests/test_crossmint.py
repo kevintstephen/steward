@@ -528,3 +528,14 @@ def test_a_category_hint_is_kept_only_if_it_is_a_known_budget_category():
     store2, _, _, _ = setup()
     store2.start(URL, "Buy one.", 2000, category="anything goes")
     assert store2.quote_lines("run-1")[0].category == "uncategorized"
+
+
+def test_crossmint_error_text_never_reaches_the_agent(monkeypatch):
+    def urlopen(request: urllib.request.Request, timeout: float) -> None:
+        body = BytesIO(b'{"message": "no such buyer profile buyer-secret-1"}')
+        raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, body)
+
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    with pytest.raises(ServiceError) as e:
+        CrossmintClient("sk_key", buyer_profile_id="buyer-secret-1").read("run-1")
+    assert e.value.message == "HTTP 404 from Crossmint"

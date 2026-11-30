@@ -12,7 +12,9 @@ for the offer card; an unknown outcome also calls `on_unconfirmed`, so real purc
 
 Only the console registers this merchant, so evals and CI can't reach the network. When real money
 is off, checkout cancels at the payment step. One merchant pays at most once and never retries: if
-a payment's outcome is unknown, it refuses to start anything else.
+a payment's outcome is unknown, it refuses to start anything else. That guard lives in memory;
+`before_pay` and `after_pay` let the wallet keep a saved "payment in flight" pause, so a restart
+or another chat can't pay again before the outcome is known.
 """
 
 from __future__ import annotations
@@ -92,8 +94,8 @@ class CrossmintClient:
             with urllib.request.urlopen(request, timeout=30) as response:
                 return json.loads(response.read() or b"{}")
         except urllib.error.HTTPError as e:
-            detail = e.read()[:300].decode("utf-8", "replace")
-            raise ServiceError("crossmint_error", f"HTTP {e.code}: {detail}") from None
+            # Only the status: Crossmint's error text could echo an id, and this reaches the agent.
+            raise ServiceError("crossmint_error", f"HTTP {e.code} from Crossmint") from None
         except (OSError, http.client.HTTPException, ValueError) as e:
             raise ServiceError("crossmint_unreachable", str(e)) from None
 
@@ -245,6 +247,8 @@ class UniversalCheckout(Merchant):
         timeout_seconds: float = 600.0,
         name: str = "crossmint",
         on_unconfirmed: Callable[[str], None] | None = None,
+        before_pay: Callable[[str], None] | None = None,
+        after_pay: Callable[[str, str], None] | None = None,
     ) -> None:
         super().__init__(None, name=name)
         self.client = client
@@ -253,6 +257,10 @@ class UniversalCheckout(Merchant):
         self.poll_seconds = poll_seconds
         self.timeout_seconds = timeout_seconds
         self.on_unconfirmed = on_unconfirmed
+        # Called just before the payment is sent (after the paid flag is set), and once its
+        # outcome is known: "purchased", "payment_declined", "nothing_placed" or "no_card".
+        self.before_pay = before_pay
+        self.after_pay = after_pay
         self.live_view: str | None = None
 
     @property
@@ -331,19 +339,31 @@ class UniversalCheckout(Merchant):
                 f"{dollars(approved)}. {_NOT_CHARGED}",
             )
         run.paid = True  # before the call, so that nothing can ever send a second payment
+        if self.before_pay is not None:
+            self.before_pay(run.id)
         try:
             self.client.pay(run.id, run.request_id)  # type: ignore[arg-type]
             final = self._wait(run.id, answered=run.request_id, ride_out_errors=True)
-            return self._settle(run, payment, approved, final)
+            purchase = self._settle(run, payment, approved, final)
+            self._paid_outcome(run.id, "purchased")
+            return purchase
         except ServiceError as e:
             if e.code == "no_order_intent":
                 run.paid = False  # the client refused before sending anything
+                self._paid_outcome(run.id, "no_card")
                 raise
-            if e.code in ("payment_declined", "nothing_placed", "unconfirmed"):
+            if e.code in ("payment_declined", "nothing_placed"):
+                self._paid_outcome(run.id, e.code)
+                raise
+            if e.code == "unconfirmed":
                 raise
             self._unconfirmed(run)
         except Exception:  # noqa: BLE001 - the card may have been charged, so never just crash
             self._unconfirmed(run)
+
+    def _paid_outcome(self, run_id: str, outcome: str) -> None:
+        if self.after_pay is not None:
+            self.after_pay(run_id, outcome)
 
     def cancel_open(self) -> None:
         """Cancel whatever hasn't been paid, when the episode ends. An unanswered one expires."""

@@ -2,6 +2,33 @@
 
 A running digest for Pranav and Alex, newest first.
 
+## Real purchases through Crossmint (same branch)
+
+The "Steward Real Purchase via Crossmint" design doc, with the card added in Crossmint's app.
+- Pranav's Crossmint merchant from `p/real-purchase` now lives in `commerce/crossmint.py` (his
+  tests in `tests/test_crossmint.py`), wired into the chat as `real_store_start` /
+  `real_store_answer`. Not merged from his branch: his console scene is replaced by the chat.
+- `commerce/wallet.py` and a **Wallet** section on My rules: paste the ids from Crossmint's app
+  (user, buyer profile, order intent) and a label; never a card number. Real money needs
+  `STEWARD_REAL_PURCHASE=1`, the Wallet switch (type BUY), the ids and `CROSSMINT_SERVER_KEY`.
+  Caps: $25 a purchase and $50 a month of real spending to start.
+- The Buy click decides once whether to pay (a "dry run" card never pays), checks the caps and
+  a budget category on that reading, and the store pays only if that decision and the wallet
+  still say yes right before paying. A saved "payment in flight" pause stops any second payment,
+  across chats and restarts, until the outcome is known. Unknown outcomes and overcharges are
+  recorded as real spending and pause real purchases.
+- Pranav: `Merchant._capture` is split into `_check_token` / `_record_capture` as on your branch.
+
+**To make the first real purchase** (from the design doc's checklist):
+1. In `.env`: `CROSSMINT_SERVER_KEY` (production), then restart the console.
+2. In Crossmint's app (their Agent Checkouts quickstart, with a live Stytch project): sign in,
+   add a low-limit card, save a shipping address (buyer profile), and create an order intent
+   (payment approval) for at most your cap. Copy the user id, buyer profile id and order intent id.
+3. My rules, Wallet: paste the ids and a label; check it shows the card.
+4. Do a dry run first: in the chat, paste a product link from a small store; Buy stops at the
+   payment step.
+5. When ready: `STEWARD_REAL_PURCHASE=1` in `.env`, restart, type BUY on the Wallet, then Buy.
+
 ## Sandbox chat (same branch)
 
 Phase 1 of the "Steward Chat: single-item purchase" design doc.

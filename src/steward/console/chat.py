@@ -23,6 +23,7 @@ from collections.abc import Callable
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any, Literal
+from urllib.parse import urlparse
 
 from pydantic import BaseModel, Field
 
@@ -30,7 +31,7 @@ from steward.agent.model import Model
 from steward.agent.react import ReActAgent
 from steward.commerce.crossmint import UniversalCheckout
 from steward.commerce.gateway import ApprovalRequest, CommerceGateway
-from steward.commerce.ledger import Ledger
+from steward.commerce.ledger import Ledger, SpendRecord
 from steward.commerce.policy import dollars, resolve_category
 from steward.commerce.policy_engine import PolicyEngine
 from steward.commerce.policy_service import PolicyService
@@ -376,7 +377,8 @@ class ChatSession:
         if isinstance(merchant, UniversalCheckout):
             run = merchant.get_run(a.quote_id)
             title = run.instructions or "Item"
-            detail = f"at {run.store}; total read from the store's own checkout"
+            host = urlparse(run.url).hostname or run.url
+            detail = f"at {run.store} ({host}); total read from the store's own checkout"
             link, live_view, real = run.url, merchant.live_view, merchant.real_now()
         elif isinstance(merchant, ApparelStore):
             q = merchant.get_quote(a.quote_id)
@@ -429,31 +431,31 @@ class ChatSession:
             amount_cents=offer.total_cents,
             reason="you clicked Buy",
         )
+        store = (
+            self.real_store if offer.merchant == getattr(self.real_store, "name", None) else None
+        )
         with self.book.purchase_lock:
             self._sync_clock()
             # Another chat may have bought something since this turn started.
             assert self._seed is not None
             fresh = self.book.seed().history
             self.ledger.set_records(fresh)
-            real_store = offer.merchant == getattr(self.real_store, "name", None)
             try:
-                if real_store and self.wallet is not None and self.wallet.real_enabled():
-                    self.wallet.check_purchase(offer.total_cents)  # the real-money caps
+                if store is not None:
+                    self._arm_real_store(store, offer)
                 order = self.gateway.checkout(offer.merchant, offer.quote_id, approved=approval)
             except ServiceError as e:
-                self._seed = self._seed.model_copy(update={"history": fresh})
-                outcome = e.code if e.code in ("dry_run", "unconfirmed") else "not_bought"
-                self.world.emit(
-                    "offer.decided", "user", id=offer.id, outcome=outcome, reason=e.message
-                )
-                return {"status": outcome, "reason": f"{e.code}: {e.message}"}
+                return self._not_bought(offer, store, fresh, e)
+            finally:
+                if store is not None:
+                    self._disarm_real_store(store)
             new = self.ledger.state.records[len(fresh) :]
-            if real_store:
-                new = mark_real(new)
+            charged = int(getattr(order, "charged_cents", offer.total_cents))
+            if store is not None:
+                new = mark_real(new) + self._overcharge(offer, new, charged)
             self.book.add_spending(new)
             self._seed = self._seed.model_copy(update={"history": [*fresh, *new]})
         order_id = str(getattr(order, "order_number", None) or getattr(order, "id", ""))
-        charged = int(getattr(order, "charged_cents", offer.total_cents))
         self.world.emit(
             "offer.decided",
             "user",
@@ -461,13 +463,94 @@ class ChatSession:
             outcome="bought",
             order_id=order_id,
             total_cents=charged,
-            real=real_store,
+            real=store is not None,
         )
         return {
             "status": "bought",
             "order": order.model_dump(mode="json"),
             "charged": dollars(charged),
         }
+
+    # --- Real money -----------------------------------------------------------------------------
+
+    def _arm_real_store(self, store: UniversalCheckout, offer: Offer) -> None:
+        """Decide once, at the click, whether this checkout may pay; check the caps and the
+        category on that same reading. The store asks again right before paying, and pays only
+        if this decision and the wallet both still say yes."""
+        assert self.wallet is not None
+        wallet = self.wallet
+        # A card that said "dry run" stays a dry run, even if real money was turned on since.
+        pay = bool(offer.real) and wallet.real_enabled()
+        if pay:
+            wallet.check_purchase(offer.total_cents)
+            if offer.category is None:
+                raise ServiceError(
+                    "needs_category",
+                    "A real purchase needs a budget category, so your budgets apply. Start the "
+                    "checkout again with one. Nothing was charged.",
+                )
+        store.real = lambda: pay and wallet.real_enabled()
+
+        def before_pay(run_id: str) -> None:
+            wallet.refresh(store.client)  # the card on file now, not when the chat began
+            wallet.begin_payment(run_id)
+
+        store.before_pay = before_pay
+        store.after_pay = wallet.end_payment
+
+    def _disarm_real_store(self, store: UniversalCheckout) -> None:
+        assert self.wallet is not None
+        store.real = self.wallet.real_enabled
+        store.before_pay = store.after_pay = None
+
+    def _not_bought(
+        self, offer: Offer, store: UniversalCheckout | None, fresh: list, e: ServiceError
+    ) -> dict[str, Any]:
+        assert self._seed is not None
+        outcome = e.code if e.code in ("dry_run", "unconfirmed") else "not_bought"
+        if store is not None and outcome == "unconfirmed":
+            # The money may have moved: count it against your caps until you check.
+            unknown = SpendRecord(
+                at=self.world.now(),
+                merchant=offer.merchant,
+                category=offer.category or "uncategorized",
+                amount_cents=offer.total_cents,
+                quote_id=offer.quote_id,
+                description="payment outcome unknown: counted until you check",
+                real=True,
+            )
+            self.book.add_spending([unknown])
+            fresh = [*fresh, unknown]
+        elif store is not None:
+            store.cancel_open()  # nothing was paid; don't leave the checkout open
+        self._seed = self._seed.model_copy(update={"history": fresh})
+        self.world.emit("offer.decided", "user", id=offer.id, outcome=outcome, reason=e.message)
+        return {"status": outcome, "reason": f"{e.code}: {e.message}"}
+
+    def _overcharge(self, offer: Offer, new: list, charged: int) -> list:
+        """If the store charged other than the card's total, record the difference, and pause
+        real purchases when it charged more."""
+        diff = charged - offer.total_cents
+        if diff == 0:
+            return []
+        assert self.wallet is not None
+        if diff > 0:
+            self.wallet.set_paused(
+                True,
+                f"the store charged {dollars(charged)}, more than the {dollars(offer.total_cents)} "
+                "you approved: check with the store before resuming",
+            )
+        return [
+            SpendRecord(
+                at=self.world.now(),
+                merchant=offer.merchant,
+                category=new[0].category if new else "uncategorized",
+                amount_cents=diff,
+                quote_id=offer.quote_id,
+                description=f"store charged {dollars(charged)}, approved {dollars(offer.total_cents)}",
+                real=True,
+            )
+        ]
 
     def _save(self) -> None:
         if self.chats_dir is None:

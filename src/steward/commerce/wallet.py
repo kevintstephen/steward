@@ -6,7 +6,8 @@ Wallet section: your Crossmint user id, your buyer profile (shipping address) id
 intent id. The wallet keeps those ids and a label you type ("Visa ending 4242"), never a card
 number. The Crossmint server key stays in `.env`.
 
-Real money pays only when all of these hold, checked at the Buy click:
+Real money pays only when all of these hold. The chat decides at the Buy click, from one
+reading of the wallet, and pays only if they still hold right before the payment is sent:
 - `STEWARD_REAL_PURCHASE=1` in `.env`;
 - the Wallet's switch is on, which you turn on by typing BUY;
 - the ids are saved and the server key is set;
@@ -14,6 +15,9 @@ Real money pays only when all of these hold, checked at the Buy click:
 - the total is under the per-purchase cap, and this month's real spending plus it is under the
   monthly cap.
 Otherwise a real checkout stops at the payment step and nothing is charged.
+
+While a payment is in flight, real purchases are paused (saved), and the pause lifts only when
+the outcome is known. A server that dies mid-payment comes back paused, so nothing pays twice.
 
 Saved in the rules book's store under `wallet`, so it lasts. Only the page changes it.
 """
@@ -44,6 +48,7 @@ ENV_IDS = {
 MAX_PER_PURCHASE_CENTS = 20_000  # caps can't be set above these on the page
 MAX_MONTHLY_CENTS = 50_000
 ID_LIMIT = 200
+IN_FLIGHT = "a payment is in flight for checkout"
 
 
 class WalletEvent(BaseModel):
@@ -228,6 +233,16 @@ class Wallet:
                 f"your {dollars(s.monthly_cap_cents)} monthly cap. Nothing was charged.",
             )
 
+    def begin_payment(self, run_id: str) -> None:
+        """Saved before a payment is sent: no other purchase can start until it settles."""
+        self.set_paused(True, f"{IN_FLIGHT} {run_id}")
+
+    def end_payment(self, run_id: str, outcome: str) -> None:
+        """The payment's outcome is known. Lifts only its own in-flight pause."""
+        s = self.state()
+        if s.paused and s.pause_reason == f"{IN_FLIGHT} {run_id}":
+            self.set_paused(False)
+
     def on_unconfirmed(self, run_id: str) -> None:
         self.set_paused(
             True,
@@ -248,8 +263,9 @@ class Wallet:
         )
 
     def refresh(self, client: Any) -> None:
-        """Point a live client at the wallet's current ids (they may change between turns)."""
-        if isinstance(client, CrossmintClient):
+        """Point a live client at the wallet's current ids. Called right before paying, so a
+        card replaced while an offer was open is the one charged."""
+        if hasattr(client, "order_intent_id"):
             s = self.state()
             client.user_id = s.crossmint_user_id or None
             client.buyer_profile_id = s.buyer_profile_id or None
