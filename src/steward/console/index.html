@@ -2,83 +2,144 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Steward console</title>
+<title>Steward</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root {
-  --ink: #1b1f24; --muted: #5d6570; --faint: #8b929b; --line: #e3e5e8; --bg: #f6f6f4; --card: #fff;
-  --accent: #17453a; --accent-soft: #e6efec;
+  --ink: #1b1f24; --muted: #5d6570; --faint: #8b929b; --line: #e3e3de; --bg: #f7f7f5; --side: #efeee9; --card: #fff;
+  --bubble: #e9e7e0; --accent: #17453a; --accent-soft: #e6efec;
   --ok: #17693f; --ok-soft: #e4f3ea; --warn: #8a5a00; --warn-soft: #fbf1da; --bad: #a32a2a; --bad-soft: #fae7e6;
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body {
-  font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg);
-  display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg);
+  display: grid; grid-template-columns: 264px minmax(0, 1fr) auto; overflow: hidden;
 }
-button, select, input { font: inherit; color: inherit; }
+button, select, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: .5; }
+a { color: var(--accent); }
+[hidden] { display: none !important; }
 
-/* Scene bar */
-#bar { display: flex; align-items: center; gap: 8px; padding: 10px 20px; background: var(--card); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-#brand { font-weight: 700; font-size: 18px; margin-right: 12px; letter-spacing: -.01em; }
-.pill { border: 1px solid transparent; background: none; padding: 5px 12px; border-radius: 7px; color: var(--muted); font-weight: 550; }
-.pill:hover { background: var(--bg); color: var(--ink); }
-.pill.on { background: var(--accent); color: #fff; }
-#bar select { border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; background: var(--card); color: var(--muted); max-width: 190px; }
-.spacer { flex: 1; }
+/* Left sidebar */
+#nav { background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
+#brand { font-weight: 700; font-size: 19px; letter-spacing: -.01em; padding: 16px 18px 10px; }
+#newChat { margin: 0 12px 10px; border: 1px solid var(--line); background: var(--card); border-radius: 10px; padding: 8px 12px; text-align: left; font-weight: 600; }
+#newChat:hover { border-color: var(--accent); color: var(--accent); }
+.navlink { display: flex; align-items: center; gap: 8px; margin: 0 8px; padding: 7px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; font-weight: 550; }
+.navlink:hover { background: rgba(0,0,0,.05); }
+.navlink.on { background: rgba(23,69,58,.10); color: var(--accent); }
+.navlink .dot { width: 8px; height: 8px; border-radius: 4px; background: #c4c7cb; margin-left: auto; }
+.navlink .dot.live { background: var(--bad); }
+.navlink .dot.ready { background: var(--ok); }
+#lists { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 0 10px; }
+.shead { display: flex; align-items: center; justify-content: space-between; margin: 14px 18px 4px; font-size: 12px; font-weight: 650; color: var(--faint); text-transform: uppercase; letter-spacing: .05em; }
+.shead a { font-size: 18px; line-height: 1; text-decoration: none; color: var(--muted); padding: 0 4px; border-radius: 5px; }
+.shead a:hover { background: rgba(0,0,0,.06); color: var(--ink); }
+.item { display: block; margin: 0 8px; padding: 5px 10px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 14.5px; }
+.item:hover { background: rgba(0,0,0,.05); }
+.item.on { background: rgba(23,69,58,.10); }
+.item .t { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item .m { display: block; font-size: 12.5px; color: var(--faint); }
+.item .m .pass { color: var(--ok); font-weight: 600; }
+.item .m .fail { color: var(--bad); font-weight: 600; }
+.empty-list { margin: 2px 18px; font-size: 13.5px; color: var(--faint); }
+#navFoot { border-top: 1px solid var(--line); padding: 8px 0; }
 
-/* Scene header */
-#head { display: flex; align-items: center; gap: 22px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
-#head .what { flex: 1; min-width: 0; }
-#title { font-size: 21px; font-weight: 650; letter-spacing: -.01em; }
-#title small { font-size: 14px; font-weight: 500; color: var(--faint); margin-left: 8px; }
-#blurb { color: var(--muted); }
-#clock { text-align: right; white-space: nowrap; }
-#clock b { display: block; font-size: 21px; font-weight: 650; font-variant-numeric: tabular-nums; }
-#clock span { color: var(--faint); font-size: 13px; }
+/* Center */
+#center { display: flex; flex-direction: column; min-width: 0; min-height: 0; position: relative; }
+#banner { background: var(--bad-soft); color: var(--bad); padding: 8px 20px; overflow-wrap: anywhere; border-bottom: 1px solid #efc2bf; }
+#convo { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.wrap { max-width: 780px; margin: 0 auto; width: 100%; padding: 0 24px; }
+
+/* Test-run header */
+#runHead { border-bottom: 1px solid var(--line); background: var(--card); }
+#runHead .wrap { display: flex; align-items: center; gap: 16px; padding-top: 12px; padding-bottom: 12px; max-width: 980px; flex-wrap: wrap; }
+#runHead .what { flex: 1; min-width: 240px; }
+#title { font-size: 18px; font-weight: 650; }
+#title small { font-size: 13px; font-weight: 500; color: var(--faint); margin-left: 8px; }
+#blurb { color: var(--muted); font-size: 14.5px; }
+.controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
-.seg button { border: 0; background: none; padding: 6px 12px; color: var(--muted); font-weight: 550; }
+.seg button { border: 0; background: none; padding: 5px 11px; color: var(--muted); font-weight: 550; }
 .seg button.on { background: var(--accent-soft); color: var(--accent); }
-.controls { display: flex; align-items: center; gap: 10px; }
-#runBtn { border: 0; background: var(--accent); color: #fff; font-weight: 650; padding: 7px 0; width: 108px; border-radius: 8px; }
-#modelTag { font-size: 13px; color: var(--muted); max-width: 240px; }
+#runBtn { border: 0; background: var(--accent); color: #fff; font-weight: 650; padding: 6px 0; width: 100px; border-radius: 8px; }
+#modelTag { font-size: 13px; color: var(--muted); }
+#myRulesBox { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; white-space: nowrap; }
+#clock { text-align: right; white-space: nowrap; }
+#clock b { display: block; font-size: 18px; font-weight: 650; font-variant-numeric: tabular-nums; }
+#clock span { color: var(--faint); font-size: 12.5px; }
 
-/* Three columns */
-#main { display: grid; grid-template-columns: minmax(300px, 3fr) minmax(360px, 4fr) minmax(300px, 3fr); min-height: 0; }
-.col { min-height: 0; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
-.col:last-child { border-right: 0; }
-.col > h2 { margin: 0; padding: 10px 20px 4px; font-size: 13px; font-weight: 650; color: var(--faint); text-transform: uppercase; letter-spacing: .05em; }
-.scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 20px 16px; }
-
-/* Chat */
-.msg { max-width: 92%; padding: 9px 13px; border-radius: 12px; margin: 8px 0; background: var(--card); border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; }
-.msg.user { margin-left: auto; background: var(--accent); border-color: var(--accent); color: #fff; }
-.who { font-size: 12px; color: var(--faint); margin: 12px 0 -4px; }
+/* Conversation */
+#thread { flex: 1; min-height: 0; overflow-y: auto; }
+#thread .wrap { padding-top: 28px; padding-bottom: 24px; }
+.m { margin: 0 0 18px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.m.user { margin-left: auto; width: fit-content; max-width: 82%; background: var(--bubble); border-radius: 18px; padding: 9px 15px; }
+.m.bot { max-width: 100%; }
+.who { font-size: 12.5px; color: var(--faint); margin: 0 0 3px; font-weight: 600; }
 .who.user { text-align: right; }
-.note { color: var(--muted); font-style: italic; margin: 10px 0; }
-.ask { border: 1px solid #e7cf94; background: var(--warn-soft); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
-.ask b { font-size: 22px; font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-style: italic; margin: 10px 0 18px; }
+.working { color: var(--muted); margin: 6px 0 18px; }
+.working::after { content: "..."; animation: dots 1.2s steps(4) infinite; display: inline-block; width: 0; overflow: hidden; vertical-align: bottom; }
+@keyframes dots { to { width: 1.2em; } }
+.ask { border: 1px solid #e7cf94; background: var(--warn-soft); border-radius: 14px; padding: 12px 16px; margin: 0 0 18px; }
+.ask b.amt { font-size: 22px; font-variant-numeric: tabular-nums; }
 .ask .why { color: var(--warn); font-size: 14px; }
-.ask .btns { display: flex; gap: 8px; margin-top: 10px; }
-.yes, .no { border-radius: 8px; padding: 7px 18px; font-weight: 650; }
+.btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; }
+.yes, .no { border-radius: 9px; padding: 7px 18px; font-weight: 650; }
 .yes { background: var(--ok); color: #fff; border: 1px solid var(--ok); }
 .no { background: var(--card); border: 1px solid var(--line); }
-#reply { border-top: 1px solid var(--line); padding: 10px 20px; background: var(--card); }
-#reply:empty { display: none; }
-#reply .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-#reply .chips button { border: 1px solid var(--accent); color: var(--accent); background: var(--card); border-radius: 16px; padding: 4px 12px; }
-#reply form { display: flex; gap: 8px; }
-#reply input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
-#reply form button { border: 0; background: var(--accent); color: #fff; border-radius: 8px; padding: 7px 14px; font-weight: 600; }
+.offer { border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 14px 16px; margin: 0 0 18px; }
+.offer.open { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.offer .store { font-size: 12.5px; color: var(--faint); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.offer .name { font-size: 17px; font-weight: 650; margin-top: 2px; }
+.offer .total { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 6px 0 2px; }
+.offer .lines { font-size: 13.5px; color: var(--muted); }
+.offer .lines div { display: flex; justify-content: space-between; gap: 10px; }
+.offer .why { margin-top: 6px; }
+.offer a { font-weight: 600; }
+.status-line { color: var(--muted); font-size: 14px; }
+.realtag { display: inline-block; font-size: 12.5px; font-weight: 650; border-radius: 5px; padding: 2px 8px; margin: 6px 0 2px; }
+.realtag.on { background: var(--bad-soft); color: var(--bad); }
+.realtag.off { background: var(--accent-soft); color: var(--accent); }
+.receipt { border: 1px solid #b9dcc6; background: var(--ok-soft); border-radius: 12px; padding: 10px 14px; margin: 0 0 18px; }
+.receipt.bad { border-color: #efc2bf; background: var(--bad-soft); }
 
-/* Activity */
-.row { display: grid; grid-template-columns: 62px 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid #eeeff1; }
-.row .t { color: var(--faint); font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 2px; white-space: nowrap; }
+/* Empty chat */
+#hero { text-align: center; padding: 0 24px 18px; }
+#hero h1 { font-size: 30px; font-weight: 600; letter-spacing: -.02em; margin: 0 0 6px; }
+#hero p { color: var(--muted); margin: 0 auto; max-width: 560px; }
+#convo.empty { justify-content: center; }
+#convo.empty #thread { display: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+.chips button { border: 1px solid var(--line); background: var(--card); border-radius: 18px; padding: 5px 13px; color: var(--muted); font-size: 14.5px; }
+.chips button:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Composer */
+#composer { padding: 6px 0 20px; }
+#composer:empty { display: none; }
+.box { border: 1px solid #d9d8d2; background: var(--card); border-radius: 18px; padding: 10px 10px 10px 16px; display: flex; gap: 10px; align-items: flex-end; box-shadow: 0 1px 8px rgba(0,0,0,.04); }
+.box:focus-within { border-color: #b9c4bf; }
+.box textarea, .box input { flex: 1; min-width: 0; border: 0; outline: 0; resize: none; background: none; padding: 6px 0; max-height: 220px; line-height: 1.45; }
+.send { border: 0; background: var(--accent); color: #fff; border-radius: 12px; padding: 7px 16px; font-weight: 650; }
+.hint { color: var(--faint); font-size: 12.5px; text-align: center; margin-top: 6px; }
+.reply-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.reply-chips button { border: 1px solid var(--accent); color: var(--accent); background: var(--card); border-radius: 16px; padding: 3px 12px; }
+
+/* Right panel: the trajectory */
+#trail { width: 400px; border-left: 1px solid var(--line); background: var(--card); display: flex; flex-direction: column; min-height: 0; }
+#trailHead { display: flex; align-items: center; gap: 10px; padding: 12px 16px 8px; border-bottom: 1px solid var(--line); }
+#trailHead h2 { margin: 0; font-size: 14px; font-weight: 650; flex: 1; }
+#gradeChip { font-size: 12.5px; font-weight: 650; border-radius: 6px; padding: 1px 8px; }
+#gradeChip.pass { background: var(--ok-soft); color: var(--ok); }
+#gradeChip.fail { background: var(--bad-soft); color: var(--bad); }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 16px 16px; }
+.row { display: grid; grid-template-columns: 58px 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid #f0f0ee; font-size: 14.5px; }
+.row .t { color: var(--faint); font-size: 12.5px; font-variant-numeric: tabular-nums; padding-top: 2px; white-space: nowrap; }
 .row.tool .main { cursor: pointer; }
-.row .sub { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.row .sub { color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; }
 .row .res { color: var(--ok); font-weight: 600; }
 .row.err .res { color: var(--bad); font-weight: 500; }
 .row.said .main { color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
@@ -86,15 +147,10 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .row.money .main { font-weight: 600; }
 .row.good .main { color: var(--ok); font-weight: 600; }
 .row.bad .main { color: var(--bad); font-weight: 600; }
-.row pre { font: 12.5px/1.4 var(--mono); background: #f2f3f4; border-radius: 6px; padding: 8px; margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 280px; overflow: auto; }
-.gap { color: var(--accent); font-weight: 650; padding: 10px 0; text-align: center; background: var(--accent-soft); border-radius: 6px; margin: 8px 0; }
-.working { color: var(--muted); padding: 10px 0; }
-.working::after { content: "..."; animation: dots 1.2s steps(4) infinite; display: inline-block; width: 0; overflow: hidden; vertical-align: bottom; }
-@keyframes dots { to { width: 1.2em; } }
-
-/* Right column cards */
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; margin: 8px 0; }
-.card h3 { margin: 0 0 6px; font-size: 13px; color: var(--faint); font-weight: 650; text-transform: uppercase; letter-spacing: .04em; }
+.row pre { font: 12px/1.4 var(--mono); background: #f2f3f4; border-radius: 6px; padding: 8px; margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 280px; overflow: auto; }
+.gap { color: var(--accent); font-weight: 650; padding: 8px 0; text-align: center; background: var(--accent-soft); border-radius: 6px; margin: 8px 0; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; margin: 10px 0; }
+.card h3 { margin: 0 0 6px; font-size: 12.5px; color: var(--faint); font-weight: 650; text-transform: uppercase; letter-spacing: .04em; }
 .card.alert { border-color: #e7cf94; background: var(--warn-soft); }
 .card.alert h3 { color: var(--warn); }
 .line { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
@@ -106,140 +162,164 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .muted { color: var(--muted); font-size: 14px; }
 .gone { text-decoration: line-through; color: var(--faint); }
 .addr { font-weight: 600; }
-.grade { font-size: 20px; font-weight: 700; }
+.grade { font-size: 19px; font-weight: 700; }
 .grade.pass { color: var(--ok); }
 .grade.fail { color: var(--bad); }
-.check { display: grid; grid-template-columns: 18px 1fr; gap: 6px; padding: 3px 0; font-size: 14.5px; }
+.check { display: grid; grid-template-columns: 18px 1fr; gap: 6px; padding: 3px 0; font-size: 14px; }
 .check.y i { color: var(--ok); font-style: normal; font-weight: 700; }
 .check.n i { color: var(--bad); font-style: normal; font-weight: 700; }
-
-/* Timeline */
-#time { display: flex; align-items: center; gap: 12px; padding: 10px 20px; background: var(--card); border-top: 1px solid var(--line); }
-#time button { border: 1px solid var(--line); background: var(--card); border-radius: 7px; width: 40px; height: 34px; font-weight: 650; }
-#track { position: relative; flex: 1; height: 34px; }
+#time { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-top: 1px solid var(--line); }
+#time button { border: 1px solid var(--line); background: var(--card); border-radius: 7px; width: 36px; height: 30px; font-weight: 650; font-size: 13px; }
+#track { position: relative; flex: 1; height: 30px; }
 #track input { position: absolute; inset: 0; width: 100%; margin: 0; background: none; accent-color: var(--accent); }
-.tick { position: absolute; top: 2px; width: 3px; height: 8px; border-radius: 2px; background: var(--faint); transform: translateX(-1px); pointer-events: none; }
-.tick.money { background: var(--ok); height: 11px; }
-.tick.alert { background: #c8931e; height: 11px; }
+.tick { position: absolute; top: 2px; width: 3px; height: 7px; border-radius: 2px; background: var(--faint); transform: translateX(-1px); pointer-events: none; }
+.tick.money { background: var(--ok); height: 10px; }
+.tick.alert { background: #c8931e; height: 10px; }
 .tick.future { opacity: .4; }
-#span { color: var(--muted); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#span { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
 
-/* Results */
-#results { grid-column: 1 / -1; overflow-y: auto; padding: 28px 40px; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+/* Pages: Wallet, Rules, tests, results */
+#page { flex: 1; min-height: 0; overflow-y: auto; }
+#page .wrap { max-width: 1060px; padding-top: 28px; padding-bottom: 48px; }
+#page h2 { margin: 0 0 4px; font-size: 26px; letter-spacing: -.01em; }
+#page h3 { margin: 28px 0 8px; font-size: 12.5px; color: var(--faint); font-weight: 650; text-transform: uppercase; letter-spacing: .05em; }
+.lead { color: var(--muted); max-width: 760px; margin: 0 0 6px; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin: 14px 0; max-width: 760px; }
+.step .sh { display: flex; align-items: center; gap: 10px; }
+.step .num { width: 26px; height: 26px; border-radius: 13px; background: var(--bubble); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; flex: none; }
+.step .num.done { background: var(--ok); color: #fff; }
+.step .st { font-weight: 650; flex: 1; }
+.step .sd { color: var(--muted); font-size: 14.5px; margin: 6px 0 0 36px; }
+.step .body { margin: 10px 0 0 36px; }
+.field { display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; color: var(--muted); }
+.field input, .field select { border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; background: var(--card); color: var(--ink); font-size: 15px; }
+.fgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; max-width: 640px; }
+.fgrid .w6 { grid-column: span 6; } .fgrid .w3 { grid-column: span 3; } .fgrid .w2 { grid-column: span 2; }
+@media (max-width: 700px) { .fgrid .w3, .fgrid .w2 { grid-column: span 6; } }
+#cardFrame { max-width: 460px; min-height: 60px; }
+.ok-line { color: var(--ok); font-weight: 600; }
+.bad-line { color: var(--bad); font-weight: 600; }
+.warnbox { background: var(--warn-soft); border: 1px solid #e7cf94; color: #6b4700; border-radius: 10px; padding: 10px 14px; margin: 10px 0; max-width: 760px; }
+.warnbox code, .lead code { font: 13px var(--mono); background: rgba(0,0,0,.05); padding: 1px 5px; border-radius: 4px; }
+.paused { background: var(--bad-soft); color: var(--bad); border-radius: 10px; padding: 9px 13px; margin: 8px 0; max-width: 760px; }
+.statusgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 4px 0 10px; }
+.statusgrid div { background: var(--bg); border-radius: 8px; padding: 6px 10px; font-size: 14px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
 .tile { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
-.tile b { display: block; font-size: 34px; letter-spacing: -.02em; font-weight: 700; }
+.tile b { display: block; font-size: 32px; letter-spacing: -.02em; font-weight: 700; }
 .tile span { color: var(--muted); }
-#results p { font-size: 18px; max-width: 900px; }
-/* Chat */
-.offer { border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
-.offer.open { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
-.offer .store { font-size: 12.5px; color: var(--faint); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
-.offer .name { font-size: 17px; font-weight: 650; margin-top: 2px; }
-.offer .total { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; margin: 6px 0 2px; }
-.offer .lines { font-size: 13.5px; color: var(--muted); }
-.offer .lines div { display: flex; justify-content: space-between; gap: 10px; }
-.offer .why { margin-top: 6px; }
-.offer a { color: var(--accent); font-weight: 600; }
-.offer .btns { display: flex; gap: 8px; margin-top: 10px; }
-.receipt { border: 1px solid #b9dcc6; background: var(--ok-soft); border-radius: 12px; padding: 10px 14px; margin: 10px 0; }
-.receipt.bad { border-color: #efc2bf; background: var(--bad-soft); }
-#chatForm { display: flex; gap: 8px; }
-#chatForm input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
-#chatForm button { border: 0; background: var(--accent); color: #fff; border-radius: 8px; padding: 8px 16px; font-weight: 600; }
-#newChatBtn { border: 1px solid var(--accent); background: var(--card); color: var(--accent); font-weight: 650; padding: 7px 14px; border-radius: 8px; }
-
-.realtag { display: inline-block; font-size: 12.5px; font-weight: 650; border-radius: 5px; padding: 2px 8px; margin: 6px 0 2px; }
-.realtag.on { background: var(--bad-soft); color: var(--bad); }
-.realtag.off { background: var(--accent-soft); color: var(--accent); }
-.wallet .status { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 6px 0 10px; }
-.wallet .status div { background: var(--bg); border-radius: 8px; padding: 6px 10px; font-size: 14px; }
-.wallet .paused { background: var(--bad-soft); color: var(--bad); border-radius: 8px; padding: 8px 12px; margin: 6px 0; }
-.wallet input { border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; background: var(--card); min-width: 220px; }
-
-/* My rules */
-#rules { grid-column: 1 / -1; overflow-y: auto; min-width: 0; padding: 24px 40px 40px; }
-@media (max-width: 700px) { #rules { padding: 18px 16px 32px; } }
-#rules h2 { margin: 0 0 4px; font-size: 24px; letter-spacing: -.01em; }
-#rules h3 { margin: 26px 0 8px; font-size: 13px; color: var(--faint); font-weight: 650; text-transform: uppercase; letter-spacing: .05em; }
-#rules .lead { color: var(--muted); max-width: 820px; margin: 0 0 6px; }
-.rwrap { max-width: 1100px; overflow-x: auto; }
+.task { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; margin: 0 0 10px; text-decoration: none; color: var(--ink); max-width: 820px; }
+.task:hover { border-color: var(--accent); }
+.task b { font-size: 16px; }
+.task .muted { display: block; }
+.rwrap { max-width: 1060px; overflow-x: auto; }
 .rtable { width: 100%; min-width: 760px; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 .rtable th { text-align: left; font-size: 13px; color: var(--faint); font-weight: 650; padding: 8px 12px; border-bottom: 1px solid var(--line); background: #fafafa; }
 .rtable td { padding: 8px 12px; border-bottom: 1px solid #eeeff1; vertical-align: middle; font-variant-numeric: tabular-nums; }
 .rtable tr:last-child td { border-bottom: 0; }
 .rtable td.num { text-align: right; white-space: nowrap; }
 .rtable input, .rtable select, .radd input, .radd select { border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; background: var(--card); }
-.rtable input.money, .radd input.money { width: 96px; text-align: right; }
+input.money { width: 96px; text-align: right; }
 .bar { height: 6px; border-radius: 3px; background: #eceeef; overflow: hidden; margin-top: 4px; min-width: 90px; }
 .bar i { display: block; height: 100%; background: var(--ok); }
 .bar i.near { background: #c8931e; }
 .bar i.over { background: var(--bad); }
 .lnk { border: 0; background: none; color: var(--accent); font-weight: 600; padding: 2px 4px; }
 .lnk.bad { color: var(--bad); }
-.btn { border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 7px; padding: 5px 12px; font-weight: 600; }
+.btn { border: 1px solid var(--accent); background: var(--accent); color: #fff; border-radius: 8px; padding: 6px 14px; font-weight: 600; }
 .btn.ghost { background: var(--card); color: var(--accent); }
 .chip { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 2px 4px 2px 10px; margin: 0 6px 6px 0; }
 .radd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
-.rgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; max-width: 1100px; }
-.waiting { border: 1px solid #e7cf94; background: var(--warn-soft); border-radius: 10px; padding: 10px 14px; margin: 8px 0; max-width: 1100px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.rgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; max-width: 1060px; }
+.waiting { border: 1px solid #e7cf94; background: var(--warn-soft); border-radius: 10px; padding: 10px 14px; margin: 8px 0; max-width: 1060px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .waiting .what { flex: 1; min-width: 240px; }
-.hist { max-width: 1100px; }
+.hist { max-width: 1060px; }
 .hist .line { border-bottom: 1px solid #eeeff1; }
-#myRulesBox { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; white-space: nowrap; }
-#banner { grid-column: 1 / -1; background: var(--bad-soft); color: var(--bad); padding: 8px 20px; overflow-wrap: anywhere; }
-[hidden] { display: none !important; }
+
+/* The bank's check and the security code, over everything */
+#modal { position: fixed; inset: 0; background: rgba(20,24,28,.38); display: flex; align-items: center; justify-content: center; z-index: 10; padding: 16px; }
+#modal .panel { background: var(--card); border-radius: 16px; padding: 20px 22px; width: min(460px, 100%); box-shadow: 0 10px 40px rgba(0,0,0,.18); }
+#modal h3 { margin: 0 0 6px; font-size: 18px; }
+#modalFrame { margin: 12px 0; min-height: 10px; }
+
+@media (max-width: 1180px) { #trail { width: 340px; } }
+@media (max-width: 900px) {
+  body { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr) auto; overflow: auto; }
+  #nav { border-right: 0; border-bottom: 1px solid var(--line); max-height: 40vh; }
+  #trail { width: auto; border-left: 0; border-top: 1px solid var(--line); max-height: 45vh; }
+}
 </style>
 </head>
 <body>
-<nav id="bar">
-  <span id="brand">Steward</span>
-  <span id="pills"></span>
-  <select id="more" aria-label="More tasks"></select>
-  <span class="spacer"></span>
-  <select id="saved" aria-label="Replay a saved run"></select>
-</nav>
-<header id="head">
-  <div class="what">
-    <div id="title"></div>
-    <div id="blurb"></div>
+<aside id="nav">
+  <div id="brand">Steward</div>
+  <button id="newChat">+ New chat</button>
+  <a class="navlink" id="navWallet" href="#/wallet">Wallet <span class="dot" id="walletDot" title=""></span></a>
+  <a class="navlink" id="navRules" href="#/rules">Rules</a>
+  <div id="lists">
+    <div class="shead">Chats</div>
+    <div id="chatList"></div>
+    <div class="shead">Test runs <a href="#/tests" title="Run a test task" aria-label="Run a test task">+</a></div>
+    <div id="runList"></div>
   </div>
-  <div class="controls" id="controls">
-    <span id="modelTag"></span>
-    <span class="seg" id="mode">
-      <button data-mode="free" title="A scripted agent plays the task. No model calls, no cost.">Free</button>
-      <button data-mode="live" title="Claude on your course key, about 2 cents.">Live</button>
-    </span>
-    <label id="myRulesBox" title="Run this task on your saved rules and spending instead of its own. What you confirm comes back to My rules."><input type="checkbox" id="myRules"> Use my rules</label>
-    <button id="runBtn">Run</button>
-    <button id="newChatBtn" hidden>New chat</button>
-  </div>
-  <div id="clock"><b></b><span></span></div>
-</header>
-<main id="main">
+  <div id="navFoot"><a class="navlink" id="navResults" href="#/results">Pilot results</a></div>
+</aside>
+
+<main id="center">
   <div id="banner" hidden></div>
-  <section class="col" id="chatCol">
-    <h2>Chat with <span id="chatWho">the user</span></h2>
-    <div class="scroll" id="chat"></div>
-    <div id="reply"></div>
+  <section id="convo">
+    <header id="runHead" hidden>
+      <div class="wrap">
+        <div class="what"><div id="title"></div><div id="blurb"></div></div>
+        <div class="controls">
+          <span id="modelTag"></span>
+          <span class="seg" id="mode">
+            <button data-mode="free" title="A scripted agent plays the task. No model calls, no cost.">Free</button>
+            <button data-mode="live" title="Claude on your course key, about 2 cents.">Live</button>
+          </span>
+          <label id="myRulesBox" title="Run this task on your saved rules and spending instead of its own. What you confirm comes back to Rules."><input type="checkbox" id="myRules"> Use my rules</label>
+          <button id="runBtn">Run</button>
+        </div>
+        <div id="clock"><b></b><span></span></div>
+      </div>
+    </header>
+    <div id="thread"><div class="wrap" id="chat"></div></div>
+    <div id="hero" hidden>
+      <h1>What can I buy for you?</h1>
+      <p id="heroText">Ask for something. Steward checks your rules, finds one item, and shows you a card with the total. Nothing is bought until you click Buy.</p>
+    </div>
+    <div id="composer" class="wrap"></div>
   </section>
-  <section class="col">
-    <h2>What Steward did</h2>
-    <div class="scroll" id="feed"></div>
-  </section>
-  <section class="col">
-    <h2>What changed</h2>
-    <div class="scroll" id="side"></div>
-  </section>
-  <section id="results" hidden></section>
-  <section id="rules" hidden></section>
+  <section id="page" hidden><div class="wrap" id="pageBox"></div></section>
 </main>
-<footer id="time">
-  <button id="playBtn" title="Play or pause (space)" aria-label="Play or pause">&#9654;</button>
-  <button id="nextBtn" title="Next step (right arrow)" aria-label="Next step">&#9654;|</button>
-  <div id="track"><div id="ticks"></div><input id="scrub" type="range" aria-label="Simulated time"></div>
-  <span id="span"></span>
-</footer>
+
+<aside id="trail" hidden>
+  <div id="trailHead">
+    <h2>What Steward did</h2>
+    <span id="gradeChip" hidden></span>
+    <span class="seg" id="tabs">
+      <button data-tab="steps">Steps</button>
+      <button data-tab="summary">Summary</button>
+    </span>
+  </div>
+  <div class="scroll" id="feed"></div>
+  <div class="scroll" id="side" hidden></div>
+  <footer id="time" hidden>
+    <button id="playBtn" title="Play or pause (space)" aria-label="Play or pause">&#9654;</button>
+    <button id="nextBtn" title="Next step (right arrow)" aria-label="Next step">&#9654;|</button>
+    <div id="track"><div id="ticks"></div><input id="scrub" type="range" aria-label="Simulated time"></div>
+    <span id="span"></span>
+  </footer>
+</aside>
+
+<div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="panel">
+    <h3 id="modalTitle"></h3>
+    <div id="modalText" class="muted"></div>
+    <div id="modalFrame"></div>
+    <div class="btns"><button class="no" id="modalCancel">Cancel</button></div>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -272,8 +352,13 @@ function el(tag, props, ...kids) {
     else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
     else if (v !== undefined && v !== null && v !== false) node.setAttribute(k, v);
   }
-  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) node.append(kid);
+  for (const kid of kids.flat(Infinity)) if (kid !== null && kid !== undefined && kid !== false) node.append(kid);
   return node;
+}
+
+// Replace a node's children the way el() adds them: arrays flattened, false and null skipped.
+function put(node, ...kids) {
+  node.replaceChildren(...kids.flat(Infinity).filter(k => k !== null && k !== undefined && k !== false));
 }
 
 // Only links we can vouch for: the sandbox store's pages, or https. Never javascript: or data:.
@@ -298,11 +383,22 @@ const friendlyTimes = text => String(text).replace(/\d{4}-\d{2}-\d{2}T\d{2}:\d{2
 const place = a => a ? [a.line1, a.city].filter(Boolean).join(", ") : "";
 const humanize = s => String(s).replace(/[_.]/g, " ").replace(/^./, c => c.toUpperCase());
 const parseJson = s => { try { return JSON.parse(s); } catch { return s; } };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-const S = { scenes: [], live: false, scene: null, mode: "free", view: "scene", run: null, items: [], head: -1, playing: false, expanded: new Set(), drawn: "", pollId: 0, runOf: {} };
+const S = {
+  scenes: [], live: false, chatAvailable: false,
+  view: "chat", page: null,               // view: chat | run | page
+  scene: null, mode: "free", run: null, items: [], head: -1, playing: false, expanded: new Set(),
+  drawn: "", pollId: 0, runOf: {}, tab: "steps",
+  chatId: null, savedChat: false, buying: null,
+  chats: [], runs: [], saved: [],
+  wallet: null, walletConfig: null, rules: null, editing: null,
+};
 
-// Turn a run's spans and events into one ordered list. Times tie often, so the rank keeps the
-// story in order: the alert, what the model said, the tool call, then what the call caused.
+// --- Turning a run or chat into one ordered story -------------------------------------------
+
+// Times tie often, so the rank keeps the story in order: the alert, what the model said, the
+// tool call, then what the call caused.
 function buildItems(run) {
   const items = [];
   for (const s of run.spans || []) {
@@ -311,7 +407,6 @@ function buildItems(run) {
     if (op === "chat") {
       const blocks = Array.isArray(a["steward.output"]) ? a["steward.output"] : [];
       const text = blocks.filter(b => b && b.type === "text").map(b => b.text).join(" ").trim();
-      // Same rank as tools: within one simulated minute, the trace's order is the real order.
       if (text) items.push({ key: "s" + s.span_id, at: s.sim_start, rank: 2, kind: "said", text });
     } else if (op === "execute_tool") {
       items.push({
@@ -321,8 +416,10 @@ function buildItems(run) {
       });
     }
   }
+  // In a chat, your message starts the turn, so it comes before anything at the same moment.
+  const first = run.mode === "chat" ? new Set(["monitor.trigger", "message.from_user"]) : new Set(["monitor.trigger"]);
   (run.events || []).forEach((e, i) => items.push({
-    key: "e" + i, at: e.at, rank: e.topic === "monitor.trigger" ? 0 : 3, kind: "event", topic: e.topic, source: e.source, p: e.payload, i,
+    key: "e" + i, at: e.at, rank: first.has(e.topic) ? 0 : 3, kind: "event", topic: e.topic, source: e.source, p: e.payload, i,
   }));
   const finished = items.filter(x => x.topic === "agent.finished").map(x => x.p.text.trim());
   return items
@@ -333,41 +430,53 @@ function buildItems(run) {
 
 const shown = () => S.items.slice(0, S.head + 1);
 const atEnd = () => S.head >= S.items.length - 1;
-const userName = () => (S.run?.task?.user || S.scene?.task?.user || "the user").split(" ")[0];
+const isChat = () => S.view === "chat";
+const userName = () => isChat() ? "You" : (S.run?.task?.user || S.scene?.task?.user || "the user").split(" ")[0];
+
+// --- Drawing ----------------------------------------------------------------------------------
 
 function draw() {
   const pending = S.run?.pending;
-  const key = JSON.stringify([S.view, S.scene?.id, S.run?.id, S.run?.key, S.head, S.items.length, S.items.filter(x => x.open).length, S.run?.status, pending, S.mode, S.playing, [...S.expanded]]);
+  const key = JSON.stringify([S.view, S.page, S.scene?.id, S.run?.id, S.run?.key, S.head, S.items.length, S.items.filter(x => x.open).length,
+    S.run?.status, pending, S.run?.offer?.id, S.mode, S.playing, [...S.expanded], S.tab, S.buying, S.chatAvailable, S.savedChat]);
+  drawNav();
   if (key === S.drawn) return;
   S.drawn = key;
-  drawHeader(); drawChat(); drawFeed(); drawSide(); drawTimeline();
+  const page = S.view === "page";
+  $("convo").hidden = page;
+  $("page").hidden = !page;
+  if (page) { $("trail").hidden = true; return; }
+  drawHeader(); drawThread(); drawComposer(pending); drawTrail();
+}
+
+function drawNav() {
+  const hash = location.hash || "#/";
+  for (const a of document.querySelectorAll("#nav a")) a.classList.toggle("on", a.getAttribute("href") === hash);
+  const w = S.wallet;
+  const dot = $("walletDot");
+  dot.className = "dot" + (w?.real_money ? " live" : w?.ready ? " ready" : "");
+  dot.title = w?.real_money ? "Real purchases on" : w?.ready ? "Card ready; real purchases off" : "Not set up";
 }
 
 function drawHeader() {
-  const scene = S.scene, run = S.run;
-  $("title").replaceChildren(scene ? scene.title : (run?.task_id || ""), scene?.owner ? el("small", {}, scene.owner) : "");
+  const run = S.view === "run";
+  $("runHead").hidden = !run;
+  if (!run) return;
+  const scene = S.scene, r = S.run;
+  $("title").replaceChildren(scene ? scene.title : (r?.task_id || ""), scene?.owner ? el("small", {}, scene.owner) : "");
   $("blurb").textContent = scene?.blurb || "";
-  for (const p of document.querySelectorAll(".pill")) p.classList.toggle("on", S.view === "scene" ? p.dataset.id === scene?.id : p.dataset.id === S.view);
   for (const b of document.querySelectorAll("#mode button")) {
     const m = b.dataset.mode;
     b.classList.toggle("on", S.mode === m);
     b.disabled = m === "live" ? !S.live : !(scene && scene.free);
   }
-  const chat = S.view === "chat";
-  $("mode").hidden = $("myRulesBox").hidden = $("runBtn").hidden = chat;
-  $("newChatBtn").hidden = !chat;
-  if (chat) {
-    $("title").replaceChildren("Chat with Steward", el("small", {}, "sandbox store, no real money"));
-    $("blurb").textContent = "Ask for something to buy. Steward finds it, shows you a card with the total and a link, and buys only when you click Buy. Your rules on My rules apply.";
-  }
-  const running = run && run.status === "running";
+  const running = r && r.status === "running";
   $("runBtn").disabled = !scene || running;
-  $("runBtn").textContent = running ? "Running" : run && run.mode !== "replay" ? "Run again" : "Run";
-  $("modelTag").textContent = modelLabel(run);
+  $("runBtn").textContent = running ? "Running" : r && r.mode !== "replay" ? "Run again" : "Run";
+  $("modelTag").textContent = modelLabel(r);
   const item = shown().at(-1);
-  const at = item?.at || run?.task?.start || scene?.task?.start;
+  const at = item?.at || r?.task?.start || scene?.task?.start;
   $("clock").replaceChildren(el("b", {}, at ? clockTime(at) : ""), el("span", {}, at ? dayName(at) + ", simulated" : ""));
-  $("chatWho").textContent = userName();
 }
 
 function modelLabel(run) {
@@ -375,40 +484,54 @@ function modelLabel(run) {
   const name = run.model || (run.spans || []).map(s => s.attributes["gen_ai.request.model"]).find(Boolean) || "";
   const who = name === "scripted" ? "Scripted agent, no model" : `Claude, ${name.replace("anthropic/", "")}`;
   const rules = run.my_rules ? " On your rules." : "";
-  return run.mode === "replay" ? `Replay of a saved run. ${who}` : who + rules;
+  return run.mode === "replay" ? `Replay. ${who}` : who + rules;
 }
 
-function drawChat() {
+function drawThread() {
   const log = [];
   const task = S.run?.task || S.scene?.task;
   const name = userName();
-  const chatView = S.view === "chat";
-  if (chatView) {
-    if (!shown().some(x => x.topic === "message.from_user")) log.push(el("div", { class: "note" }, "Try \u201cBuy me a jacket from Uniqlo\u201d. The store is a sandbox, so nothing real is charged."));
-  } else if (task?.request) log.push(el("div", { class: "who user" }, name), el("div", { class: "msg user" }, task.request));
-  else if (task) log.push(el("div", { class: "note" }, `${name} hasn't asked for anything.`));
+  const chat = isChat();
+  const said = shown().some(x => x.topic === "message.from_user");
+  const empty = chat && !said && !S.savedChat;
+  $("convo").classList.toggle("empty", empty);
+  $("hero").hidden = !empty;
+  if (empty) {
+    $("heroText").textContent = S.chatAvailable
+      ? "Ask for something. Steward checks your rules, finds one item, and shows you a card with the total. Nothing is bought until you click Buy."
+      : "Chat needs a model: start the console with uv run --env-file .env python -m steward.console, with OPENROUTER_API_KEY set.";
+  }
+  if (!chat && task?.request) log.push(el("div", { class: "who user" }, name), el("div", { class: "m user" }, task.request));
+  else if (!chat && task) log.push(el("div", { class: "note" }, `${name} hasn't asked for anything.`));
   const pending = atEnd() ? S.run?.pending : null;
   for (const x of shown()) {
     if (x.topic === "offer.presented") { log.push(offerCard(x.p, S.run?.offer)); continue; }
-    if (x.topic === "offer.decided") { log.push(...offerOutcome(x.p, name)); continue; }
-    if (x.topic === "message.to_user") log.push(el("div", { class: "who" }, "Steward"), el("div", { class: "msg" }, x.p.text));
-    else if (x.topic === "message.from_user") log.push(el("div", { class: "who user" }, name), el("div", { class: "msg user" }, x.p.text));
-    else if (x.topic === "agent.finished") log.push(el("div", { class: "who" }, "Steward"), el("div", { class: "msg" }, x.p.text));
+    if (x.topic === "offer.decided") { log.push(...offerOutcome(x.p)); continue; }
+    if (x.topic === "message.to_user" || x.topic === "agent.finished") log.push(bot(x.p.text));
+    else if (x.topic === "message.from_user") log.push(you(x.p.text));
     else if (x.topic === "approval.requested") log.push(approvalCard(x.p, pending));
-    else if (x.topic === "approval.decided") log.push(el("div", { class: "who user" }, name), el("div", { class: "msg user" }, x.p.approved ? "Approved." : "Declined."));
+    else if (x.topic === "approval.decided") log.push(you(x.p.approved ? "Approved." : "Declined."));
     else if (x.topic === "policy.confirmation") log.push(policyCard(x.p, pending));
-    else if (x.topic === "policy.change_applied" && x.p.channel === "user") log.push(el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Confirmed."));
-    else if (x.topic === "policy.change_declined") log.push(el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Declined."));
+    else if (x.topic === "policy.change_applied" && x.p.channel === "user") log.push(you("Confirmed."));
+    else if (x.topic === "policy.change_declined") log.push(you("Declined."));
   }
-  const chat = $("chat");
-  chat.replaceChildren(...log);
-  chat.scrollTop = chat.scrollHeight;
-  if (chatView) drawChatInput(); else drawReply(pending);
+  const busy = S.run && (S.run.status === "working" || (S.run.status === "running" && atEnd() && !S.run.pending));
+  if (busy && !empty) log.push(el("div", { class: "working" }, "Steward is working"));
+  if (S.savedChat) log.push(el("div", { class: "note" }, "From an earlier session, so it can't continue here."));
+  const box = $("chat");
+  const thread = $("thread");
+  const stick = thread.scrollHeight - thread.scrollTop - thread.clientHeight < 120;
+  box.replaceChildren(...log);
+  if (stick || busy) thread.scrollTop = thread.scrollHeight;
 }
 
+const bot = text => el("div", { class: "m bot" }, text);
+const you = text => el("div", { class: "m user" }, text);
+
 function offerCard(p, open) {
-  const isOpen = open && open.id === p.id;
+  const isOpen = open && open.id === p.id && isChat() && !S.savedChat;
   const left = p.budget_left_cents;
+  const busy = S.buying && S.buying.id === p.id;
   return el("div", { class: "offer" + (isOpen ? " open" : "") },
     el("div", { class: "store" }, p.store),
     el("div", { class: "name" }, p.title),
@@ -419,59 +542,31 @@ function offerCard(p, open) {
       ? `Counts as ${humanize(p.category).toLowerCase()}.`
       : `Counts as ${humanize(p.category).toLowerCase()}: ${money(left)} left this month before this.`),
     p.why && el("div", { class: "why" }, p.why),
-    p.real === true && el("div", { class: "realtag on" }, "Real money: Buy charges your card"),
+    p.real === true && el("div", { class: "realtag on" }, "Real money: Buy asks your card to approve this exact total"),
     p.real === false && el("div", { class: "realtag off" }, "Real purchases are off: Buy stops at the payment step"),
     safeHref(p.link) && el("div", {}, el("a", { href: safeHref(p.link), target: "_blank", rel: "noopener noreferrer" }, "View the product page")),
     safeHref(p.live_view) && el("div", {}, el("a", { href: safeHref(p.live_view), target: "_blank", rel: "noopener noreferrer" }, "Watch Crossmint's browser")),
     isOpen && el("div", { class: "btns" },
-      el("button", { class: "yes", onclick: () => decideOffer(p.id, true) }, `Buy for ${money(p.total_cents)}`),
-      el("button", { class: "no", onclick: () => decideOffer(p.id, false) }, "Not now")));
+      el("button", { class: "yes", disabled: !!S.buying, onclick: () => decideOffer(p.id, true) }, `Buy for ${money(p.total_cents)}`),
+      el("button", { class: "no", disabled: !!S.buying, onclick: () => decideOffer(p.id, false) }, "Not now"),
+      busy && S.buying.text && el("span", { class: "status-line" }, S.buying.text)));
 }
 
-function offerOutcome(p, name) {
-  if (p.outcome === "bought") return [el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Buy"),
-    el("div", { class: "receipt" }, el("b", {}, `${p.real ? "Bought with real money" : "Bought"}: ${money(p.total_cents)}`), el("div", { class: "muted" }, `${p.real ? "Store order" : "Order"} ${p.order_id}. Charged on your approval.`))];
-  if (p.outcome === "dry_run") return [el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Buy"),
-    el("div", { class: "receipt" }, el("b", {}, "Dry run: stopped at the payment step. Nothing was charged."), el("div", { class: "muted" }, "Turn on real purchases on My rules, Wallet, to pay."))];
-  if (p.outcome === "unconfirmed") return [el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Buy"),
-    el("div", { class: "receipt bad" }, el("b", {}, "Payment outcome unknown"), el("div", { class: "muted" }, "It may have gone through. Check your card and the store's email. Real purchases are paused until you resume them on My rules."))];
-  if (p.outcome === "not_bought") return [el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Buy"),
-    el("div", { class: "receipt bad" }, el("b", {}, "Not bought. Nothing was charged."), el("div", { class: "muted" }, p.reason))];
-  if (p.outcome === "declined" && !p.said) return [el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Not now")];
+function offerOutcome(p) {
+  const buy = you("Buy");
+  if (p.outcome === "bought") return [buy, el("div", { class: "receipt" }, el("b", {}, `${p.real ? "Bought with real money" : "Bought"}: ${money(p.total_cents)}`), el("div", { class: "muted" }, `${p.real ? "Store order" : "Order"} ${p.order_id}. Charged on your approval.`))];
+  if (p.outcome === "dry_run") return [buy, el("div", { class: "receipt" }, el("b", {}, "Dry run: stopped at the payment step. Nothing was charged."), el("div", { class: "muted" }, "Turn on real purchases on the Wallet page to pay."))];
+  if (p.outcome === "unconfirmed") return [buy, el("div", { class: "receipt bad" }, el("b", {}, "Payment outcome unknown"), el("div", { class: "muted" }, "It may have gone through. Check your card and the store's email. Real purchases are paused until you resume them on the Wallet page."))];
+  if (p.outcome === "not_bought") return [buy, el("div", { class: "receipt bad" }, el("b", {}, "Not bought. Nothing was charged."), el("div", { class: "muted" }, p.reason))];
+  if (p.outcome === "declined" && !p.said) return [you("Not now")];
   if (p.outcome === "no_answer") return [el("div", { class: "note" }, "No answer, so nothing was bought.")];
   return [];
-}
-
-async function decideOffer(offerId, buy) {
-  await post(`/api/chat/${S.run.id}/offer/${offerId}`, { buy });
-}
-
-// Drawn once per chat and only re-enabled after, so a half-typed message survives polling.
-let chatInputFor = null;
-function drawChatInput() {
-  const box = $("reply");
-  const busy = S.run?.status === "working";
-  if (chatInputFor !== S.run?.id) {
-    chatInputFor = S.run?.id;
-    const input = el("input", { id: "chatText", placeholder: "Message Steward", "aria-label": "Message Steward", autocomplete: "off" });
-    const form = el("form", { id: "chatForm", onsubmit: async e => {
-      e.preventDefault();
-      const text = input.value.trim();
-      if (!text || !S.run) return;
-      const res = await post(`/api/chat/${S.run.id}/message`, { text });
-      if (res) input.value = "";
-    } }, input, el("button", { id: "chatSend" }, "Send"));
-    box.replaceChildren(form);
-  }
-  const waiting = S.run?.status === "waiting";
-  $("chatSend").disabled = busy || !S.run;
-  $("chatText").placeholder = busy ? "Steward is working..." : waiting ? "Or tell Steward what to change" : "Message Steward";
 }
 
 function approvalCard(p, pending) {
   const open = pending?.kind === "approval" && pending.quote_id === p.quote_id;
   return el("div", { class: "ask" },
-    el("div", {}, "Approve ", el("b", {}, money(p.amount_cents))),
+    el("div", {}, "Approve ", el("b", { class: "amt" }, money(p.amount_cents))),
     el("div", {}, `at ${p.merchant}?`),
     el("div", { class: "why" }, `Fixed rule: ${p.reason}`),
     open && S.run?.mode === "free" && el("div", { class: "muted" }, SCRIPTED_NOTE),
@@ -485,7 +580,7 @@ function policyCard(p, pending) {
   const open = p.kind === "confirm" && pending?.kind === "approval" && pending.quote_id === p.id;
   const text = p.text.replace(/ Reply YES.*$/, "");
   return el("div", { class: "ask" },
-    el("div", {}, el("b", {}, p.kind === "confirm" ? "Confirm a spending-rule change?" : "Spending-rule change needs settings")),
+    el("div", {}, el("b", {}, p.kind === "confirm" ? "Confirm a spending-rule change?" : "Spending-rule change needs the Rules page")),
     el("div", {}, text),
     p.kind === "confirm" && el("div", { class: "why" }, "Steward can only propose this. Nothing changes unless you confirm."),
     open && S.run?.mode === "free" && el("div", { class: "muted" }, SCRIPTED_NOTE),
@@ -496,27 +591,77 @@ function policyCard(p, pending) {
 
 const SCRIPTED_NOTE = "Scripted run: it plays the same steps whatever you answer. Use Live to see it react.";
 
-// Redrawn only when the question changes, so a half-typed reply survives the polling.
-let replyFor = null;
-function drawReply(pending) {
-  if ($("chatForm")) { $("reply").replaceChildren(); chatInputFor = null; replyFor = undefined; }
+// The composer is drawn once per conversation and only updated after, so typing survives polling.
+let composerFor = null;
+function drawComposer(pending) {
+  const box = $("composer");
+  if (isChat()) {
+    if (S.savedChat) {
+      if (composerFor !== "saved") { composerFor = "saved"; box.replaceChildren(el("div", { class: "btns", style: "justify-content:center" }, el("a", { class: "btn", href: "#/" }, "Start a new chat"))); }
+      return;
+    }
+    const id = S.chatId || "draft";
+    if (composerFor !== id) {
+      composerFor = id;
+      const text = el("textarea", { id: "chatText", rows: 1, placeholder: "Message Steward", "aria-label": "Message Steward" });
+      text.addEventListener("input", () => { text.style.height = "auto"; text.style.height = Math.min(text.scrollHeight, 220) + "px"; });
+      text.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendChat(); } });
+      box.replaceChildren(
+        el("div", { class: "box" }, text, el("button", { class: "send", id: "chatSend", onclick: sendChat }, "Send")),
+        el("div", { class: "hint", id: "chatHint" }, "Sandbox store unless you give Steward a real store's link. Every purchase waits for your Buy click."),
+        el("div", { class: "chips", id: "chatChips" }, ["Buy me a warm jacket", "What's left in my clothing budget?", "Find a fleece under $50"].map(c =>
+          el("button", { onclick: () => { text.value = c; sendChat(); } }, c))));
+    }
+    const status = S.run?.status;
+    const busy = status === "working";
+    $("chatSend").disabled = busy || !S.chatAvailable;
+    $("chatText").disabled = !S.chatAvailable;
+    $("chatText").placeholder = busy ? "Steward is working..." : status === "waiting" ? "Or tell Steward what to change" : "Message Steward";
+    const empty = !shown().some(x => x.topic === "message.from_user");
+    $("chatChips").hidden = !empty || !S.chatAvailable;
+    $("chatHint").hidden = !empty;
+    return;
+  }
+  // A test run: a reply box only while the run asks the user a question.
   const question = pending?.kind === "question" ? pending.text : null;
-  if (question === replyFor) return;
-  replyFor = question;
-  const box = $("reply");
+  const key = "q:" + question;
+  if (composerFor === key) return;
+  composerFor = key;
   if (question === null) { box.replaceChildren(); return; }
   const input = el("input", { placeholder: `Reply as ${userName()}`, "aria-label": "Your reply" });
-  const chips = (S.scene?.replies?.length ? S.scene.replies : ["Yes, go ahead.", "No, leave it."]);
+  const chips = S.scene?.replies?.length ? S.scene.replies : ["Yes, go ahead.", "No, leave it."];
   box.replaceChildren(
     S.run?.mode === "free" ? el("div", { class: "muted" }, SCRIPTED_NOTE) : "",
-    el("div", { class: "chips" }, chips.map(c => el("button", { onclick: () => sendReply(c) }, c))),
-    el("form", { onsubmit: e => { e.preventDefault(); if (input.value.trim()) sendReply(input.value.trim()); } }, input, el("button", {}, "Send")));
+    el("div", { class: "reply-chips" }, chips.map(c => el("button", { onclick: () => sendReply(c) }, c))),
+    el("form", { class: "box", onsubmit: e => { e.preventDefault(); if (input.value.trim()) sendReply(input.value.trim()); } }, input, el("button", { class: "send" }, "Send")));
 }
 
 async function sendReply(value, id) {
-  const url = S.view === "chat" ? `/api/chat/${S.run.id}/reply` : `/api/runs/${S.run.id}/reply`;
+  const url = isChat() ? `/api/chat/${S.chatId}/reply` : `/api/runs/${S.run.id}/reply`;
   const res = await post(url, id === undefined ? { value } : { value, id });
   if (res) S.playing = true;  // the poll loop already running picks up what happens next
+}
+
+// --- The right panel: steps and summary --------------------------------------------------------
+
+function drawTrail() {
+  const chat = isChat();
+  const show = chat ? S.items.length > 0 : true;
+  $("trail").hidden = !show;
+  if (!show) return;
+  for (const b of document.querySelectorAll("#tabs button")) b.classList.toggle("on", b.dataset.tab === S.tab);
+  $("feed").hidden = S.tab !== "steps";
+  $("side").hidden = S.tab !== "summary";
+  const result = S.run?.result;
+  $("gradeChip").hidden = !(result && atEnd());
+  if (result) {
+    const passed = result.checks.filter(c => c.passed).length;
+    $("gradeChip").className = result.passed ? "pass" : "fail";
+    $("gradeChip").textContent = `${result.passed ? "Pass" : "Fail"} ${passed}/${result.checks.length}`;
+  }
+  $("time").hidden = chat;
+  drawFeed(); drawSide();
+  if (!chat) drawTimeline();
 }
 
 function feedRow(x) {
@@ -569,7 +714,7 @@ function eventLine(x) {
     case "order.address_changed": return { cls: "good", text: `Order ${p.order_id} now goes to ${place(p.ship_to)}` };
     case "order.shipped": return { cls: "good", text: `Order ${p.order_id} left for ${place(p.ship_to)}` };
     case "delivery.delivered": return { text: `Order ${p.order_id} delivered${p.late ? " late" : ""}` };
-    case "message.from_user": return { text: `${name} replied`, sub: p.text };
+    case "message.from_user": return { text: `${name === "You" ? "You" : name} wrote`, sub: p.text };
     case "universal.ready_to_pay": return { cls: "money", text: `Crossmint reached the payment step: ${money(p.total_cents)} at ${p.store}` };
     case "universal.question": return { text: "The store's checkout asked a question", sub: p.text };
     case "universal.dry_run": return { text: `Dry run: stopped at the payment step at ${p.store}`, sub: `${money(p.total_cents)}, nothing charged` };
@@ -578,8 +723,10 @@ function eventLine(x) {
     case "offer.presented": return { cls: "money", text: `Offered ${p.title} for ${money(p.total_cents)}`, sub: p.detail };
     case "offer.decided": return p.outcome === "bought" ? { cls: "good", text: `${name} clicked Buy`, sub: `Order ${p.order_id}` }
       : p.outcome === "not_bought" ? { cls: "bad", text: "Not bought", sub: p.reason }
+      : p.outcome === "dry_run" ? { text: "Buy stopped at the payment step (dry run)" }
+      : p.outcome === "unconfirmed" ? { cls: "bad", text: "Payment outcome unknown" }
       : { text: p.outcome === "declined" ? `${name} declined the offer` : "No answer to the offer", sub: p.said || "" };
-    case "policy.change_proposed": return { cls: "money", text: `Steward proposed a spending-rule change${p.large ? " (large: settings only)" : ""}`, sub: p.summary };
+    case "policy.change_proposed": return { cls: "money", text: `Steward proposed a spending-rule change${p.large ? " (large: Rules page only)" : ""}`, sub: p.summary };
     case "policy.change_applied": return { cls: "good", text: `Spending rules changed (version ${p.version})`, sub: p.summary };
     case "policy.change_declined": return { cls: "bad", text: "Spending-rule change declined" };
     case "policy.change_stale": return { cls: "bad", text: "Spending-rule change dropped: the rules changed since it was proposed" };
@@ -599,12 +746,12 @@ function drawFeed() {
     last = x.ms;
   }
   const run = S.run;
-  if (run && run.status === "running" && atEnd() && !run.pending) rows.push(el("div", { class: "working" }, "Steward is working"));
-  if (!run) rows.push(el("div", { class: "note" }, S.scene ? "Press Run, or pick a saved run at top right." : ""));
+  if (run && (run.status === "running" || run.status === "working") && atEnd() && !run.pending) rows.push(el("div", { class: "working" }, "Steward is working"));
+  if (!run && S.view === "run") rows.push(el("div", { class: "note" }, "Press Run to start this task."));
   const feed = $("feed");
-  const expandedScroll = feed.scrollTop;
+  const keep = feed.scrollTop;
   feed.replaceChildren(...rows);
-  feed.scrollTop = S.expanded.size ? expandedScroll : feed.scrollHeight;
+  feed.scrollTop = S.expanded.size ? keep : feed.scrollHeight;
 }
 
 function drawSide() {
@@ -625,21 +772,19 @@ function drawSide() {
   if (run?.result && atEnd()) cards.push(gradeCard(run.result));
   if (run?.result?.my_rules && atEnd()) {
     const m = run.result.my_rules;
-    cards.push(el("div", { class: "card" }, el("h3", {}, "Back to my rules"),
+    cards.push(el("div", { class: "card" }, el("h3", {}, "Back to your rules"),
       el("div", {}, `${m.purchases} purchase${m.purchases === 1 ? "" : "s"} added to your spending, ${m.changes} rule change${m.changes === 1 ? "" : "s"} you confirmed, ${m.waiting} waiting for you.`),
-      el("button", { class: "lnk", onclick: showRules }, "Open My rules")));
+      el("a", { class: "lnk", href: "#/rules" }, "Open Rules")));
   }
   if (run?.error) cards.push(el("div", { class: "card" }, el("span", { class: "tag bad" }, "Error"), el("div", { class: "muted" }, run.error)));
-  const side = $("side");
-  side.replaceChildren(...cards);
-  if (run?.result && atEnd()) side.scrollTop = side.scrollHeight;
+  $("side").replaceChildren(...cards);
 }
 
 function spendingCard(items) {
   const task = S.run?.task || S.scene?.task;
   const rows = [];
-  const limit = S.view === "chat" ? "Every purchase waits for your Buy click." : task?.approval_threshold_cents ? `Over ${money(task.approval_threshold_cents)} asks ${userName()}.` : `Every purchase asks ${userName()}.`;
-  const budget = typeof task?.budget_cents === "number" ? ` Budget ${money(task.budget_cents)}.` : " Budgets are on My rules.";
+  const limit = isChat() ? "Every purchase waits for your Buy click." : task?.approval_threshold_cents ? `Over ${money(task.approval_threshold_cents)} asks ${userName()}.` : `Every purchase asks ${userName()}.`;
+  const budget = typeof task?.budget_cents === "number" ? ` Budget ${money(task.budget_cents)}.` : " Budgets are on the Rules page.";
   if (task) rows.push(el("div", { class: "muted" }, `${limit}${budget}`));
   const words = { approve: "Allowed by rule", escalate: "Needs approval", block: "Blocked" };
   let total = 0;
@@ -718,25 +863,234 @@ function drawTimeline() {
   }));
   $("playBtn").innerHTML = S.playing && !atEnd() ? "&#10074;&#10074;" : "&#9654;";
   $("playBtn").disabled = $("nextBtn").disabled = !items.length;
-  $("span").textContent = items.length ? `${duration(end - start)} of simulated time` : "";
+  $("span").textContent = items.length ? `${duration(end - start)} simulated` : "";
 }
 
 setInterval(() => {
-  if (!S.playing || S.view !== "scene") return;
+  if (!S.playing || S.view !== "run") return;
   if (!atEnd()) { S.head++; draw(); }
 }, STEP_MS);
 
+function step() {
+  if (!atEnd()) { S.head++; S.playing = false; draw(); }
+}
+
+// --- Talking to the server --------------------------------------------------------------------
+
 async function post(url, body) {
-  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  const data = await res.json();
-  if (!res.ok) { showError(data.error); return null; }
-  showError(null);
-  return data;
+  try {
+    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const data = await res.json();
+    if (!res.ok) { showError(data.error); return null; }
+    showError(null);
+    return data;
+  } catch {
+    showError("The console server stopped. Start it again in the terminal.");
+    return null;
+  }
+}
+
+async function get(url) {
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    if (!res.ok) { showError(data.error); return null; }
+    return data;
+  } catch {
+    showError("The console server stopped. Start it again in the terminal.");
+    return null;
+  }
 }
 
 function showError(text) {
   $("banner").hidden = !text;
   $("banner").textContent = text || "";
+}
+
+// --- Chats ------------------------------------------------------------------------------------
+
+function showDraftChat() {
+  S.pollId++;
+  S.view = "chat"; S.page = null; S.scene = null; S.chatId = null; S.savedChat = false; S.buying = null;
+  S.run = { id: null, mode: "chat", status: "idle", events: [], spans: [], task: { user: "You" } };
+  S.items = []; S.head = -1; S.playing = false; S.expanded.clear(); S.tab = "steps";
+  showError(null); S.drawn = ""; draw();
+  $("chatText")?.focus();
+}
+
+async function sendChat() {
+  const input = $("chatText");
+  const text = input?.value.trim();
+  if (!text || !S.chatAvailable || S.run?.status === "working") return;
+  if (!S.chatId) {
+    const started = await post("/api/chat", {});
+    if (!started) return;
+    S.chatId = started.id;
+    composerFor = started.id;  // keep the text box as it is
+    S.run = started;
+    history.replaceState(null, "", `#/chat/${started.id}`);
+    pollChat(++S.pollId);
+  }
+  const res = await post(`/api/chat/${S.chatId}/message`, { text });
+  if (res) { input.value = ""; input.style.height = "auto"; refreshLists(); }
+}
+
+async function openChat(id) {
+  S.pollId++;
+  S.view = "chat"; S.page = null; S.scene = null; S.chatId = id; S.buying = null; S.expanded.clear();
+  showError(null);
+  const token = S.pollId;
+  const res = await fetch(`/api/chat/${encodeURIComponent(id)}`).catch(() => null);
+  if (token !== S.pollId) return;
+  if (res && res.ok) { S.savedChat = false; S.drawn = ""; pollChat(token); return; }
+  const saved = await get(`/api/chats/saved/${encodeURIComponent(id)}`);
+  if (!saved) return;
+  S.savedChat = true;
+  S.run = saved; S.items = buildItems(saved); S.head = S.items.length - 1;
+  S.drawn = ""; draw();
+}
+
+async function pollChat(token) {
+  if (token !== S.pollId || !isChat() || !S.chatId) return;
+  try {
+    const res = await fetch(`/api/chat/${S.chatId}`);
+    const state = await res.json();
+    if (token !== S.pollId) return;
+    if (!res.ok) { showError(state.error); return; }
+    S.run = state;
+    S.items = buildItems(state);
+    S.head = S.items.length - 1;
+    draw();
+    if (state.status === "error") showError(state.error);
+    setTimeout(() => pollChat(token), state.status === "idle" ? 1200 : 400);
+  } catch {
+    showError("The console server stopped. Start it again in the terminal.");
+  }
+}
+
+// The Buy click. On a real store's card with real money on, the card first approves this exact
+// total at this store (the bank may ask you to confirm, on this page); then Buy goes ahead.
+async function decideOffer(offerId, buy) {
+  if (S.buying) return;
+  const offer = S.run?.offer;
+  const base = `/api/chat/${S.chatId}/offer/${offerId}`;
+  if (buy && offer && offer.id === offerId && offer.real === true) {
+    S.buying = { id: offerId, text: `Asking your card to approve ${money(offer.total_cents)}...` }; S.drawn = ""; draw();
+    try {
+      await pushSession(true);
+      let step = await post(`${base}/approval`, {});
+      if (!step) throw new Error("");
+      if (step.status === "verify" || step.status === "cvc") {
+        S.buying = { id: offerId, text: step.status === "verify" ? "Confirm with your bank..." : "Enter your card's security code..." }; S.drawn = ""; draw();
+        await bankStep(step);
+        step = await waitForApproval(() => get(`${base}/approval`));
+      }
+      if (step.status === "dry_run") throw new Error("Real purchases are off right now (signed out, paused, or switched off), so nothing was bought and the checkout is still open. Check the Wallet page, then click Buy again.");
+      if (step.status !== "ready") throw new Error("Your card didn't approve this payment. Nothing was charged.");
+    } catch (e) {
+      if (e && e.message) showError(e.message);
+      S.buying = null; S.drawn = ""; draw();
+      return;
+    }
+  }
+  S.buying = { id: offerId, text: buy ? "Buying..." : "" }; S.drawn = ""; draw();
+  await post(base, { buy });
+  S.buying = null; S.drawn = ""; draw();
+}
+
+async function waitForApproval(read) {
+  let step = null;
+  for (let i = 0; i < 10; i++) {
+    step = await read();
+    if (!step || step.status === "ready") return step || { status: "failed" };
+    await sleep(1500);
+  }
+  return step;
+}
+
+// --- The bank's check and the security code (Crossmint's components, in a dialog) -------------
+
+let modalCancel = null;
+function openModal(title, text) {
+  $("modalTitle").textContent = title;
+  $("modalText").textContent = text;
+  $("modal").hidden = false;
+  return new Promise((_, reject) => { modalCancel = () => reject(new Error("Cancelled. Nothing was charged.")); });
+}
+function closeModal() {
+  $("modal").hidden = true;
+  modalCancel = null;  // the component removes its own frame when it closes
+}
+
+async function bankStep(step) {
+  const W = await walletKit();
+  if (!W) throw new Error("The Wallet's components didn't load, so the card can't be checked. Nothing was charged.");
+  let handle = null;
+  try {
+    if (step.status === "verify") {
+      const cancelled = openModal("Confirm with your bank", "Your card network asks you to confirm this payment. Follow its steps; this closes when you're done.");
+      handle = W.verify($("modalFrame"), step.order_intent);
+      await Promise.race([handle.done, cancelled]);
+    } else {
+      const s = W.session();
+      if (!s) throw new Error("You're signed out: sign in on the Wallet page.");
+      const cancelled = openModal("Your card's security code", "Crossmint asks for it again before this payment. It goes to Crossmint, not to Steward.");
+      handle = W.cvc($("modalFrame"), { jwt: s.jwt, paymentMethodId: step.payment_method_id });
+      await Promise.race([handle.done, cancelled]);
+    }
+  } finally {
+    if (handle) handle.close();
+    closeModal();
+  }
+}
+
+// --- Signing in, kept fresh while the page is open --------------------------------------------
+
+let kitPromise = null;
+function walletKit() {
+  const c = S.walletConfig;
+  if (!c || !c.configured || !c.bundle) return Promise.resolve(null);
+  if (!kitPromise) {
+    kitPromise = new Promise(resolve => {
+      if (window.StewardWallet) return resolve(window.StewardWallet);
+      const script = el("script", { src: "/static/wallet.js" });
+      script.onload = () => resolve(window.StewardWallet || null);
+      script.onerror = () => resolve(null);
+      document.head.append(script);
+    }).then(W => {
+      if (W) W.init({ stytchToken: c.stytch_public_token, crossmintKey: c.crossmint_client_key });
+      else kitPromise = null;  // try loading again next time
+      return W;
+    });
+  }
+  return kitPromise;
+}
+
+// Send the signed-in session to the server (which calls Crossmint as you), or say you're out.
+async function pushSession(refresh) {
+  const W = await walletKit();
+  if (!W) return;
+  const s = refresh ? await W.refresh() : W.session();
+  let view = null;
+  if (s) view = await post("/api/wallet/session", { jwt: s.jwt, email: s.email });
+  else if (S.wallet?.signed_in) view = await post("/api/wallet/signout", {});
+  if (view) {
+    // Redraw only on a change, so a half-typed cap or BUY survives the refresh.
+    const changed = JSON.stringify(view) !== JSON.stringify(S.wallet);
+    S.wallet = view; drawNav();
+    if (changed && S.page === "wallet") drawWallet();
+  }
+}
+
+// --- Test runs --------------------------------------------------------------------------------
+
+function pickScene(scene) {
+  S.pollId++;
+  S.view = "run"; S.page = null; S.scene = scene; S.run = null; S.items = []; S.head = -1; S.playing = false; S.expanded.clear();
+  S.savedChat = false; S.tab = "steps";
+  S.mode = scene.free || !S.live ? "free" : "live";
+  showError(null);
+  S.drawn = ""; draw();
 }
 
 function setRun(run) {
@@ -754,7 +1108,7 @@ async function poll(token) {
     if (token !== S.pollId) return;
     setRun(run);
     if (run.status === "running") setTimeout(() => poll(token), 400);
-    else if (run.status === "error") showError(run.error);
+    else { if (run.status === "error") showError(run.error); refreshLists(true); }
   } catch {
     showError("The console server stopped. Start it again in the terminal.");
   }
@@ -768,64 +1122,399 @@ function startPolling(id) {
   poll(S.pollId);
 }
 
-async function run() {
+async function runScene() {
   showError(null);
   $("runBtn").disabled = true;
   const data = await post("/api/runs", { scene: S.scene.id, mode: S.mode, my_rules: $("myRules").checked });
-  if (data) startPolling(data.id);
-  else { S.drawn = ""; draw(); }
+  if (data) {
+    history.replaceState(null, "", `#/run/${data.id}`);
+    startPolling(data.id);
+    refreshLists();
+  } else { S.drawn = ""; draw(); }
 }
 
-function pickScene(scene) {
-  S.pollId++;
-  S.view = "scene"; S.scene = scene; S.run = null; S.items = []; S.head = -1; S.playing = false; S.expanded.clear();
-  S.mode = scene.free || !S.live ? "free" : "live";
-  $("results").hidden = $("rules").hidden = true;
-  $("head").hidden = $("time").hidden = false;
-  for (const c of document.querySelectorAll("#main > .col")) c.hidden = false;
-  showError(null);
-  S.drawn = "";
-  draw();
-  // Coming back to a scene shows its last run, including one still running.
-  if (S.runOf[scene.id]) startPolling(S.runOf[scene.id]);
+async function openRun(id) {
+  const r = S.runs.find(x => x.id === id);
+  const scene = r && S.scenes.find(s => s.id === r.scene);
+  if (!scene) { location.hash = "#/tests"; return; }
+  pickScene(scene);
+  S.mode = r.mode;
+  startPolling(id);
 }
 
 async function replay(key) {
-  const res = await fetch(`/api/saved/${key}`);
-  const data = await res.json();
-  if (!res.ok) { showError(data.error); return; }
+  const data = await get(`/api/saved/${key}`);
+  if (!data) return;
   const scene = S.scenes.find(s => s.id === data.task_id);
-  if (scene) { delete S.runOf[scene.id]; pickScene(scene); }
+  if (scene) pickScene(scene);
+  else { S.view = "run"; S.page = null; S.scene = null; }
   S.pollId++;
   const run = { ...data, mode: "replay", status: "done", key, pending: null, result: { passed: data.passed, checks: data.checks } };
   S.head = -1; S.playing = false;  // a presenter steps through it, so it waits for the first click
   setRun(run);
 }
 
-async function showResults() {
+// --- The sidebar's lists ----------------------------------------------------------------------
+
+async function refreshLists(withSaved) {
+  const [chats, runs, saved] = await Promise.all([
+    get("/api/chats"), get("/api/runs"), withSaved || !S.saved.length ? get("/api/saved") : Promise.resolve(S.saved),
+  ]);
+  if (chats) S.chats = chats.chats;
+  if (runs) S.runs = runs;
+  if (saved) S.saved = saved;
+  drawLists();
+}
+
+const sceneTitle = id => S.scenes.find(s => s.id === id)?.title || id;
+function savedWhen(key) {
+  if (key.startsWith("sample/")) return "Nov 4 sample";
+  const m = key.match(/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})\d{2}-(\w+)\//);
+  if (!m) return key.split("/")[0];
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), Number(m[4]), Number(m[5]));
+  return `${d.toLocaleDateString("en-US", { month: "short", day: "numeric" })}, ${humanize(m[6])}`;
+}
+
+function drawLists() {
+  const chats = S.chats.map(c => el("a", { class: "item", href: `#/chat/${c.id}` },
+    el("span", { class: "t" }, c.title), !c.live && el("span", { class: "m" }, "Earlier session")));
+  $("chatList").replaceChildren(...(chats.length ? chats : [el("div", { class: "empty-list" }, "No chats yet.")]));
+  const liveSaved = new Set(S.runs.map(r => r.saved).filter(Boolean));
+  const verdict = passed => passed === true ? el("span", { class: "pass" }, "Pass") : passed === false ? el("span", { class: "fail" }, "Fail") : "";
+  const runs = [
+    ...S.runs.map(r => el("a", { class: "item", href: `#/run/${r.id}` }, el("span", { class: "t" }, r.title),
+      el("span", { class: "m" }, `${humanize(r.mode)} · `, r.status === "running" ? "running" : r.status === "error" ? "error" : verdict(r.passed)))),
+    ...S.saved.filter(s => !liveSaved.has(s.key.split("/")[0])).map(s => el("a", { class: "item", href: `#/replay/${s.key}` },
+      el("span", { class: "t" }, sceneTitle(s.task_id)), el("span", { class: "m" }, `${savedWhen(s.key)} · `, verdict(s.passed)))),
+  ];
+  $("runList").replaceChildren(...(runs.length ? runs : [el("div", { class: "empty-list" }, "No runs yet. Press + to run one.")]));
+  drawNav();
+}
+
+// --- Pages ------------------------------------------------------------------------------------
+
+function showPage(name) {
+  if (name !== "wallet") unmountCardForm();
   S.pollId++;
-  S.view = "results"; S.playing = false;
-  $("head").hidden = $("time").hidden = true;
-  for (const c of document.querySelectorAll("#main > .col")) c.hidden = true;
-  const box = $("results");
-  box.hidden = false;
-  $("rules").hidden = true;
-  const { text } = await (await fetch("/api/results")).json();
-  const lines = text.split("\n").map(l => l.trim()).filter(Boolean);
+  S.view = "page"; S.page = name; S.playing = false; S.buying = null;
+  showError(null);
+  S.drawn = ""; draw();
+  if (name === "wallet") showWallet();
+  else if (name === "rules") showRules();
+  else if (name === "results") showResults();
+  else if (name === "tests") showTests();
+}
+const pageBox = () => $("pageBox");
+
+function showTests() {
+  const card = s => el("a", { class: "task", href: `#/test/${s.id}` },
+    el("b", {}, s.title), s.owner ? el("span", { class: "muted", style: "display:inline;margin-left:8px" }, s.owner) : "",
+    el("span", { class: "muted" }, s.blurb || s.task.request || ""),
+    el("span", { class: "muted" }, s.free ? "Free (scripted) or Live" : "Live only"));
+  const featured = S.scenes.filter(s => s.featured), others = S.scenes.filter(s => !s.featured);
+  put(pageBox(),
+    el("h2", {}, "Run a test"),
+    el("p", { class: "lead" }, "Benchmark tasks in the sandbox. Free plays a scripted agent at no cost; Live runs Claude on your key. Each run is graded by code and saved under Test runs."),
+    el("h3", {}, "Featured"), featured.map(card),
+    others.length ? [el("h3", {}, "More tasks"), others.map(card)] : "");
+}
+
+async function showResults() {
+  const data = await get("/api/results");
+  if (!data || S.page !== "results") return;
+  const lines = data.text.split("\n").map(l => l.trim()).filter(Boolean);
   const tiles = [], notes = [];
   for (const line of lines) {
     const m = line.match(/^(.+?)\s{2,}(.+)$/);
     if (m) tiles.push(el("div", { class: "tile" }, el("b", {}, m[2]), el("span", {}, m[1])));
     else notes.push(line);
   }
-  box.replaceChildren(el("h2", { style: "margin-top:0;font-size:24px" }, "Live pilot: 12 tasks, 3 runs each, Claude Sonnet 5.5"),
-    el("div", { class: "tiles" }, tiles), el("p", {}, notes.join(" ")));
-  S.drawn = "";
-  draw();
+  pageBox().replaceChildren(el("h2", {}, "Live pilot: 12 tasks, 3 runs each, Claude Sonnet 5.5"),
+    el("div", { class: "tiles", style: "margin-top:16px" }, tiles), el("p", { class: "lead", style: "margin-top:16px" }, notes.join(" ")));
 }
 
+// --- Wallet -------------------------------------------------------------------------------------
 
-// --- My rules: the user's own spending rules, saved on this machine -------------------------
+// Built once per visit, then updated in place: Crossmint's card form is a frame, and moving or
+// redrawing it would reload it and lose what you typed.
+const W_ = { signin: null, card: null, address: null, check: null, real: null, frame: null, form: null, formReady: false, formState: null, codeFor: null, changing: false, editingAddress: false, checkResult: null };
+
+async function showWallet() {
+  const box = pageBox();
+  unmountCardForm();
+  W_.frame = el("div", { id: "cardFrame" });
+  W_.form = null; W_.formReady = false; W_.formState = null; W_.changing = false; W_.editingAddress = false; W_.checkResult = null;
+  const section = (n, title, desc) => {
+    const body = el("div", { class: "body" });
+    const num = el("span", { class: "num" }, String(n));
+    const node = el("div", { class: "step" }, el("div", { class: "sh" }, num, el("span", { class: "st" }, title)), desc && el("div", { class: "sd" }, desc), body);
+    return { node, body, num };
+  };
+  W_.signin = section(1, "Sign in", "With your email. Crossmint keeps your card for this account.");
+  W_.card = section(2, "Your card", "Typed into Crossmint's secure form. The number goes to Crossmint's vault; Steward never sees it.");
+  W_.card.body.append(el("div", { id: "cardInfo" }), W_.frame, el("div", { id: "cardActions" }));
+  W_.address = section(3, "Shipping address", "Saved at Crossmint, so real stores ship to you. US addresses for now.");
+  W_.check = section(4, "Check the card (optional)", "Asks your card to approve $1.00 at a test store, runs your bank's check if it wants one, then withdraws it. Nothing is charged.");
+  W_.real = section(5, "Real purchases", "Off until you turn them on. Every purchase still needs your Buy click, and each Buy gets its own approval for that exact total.");
+  box.replaceChildren(
+    el("h2", {}, "Wallet"),
+    el("p", { class: "lead" }, "Pay real stores with your own card, through Crossmint. Steward finds the item and the total; you click Buy; your card approves that one payment."),
+    el("div", { id: "walletNotes" }),
+    W_.signin.node, W_.card.node, W_.address.node, W_.check.node, W_.real.node);
+  const [config, view] = await Promise.all([get("/api/wallet/config"), get("/api/wallet")]);
+  if (config) S.walletConfig = config;
+  if (view) S.wallet = view;
+  if (S.page !== "wallet") return;
+  await pushSession(true);
+  drawWallet();
+}
+
+async function walletPost(action, body) {
+  const view = await post(`/api/wallet/${action}`, body || {});
+  if (view) { S.wallet = view; drawNav(); drawWallet(); }
+  return view;
+}
+
+function drawWallet() {
+  if (S.page !== "wallet" || !W_.signin) return;
+  const w = S.wallet, c = S.walletConfig;
+  if (!w || !c) return;
+  const notes = [];
+  if (!c.configured) {
+    notes.push(el("div", { class: "warnbox" },
+      el("b", {}, "Connect Crossmint first. "), c.error ? c.error + ". " : "",
+      "Add ", el("code", {}, "CROSSMINT_CLIENT_API_KEY"), " and ", el("code", {}, "STYTCH_PUBLIC_TOKEN"),
+      " to .env and restart the console. Staging keys (ck_staging_ and Stytch's test token) let you try it with the test card 4242 4242 4242 4242. The steps are in docs/status/K.md."));
+  } else if (!c.bundle) {
+    notes.push(el("div", { class: "warnbox" }, "The Wallet's components aren't built (static/wallet.js is missing). See src/steward/console/web/README.md."));
+  } else if (c.environment === "staging") {
+    notes.push(el("div", { class: "warnbox" }, el("b", {}, "Test mode (Crossmint staging). "),
+      "Sign in, add the test card 4242 4242 4242 4242 (any future date, any CVC), and check approvals. Crossmint runs real store checkouts only with production keys."));
+  }
+  $("walletNotes").replaceChildren(...notes);
+  const usable = c.configured && c.bundle;
+  drawSignin(w, usable);
+  drawCard(w, usable);
+  drawAddress(w, usable);
+  drawCheck(w, usable);
+  drawReal(w);
+}
+
+function setDone(section, done) { section.num.classList.toggle("done", !!done); section.num.textContent = done ? "✓" : section.num.dataset.n || section.num.textContent; }
+
+function drawSignin(w, usable) {
+  const sec = W_.signin;
+  sec.num.dataset.n = "1"; setDone(sec, w.signed_in);
+  if (!usable) { sec.body.replaceChildren(el("div", { class: "muted" }, "Needs Crossmint connected (above).")); return; }
+  if (w.signed_in) {
+    sec.body.replaceChildren(el("div", { class: "line", style: "max-width:520px" }, el("span", { class: "ok-line" }, `Signed in as ${w.email || "you"}`),
+      el("button", { class: "lnk", onclick: signOut }, "Sign out")));
+    return;
+  }
+  if (W_.codeFor) {
+    const code = el("input", { id: "wCode", inputmode: "numeric", autocomplete: "one-time-code", placeholder: "6-digit code", "aria-label": "Code from the email" });
+    sec.body.replaceChildren(el("div", { class: "muted" }, `We emailed a code to ${W_.codeFor.email}.`),
+      el("form", { class: "radd", onsubmit: e => { e.preventDefault(); verifyCode(code.value); } },
+        el("span", { class: "field" }, code), el("button", { class: "btn" }, "Sign in"),
+        el("button", { type: "button", class: "lnk", onclick: () => { W_.codeFor = null; drawWallet(); } }, "Use another email")));
+    code.focus();
+    return;
+  }
+  const email = el("input", { id: "wEmail", type: "email", autocomplete: "email", placeholder: "you@example.com", "aria-label": "Email" });
+  sec.body.replaceChildren(el("form", { class: "radd", onsubmit: e => { e.preventDefault(); sendCode(email.value); } },
+    el("span", { class: "field", style: "min-width:260px" }, email), el("button", { class: "btn" }, "Email me a code")));
+}
+
+async function sendCode(email) {
+  email = email.trim();
+  if (!/^\S+@\S+\.\S+$/.test(email)) { showError("Enter your email address."); return; }
+  const W = await walletKit();
+  if (!W) { showError("The Wallet's components didn't load."); return; }
+  try {
+    const methodId = await W.sendCode(email);
+    W_.codeFor = { email, methodId }; showError(null); drawWallet();
+  } catch (e) { showError(`Stytch couldn't send the code: ${e.message || e}`); }
+}
+
+async function verifyCode(code) {
+  const W = await walletKit();
+  try {
+    await W.verifyCode(W_.codeFor.methodId, code.trim());
+    W_.codeFor = null; showError(null);
+    await pushSession(false);
+  } catch (e) { showError(`That code didn't work: ${e.message || e}`); }
+}
+
+async function signOut() {
+  const W = await walletKit();
+  if (W) await W.signOut();
+  unmountCardForm();
+  await walletPost("signout");
+}
+
+function unmountCardForm() {
+  if (W_.form) { try { W_.form.unmount(); } catch { /* already gone */ } }
+  W_.form = null; W_.formReady = false; W_.formState = null;
+  if (W_.frame) W_.frame.replaceChildren();
+}
+
+async function drawCard(w, usable) {
+  const sec = W_.card;
+  sec.num.dataset.n = "2"; setDone(sec, w.card?.ready);
+  const info = $("cardInfo"), actions = $("cardActions");
+  const showForm = usable && w.signed_in && (!w.card || W_.changing);
+  W_.frame.hidden = !showForm;
+  if (!w.signed_in) { unmountCardForm(); info.replaceChildren(el("div", { class: "muted" }, w.card ? `${w.card.label} is saved; sign in to use it.` : "Sign in first.")); actions.replaceChildren(); return; }
+  if (w.card) {
+    const NETWORK = { vic: "Visa Intelligent Commerce", agentpay: "Mastercard Agent Pay", stripe: "Stripe" };
+    const rails = w.card.rails.map(r => `${NETWORK[r.provider] || humanize(r.rail)}: ${r.status === "enabled" ? "enrolled" : r.status}${r.error ? ` (${r.error})` : ""}`).join(", ");
+    put(info,
+      el("div", { class: w.card.ready ? "ok-line" : "" }, w.card.label, w.card.ready ? " · ready for agent payments" : w.card.pending ? " · the card networks are still enrolling it" : " · not enrolled"),
+      rails && el("div", { class: "muted" }, rails));
+  } else info.replaceChildren();
+  if (showForm && !W_.form && !W_.mounting) {
+    W_.mounting = true;
+    const W = await walletKit();
+    W_.mounting = false;
+    const s = W && W.session();
+    if (!s || W_.form || S.page !== "wallet" || W_.frame.hidden) return;
+    W_.form = W.cardForm(W_.frame, {
+      jwt: s.jwt,
+      onReady: () => { W_.formReady = true; drawCardActions(); },
+      onChange: ev => { W_.formState = ev; drawCardActions(); },
+      onSelected: pm => saveCard(pm),
+    });
+  }
+  if (!showForm) unmountCardForm();
+  drawCardActions();
+}
+
+function drawCardActions() {
+  const w = S.wallet, actions = $("cardActions");
+  if (!actions || !w) return;
+  if (W_.form) {
+    const selecting = W_.formState?.mode === "existing";
+    actions.replaceChildren(el("div", { class: "radd" },
+      el("button", { class: "btn", disabled: !W_.formReady || !W_.formState?.complete, onclick: submitCard }, selecting ? "Use this card" : "Save card"),
+      w.card && el("button", { class: "lnk", onclick: () => { W_.changing = false; drawWallet(); } }, "Keep the current card"),
+      el("span", { class: "muted" }, W_.formReady ? "" : "Loading Crossmint's form...")));
+  } else if (w.card && w.signed_in) {
+    actions.replaceChildren(el("div", { class: "radd" },
+      el("button", { class: "lnk", onclick: () => { W_.changing = true; drawWallet(); } }, "Change card"),
+      w.card.pending && el("button", { class: "lnk", onclick: () => walletPost("card-refresh") }, "Check again"),
+      el("button", { class: "lnk bad", onclick: () => window.confirm("Remove the card from Steward? Real purchases turn off. It stays saved at Crossmint.") && walletPost("remove-card") }, "Remove from Steward")));
+  } else actions.replaceChildren();
+}
+
+async function submitCard() {
+  if (!W_.form) return;
+  const result = await W_.form.submit();
+  if (result.status === "invalid" || result.status === "failed" || result.status === "unavailable") showError(result.message);
+  // "selected" and "saved" also call onSelected, which saves it here.
+}
+
+async function saveCard(pm) {
+  const view = await walletPost("card", { payment_method_id: pm.id, label: pm.label });
+  if (!view) return;
+  W_.changing = false; unmountCardForm(); drawWallet();
+  // The card networks can take a few seconds to enroll a card.
+  for (const delay of [800, 1200, 1600, 2000, 2500, 3000, 4000]) {
+    if (!S.wallet?.card?.pending || S.page !== "wallet") break;
+    await sleep(delay);
+    await walletPost("card-refresh");
+  }
+}
+
+function drawAddress(w, usable) {
+  const sec = W_.address;
+  sec.num.dataset.n = "3"; setDone(sec, !!w.address);
+  if (!usable || !w.signed_in) { sec.body.replaceChildren(el("div", { class: "muted" }, w.address ? w.address.ship_to : "Sign in first.")); return; }
+  if (w.address && !W_.editingAddress) {
+    sec.body.replaceChildren(el("div", { class: "line", style: "max-width:620px" }, el("span", { class: "ok-line" }, w.address.ship_to),
+      el("button", { class: "lnk", onclick: () => { W_.editingAddress = true; drawWallet(); } }, "Edit")));
+    return;
+  }
+  if (sec.body.querySelector("form")) return;  // keep what's typed
+  const f = (name, label, cls, attrs) => el("label", { class: "field " + cls }, label, el("input", { name, autocomplete: attrs?.ac || "on", ...(attrs?.extra || {}) }));
+  const form = el("form", { class: "fgrid", onsubmit: async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+    const view = await walletPost("address", { ...data, country: "US" });
+    if (view) { W_.editingAddress = false; sec.body.replaceChildren(); drawWallet(); }
+  } },
+    f("first_name", "First name", "w3", { ac: "given-name" }), f("last_name", "Last name", "w3", { ac: "family-name" }),
+    f("line1", "Address", "w6", { ac: "address-line1" }), f("line2", "Apartment, suite (optional)", "w6", { ac: "address-line2" }),
+    f("city", "City", "w2", { ac: "address-level2" }), f("state", "State", "w2", { ac: "address-level1", extra: { maxlength: 2, placeholder: "CA" } }),
+    f("postal_code", "ZIP code", "w2", { ac: "postal-code", extra: { inputmode: "numeric" } }),
+    f("phone", "Phone (optional; some stores ask)", "w3", { ac: "tel" }),
+    el("div", { class: "w6 radd" }, el("button", { class: "btn" }, "Save address"),
+      w.address && el("button", { type: "button", class: "lnk", onclick: () => { W_.editingAddress = false; sec.body.replaceChildren(); drawWallet(); } }, "Cancel")));
+  sec.body.replaceChildren(form);
+}
+
+function drawCheck(w, usable) {
+  const sec = W_.check;
+  sec.num.dataset.n = "4"; setDone(sec, W_.checkResult === "ok");
+  if (!usable || !w.card) { sec.body.replaceChildren(el("div", { class: "muted" }, "Add a card first.")); return; }
+  const result = W_.checkResult === "ok" ? el("span", { class: "ok-line" }, "Your card approved it, and the approval was withdrawn.")
+    : W_.checkResult === "busy" ? el("span", { class: "muted" }, "Checking...")
+    : W_.checkResult ? el("span", { class: "bad-line" }, W_.checkResult) : "";
+  sec.body.replaceChildren(el("div", { class: "radd" },
+    el("button", { class: "btn ghost", disabled: W_.checkResult === "busy" || !w.signed_in, onclick: checkCard }, "Check my card"), result));
+}
+
+async function checkCard() {
+  W_.checkResult = "busy"; drawWallet();
+  let id = null;
+  try {
+    await pushSession(true);
+    let step = await post("/api/wallet/check", {});
+    if (!step) throw new Error("The approval couldn't be made.");
+    id = step.id;
+    if (step.status === "verify" || step.status === "cvc") {
+      await bankStep(step);
+      step = await waitForApproval(() => get(`/api/wallet/check/${id}`));
+    }
+    W_.checkResult = step.status === "ready" ? "ok" : "Your card didn't approve it. Nothing was charged.";
+  } catch (e) {
+    W_.checkResult = e.message || "The check didn't finish. Nothing was charged.";
+  } finally {
+    if (id) await post(`/api/wallet/check/${id}/done`, {});
+  }
+  drawWallet();
+}
+
+function drawReal(w) {
+  const sec = W_.real;
+  sec.num.dataset.n = "5"; setDone(sec, w.real_money);
+  const yesno = (ok, yes, no) => el("div", {}, el("b", {}, ok ? "✓ " : "✗ "), ok ? yes : no);
+  const typed = el("input", { id: "wTyped", placeholder: "type BUY", "aria-label": "Type BUY to turn on real purchases", autocomplete: "off", style: "width:110px" });
+  const toggle = w.real_on
+    ? el("button", { class: "btn", onclick: () => walletPost("real", { on: false }) }, "Turn real purchases off")
+    : el("span", { class: "radd", style: "margin:0" }, typed, el("button", { class: "btn ghost", onclick: () => walletPost("real", { on: true, typed: typed.value }) }, "Turn real purchases on"));
+  const per = el("input", { class: "money", value: dollarsOut(w.per_purchase_cap_cents), "aria-label": "Cap per purchase" });
+  const month = el("input", { class: "money", value: dollarsOut(w.monthly_cap_cents), "aria-label": "Monthly cap" });
+  put(sec.body,
+    w.paused && el("div", { class: "paused" }, el("b", {}, "Real purchases are paused. "), w.pause_reason || "", " ",
+      el("button", { class: "lnk", onclick: () => walletPost("pause", { paused: false }) }, "Resume")),
+    el("div", { class: "statusgrid" },
+      yesno(w.agent_checkouts, "Crossmint live (production)", "Store checkouts need production keys"),
+      yesno(w.env_switch, ".env allows real money", "STEWARD_REAL_PURCHASE isn't 1 in .env"),
+      yesno(w.ready, "Signed in, card and address set", "Sign in, add a card and an address"),
+      yesno(w.real_money, "ON: Buy can charge your card", "Off: Buy stops at the payment step")),
+    el("div", { class: "radd" }, toggle),
+    el("div", { class: "radd" }, el("span", { class: "muted" }, "Cap per purchase"), per, el("span", { class: "muted" }, "per month"), month,
+      el("button", { class: "lnk", onclick: () => {
+        const a = dollarsIn(per.value), b = dollarsIn(month.value);
+        if (!a || !b || Number.isNaN(a) || Number.isNaN(b)) { showError("Caps must be dollars, like 25."); return; }
+        walletPost("caps", { per_purchase_cents: a, monthly_cents: b });
+      } }, "Save caps")),
+    el("div", { class: "muted", style: "margin-top:8px" }, `Real spending this month: ${money(w.real_spent_this_month_cents)} of ${money(w.monthly_cap_cents)}.`),
+    !w.paused && el("div", { class: "radd" }, el("button", { class: "lnk bad", onclick: () => walletPost("pause", { paused: true }) }, "Pause real purchases")),
+    w.history.length ? el("div", { class: "hist", style: "margin-top:10px" }, w.history.map(h => el("div", { class: "line muted" }, el("span", {}, h.what), el("span", {}, `${dayName(h.at)} ${clockTime(h.at)}`)))) : "");
+}
+
+// --- Rules: the user's own spending rules, saved on this machine ------------------------------
 
 const dollarsIn = v => { const t = String(v).trim().replace(/[$,]/g, ""); if (t === "") return null; const n = Number(t); return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) : NaN; };
 const dollarsOut = c => c === null || c === undefined ? "" : (c / 100).toFixed(2).replace(/\.00$/, "");
@@ -833,69 +1522,9 @@ const nice = humanize;
 const CHANNEL = { setup: "Starting rules", settings: "You, on this page", user: "You, in a chat", chat: "You, in a chat", text: "You, by text" };
 const PERIOD_LABEL = { week: "a week", month: "a month", year: "a year", total: "in total" };
 
-// --- Chat --------------------------------------------------------------------------------
-
-async function showChat() {
-  S.pollId++;
-  S.view = "chat"; S.scene = null; S.playing = false; S.expanded.clear();
-  $("results").hidden = $("rules").hidden = true;
-  $("head").hidden = false; $("time").hidden = true;
-  for (const c of document.querySelectorAll("#main > .col")) c.hidden = false;
-  showError(null);
-  if (!S.chatAvailable) {
-    S.run = { id: null, mode: "chat", status: "idle", events: [], spans: [], task: { user: "You" } };
-    S.items = []; S.drawn = ""; draw();
-    showError("Chat needs a model. Start the console with uv run --env-file .env python -m steward.console, with OPENROUTER_API_KEY set.");
-    return;
-  }
-  if (!S.chatId) {
-    const started = await post("/api/chat", {});
-    if (!started) return;
-    S.chatId = started.id;
-  }
-  S.drawn = "";
-  pollChat(S.pollId);
-}
-
-async function newChat() {
-  S.chatId = null; chatInputFor = null;
-  await showChat();
-}
-
-async function pollChat(token) {
-  if (token !== S.pollId || S.view !== "chat" || !S.chatId) return;
-  try {
-    const res = await fetch(`/api/chat/${S.chatId}`);
-    const state = await res.json();
-    if (token !== S.pollId) return;
-    S.run = state;
-    S.items = buildItems(state);
-    S.head = S.items.length - 1;
-    draw();
-    if (state.status === "error") showError(state.error);
-    setTimeout(() => pollChat(token), state.status === "idle" ? 1200 : 400);
-  } catch {
-    showError("The console server stopped. Start it again in the terminal.");
-  }
-}
-
 async function showRules() {
-  S.pollId++;
-  S.view = "rules"; S.playing = false;
-  $("head").hidden = $("time").hidden = true;
-  for (const c of document.querySelectorAll("#main > .col")) c.hidden = true;
-  $("results").hidden = true;
-  $("rules").hidden = false;
-  S.drawn = ""; draw();
-  const [rules, wallet] = await Promise.all([fetch("/api/rules"), fetch("/api/wallet")]);
-  S.wallet = await wallet.json();
-  drawRules(await rules.json());
-}
-
-async function walletPost(action, body) {
-  const data = await post(`/api/wallet/${action}`, body);
-  if (data) { S.wallet = data; drawRules(S.rules); }
-  return data;
+  const rules = await get("/api/rules");
+  if (rules && S.page === "rules") drawRules(rules);
 }
 
 async function rulesPost(url, body) {
@@ -909,13 +1538,11 @@ function drawRules(v) {
   S.rules = v;
   const p = v.policy, st = v.status;
   const rows = st.categories;
-  const box = $("rules");
   const listed = new Set(rows.map(r => r.category));
-  box.replaceChildren(
-    el("h2", {}, "My spending rules"),
-    el("p", { class: "lead" }, `Version ${v.version}. Steward checks every purchase against these before it pays. It can see them and suggest changes, but only you can change them, here or by confirming in a chat. Amounts in dollars.`),
+  pageBox().replaceChildren(
+    el("h2", {}, "Rules"),
+    el("p", { class: "lead" }, `Version ${v.version}. Steward checks every purchase against these before it pays. It can see them and suggest changes, but only you can change them, here or by confirming in a chat. Amounts in dollars. Your card and real-money caps are on the `, el("a", { href: "#/wallet" }, "Wallet"), " page."),
     waitingBlock(v.waiting),
-    walletBlock(S.wallet),
     el("h3", {}, "By category"),
     categoryTable(rows, p),
     addCategoryRow(v.known_categories.filter(c => !listed.has(c))),
@@ -927,46 +1554,6 @@ function drawRules(v) {
     historyBlock(v.history),
     el("h3", {}, "Spending Steward has recorded"),
     spendingBlock(v.spending, v.spending_count));
-}
-
-function walletBlock(w) {
-  if (!w) return "";
-  const yesno = (ok, yes, no) => el("div", {}, el("b", {}, ok ? "\u2713 " : "\u2717 "), ok ? yes : no);
-  const ids = el("div", { class: "radd" },
-    el("input", { id: "wUser", placeholder: "Crossmint user id", "aria-label": "Crossmint user id", autocomplete: "off" }),
-    el("input", { id: "wBuyer", placeholder: "Buyer profile id", "aria-label": "Buyer profile id", autocomplete: "off" }),
-    el("input", { id: "wIntent", placeholder: "Order intent id", "aria-label": "Order intent id", autocomplete: "off" }),
-    el("input", { id: "wLabel", placeholder: "Label, e.g. Visa ending 4242", "aria-label": "Card label", autocomplete: "off" }),
-    el("button", { class: "btn ghost", onclick: () => walletPost("card", {
-      crossmint_user_id: $("wUser").value, buyer_profile_id: $("wBuyer").value,
-      order_intent_id: $("wIntent").value, card_label: $("wLabel").value }) }, w.card_label ? "Replace card" : "Save card"),
-    w.card_label && el("button", { class: "lnk bad", onclick: () => window.confirm("Remove the card from Steward? Real purchases turn off.") && walletPost("remove", {}) }, "Remove card"));
-  const typed = el("input", { id: "wTyped", placeholder: "type BUY", "aria-label": "Type BUY to turn on real purchases", autocomplete: "off", style: "min-width:110px" });
-  const toggle = w.real_on
-    ? el("div", { class: "radd" }, el("button", { class: "btn", onclick: () => walletPost("real", { on: false }) }, "Turn real purchases off"))
-    : el("div", { class: "radd" }, typed, el("button", { class: "btn ghost", onclick: () => walletPost("real", { on: true, typed: $("wTyped").value }) }, "Turn real purchases on"));
-  const per = el("input", { class: "money", value: dollarsOut(w.per_purchase_cap_cents), "aria-label": "Cap per purchase" });
-  const month = el("input", { class: "money", value: dollarsOut(w.monthly_cap_cents), "aria-label": "Monthly cap" });
-  const caps = el("div", { class: "radd" }, el("span", { class: "muted" }, "Cap per purchase"), per, el("span", { class: "muted" }, "per month"), month,
-    el("button", { class: "lnk", onclick: () => {
-      const a = dollarsIn(per.value), b = dollarsIn(month.value);
-      if (!a || !b || Number.isNaN(a) || Number.isNaN(b)) { showError("Caps must be dollars, like 25."); return; }
-      walletPost("caps", { per_purchase_cents: a, monthly_cents: b });
-    } }, "Save caps"));
-  return el("div", { class: "wallet", style: "max-width:1100px" },
-    el("h3", {}, "Wallet: real purchases through Crossmint"),
-    el("p", { class: "lead" }, "Add your card in Crossmint's own app (their Agent Checkouts quickstart). It keeps the card in Crossmint's vault, saves your shipping address as a buyer profile, and creates a payment approval (an order intent) with a limit you choose. Paste the three ids here. Steward never sees your card number."),
-    w.paused && el("div", { class: "paused" }, el("b", {}, "Real purchases are paused. "), w.pause_reason || "", " ",
-      el("button", { class: "lnk", onclick: () => walletPost("pause", { paused: false }) }, "Resume")),
-    el("div", { class: "status" },
-      yesno(w.server_key, "Crossmint key set", "No CROSSMINT_SERVER_KEY in .env"),
-      yesno(!!w.card_label, `Card: ${w.card_label}`, "No card yet"),
-      yesno(w.env_switch, ".env allows real money", "STEWARD_REAL_PURCHASE isn't 1 in .env"),
-      yesno(w.real_money, "Real purchases ON: Buy charges your card", "Real purchases off: Buy stops at the payment step")),
-    w.card_label && el("div", { class: "muted" }, `Ids saved: user ${w.ids.crossmint_user_id}, buyer profile ${w.ids.buyer_profile_id}, order intent ${w.ids.order_intent_id}`),
-    ids, toggle, caps,
-    el("div", { class: "muted" }, `Real spending this month: ${money(w.real_spent_this_month_cents)} of ${money(w.monthly_cap_cents)}.`),
-    !w.paused && el("div", { class: "radd" }, el("button", { class: "lnk bad", onclick: () => walletPost("pause", { paused: true }) }, "Pause real purchases")));
 }
 
 function waitingBlock(waiting) {
@@ -1096,7 +1683,7 @@ function temporaryBlock(temps, known) {
     const tz = `${sign}${String(Math.floor(a / 60)).padStart(2, "0")}:${String(a % 60).padStart(2, "0")}`;
     change({ kind: "temporary_limit", category: pick.value, budget_cents: cents, until: `${until.value}T00:00:00${tz}` });
   };
-  return el("div", { style: "max-width:1100px" },
+  return el("div", { style: "max-width:1060px" },
     temps.length ? temps.map(t => el("div", { class: "line" }, el("span", {}, `${nice(t.category)}: ${money(t.budget_cents)}`), el("span", { class: "muted" }, `until ${dayName(t.until)}`))) : el("div", { class: "muted" }, "None. Use one for a season, like gifts in December; it replaces the usual budget until it ends."),
     el("div", { class: "radd" }, pick, budget, el("span", { class: "muted" }, "until"), until, el("button", { class: "btn ghost", onclick: add }, "Add")));
 }
@@ -1109,36 +1696,37 @@ function historyBlock(history) {
 }
 
 function spendingBlock(spending, count) {
-  if (!spending.length) return el("div", { class: "muted", style: "max-width:1100px" }, "Nothing yet. Purchases from runs that use your rules show up here, and count against your budgets.");
+  if (!spending.length) return el("div", { class: "muted", style: "max-width:1060px" }, "Nothing yet. Purchases from chats, and from test runs that use your rules, show up here and count against your budgets.");
   return el("div", { class: "hist" },
-    spending.map(r => el("div", { class: "line" }, el("span", {}, `${dayName(r.at)} · ${r.merchant} · ${r.description || nice(r.category)}`), el("span", {}, el("span", { class: "muted" }, nice(r.category) + "  "), el("span", { class: "amt" }, money(r.amount_cents))))),
+    spending.map(r => el("div", { class: "line" }, el("span", {}, `${dayName(r.at)} · ${r.merchant} · ${r.description || nice(r.category)}`, r.real ? el("span", { class: "tag bad", style: "margin-left:6px" }, "real") : ""), el("span", {}, el("span", { class: "muted" }, nice(r.category) + "  "), el("span", { class: "amt" }, money(r.amount_cents))))),
     count > spending.length ? el("div", { class: "muted" }, `and ${count - spending.length} older`) : "",
-    el("div", { class: "radd" }, el("button", { class: "btn ghost", onclick: () => window.confirm("Forget all recorded spending? Your rules stay.") && rulesPost("/api/rules/clear-spending", {}) }, "Clear spending")));
+    el("div", { class: "radd" }, el("button", { class: "btn ghost", onclick: () => window.confirm("Forget all sandbox spending? Your rules and real purchases stay.") && rulesPost("/api/rules/clear-spending", {}) }, "Clear spending")));
 }
 
-function step() {
-  if (!atEnd()) { S.head++; S.playing = false; draw(); }
+// --- Routes: the address bar names what's open, so reloads and the sidebar agree -------------
+
+function route() {
+  const hash = location.hash || "#/";
+  const m = hash.match(/^#\/([a-z]+)(?:\/(.*))?$/);
+  const [what, rest] = m ? [m[1], m[2] ? decodeURIComponent(m[2]) : ""] : ["", ""];
+  if (what === "chat" && /^[0-9]+(-[0-9]+)*$/.test(rest)) openChat(rest);
+  else if (["wallet", "rules", "results", "tests"].includes(what)) showPage(what);
+  else if (what === "test") { const s = S.scenes.find(x => x.id === rest); if (s) pickScene(s); else location.hash = "#/tests"; }
+  else if (what === "run" && /^[0-9]+$/.test(rest)) openRun(rest);
+  else if (what === "replay" && /^[\w.-]+\/[\w.-]+\.episode\.json$/.test(rest) && !rest.includes("..")) replay(rest);
+  else showDraftChat();
+  drawNav();
 }
 
 async function init() {
-  const data = await (await fetch("/api/scenes")).json();
+  const data = await get("/api/scenes");
+  if (!data) return;
   S.scenes = data.scenes; S.live = data.live_available; S.chatAvailable = !!data.chat_available;
-  S.runOf = data.running;  // after a reload, keep following what's still running
-  const featured = S.scenes.filter(s => s.featured);
-  $("pills").replaceChildren(el("button", { class: "pill", "data-id": "chat", onclick: showChat }, "Chat"),
-    ...featured.map(s => el("button", { class: "pill", "data-id": s.id, onclick: () => pickScene(s) }, s.title)),
-    el("button", { class: "pill", "data-id": "results", onclick: showResults }, "Results"),
-    el("button", { class: "pill", "data-id": "rules", onclick: showRules }, "My rules"));
-  const others = S.scenes.filter(s => !s.featured);
-  $("more").replaceChildren(el("option", { value: "" }, "More tasks"), ...others.map(s => el("option", { value: s.id }, s.title)));
-  $("more").onchange = e => { const s = S.scenes.find(x => x.id === e.target.value); if (s) pickScene(s); e.target.value = ""; };
-  const saved = await (await fetch("/api/saved")).json();
-  const label = s => `${s.key.startsWith("sample/") ? "Nov 4 live" : s.key.split("/")[0]}: ${s.task_id}${s.passed ? "" : " (failed)"}`;
-  $("saved").replaceChildren(el("option", { value: "" }, "Replay a saved run"), ...saved.map(s => el("option", { value: s.key }, label(s))));
-  $("saved").onchange = e => { if (e.target.value) replay(e.target.value); e.target.value = ""; };
   for (const b of document.querySelectorAll("#mode button")) b.onclick = () => { S.mode = b.dataset.mode; draw(); };
-  $("runBtn").onclick = run;
-  $("newChatBtn").onclick = newChat;
+  for (const b of document.querySelectorAll("#tabs button")) b.onclick = () => { S.tab = b.dataset.tab; draw(); };
+  $("runBtn").onclick = runScene;
+  $("newChat").onclick = () => { if (location.hash === "#/" || location.hash === "") showDraftChat(); else location.hash = "#/"; };
+  $("modalCancel").onclick = () => { if (modalCancel) modalCancel(); };
   $("playBtn").onclick = () => {
     if (atEnd() && S.items.length) S.head = -1;
     S.playing = !S.playing || S.head === -1; draw();
@@ -1152,12 +1740,22 @@ async function init() {
     S.head = head; draw();
   };
   document.addEventListener("keydown", e => {
-    if (e.target.matches("input:not([type=range]), select")) return;
+    if (S.view !== "run" || e.target.matches("input:not([type=range]), select, textarea")) return;
     if (e.key === " ") { e.preventDefault(); $("playBtn").click(); }
     if (e.key === "ArrowRight") { e.preventDefault(); step(); }
   });
-  const runningScene = S.scenes.find(s => S.runOf[s.id]);
-  pickScene(runningScene || featured[0]);
+  window.addEventListener("hashchange", route);
+  await refreshLists(true);
+  route();
+  // The wallet: load Crossmint's and Stytch's components if they're set up, and keep the session fresh.
+  const [config, wallet] = await Promise.all([get("/api/wallet/config"), get("/api/wallet")]);
+  S.walletConfig = config; S.wallet = wallet; drawNav();
+  if (config?.configured && config.bundle) {
+    pushSession(true);
+    setInterval(() => pushSession(true), 2 * 60 * 1000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) pushSession(true); });
+  }
+  setInterval(() => refreshLists(false), 4000);
 }
 init();
 </script>

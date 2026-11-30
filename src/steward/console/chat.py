@@ -9,6 +9,10 @@ which puts a card on the page and waits. Only your Buy click, handled here and n
 agent, calls the gateway, with your approval for that exact store, quote and amount. Not now,
 or a message sent while the card is open, declines.
 
+A real store's card (Crossmint) adds one step at the Buy click when real money is on: `authorize`
+asks Crossmint for a payment approval of exactly that total at that store, and the page runs
+the bank's check if it asks for one. The purchase then pays with that approval only.
+
 The world follows the real clock (synced at each turn and before each checkout) and holds a
 sandbox clothing store and memory. A purchase is recorded against your saved spending the
 moment it's made, so two chats can't both spend the same budget. Memory (your
@@ -29,9 +33,10 @@ from pydantic import BaseModel, Field
 
 from steward.agent.model import Model
 from steward.agent.react import ReActAgent
-from steward.commerce.crossmint import UniversalCheckout
+from steward.commerce.crossmint import UniversalCheckout, next_step, to_cents
 from steward.commerce.gateway import ApprovalRequest, CommerceGateway
 from steward.commerce.ledger import Ledger, SpendRecord
+from steward.commerce.mandate import Checkout, Decision
 from steward.commerce.policy import dollars, resolve_category
 from steward.commerce.policy_engine import PolicyEngine
 from steward.commerce.policy_service import PolicyService
@@ -156,6 +161,9 @@ class ChatSession:
         self._queued: list[str] = []  # typed while a rule-change card was open
         self._offers = 0
         self._seed = None
+        # Payment approvals made at a Buy click (offer id -> Crossmint order intent id).
+        self._approvals: dict[str, str] = {}
+        self._authorizing = threading.Lock()
 
         self.world = World(clock())
         self.tracer = Tracer(clock=self.world.now)
@@ -188,19 +196,19 @@ class ChatSession:
                 self._offer,
             )
         )
-        # A real store, when the wallet has Crossmint's key (or a test hands in a client).
+        # A real store, when Crossmint is set up for store checkouts (or a test hands in a client).
         self.real_store: UniversalCheckout | None = None
-        if wallet is not None and (crossmint_client is not None or wallet.has_server_key()):
+        if wallet is not None and (crossmint_client is not None or wallet.agent_checkouts()):
             self.real_store = UniversalCheckout(
-                crossmint_client if crossmint_client is not None else wallet.client(),
+                crossmint_client if crossmint_client is not None else wallet.checkout_client(),
                 cap_cents=wallet.state().per_purchase_cap_cents,
                 real=wallet.real_enabled,
                 on_unconfirmed=wallet.on_unconfirmed,
                 name="crossmint",
             )
             self.world.register(self.real_store)
-            tools += self.real_store.tools()
-        self.toolbox = Toolbox(tools)
+            tools += [self._with_address(t) for t in self.real_store.tools()]
+        self.toolbox = Toolbox([self._on_the_clock(t) for t in tools])
         prompt = CHAT_PROMPT + (REAL_STORE_PROMPT if self.real_store else "")
         # No simulated time per step: the world follows the real clock, synced at each turn
         # and before each checkout.
@@ -266,6 +274,119 @@ class ChatSession:
             self._cv.notify_all()
             return True
 
+    def authorize(self, offer_id: str) -> dict[str, Any]:
+        """The Buy click on a real store's card, before buying: check the caps and your rules,
+        then get a payment approval from Crossmint for exactly this total at this store.
+
+        Returns what comes next: "ready" (Buy can pay), "verify" or "cvc" (your bank's check, or
+        the card's security code, done on the page; then `approval_status`), or "dry_run" (Buy
+        stops at the payment step). Raises ServiceError when the purchase can't go ahead and
+        ValueError when the card isn't open."""
+        offer = self._open_offer(offer_id)
+        store, wallet = self.real_store, self.wallet
+        if offer.real is None or store is None or wallet is None or offer.merchant != store.name:
+            raise ValueError("only a real store's card needs a payment approval")
+        if not (offer.real and wallet.real_enabled()):
+            return {"status": "dry_run"}
+        wallet.check_purchase(offer.total_cents)
+        if offer.category is None:
+            raise ServiceError("needs_category", _NEEDS_CATEGORY)
+        self._rules_allow(offer)
+        with self._authorizing:  # a double click makes one approval, not two
+            with self._cv:
+                existing = self._approvals.get(offer_id)
+            if existing is not None:
+                intent = wallet.approval(existing)
+                if next_step(intent) != "failed":
+                    return _approval_view(intent)
+                wallet.cancel_approval(existing)  # lapsed or refused: make a fresh one
+            run = store.get_run(offer.quote_id)
+            intent = wallet.approve(
+                offer.total_cents, run.merchant, f"Steward: {offer.title} at {offer.store}"[:200]
+            )
+            intent_id = str(intent.get("orderIntentId", ""))
+            with self._cv:
+                still_open = (
+                    self.offer is not None and self.offer.id == offer_id and self._decision is None
+                )
+                if still_open:
+                    self._approvals[offer_id] = intent_id
+            if not still_open:
+                wallet.cancel_approval(intent_id)
+                raise ValueError("that card isn't open any more")
+        if next_step(intent) == "failed":
+            raise ServiceError(
+                "card_declined", "Your card couldn't approve this payment. Nothing was charged."
+            )
+        return _approval_view(intent)
+
+    def approval_status(self, offer_id: str) -> dict[str, Any]:
+        """After the bank's check on the page: is the approval ready to pay?"""
+        offer = self._open_offer(offer_id)
+        with self._cv:
+            intent_id = self._approvals.get(offer.id)
+        if intent_id is None or self.wallet is None:
+            raise ValueError("there's no payment approval for that card; click Buy again")
+        return _approval_view(self.wallet.approval(intent_id))
+
+    def _open_offer(self, offer_id: str) -> Offer:
+        with self._cv:
+            offer = self.offer
+            if offer is None or offer.id != offer_id or self._decision is not None:
+                raise ValueError("that card isn't open any more")
+            return offer
+
+    def _rules_allow(self, offer: Offer) -> None:
+        """Your rules on this purchase now, before asking the bank: a block stands either way,
+        so don't make you confirm a payment that won't go through."""
+        merchant = self.gateway.merchant(offer.merchant)
+        proposed = Checkout(
+            merchant=offer.merchant,
+            amount_cents=offer.total_cents,
+            category=merchant.kind,
+            quote_id=offer.quote_id,
+            lines=merchant.quote_lines(offer.quote_id),
+        )
+        with self.book.purchase_lock:
+            self.ledger.set_records(self.book.seed().history)
+            result = self.engine.check(proposed)
+        if result.decision == Decision.BLOCK:
+            raise ServiceError("blocked_by_mandate", f"{result.reason}. Nothing was charged.")
+
+    def _approval_spent(self, offer: Offer) -> None:
+        """A payment was (or may have been) sent with this card's approval."""
+        with self._cv:
+            intent_id = self._approvals.pop(offer.id, None)
+        if intent_id is not None and self.wallet is not None:
+            self.wallet.approval_used(intent_id)
+
+    def _unexpected(self, store: UniversalCheckout | None, e: Exception) -> ServiceError:
+        """An error that isn't a refusal: if a real payment was sent, its outcome is unknown."""
+        if store is not None and any(run.paid for run in store.state.runs.values()):
+            assert self.wallet is not None
+            run_id = next(run.id for run in store.state.runs.values() if run.paid)
+            self.wallet.on_unconfirmed(run_id)
+            return ServiceError(
+                "unconfirmed",
+                "Something went wrong after the payment was sent, so it may have gone through. "
+                "Check your card and the store's email.",
+            )
+        return ServiceError("failed", f"{type(e).__name__}. Nothing was charged.")
+
+    def _drop_approval(self, offer: Offer) -> None:
+        """Withdraw an approval made for this card that won't be used."""
+        with self._cv:
+            intent_id = self._approvals.pop(offer.id, None)
+        if intent_id is not None and self.wallet is not None:
+            self.wallet.cancel_approval(intent_id)
+
+    def title(self) -> str:
+        """What the sidebar calls this chat: its first message."""
+        for e in list(self.world.bus.log):
+            if e.topic == "message.from_user":
+                return str(e.payload.get("text", ""))[:80]
+        return ""
+
     # The user, as the toolbox sees it: only rule-change confirmations reach here in a chat.
     def approve(self, request: ApprovalRequest) -> bool:
         with self._cv:
@@ -286,6 +407,7 @@ class ChatSession:
         return {
             "id": self.id,
             "mode": "chat",
+            "title": self.title(),
             "model": self.model.name,
             "status": status,
             "error": error,
@@ -341,6 +463,30 @@ class ChatSession:
 
     def _sync_clock(self) -> None:
         self.world.advance_to(max(self.world.now(), self.clock()))
+
+    def _with_address(self, tool: Tool) -> Tool:
+        """A real checkout starts with the shipping address on file at that moment."""
+        if tool.name != "real_store_start":
+            return tool
+
+        def handler(args: Any) -> Any:
+            if self.wallet is not None and self.real_store is not None:
+                self.wallet.refresh(self.real_store.client)
+            return tool.handler(args)
+
+        return Tool(tool.name, tool.description, tool.params, handler)
+
+    def _on_the_clock(self, tool: Tool) -> Tool:
+        """Each step gets the real time it happened, so the page shows a turn in order."""
+
+        def handler(args: Any) -> Any:
+            self._sync_clock()
+            try:
+                return tool.handler(args)
+            finally:
+                self._sync_clock()
+
+        return Tool(tool.name, tool.description, tool.params, handler)
 
     def _context(self) -> str:
         return (
@@ -415,6 +561,7 @@ class ChatSession:
     def _settle(self, offer: Offer, choice: str, note: str) -> dict[str, Any]:
         if choice == "buy":
             return self._buy(offer)
+        self._drop_approval(offer)
         if offer.real is not None and self.real_store is not None:
             self.real_store.cancel_open()  # don't leave a real checkout waiting to be paid
         if choice == "decline":
@@ -446,10 +593,13 @@ class ChatSession:
                 order = self.gateway.checkout(offer.merchant, offer.quote_id, approved=approval)
             except ServiceError as e:
                 return self._not_bought(offer, store, fresh, e)
+            except Exception as e:  # noqa: BLE001 - a bug mustn't leave money unaccounted for
+                return self._not_bought(offer, store, fresh, self._unexpected(store, e))
             finally:
                 if store is not None:
                     self._disarm_real_store(store)
             new = self.ledger.state.records[len(fresh) :]
+            self._approval_spent(offer)
             charged = int(getattr(order, "charged_cents", offer.total_cents))
             if store is not None:
                 new = mark_real(new) + self._overcharge(offer, new, charged)
@@ -481,27 +631,71 @@ class ChatSession:
         wallet = self.wallet
         # A card that said "dry run" stays a dry run, even if real money was turned on since.
         pay = bool(offer.real) and wallet.real_enabled()
+        store.client.order_intent_id = None
         if pay:
             wallet.check_purchase(offer.total_cents)
             if offer.category is None:
-                raise ServiceError(
-                    "needs_category",
-                    "A real purchase needs a budget category, so your budgets apply. Start the "
-                    "checkout again with one. Nothing was charged.",
-                )
+                raise ServiceError("needs_category", _NEEDS_CATEGORY)
+            store.client.order_intent_id = self._approved_for(offer)
         store.real = lambda: pay and wallet.real_enabled()
 
         def before_pay(run_id: str) -> None:
-            wallet.refresh(store.client)  # the card on file now, not when the chat began
+            wallet.refresh(store.client)  # the address on file now, not when the chat began
             wallet.begin_payment(run_id)
 
         store.before_pay = before_pay
         store.after_pay = wallet.end_payment
 
+    def _approved_for(self, offer: Offer) -> str:
+        """The approval made at this click, read again from Crossmint: it must be for this card's
+        card, this total, and ready to pay."""
+        assert self.wallet is not None
+        with self._cv:
+            intent_id = self._approvals.get(offer.id)
+        if intent_id is None:
+            raise ServiceError(
+                "not_approved",
+                "There's no payment approval from your card for this purchase. Click Buy again. "
+                "Nothing was charged.",
+            )
+        intent = self.wallet.approval(intent_id)
+        amount = intent.get("amount") or {}
+        try:
+            total, available = to_cents(amount["total"]), to_cents(amount["available"])
+        except (KeyError, TypeError, ValueError, ArithmeticError):
+            total = available = -1
+        same_card = intent.get("paymentMethodId") == self.wallet.state().payment_method_id
+        assert self.real_store is not None
+        run = self.real_store.get_run(offer.quote_id)
+        store = intent.get("merchant") or {}
+        same_store = (store.get("name"), store.get("url")) == (
+            run.merchant.get("name"),
+            run.merchant.get("url"),
+        )
+        if not same_store:
+            raise ServiceError(
+                "not_approved",
+                "The payment approval was for another store. Click Buy again. Nothing was charged.",
+            )
+        if next_step(intent) != "ready" or not same_card:
+            raise ServiceError(
+                "not_approved",
+                "Your card hasn't approved this payment yet (or it was for another card). Click "
+                "Buy again. Nothing was charged.",
+            )
+        if total != offer.total_cents or available < offer.total_cents:
+            raise ServiceError(
+                "not_approved",
+                "The payment approval doesn't match this total. Click Buy again. Nothing was "
+                "charged.",
+            )
+        return intent_id
+
     def _disarm_real_store(self, store: UniversalCheckout) -> None:
         assert self.wallet is not None
         store.real = self.wallet.real_enabled
         store.before_pay = store.after_pay = None
+        store.client.order_intent_id = None  # an approval pays for one purchase only
 
     def _not_bought(
         self, offer: Offer, store: UniversalCheckout | None, fresh: list, e: ServiceError
@@ -509,6 +703,7 @@ class ChatSession:
         assert self._seed is not None
         outcome = e.code if e.code in ("dry_run", "unconfirmed") else "not_bought"
         if store is not None and outcome == "unconfirmed":
+            self._approval_spent(offer)  # it may have been used: leave it to Crossmint
             # The money may have moved: count it against your caps until you check.
             unknown = SpendRecord(
                 at=self.world.now(),
@@ -523,6 +718,7 @@ class ChatSession:
             fresh = [*fresh, unknown]
         elif store is not None:
             store.cancel_open()  # nothing was paid; don't leave the checkout open
+            self._drop_approval(offer)
         self._seed = self._seed.model_copy(update={"history": fresh})
         self.world.emit("offer.decided", "user", id=offer.id, outcome=outcome, reason=e.message)
         return {"status": outcome, "reason": f"{e.code}: {e.message}"}
@@ -558,6 +754,23 @@ class ChatSession:
         self.chats_dir.mkdir(parents=True, exist_ok=True)
         path = self.chats_dir / f"{self.id}.json"
         path.write_text(json.dumps({**self.state(), "offer": None}, indent=1))
+
+
+_NEEDS_CATEGORY = (
+    "A real purchase needs a budget category, so your budgets apply. Start the checkout again "
+    "with one. Nothing was charged."
+)
+
+
+def _approval_view(intent: dict[str, Any]) -> dict[str, Any]:
+    """What the page needs for the next step: the approval itself for the bank's check (it holds
+    no secret), or the card for the security code."""
+    step = next_step(intent)
+    return {
+        "status": step,
+        "order_intent": intent if step == "verify" else None,
+        "payment_method_id": intent.get("paymentMethodId") if step == "cvc" else None,
+    }
 
 
 def _chat_safe(tool: Tool) -> Tool:

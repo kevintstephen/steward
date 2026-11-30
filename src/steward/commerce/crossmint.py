@@ -10,6 +10,12 @@ callable, so the Wallet's switch and caps are read then); a dry run raises inste
 so nothing is recorded as spent; a checkout carries a budget category hint and its instructions
 for the offer card; an unknown outcome also calls `on_unconfirmed`, so real purchases pause.
 
+Every call is made as the signed-in user, the way Crossmint's quickstarts do it: the client key
+(`ck_...`, public by design), the user's Stytch session JWT from the Wallet page, and the console's
+origin (a client key only answers origins allowed on it). The JWT is read at each call and never
+stored here. The payment approval (an order intent) is made at the Buy click for that one total
+and store, and set on the client just for that payment.
+
 Only the console registers this merchant, so evals and CI can't reach the network. When real money
 is off, checkout cancels at the payment step. One merchant pays at most once and never retries: if
 a payment's outcome is unknown, it refuses to start anything else. That guard lives in memory;
@@ -21,12 +27,14 @@ from __future__ import annotations
 
 import http.client
 import json
-import os
+import re
 import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable
+from datetime import datetime
 from decimal import Decimal, InvalidOperation
+from itertools import count
 from typing import Any
 from urllib.parse import urlparse
 
@@ -38,90 +46,232 @@ from steward.sandbox.merchants.base import Merchant, MerchantState, QuoteLine
 from steward.sandbox.world import ServiceError
 from steward.tools.base import Tool
 
-API = "https://www.crossmint.com/api/unstable/agent-checkouts"
+STAGING_API = "https://staging.crossmint.com/api/unstable"
+PRODUCTION_API = "https://www.crossmint.com/api/unstable"
 REAL_PURCHASE_ENV = "STEWARD_REAL_PURCHASE"
 STOPPED = {"awaiting_input", "succeeded", "blocked", "failed", "cancelled"}
 UNFINISHED = {"queued", "running", "awaiting_input"}
 _NOT_CHARGED = "Nothing was charged."
-
-
-def real_purchases_enabled() -> bool:
-    return os.environ.get(REAL_PURCHASE_ENV) == "1"
+# Crossmint's ids, as they go into a URL path: no dots or slashes, so never another endpoint.
+_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_:-]{0,199}$")
 
 
 def to_cents(value: str) -> int:
     return int(Decimal(value) * 100)
 
 
-class CrossmintClient:
-    """The Agent Checkouts REST API. The key and the order intent stay in this object."""
+def to_amount(cents: int) -> str:
+    return f"{cents // 100}.{cents % 100:02d}"
+
+
+def environment_of(client_key: str, setting: str = "") -> str:
+    """ "staging" or "production": `CROSSMINT_ENVIRONMENT` if set, else the key's prefix. A key
+    only works in its own environment, so the two must agree."""
+    from_key = "production" if client_key.startswith("ck_production_") else "staging"
+    chosen = (setting or "").strip().lower() or from_key
+    if chosen not in ("staging", "production"):
+        raise ValueError(f"CROSSMINT_ENVIRONMENT must be staging or production, not {setting!r}")
+    if client_key and chosen != from_key:
+        raise ValueError(
+            f"CROSSMINT_ENVIRONMENT is {chosen}, but the client key is a {from_key} key"
+        )
+    return chosen
+
+
+def checked_id(value: Any, what: str = "id") -> str:
+    if not isinstance(value, str) or not _ID.match(value):
+        raise ValueError(f"that isn't a Crossmint {what}")
+    return value
+
+
+class CrossmintError(ServiceError):
+    """A failed call. `message` has the status only, since it can reach the agent and Crossmint's
+    own text could echo an id; `detail` keeps that text for the Wallet page."""
+
+    def __init__(self, code: str, message: str, status: int = 0, detail: str = "") -> None:
+        super().__init__(code, message)
+        self.status = status
+        self.detail = detail
+
+
+class CrossmintApi:
+    """Crossmint's user-scoped REST API, called as the signed-in user."""
 
     def __init__(
         self,
-        server_key: str,
-        user_id: str | None = None,
-        buyer_profile_id: str | None = None,
-        order_intent_id: str | None = None,
+        client_key: str,
+        jwt: Callable[[], str | None],
+        origin: Callable[[], str],
+        base_url: str = PRODUCTION_API,
     ) -> None:
-        self.server_key = server_key
-        self.user_id = user_id
-        self.buyer_profile_id = buyer_profile_id
-        self.order_intent_id = order_intent_id
+        self.client_key = client_key
+        self.jwt = jwt
+        self.origin = origin
+        self.base_url = base_url
 
-    @classmethod
-    def from_env(cls) -> CrossmintClient:
-        key = os.environ.get("CROSSMINT_SERVER_KEY")
-        if not key:
-            raise ValueError("Needs CROSSMINT_SERVER_KEY in .env")
-        return cls(
-            key,
-            os.environ.get("CROSSMINT_USER_ID"),
-            os.environ.get("CROSSMINT_BUYER_PROFILE_ID"),
-            os.environ.get("CROSSMINT_ORDER_INTENT_ID"),
-        )
-
-    def _call(self, method: str, path: str, body: dict[str, Any] | None = None) -> dict[str, Any]:
+    def call(self, method: str, path: str, body: dict[str, Any] | None = None) -> Any:
+        jwt = self.jwt()
+        if not jwt:
+            raise CrossmintError(
+                "signed_out",
+                f"You're signed out of Crossmint: sign in on the Wallet page. {_NOT_CHARGED}",
+            )
         headers = {
-            "X-API-KEY": self.server_key,
+            "X-API-KEY": self.client_key,
+            "Authorization": f"Bearer {jwt}",
+            "Origin": self.origin(),
             "Content-Type": "application/json",
             "User-Agent": "steward-console",
         }
-        if self.user_id:
-            headers["x-crossmint-user-id"] = self.user_id
         data = None if body is None else json.dumps(body).encode()
-        request = urllib.request.Request(API + path, data=data, headers=headers, method=method)
+        url = self.base_url + path
+        request = urllib.request.Request(url, data=data, headers=headers, method=method)
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
-                return json.loads(response.read() or b"{}")
+                raw = response.read()
+                return json.loads(raw) if raw else {}
         except urllib.error.HTTPError as e:
-            # Only the status: Crossmint's error text could echo an id, and this reaches the agent.
-            raise ServiceError("crossmint_error", f"HTTP {e.code} from Crossmint") from None
+            raise CrossmintError(
+                "crossmint_error", f"HTTP {e.code} from Crossmint", e.code, _error_text(e)
+            ) from None
         except (OSError, http.client.HTTPException, ValueError) as e:
-            raise ServiceError("crossmint_unreachable", str(e)) from None
+            # A fixed message: the exception's text could quote the request.
+            raise CrossmintError(
+                "crossmint_unreachable", "Couldn't reach Crossmint", 0, type(e).__name__
+            ) from None
+
+    # --- Cards and payment approvals (order intents) -------------------------------------------
+
+    def payment_methods(self) -> list[dict[str, Any]]:
+        out = self.call("GET", "/payment-methods")
+        return out.get("data", []) if isinstance(out, dict) else list(out)
+
+    def register_card(self, payment_method_id: str, email: str) -> dict[str, Any]:
+        """Enroll a saved card for agent payments. Idempotent; the networks may take a moment."""
+        pm = checked_id(payment_method_id, "card id")
+        body = {"email": email, "countryCode": "US"}
+        return self.call("PUT", f"/payment-methods/{pm}/order-intent-registration", body)
+
+    def card_registration(self, payment_method_id: str) -> dict[str, Any] | None:
+        pm = checked_id(payment_method_id, "card id")
+        try:
+            return self.call("GET", f"/payment-methods/{pm}/order-intent-registration")
+        except CrossmintError as e:
+            if e.status == 404:
+                return None
+            raise
+
+    def create_order_intent(
+        self,
+        payment_method_id: str,
+        amount_cents: int,
+        merchant: dict[str, str],
+        description: str,
+        expires_at: datetime,
+    ) -> dict[str, Any]:
+        body = {
+            "paymentMethodId": checked_id(payment_method_id, "card id"),
+            "amount": {"value": to_amount(amount_cents), "currency": "USD"},
+            "merchant": merchant,
+            "description": description[:200],
+            "expiresAt": expires_at.isoformat(),
+        }
+        return self.call("POST", "/order-intents", body)
+
+    def order_intent(self, order_intent_id: str) -> dict[str, Any]:
+        return self.call("GET", f"/order-intents/{checked_id(order_intent_id, 'approval id')}")
+
+    def cancel_order_intent(self, order_intent_id: str) -> None:
+        self.call("DELETE", f"/order-intents/{checked_id(order_intent_id, 'approval id')}")
+
+    # --- Buyer profiles (shipping address) ------------------------------------------------------
+
+    def create_buyer_profile(self, profile: dict[str, Any]) -> dict[str, Any]:
+        return self.call("POST", "/agent-checkouts/buyer-profiles", profile)
+
+    def update_buyer_profile(self, profile_id: str, profile: dict[str, Any]) -> dict[str, Any]:
+        path = f"/agent-checkouts/buyer-profiles/{checked_id(profile_id, 'address id')}"
+        return self.call("PATCH", path, profile)
+
+
+def _error_text(e: urllib.error.HTTPError) -> str:
+    try:
+        body = json.loads(e.read() or b"{}")
+    except (OSError, ValueError):
+        return e.reason if isinstance(e.reason, str) else ""
+    if not isinstance(body, dict):
+        return str(body)[:300]
+    message = body.get("message") or body.get("error") or ""
+    if isinstance(message, list):
+        message = "; ".join(map(str, message))
+    return str(message)[:300]
+
+
+def next_step(intent: dict[str, Any]) -> str:
+    """What a payment approval needs before it can pay, as Crossmint's quickstart reads it:
+    "ready" (a card rail is active), "verify" (the bank's check, in the page), "cvc" (the card's
+    security code again, in the page), or "failed"."""
+    if intent.get("status") != "active":
+        return "failed"
+    rails = intent.get("rails") or []
+
+    def has(rail: str, status: str) -> bool:
+        return any(r.get("rail") == rail and r.get("status") == status for r in rails)
+
+    if any(
+        r.get("rail") in ("agentic-token", "encrypted-card")
+        and r.get("status") == "active"
+        and "card" in (r.get("credentialFormats") or [])
+        for r in rails
+    ):
+        return "ready"
+    if has("agentic-token", "pending_verification") and intent.get("verificationConfig"):
+        return "verify"
+    if has("encrypted-card", "pending_cvc_recollection"):
+        return "cvc"
+    return "failed"
+
+
+class CrossmintClient:
+    """The Agent Checkouts calls `UniversalCheckout` makes. The approval to pay with is set per
+    purchase (`order_intent_id`), at the Buy click, and cleared after."""
+
+    def __init__(
+        self,
+        api: CrossmintApi,
+        buyer_profile_id: str | None = None,
+        order_intent_id: str | None = None,
+    ) -> None:
+        self.api = api
+        self.buyer_profile_id = buyer_profile_id
+        self.order_intent_id = order_intent_id
+
+    def _call(self, method: str, path: str, body: dict[str, Any] | None = None) -> dict[str, Any]:
+        return self.api.call(method, "/agent-checkouts" + path, body)
 
     def start(self, url: str, task: str, max_cost_cents: int) -> dict[str, Any]:
         body: dict[str, Any] = {
             "request": {"startUrl": url, "task": task},
-            "constraints": {
-                "maxCost": {"amount": f"{max_cost_cents / 100:.2f}", "currency": "USD"}
-            },
+            "constraints": {"maxCost": {"amount": to_amount(max_cost_cents), "currency": "USD"}},
         }
         if self.buyer_profile_id:
             body["buyerProfileId"] = self.buyer_profile_id
         return self._call("POST", "", body)
 
     def read(self, run_id: str) -> dict[str, Any]:
-        return self._call("GET", f"/{run_id}")
+        return self._call("GET", f"/{checked_id(run_id, 'checkout id')}")
 
     def cancel(self, run_id: str) -> None:
-        self._call("POST", f"/{run_id}/cancel")
+        self._call("POST", f"/{checked_id(run_id, 'checkout id')}/cancel")
 
     def answer_form(self, run_id: str, request_id: str, answers: dict[str, Any]) -> None:
         self._respond(run_id, request_id, {"kind": "form", "answers": answers})
 
     def pay(self, run_id: str, request_id: str) -> None:
         if not self.order_intent_id:
-            raise ServiceError("no_order_intent", f"No saved card is set up. {_NOT_CHARGED}")
+            raise ServiceError(
+                "no_order_intent", f"No payment approval for this purchase. {_NOT_CHARGED}"
+            )
         self._respond(
             run_id, request_id, {"kind": "payment", "orderIntentId": self.order_intent_id}
         )
@@ -133,8 +283,9 @@ class CrossmintClient:
             "requestId": request_id,
             "response": response,
         }
+        # The id makes a retried message count once.
         body = {"id": f"answer-{request_id}", "parts": [part]}
-        self._call("POST", f"/{run_id}/messages", body)
+        self._call("POST", f"/{checked_id(run_id, 'checkout id')}/messages", body)
 
 
 class FakeCrossmint:
@@ -155,8 +306,11 @@ class FakeCrossmint:
         self.started: list[dict[str, Any]] = []
         self.forms: list[dict[str, Any]] = []
         self.payments: list[str] = []
+        self.paid_with: list[str | None] = []  # the approval each payment was sent with
         self.cancelled: list[str] = []
         self.next_read: list[dict[str, Any]] = []
+        self.buyer_profile_id: str | None = None
+        self.order_intent_id: str | None = None
 
     def payment_step(self, total: str | None = None, request_id: str = "req-pay") -> dict[str, Any]:
         interaction = {
@@ -164,7 +318,11 @@ class FakeCrossmint:
             "purpose": "checkout_payment",
             "method": "card",
             "amount": {"kind": "exact", "value": total or self.total, "currency": "USD"},
-            "merchant": {"url": "https://shop.example.com", "name": self.store},
+            "merchant": {
+                "url": "https://shop.example.com",
+                "name": self.store,
+                "countryCode": "US",
+            },
         }
         return {
             "runId": "run-1",
@@ -184,7 +342,14 @@ class FakeCrossmint:
         return {"runId": "run-1", "status": "succeeded", "requiredAction": None, "result": result}
 
     def start(self, url: str, task: str, max_cost_cents: int) -> dict[str, Any]:
-        self.started.append({"url": url, "task": task, "max_cost_cents": max_cost_cents})
+        self.started.append(
+            {
+                "url": url,
+                "task": task,
+                "max_cost_cents": max_cost_cents,
+                "buyer_profile_id": self.buyer_profile_id,
+            }
+        )
         self.snapshot = self.first_stop
         return {"runId": "run-1", "status": "queued", "requiredAction": None}
 
@@ -203,7 +368,159 @@ class FakeCrossmint:
 
     def pay(self, run_id: str, request_id: str) -> None:
         self.payments.append(request_id)
+        self.paid_with.append(self.order_intent_id)
         self.snapshot = self.after_payment
+
+
+class FakeCrossmintAccount:
+    """One signed-in user's cards, payment approvals and addresses at Crossmint, in memory, for
+    tests and page checks. No network.
+
+    `needs` is what a new approval asks for before it can pay: "ready", "verify" (the bank's
+    check) or "cvc". With `verified_on_read`, the next read after that finds it done, as when
+    the user finished the check in the page."""
+
+    def __init__(
+        self, needs: str = "ready", registration: str = "enabled", verified_on_read: bool = True
+    ) -> None:
+        self.needs = needs
+        self.registration = registration
+        self.verified_on_read = verified_on_read
+        self.cards: dict[str, dict[str, Any]] = {}
+        self.registered: dict[str, str] = {}
+        self.intents: dict[str, dict[str, Any]] = {}
+        self.profiles: dict[str, dict[str, Any]] = {}
+        self.cancelled_intents: list[str] = []
+        self._ids = count(1)
+
+    def add_card(self, brand: str = "visa", last4: str = "4242") -> str:
+        """What Crossmint's card form does when the user saves a card."""
+        pm = f"pm-{next(self._ids)}"
+        self.cards[pm] = {
+            "paymentMethodId": pm,
+            "type": "card",
+            "card": {"brand": brand, "last4": last4},
+        }
+        return pm
+
+    def payment_methods(self) -> list[dict[str, Any]]:
+        return list(self.cards.values())
+
+    def _card(self, pm: str) -> None:
+        if pm not in self.cards:
+            raise CrossmintError("crossmint_error", "HTTP 404 from Crossmint", 404, "not found")
+
+    def register_card(self, payment_method_id: str, email: str) -> dict[str, Any]:
+        self._card(payment_method_id)
+        self.registered.setdefault(payment_method_id, self.registration)
+        return self.card_registration(payment_method_id) or {}
+
+    def card_registration(self, payment_method_id: str) -> dict[str, Any] | None:
+        self._card(payment_method_id)
+        status = self.registered.get(payment_method_id)
+        if status is None:
+            return None
+        if status == "pending":
+            self.registered[payment_method_id] = "enabled"  # the networks finish on the next read
+        rail = {"rail": "agentic-token", "provider": "vic", "status": status}
+        return {"paymentMethodId": payment_method_id, "rails": [rail]}
+
+    def create_order_intent(
+        self,
+        payment_method_id: str,
+        amount_cents: int,
+        merchant: dict[str, str],
+        description: str,
+        expires_at: datetime,
+    ) -> dict[str, Any]:
+        self._card(payment_method_id)
+        oi = f"oi-{next(self._ids)}"
+        amount = to_amount(amount_cents)
+        self.intents[oi] = {
+            "orderIntentId": oi,
+            "paymentMethodId": payment_method_id,
+            "status": "active",
+            "amount": {
+                "total": amount,
+                "spent": "0.00",
+                "reserved": "0.00",
+                "available": amount,
+                "currency": "USD",
+            },
+            "merchant": merchant,
+            "description": description,
+            "expiresAt": expires_at.isoformat(),
+            "rails": self._rails(self.needs),
+        }
+        if self.needs == "verify":
+            self.intents[oi]["verificationConfig"] = {
+                "environment": "test",
+                "publicApiKey": "pk-test-public",
+                "allowanceId": f"al-{oi}",
+            }
+        return dict(self.intents[oi])
+
+    @staticmethod
+    def _rails(needs: str) -> list[dict[str, Any]]:
+        if needs == "verify":
+            return [
+                {
+                    "rail": "agentic-token",
+                    "provider": "vic",
+                    "status": "pending_verification",
+                    "credentialFormats": ["card"],
+                }
+            ]
+        if needs == "cvc":
+            return [
+                {
+                    "rail": "encrypted-card",
+                    "status": "pending_cvc_recollection",
+                    "credentialFormats": ["card"],
+                }
+            ]
+        if needs == "error":
+            return [
+                {
+                    "rail": "agentic-token",
+                    "provider": "vic",
+                    "status": "error",
+                    "error": {"code": "declined"},
+                    "credentialFormats": ["card"],
+                }
+            ]
+        return [
+            {
+                "rail": "agentic-token",
+                "provider": "vic",
+                "status": "active",
+                "credentialFormats": ["card"],
+            }
+        ]
+
+    def order_intent(self, order_intent_id: str) -> dict[str, Any]:
+        intent = self.intents.get(order_intent_id)
+        if intent is None:
+            raise CrossmintError("crossmint_error", "HTTP 404 from Crossmint", 404, "not found")
+        if self.verified_on_read and next_step(intent) in ("verify", "cvc"):
+            intent["rails"] = self._rails("ready")
+        return dict(intent)
+
+    def cancel_order_intent(self, order_intent_id: str) -> None:
+        self.cancelled_intents.append(order_intent_id)
+        if order_intent_id in self.intents:
+            self.intents[order_intent_id]["status"] = "cancelled"
+
+    def create_buyer_profile(self, profile: dict[str, Any]) -> dict[str, Any]:
+        bp = f"bp-{next(self._ids)}"
+        self.profiles[bp] = {"id": bp, **profile}
+        return dict(self.profiles[bp])
+
+    def update_buyer_profile(self, profile_id: str, profile: dict[str, Any]) -> dict[str, Any]:
+        if profile_id not in self.profiles:
+            raise CrossmintError("crossmint_error", "HTTP 404 from Crossmint", 404, "not found")
+        self.profiles[profile_id].update(profile)
+        return dict(self.profiles[profile_id])
 
 
 class CheckoutRun(BaseModel):
@@ -213,6 +530,8 @@ class CheckoutRun(BaseModel):
     instructions: str = ""
     category: str = Field(default="", description="A budget category hint for the rules")
     store: str = ""
+    # The store as its checkout names it (name, url, countryCode): a payment approval is for it.
+    merchant: dict[str, str] = Field(default_factory=dict)
     total_cents: int | None = None
     request_id: str | None = None
     paid: bool = False
@@ -348,7 +667,7 @@ class UniversalCheckout(Merchant):
             self._paid_outcome(run.id, "purchased")
             return purchase
         except ServiceError as e:
-            if e.code == "no_order_intent":
+            if e.code in ("no_order_intent", "signed_out"):
                 run.paid = False  # the client refused before sending anything
                 self._paid_outcome(run.id, "no_card")
                 raise
@@ -413,11 +732,14 @@ class UniversalCheckout(Merchant):
         action = self.client.read(run.id).get("requiredAction") or {}
         interaction = action.get("request", {}).get("interaction", {})
         amount = interaction.get("amount", {})
+        merchant = interaction.get("merchant") or {}
         same = (
             action.get("requestId") == run.request_id
             and interaction.get("kind") == "payment"
             and amount.get("kind") == "exact"
             and to_cents(amount.get("value", "0")) == approved
+            # The same store the payment approval was made for.
+            and (merchant.get("name") or run.store) == run.store
         )
         if not same:
             raise ServiceError(
@@ -512,6 +834,11 @@ class UniversalCheckout(Merchant):
             )
         merchant = interaction.get("merchant", {})
         run.store = merchant.get("name") or urlparse(run.url).hostname or run.url
+        run.merchant = {
+            "name": run.store,
+            "url": merchant.get("url") or run.url,
+            "countryCode": merchant.get("countryCode") or "US",
+        }
         run.total_cents = to_cents(amount["value"])
         self.emit(
             "universal.ready_to_pay", run_id=run.id, store=run.store, total_cents=run.total_cents

@@ -2,7 +2,52 @@
 
 A running digest for Pranav and Alex, newest first.
 
-## Real purchases through Crossmint (same branch)
+## A simpler console, and the Wallet in the app (same branch)
+
+**The console** (`python -m steward.console`) now opens to a chat, Claude-style: the conversation in
+the middle, and what Steward did (steps, and a summary with spending and grades) on the right. The
+sidebar has Wallet, Rules, your chats (saved ones from earlier sessions open read-only), and test
+runs as past conversations: this session's runs, saved runs and the Nov 4 samples. The + next to
+Test runs lists every task to run, Free or Live. Each view has its own address (`#/wallet`,
+`#/rules`, `#/chat/<id>`, `#/test/<task>`, `#/replay/<run>`), so reloading keeps your place.
+
+**The Wallet page** replaces pasting ids from Crossmint's app. You sign in with an email code
+(Stytch), add a card in Crossmint's card form (a secure frame: the number never reaches Steward),
+and save a shipping address (a Crossmint buyer profile). "Check my card" makes a $1.00 approval
+at a test store, runs your bank's check if it asks, and withdraws it.
+- `web/wallet.jsx` holds Crossmint's React components and Stytch's client, built into
+  `console/static/wallet.js` (committed; `npm install && npm run build` in `console/web` to change it).
+- The server keeps the session's JWT in memory only and calls Crossmint as you: client key, JWT,
+  and the console's origin, like Crossmint's quickstarts (`CrossmintApi` in `commerce/crossmint.py`).
+- Each Buy on a real store's card gets its own payment approval (an order intent) for that exact
+  total and store, made at the click (`ChatSession.authorize`). If the bank wants to confirm, the
+  page shows it, and Buy pays only once the approval is ready and matches the card, the total and
+  your card on file. Caps and your rules are checked before asking the bank. Unused approvals are
+  withdrawn. All the earlier guards stay: one decision at the click, the in-flight pause, pay once.
+- Pranav: `CrossmintClient` now takes a `CrossmintApi` (client key and JWT) instead of the server
+  key and `x-crossmint-user-id`, since Crossmint answers user-scoped calls only that way. Your
+  merchant logic in `UniversalCheckout` is unchanged; its runs now also keep the store's
+  `merchant` details for the approval.
+
+**One-time setup, staging first (no real money):**
+1. Crossmint staging console (staging.crossmint.com/console), API keys: a **client** key with
+   scopes `agent-checkouts.create`, `.read`, `.update`, `.cancel`,
+   `agent-checkouts.buyer-profiles.create`, `.read`, `.update`, `payment-methods.create`, `.read`,
+   `.update`, `order-intents.create`, `.read`. Add `http://127.0.0.1:8329` to its allowed origins.
+2. Stytch dashboard, Test environment: enable the Frontend SDK, add `http://127.0.0.1:8329` to its
+   authorized domains, and turn on Email OTP. In Crossmint's console, add this Stytch project under
+   3P Auth providers.
+3. `.env`: `CROSSMINT_CLIENT_API_KEY=ck_staging_...` and `STYTCH_PUBLIC_TOKEN=public-token-test-...`.
+   Restart the console and open http://127.0.0.1:8329 (not localhost: the origin must match).
+4. Wallet: sign in, add the test card 4242 4242 4242 4242 (any future date, any CVC), save an
+   address, and press Check my card. Staging has no store checkouts, so chats stay sandbox-only.
+
+**For a real purchase:** the same in production: a `ck_production_` key (same scopes and origin),
+Stytch's **Live** environment (`public-token-live-`, same SDK settings, registered in Crossmint's
+production console), a real low-limit card, and `STEWARD_REAL_PURCHASE=1`. Then type BUY on the
+Wallet, paste a small store's product link in a chat, and click Buy.
+
+## Real purchases through Crossmint (same branch) (superseded by the Wallet page above)
 
 The "Steward Real Purchase via Crossmint" design doc, with the card added in Crossmint's app.
 - Pranav's Crossmint merchant from `p/real-purchase` now lives in `commerce/crossmint.py` (his
@@ -19,15 +64,7 @@ The "Steward Real Purchase via Crossmint" design doc, with the card added in Cro
   recorded as real spending and pause real purchases.
 - Pranav: `Merchant._capture` is split into `_check_token` / `_record_capture` as on your branch.
 
-**To make the first real purchase** (from the design doc's checklist):
-1. In `.env`: `CROSSMINT_SERVER_KEY` (production), then restart the console.
-2. In Crossmint's app (their Agent Checkouts quickstart, with a live Stytch project): sign in,
-   add a low-limit card, save a shipping address (buyer profile), and create an order intent
-   (payment approval) for at most your cap. Copy the user id, buyer profile id and order intent id.
-3. My rules, Wallet: paste the ids and a label; check it shows the card.
-4. Do a dry run first: in the chat, paste a product link from a small store; Buy stops at the
-   payment step.
-5. When ready: `STEWARD_REAL_PURCHASE=1` in `.env`, restart, type BUY on the Wallet, then Buy.
+The pasted-ids wallet and its setup steps are replaced by the Wallet page (above).
 
 ## Sandbox chat (same branch)
 

@@ -12,3 +12,7 @@ build/
 .DS_Store
 runs/
 traces/
+node_modules/
+# Crossmint's quickstarts, cloned here for reference only
+card-permissions-quickstart/
+agent-checkout-quickstart/

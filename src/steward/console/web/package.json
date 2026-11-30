@@ -1,0 +1,19 @@
+{
+  "name": "steward-wallet",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The console Wallet page's Crossmint and Stytch components, built into ../static/wallet.js",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@crossmint/client-sdk-react-ui": "5.0.0",
+    "@stytch/vanilla-js": "6.4.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10"
+  }
+}

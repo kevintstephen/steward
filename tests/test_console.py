@@ -77,6 +77,10 @@ def test_a_free_run_waits_for_approval_on_the_page_then_passes(base):
     assert state["status"] == "done", state["error"]
     assert state["result"]["passed"] is True
     assert "payment.captured" in [e["topic"] for e in state["events"]]
+    # The sidebar lists it as a test run, with where it was saved.
+    (listed,) = call(f"{base}/api/runs")[1]
+    assert (listed["id"], listed["scene"], listed["passed"]) == (run, "hotel-nyc-usual", True)
+    assert listed["saved"] == state["result"]["saved"]
 
 
 def test_declining_on_the_page_means_no_charge(base):

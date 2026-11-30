@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import threading
 import time
 import urllib.error
@@ -349,6 +350,37 @@ def test_bad_chat_requests_are_refused(base):
     assert call(f"{base}/api/chat/{cid}/offer/offer-1", {"buy": True})[0] == 400
 
 
+def test_chats_are_listed_by_their_first_message_with_earlier_ones_saved(base, tmp_path):
+    assert call(f"{base}/api/chats")[1] == {"chats": []}
+    cid = call(f"{base}/api/chat", {})[1]["id"]
+    assert call(f"{base}/api/chats")[1] == {"chats": []}  # nothing said yet
+    call(f"{base}/api/chat/{cid}/message", {"text": "Buy me a jacket"})
+    deadline = time.monotonic() + 10
+    while not call(f"{base}/api/chats")[1]["chats"]:
+        assert time.monotonic() < deadline
+        time.sleep(0.02)
+    earlier = {
+        "id": "20261101-120000-1",
+        "events": [{"topic": "message.from_user", "payload": {"text": "A scarf, please"}}],
+    }
+    (tmp_path / "chats").mkdir(exist_ok=True)
+    (tmp_path / "chats" / "20261101-120000-1.json").write_text(json.dumps(earlier))
+    chats = call(f"{base}/api/chats")[1]["chats"]
+    assert [(c["title"], c["live"]) for c in chats] == [
+        ("Buy me a jacket", True),
+        ("A scarf, please", False),
+    ]
+    status, saved = call(f"{base}/api/chats/saved/20261101-120000-1")
+    assert status == 200 and saved["status"] == "saved" and saved["offer"] is None
+    assert call(f"{base}/api/chats/saved/..%2Fmy-rules")[0] == 404
+    assert call(f"{base}/api/chats/saved/nope")[0] == 404
+
+
+def test_chat_ids_are_dated_so_a_restart_cannot_reuse_one(tmp_path):
+    chat_id = Console(runs_dir=tmp_path, chat_model=lambda: Oracle([]).model()).chat_start()["id"]
+    assert re.fullmatch(r"\d{8}-\d{6}-1", chat_id)
+
+
 def test_product_pages_are_served_and_say_they_are_simulated(base):
     status, page = call(f"{base}/store/uniqlo/uld-jacket")
     assert status == 200 and "simulated store" in page and "$69.90" in page
@@ -364,9 +396,9 @@ def test_chat_without_a_model_says_how_to_start_one(tmp_path, monkeypatch):
         console.chat_start()
 
 
-def test_the_page_offers_the_chat_tab():
+def test_the_page_opens_to_a_chat():
     page = (Path(__file__).resolve().parent.parent / "src/steward/console/index.html").read_text()
-    assert '"chat", onclick: showChat' in page and "decideOffer" in page
+    assert "else showDraftChat();" in page and "decideOffer" in page
 
 
 # --- Found in review --------------------------------------------------------------------------

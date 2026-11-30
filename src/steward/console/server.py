@@ -10,7 +10,9 @@ from __future__ import annotations
 import html
 import json
 import os
+import re
 from collections.abc import Callable
+from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from itertools import count
 from pathlib import Path
@@ -20,6 +22,7 @@ from urllib.parse import unquote
 from pydantic import ValidationError
 
 from steward.agent.model import Model
+from steward.commerce.crossmint import CrossmintError, checked_id, next_step
 from steward.commerce.policy import dollars
 from steward.commerce.rules_book import RulesBook
 from steward.commerce.store import SqliteStore
@@ -33,8 +36,12 @@ from steward.sandbox.world import ServiceError
 
 HOST = "127.0.0.1"
 PAGE = Path(__file__).with_name("index.html")
+# Built from web/wallet.jsx (Crossmint's and Stytch's components); see web/README.md.
+STATIC = {"wallet.js": Path(__file__).with_name("static") / "wallet.js"}
 SAMPLES = ROOT / "docs" / "status" / "A-demo-samples"
 MAX_BODY_BYTES = 64_000
+SAVED_CHAT = re.compile(r"^[0-9]+(-[0-9]+)*$")
+CHAT_LIST_LIMIT = 40
 
 
 class _Server(ThreadingHTTPServer):
@@ -59,6 +66,7 @@ class Console:
         runs_dir: Path = ROOT / "runs" / "console",
         chat_model: Callable[[], Model] | None = None,
         crossmint_client: Callable[[], Any] | None = None,
+        crossmint_account: Any = None,
     ) -> None:
         self.runs_dir = runs_dir
         self.scenes = {scene.id: scene for scene in all_scenes()}
@@ -71,9 +79,11 @@ class Console:
         self.chats: dict[str, ChatSession] = {}
         self._chat_ids = count(1)
         self.catalog = ApparelStore(UNIQLO_SANDBOX, name="uniqlo")  # for product pages
-        # Your Crossmint card and the real-money switches. Tests pass a fake Crossmint client.
-        self.wallet = Wallet(self.book)
+        # Your Crossmint sign-in, card and address, and the real-money switches. Tests and page
+        # checks pass fakes for Crossmint's checkouts and account.
+        self.wallet = Wallet(self.book, account=crossmint_account)
         self.crossmint_client = crossmint_client
+        self._card_checks: set[str] = set()  # approvals made by "Check my card", to withdraw
 
     # --- Chat ---------------------------------------------------------------------------------
 
@@ -87,7 +97,8 @@ class Console:
                 "OPENROUTER_API_KEY set"
             )
         model = self.chat_model() if self.chat_model else claude_model()
-        chat_id = str(next(self._chat_ids))
+        # Unique across restarts, so saved chats from earlier sessions stay in the list.
+        chat_id = f"{datetime.now():%Y%m%d-%H%M%S}-{next(self._chat_ids)}"
         chat = ChatSession(
             chat_id,
             model,
@@ -128,40 +139,116 @@ class Console:
             raise BadRequest("nothing is waiting for that answer")
         return {"ok": True}
 
+    def chat_authorize(self, chat_id: str, offer_id: str, again: bool = False) -> dict[str, Any]:
+        """The Buy click on a real store's card: the payment approval, or its status after the
+        bank's check on the page."""
+        chat = self.chat(chat_id)
+        return _crossmint_call(
+            lambda: chat.approval_status(offer_id) if again else chat.authorize(offer_id)
+        )
+
+    def chat_list(self) -> dict[str, Any]:
+        """Chats for the sidebar, newest first: this session's, then saved ones from before."""
+        live = [
+            {"id": c.id, "title": c.title(), "status": c.status, "live": True}
+            for c in sorted(self.chats.values(), key=lambda c: c.id, reverse=True)
+            if c.title()
+        ]
+        seen = {c.id for c in self.chats.values()}
+        saved = []
+        folder = self.runs_dir / "chats"
+        files = sorted(folder.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+        for path in files[:CHAT_LIST_LIMIT]:
+            if path.stem in seen or not SAVED_CHAT.match(path.stem):
+                continue
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue  # a chat cut off mid-save shouldn't take the list down
+            title = data.get("title") or next(
+                (
+                    str(e.get("payload", {}).get("text", ""))
+                    for e in data.get("events", [])
+                    if e.get("topic") == "message.from_user"
+                ),
+                "",
+            )
+            if title:
+                saved.append({"id": path.stem, "title": str(title)[:80], "live": False})
+        return {"chats": live + saved}
+
+    def saved_chat(self, chat_id: str) -> dict[str, Any]:
+        if not SAVED_CHAT.match(chat_id):
+            raise NotFound(f"no saved chat {chat_id!r}")
+        path = self.runs_dir / "chats" / f"{chat_id}.json"
+        if not path.is_file():
+            raise NotFound(f"no saved chat {chat_id!r}")
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        return {**saved, "id": chat_id, "status": "saved", "offer": None, "pending": None}
+
+    def run_list(self) -> list[dict[str, Any]]:
+        """This session's test runs, newest first."""
+        return [
+            {
+                "id": r.id,
+                "scene": r.scene.id,
+                "title": r.scene.title,
+                "mode": r.mode,
+                "status": r.status,
+                "passed": r.result.get("passed") if r.result else None,
+                "saved": r.result.get("saved") if r.result else None,
+            }
+            for r in reversed(self.runs.values())
+        ]
+
     # --- Wallet -------------------------------------------------------------------------------
 
     def wallet_view(self) -> dict[str, Any]:
         return self.wallet.view()
 
-    def wallet_call(self, action: str, body: dict[str, Any]) -> dict[str, Any]:
+    def wallet_call(
+        self, action: str, body: dict[str, Any], origin: str | None = None
+    ) -> dict[str, Any]:
         w = self.wallet
-        try:
-            if action == "card":
-                # Passed as sent: the wallet refuses anything that isn't a non-empty string.
-                label = body.get("card_label", "")
-                return w.set_card(
-                    body.get("crossmint_user_id"),  # type: ignore[arg-type]
-                    body.get("buyer_profile_id"),  # type: ignore[arg-type]
-                    body.get("order_intent_id"),  # type: ignore[arg-type]
-                    label if isinstance(label, str) else "",
-                )
-            if action == "remove":
-                return w.remove_card()
-            if action == "real":
-                on = body.get("on")
-                if not isinstance(on, bool):
-                    raise BadRequest("send {on: true, typed: 'BUY'} or {on: false}")
-                return w.set_real(on, str(body.get("typed", "")))
-            if action == "pause":
-                paused = body.get("paused")
-                if not isinstance(paused, bool):
-                    raise BadRequest("send {paused: true} or {paused: false}")
-                return w.set_paused(paused, "paused on the Wallet section" if paused else "")
-            if action == "caps":
-                return w.set_caps(body.get("per_purchase_cents"), body.get("monthly_cents"))  # type: ignore[arg-type]
-        except ValueError as e:
-            raise BadRequest(str(e)) from None
-        raise NotFound(f"no wallet action {action!r}")
+        calls: dict[str, Callable[[], dict[str, Any]]] = {
+            "session": lambda: w.set_session(body.get("jwt"), body.get("email", ""), origin),
+            "signout": w.sign_out,
+            "card": lambda: w.save_card(body.get("payment_method_id"), body.get("label", "")),
+            "card-refresh": w.refresh_card,
+            "remove-card": w.remove_card,
+            "address": lambda: w.save_address(body),
+            "real": lambda: w.set_real(_bool(body, "on"), str(body.get("typed", ""))),
+            "pause": lambda: w.set_paused(
+                _bool(body, "paused"), "paused on the Wallet page" if body.get("paused") else ""
+            ),
+            "caps": lambda: w.set_caps(body.get("per_purchase_cents"), body.get("monthly_cents")),  # type: ignore[arg-type]
+            "check": self._check_card,
+        }
+        call = calls.get(action)
+        if call is None:
+            raise NotFound(f"no wallet action {action!r}")
+        return _crossmint_call(call)
+
+    def _check_card(self) -> dict[str, Any]:
+        intent = self.wallet.check_card()
+        intent_id = checked_id(intent.get("orderIntentId"), "approval id")
+        self._card_checks.add(intent_id)
+        return {"id": intent_id, **_step_view(intent)}
+
+    def card_check(self, intent_id: str, done: bool = False) -> dict[str, Any]:
+        """The card check's approval after the bank's check; `done` withdraws it."""
+        if intent_id not in self._card_checks:
+            raise NotFound("no card check with that id")
+        if done:
+            self._card_checks.discard(intent_id)
+            self.wallet.cancel_approval(intent_id)
+            return {"ok": True}
+        return _crossmint_call(
+            lambda: {"id": intent_id, **_step_view(self.wallet.approval(intent_id))}
+        )
+
+    def wallet_config(self) -> dict[str, Any]:
+        return {**self.wallet.public_config(), "bundle": STATIC["wallet.js"].is_file()}
 
     def product_page(self, store: str, sku: str) -> bytes:
         if store != self.catalog.name:
@@ -288,6 +375,34 @@ border-radius:8px}}h1{{margin:.6em 0 .2em}}.price{{font-size:24px;font-weight:70
         return {"text": (SAMPLES / "pilot-results.txt").read_text(encoding="utf-8")}
 
 
+def _bool(body: dict[str, Any], name: str) -> bool:
+    value = body.get(name)
+    if not isinstance(value, bool):
+        raise BadRequest(f"send {{{name}: true}} or {{{name}: false}}")
+    return value
+
+
+def _step_view(intent: dict[str, Any]) -> dict[str, Any]:
+    step = next_step(intent)
+    return {
+        "status": step,
+        "order_intent": intent if step == "verify" else None,
+        "payment_method_id": intent.get("paymentMethodId") if step == "cvc" else None,
+    }
+
+
+def _crossmint_call(call: Callable[[], dict[str, Any]]) -> dict[str, Any]:
+    """Run a wallet or approval call; what goes wrong is a 400 the page can show."""
+    try:
+        return call()
+    except CrossmintError as e:
+        raise BadRequest(f"{e.message}: {e.detail}" if e.detail else e.message) from None
+    except ServiceError as e:
+        raise BadRequest(e.message) from None
+    except ValueError as e:
+        raise BadRequest(str(e)) from None
+
+
 def _scene_json(scene: Scene) -> dict[str, Any]:
     return {
         "id": scene.id,
@@ -340,8 +455,29 @@ def make_server(console: Console, port: int = 8329) -> ThreadingHTTPServer:
                 self._send_json(200, console.rules())
             elif path == "/api/wallet":
                 self._send_json(200, console.wallet_view())
+            elif path == "/api/wallet/config":
+                self._send_json(200, console.wallet_config())
+            elif parts[:3] == ["api", "wallet", "check"] and len(parts) == 4:
+                self._send_json(200, console.card_check(parts[3]))
+            elif parts[:2] == ["static", "wallet.js"] and len(parts) == 2:
+                if not STATIC["wallet.js"].is_file():
+                    raise NotFound(path)
+                self._send(200, STATIC["wallet.js"].read_bytes(), "text/javascript; charset=utf-8")
+            elif path == "/api/chats":
+                self._send_json(200, console.chat_list())
+            elif parts[:3] == ["api", "chats", "saved"] and len(parts) == 4:
+                self._send_json(200, console.saved_chat(parts[3]))
+            elif path == "/api/runs":
+                self._send_json(200, console.run_list())
             elif parts[:2] == ["api", "chat"] and len(parts) == 3:
                 self._send_json(200, console.chat(parts[2]).state())
+            elif (
+                parts[:2] == ["api", "chat"]
+                and len(parts) == 6
+                and parts[3] == "offer"
+                and parts[5] == "approval"
+            ):
+                self._send_json(200, console.chat_authorize(parts[2], parts[4], again=True))
             elif parts[0] == "store" and len(parts) == 3:
                 self._send(
                     200, console.product_page(parts[1], parts[2]), "text/html; charset=utf-8"
@@ -373,8 +509,17 @@ def make_server(console: Console, port: int = 8329) -> ThreadingHTTPServer:
                 self._send_json(200, console.chat_reply(parts[2], body))
             elif parts[:2] == ["api", "chat"] and len(parts) == 5 and parts[3] == "offer":
                 self._send_json(200, console.chat_offer(parts[2], parts[4], body))
+            elif (
+                parts[:2] == ["api", "chat"]
+                and len(parts) == 6
+                and parts[3] == "offer"
+                and parts[5] == "approval"
+            ):
+                self._send_json(200, console.chat_authorize(parts[2], parts[4]))
+            elif parts[:3] == ["api", "wallet", "check"] and len(parts) == 5 and parts[4] == "done":
+                self._send_json(200, console.card_check(parts[3], done=True))
             elif parts[:2] == ["api", "wallet"] and len(parts) == 3:
-                self._send_json(200, console.wallet_call(parts[2], body))
+                self._send_json(200, console.wallet_call(parts[2], body, origin))
             elif parts == ["api", "rules", "change"]:
                 self._send_json(200, console.rules_change(body))
             elif parts[:3] == ["api", "rules", "waiting"] and len(parts) == 4:

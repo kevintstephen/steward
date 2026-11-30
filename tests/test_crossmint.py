@@ -16,9 +16,15 @@ from typing import Any, Self
 import pytest
 
 from steward.commerce.crossmint import (
+    PRODUCTION_API,
+    CrossmintApi,
     CrossmintClient,
+    CrossmintError,
     FakeCrossmint,
     UniversalCheckout,
+    environment_of,
+    next_step,
+    to_amount,
     to_cents,
 )
 from steward.commerce.gateway import CommerceGateway
@@ -28,6 +34,13 @@ from steward.sandbox.world import ServiceError, World
 
 URL = "https://shop.example.com/products/sticker-pack"
 BUDGET = 2500
+KEY = "ck_production_secret_key"
+JWT = "eyJhbGciOi.jwt-secret-payload.signature"
+ORIGIN = "http://127.0.0.1:8329"
+
+
+def api(jwt: str | None = JWT) -> CrossmintApi:
+    return CrossmintApi(KEY, lambda: jwt, lambda: ORIGIN, PRODUCTION_API)
 
 
 def setup(
@@ -68,7 +81,12 @@ def test_the_store_gets_the_url_task_and_cap_and_the_agent_gets_the_exact_total(
         "total_cents": 847,
     }
     assert fake.started == [
-        {"url": URL, "task": "Buy one sticker pack. Pay by card.", "max_cost_cents": 2000}
+        {
+            "url": URL,
+            "task": "Buy one sticker pack. Pay by card.",
+            "max_cost_cents": 2000,
+            "buyer_profile_id": None,
+        }
     ]
     assert store.quote_amount("run-1") == 847
     assert "universal.ready_to_pay" in topics(world)
@@ -269,7 +287,7 @@ def test_a_garbled_reply_is_a_service_error(monkeypatch):
         return FakeResponse(b"<html>not json</html>")
 
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
-    assert error_code(lambda: CrossmintClient("sk_key").read("run-1")) == "crossmint_unreachable"
+    assert error_code(lambda: CrossmintClient(api()).read("run-1")) == "crossmint_unreachable"
 
 
 def test_a_declined_card_or_no_order_records_no_charge():
@@ -418,14 +436,16 @@ def test_the_client_sends_what_the_api_documents(monkeypatch):
         return FakeResponse(b'{"runId": "run-1", "status": "queued"}')
 
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
-    client = CrossmintClient("sk_key", "user-1", "buyer-1", "intent-1")
+    client = CrossmintClient(api(), "buyer-1", "intent-1")
     client.start(URL, "Buy one.", 2500)
     client.pay("run-1", "req-pay")
 
     start, pay = sent
     assert start.full_url == "https://www.crossmint.com/api/unstable/agent-checkouts"
-    assert start.get_header("X-api-key") == "sk_key"
-    assert start.get_header("X-crossmint-user-id") == "user-1"
+    # As the signed-in user: the client key, their session, and the console's origin.
+    assert start.get_header("X-api-key") == KEY
+    assert start.get_header("Authorization") == f"Bearer {JWT}"
+    assert start.get_header("Origin") == ORIGIN
     assert json.loads(start.data) == {
         "request": {"startUrl": URL, "task": "Buy one."},
         "constraints": {"maxCost": {"amount": "25.00", "currency": "USD"}},
@@ -447,7 +467,7 @@ def test_paying_with_no_saved_card_sends_nothing(monkeypatch):
         raise AssertionError("no request should be sent")
 
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
-    client = CrossmintClient("sk_key")
+    client = CrossmintClient(api())
     assert error_code(lambda: client.pay("run-1", "req-pay")) == "no_order_intent"
 
 
@@ -458,10 +478,10 @@ def test_http_errors_are_readable_and_never_include_the_key(monkeypatch):
 
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
     with pytest.raises(ServiceError) as e:
-        CrossmintClient("sk_secret_key").read("run-1")
+        CrossmintClient(api()).read("run-1")
     assert e.value.code == "crossmint_error"
     assert "403" in e.value.message
-    assert "sk_secret_key" not in e.value.message
+    assert KEY not in e.value.message and JWT not in e.value.message
 
 
 def test_secrets_never_reach_the_model_or_the_event_log(monkeypatch):
@@ -482,7 +502,7 @@ def test_secrets_never_reach_the_model_or_the_event_log(monkeypatch):
         return FakeResponse(json.dumps(next(replies)).encode())
 
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
-    client = CrossmintClient("sk_secret_key", "user-1", "buyer-secret", "intent-secret")
+    client = CrossmintClient(api(), "buyer-secret", "intent-secret")
     store, gateway, _, world = setup(client)  # type: ignore[arg-type]
     view = store.start(URL, "Buy one.", 2000)
     purchase = gateway.checkout("crossmint", "run-1")
@@ -497,7 +517,7 @@ def test_secrets_never_reach_the_model_or_the_event_log(monkeypatch):
             [e.model_dump(mode="json") for e in world.bus.log],
         ]
     )
-    for secret in ("intent-secret", "sk_secret_key", "buyer-secret"):
+    for secret in ("intent-secret", KEY, JWT, "buyer-secret"):
         assert secret not in seen
 
 
@@ -536,6 +556,106 @@ def test_crossmint_error_text_never_reaches_the_agent(monkeypatch):
         raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, body)
 
     monkeypatch.setattr(urllib.request, "urlopen", urlopen)
-    with pytest.raises(ServiceError) as e:
-        CrossmintClient("sk_key", buyer_profile_id="buyer-secret-1").read("run-1")
+    with pytest.raises(CrossmintError) as e:
+        CrossmintClient(api(), buyer_profile_id="buyer-secret-1").read("run-1")
     assert e.value.message == "HTTP 404 from Crossmint"
+    assert "no such buyer profile" in e.value.detail  # kept for the Wallet page only
+
+
+# --- Calls as the signed-in user ------------------------------------------------------------
+
+
+def test_signed_out_nothing_is_sent(monkeypatch):
+    def urlopen(*args: Any, **kwargs: Any) -> None:
+        raise AssertionError("no request should be sent")
+
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    assert error_code(lambda: CrossmintClient(api(jwt=None)).read("run-1")) == "signed_out"
+
+
+def test_ids_that_could_change_the_path_are_refused_before_a_call(monkeypatch):
+    def urlopen(*args: Any, **kwargs: Any) -> None:
+        raise AssertionError("no request should be sent")
+
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    for bad in ("../payment-methods", "..", "run 1", "", "a/b", ".hidden"):
+        with pytest.raises(ValueError):
+            CrossmintClient(api()).read(bad)
+        with pytest.raises(ValueError):
+            api().order_intent(bad)
+
+
+def test_a_payment_approval_is_for_one_exact_total_and_store(monkeypatch):
+    sent: list[urllib.request.Request] = []
+
+    def urlopen(request: urllib.request.Request, timeout: float) -> FakeResponse:
+        sent.append(request)
+        return FakeResponse(b'{"orderIntentId": "oi-1", "status": "active", "rails": []}')
+
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    store = {"name": "Sticker Shop", "url": "https://shop.example.com", "countryCode": "US"}
+    when = datetime(2026, 11, 5, 12, tzinfo=UTC)
+    api().create_order_intent("pm-1", 847, store, "Steward: one sticker pack", when)
+    (request,) = sent
+    assert request.full_url == "https://www.crossmint.com/api/unstable/order-intents"
+    assert json.loads(request.data) == {
+        "paymentMethodId": "pm-1",
+        "amount": {"value": "8.47", "currency": "USD"},
+        "merchant": store,
+        "description": "Steward: one sticker pack",
+        "expiresAt": "2026-11-05T12:00:00+00:00",
+    }
+
+
+def test_signed_out_at_the_payment_sends_nothing_and_is_not_an_unknown_outcome():
+    class SignedOut(FakeCrossmint):
+        def pay(self, run_id: str, request_id: str) -> None:
+            raise CrossmintError("signed_out", "You're signed out.")
+
+    paused = []
+    fake = SignedOut()
+    store, gateway, _, _ = setup(fake)
+    store.on_unconfirmed = paused.append
+    store.start(URL, "Buy one.", 2000)
+    assert error_code(lambda: gateway.checkout("crossmint", "run-1")) == "signed_out"
+    assert store.state.runs["run-1"].paid is False and paused == []
+
+
+def test_the_environment_comes_from_the_key_and_must_agree():
+    assert environment_of("ck_production_abc") == "production"
+    assert environment_of("ck_staging_abc") == "staging"
+    assert environment_of("ck_staging_abc", "Staging") == "staging"
+    with pytest.raises(ValueError):
+        environment_of("ck_staging_abc", "production")
+    with pytest.raises(ValueError):
+        environment_of("ck_production_abc", "test")
+
+
+def test_amounts_go_out_as_dollars_with_cents():
+    assert [to_amount(c) for c in (847, 100, 5, 2500)] == ["8.47", "1.00", "0.05", "25.00"]
+
+
+def test_what_an_approval_needs_next():
+    def intent(*rails: dict[str, Any], **extra: Any) -> dict[str, Any]:
+        return {"status": "active", "rails": list(rails), **extra}
+
+    card = ["card"]
+    active = {"rail": "agentic-token", "status": "active", "credentialFormats": card}
+    pending = {"rail": "agentic-token", "status": "pending_verification", "credentialFormats": card}
+    cvc = {
+        "rail": "encrypted-card",
+        "status": "pending_cvc_recollection",
+        "credentialFormats": card,
+    }
+    config = {
+        "verificationConfig": {"environment": "test", "publicApiKey": "pk", "allowanceId": "a"}
+    }
+    assert next_step(intent(active)) == "ready"
+    assert next_step(intent(pending, **config)) == "verify"
+    assert next_step(intent(pending)) == "failed"  # nothing to verify with
+    assert next_step(intent(cvc)) == "cvc"
+    assert next_step({**intent(active), "status": "expired"}) == "failed"
+    assert (
+        next_step(intent({"rail": "spt", "status": "active", "credentialFormats": ["identifier"]}))
+        == "failed"
+    )
