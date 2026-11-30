@@ -7,16 +7,16 @@ All of it is set up on the Wallet page, with Crossmint's own components:
 2. Add your card in Crossmint's card form, a secure frame on the page. The number goes to
    Crossmint's vault and never reaches Steward, which keeps the card's id and a label ("Visa
    ending 4242") and enrolls the card for agent payments.
-3. Your shipping address, saved at Crossmint as a buyer profile, so the store ships to you.
+3. Your shipping address. Every order ships there: the chat gets it at each turn, and it's
+   saved at Crossmint as a buyer profile (once you're signed in), so a real store ships to you.
 
 Each purchase gets its own payment approval (an order intent) at the Buy click, for that total
 and that store only. Your bank may ask you to confirm it on the page.
 
 Real money pays only when all of these hold. The chat decides at the Buy click, from one reading
 of the wallet, and pays only if they still hold right before the payment is sent:
-- `STEWARD_REAL_PURCHASE=1` in `.env`, and production Crossmint keys (staging can check cards
-  and approvals, but has no store checkouts);
-- the Wallet's switch is on, which you turn on by typing BUY;
+- production Crossmint keys (staging can check cards and approvals, but has no store checkouts);
+- the Wallet's Real purchases switch is on (the page asks you to confirm);
 - you're signed in, and the card and the address are set up;
 - real purchases aren't paused (a payment with an unknown outcome pauses them);
 - the total is under the per-purchase cap, and this month's real spending plus it is under the
@@ -46,7 +46,6 @@ from pydantic import AwareDatetime, BaseModel, Field
 
 from steward.commerce.crossmint import (
     PRODUCTION_API,
-    REAL_PURCHASE_ENV,
     STAGING_API,
     CrossmintApi,
     CrossmintClient,
@@ -89,6 +88,10 @@ class WalletState(BaseModel):
     card_rails: list[dict[str, Any]] = Field(default_factory=list)
     buyer_profile_id: str = ""
     ship_to: str = ""
+    # The address form as you filled it in (for the page and the chat), and whether Crossmint's
+    # copy (the buyer profile) is up to date with it.
+    address: dict[str, str] = Field(default_factory=dict)
+    address_at_crossmint: bool = False
     real_on: bool = False
     paused: bool = False
     pause_reason: str = ""
@@ -144,12 +147,29 @@ def _text(fields: Mapping[str, Any], name: str, limit: int = 100, required: bool
     return value
 
 
-def address_profile(fields: Mapping[str, Any], email: str) -> tuple[dict[str, Any], str]:
-    """A Crossmint buyer profile from the page's address form, and one line to show for it."""
+def us_phone(raw: str) -> str:
+    """A phone number as Crossmint wants it (E.164: +16505550123). US numbers for now."""
+    if not raw:
+        return ""
+    digits = re.sub(r"\D", "", raw)
+    if raw.strip().startswith("+") and 8 <= len(digits) <= 15:
+        return "+" + digits
+    if len(digits) == 10:
+        return "+1" + digits
+    if len(digits) == 11 and digits.startswith("1"):
+        return "+" + digits
+    raise ValueError("phone must be a US number, like 650 555 0123")
+
+
+def address_profile(
+    fields: Mapping[str, Any], email: str
+) -> tuple[dict[str, Any], str, dict[str, str]]:
+    """From the page's address form: a Crossmint buyer profile, one line to show for it, and the
+    form's fields cleaned up (to save and show again)."""
     first = _text(fields, "first_name", required=True)
     last = _text(fields, "last_name", required=True)
     contact_email = _text(fields, "email", 254) or email
-    phone = _text(fields, "phone", 30)
+    phone = us_phone(_text(fields, "phone", 30))
     line1 = _text(fields, "line1", 200, required=True)
     line2 = _text(fields, "line2", 200)
     city = _text(fields, "city", required=True)
@@ -181,7 +201,19 @@ def address_profile(fields: Mapping[str, Any], email: str) -> tuple[dict[str, An
         profile["contact"] = contact
     place = ", ".join(x for x in (line1, line2, city) if x)
     ship_to = f"{first} {last}, {place}, {' '.join(x for x in (state, postal) if x)}".strip(", ")
-    return profile, ship_to
+    clean = {
+        "first_name": first,
+        "last_name": last,
+        "email": _text(fields, "email", 254),
+        "phone": phone,
+        "line1": line1,
+        "line2": line2,
+        "city": city,
+        "state": state,
+        "postal_code": postal,
+        "country": country,
+    }
+    return profile, ship_to, clean
 
 
 class Wallet:
@@ -247,9 +279,6 @@ class Wallet:
             "stytch_public_token": self.stytch_token() if self.configured() else "",
         }
 
-    def env_switch(self) -> bool:
-        return self.env.get(REAL_PURCHASE_ENV) == "1"
-
     # --- Signing in -----------------------------------------------------------------------------
 
     def set_session(self, jwt: Any, email: Any = "", origin: str | None = None) -> dict[str, Any]:
@@ -279,10 +308,14 @@ class Wallet:
             if s.user_id != user_id:
                 if s.payment_method_id or s.buyer_profile_id:
                     # Another account's (or the old pasted-ids setup's): they can't pay here.
-                    s.payment_method_id = s.card_label = s.buyer_profile_id = s.ship_to = ""
+                    # Your address stays; it's saved at Crossmint again for this account.
+                    s.payment_method_id = s.card_label = s.buyer_profile_id = ""
                     s.card_rails = []
                     s.real_on = False
-                    what = f"signed in as {email or 'another account'}: card and address cleared"
+                    s.address_at_crossmint = False
+                    if not s.address:
+                        s.ship_to = ""  # only the old setup's id was there, not an address
+                    what = f"signed in as {email or 'another account'}: card cleared"
                 else:
                     what = f"signed in as {email or 'you'}"
                 s.user_id, s.email = user_id, email
@@ -290,6 +323,12 @@ class Wallet:
             elif email and email != s.email:
                 s.email = email
                 self._save(s, f"email is now {email}")
+            unsynced = bool(s.address) and not s.address_at_crossmint
+        if unsynced and self.configured():
+            try:
+                self._address_to_crossmint()
+            except (ServiceError, ValueError):
+                pass  # the page shows it isn't at Crossmint yet; saving again retries
         return self.view()
 
     def sign_out(self) -> dict[str, Any]:
@@ -357,19 +396,13 @@ class Wallet:
             self.configured()
             and self.signed_in()
             and self.card_ready(s)
-            and bool(s.buyer_profile_id and s.ship_to)
+            and bool(s.buyer_profile_id and s.address_at_crossmint)
         )
 
     def real_enabled(self) -> bool:
         """Whether a Buy click would pay with real money right now."""
         s = self.state()
-        return (
-            self.env_switch()
-            and self.agent_checkouts()
-            and s.real_on
-            and not s.paused
-            and self.ready(s)
-        )
+        return self.agent_checkouts() and s.real_on and not s.paused and self.ready(s)
 
     def real_spent_this_month(self) -> int:
         now = self.clock()
@@ -403,9 +436,15 @@ class Wallet:
             }
             if s.payment_method_id
             else None,
-            "address": {"ship_to": s.ship_to} if s.buyer_profile_id else None,
+            "address": {
+                "ship_to": s.ship_to,
+                "fields": s.address,
+                "at_crossmint": s.address_at_crossmint,
+            }
+            if s.address
+            else None,
             "ready": self.ready(s),
-            "env_switch": self.env_switch(),
+            "missing": self.missing(s),
             "real_on": s.real_on,
             "paused": s.paused,
             "pause_reason": s.pause_reason,
@@ -463,9 +502,26 @@ class Wallet:
         return self.view()
 
     def save_address(self, fields: Mapping[str, Any]) -> dict[str, Any]:
+        """Your shipping address, for every order. Saved here at once, and at Crossmint too when
+        you're signed in (a Crossmint refusal is raised after the local save)."""
         s = self.state()
         session = self._session
-        profile, ship_to = address_profile(fields, (session.email if session else "") or s.email)
+        _, ship_to, clean = address_profile(fields, (session.email if session else "") or s.email)
+        with self._lock:
+            s = self.state()
+            s.address, s.ship_to, s.address_at_crossmint = clean, ship_to, False
+            self._save(s, "shipping address saved")
+        if self.configured() and self.signed_in():
+            self._address_to_crossmint()
+        return self.view()
+
+    def _address_to_crossmint(self) -> None:
+        """Save the address as this account's Crossmint buyer profile (update it if there is one)."""
+        s = self.state()
+        if not s.address:
+            return
+        sent = dict(s.address)
+        profile, _, _ = address_profile(sent, s.email)
         api = self._api()
         saved = None
         if s.buyer_profile_id:
@@ -480,9 +536,46 @@ class Wallet:
         checked_id(profile_id, "address id")
         with self._lock:
             s = self.state()
-            s.buyer_profile_id, s.ship_to = str(profile_id), ship_to
-            self._save(s, "shipping address saved")
-        return self.view()
+            s.buyer_profile_id = str(profile_id)
+            # Up to date only if the address wasn't changed again while this was being sent.
+            if s.address == sent:
+                s.address_at_crossmint = True
+                self.book.store.put(KEY, s.model_dump(mode="json"))
+
+    def home_address(self) -> dict[str, str] | None:
+        """The address in the shape the agent's memory keeps (line1, city, state, zip)."""
+        a = self.state().address
+        if not a:
+            return None
+        line1 = ", ".join(x for x in (a.get("line1", ""), a.get("line2", "")) if x)
+        return {"line1": line1, "city": a["city"], "state": a["state"], "zip": a["postal_code"]}
+
+    def ship_to_line(self) -> str:
+        """Who and where an order goes to, with the phone, for the agent's context."""
+        s = self.state()
+        if not s.address:
+            return ""
+        phone = s.address.get("phone")
+        return s.ship_to + (f" (phone {phone})" if phone else "")
+
+    def missing(self, s: WalletState | None = None) -> str:
+        """What real purchases still need, in a few words, or "" when they're ready."""
+        s = s or self.state()
+        if not self.configured():
+            return "Connect Crossmint first"
+        if not self.agent_checkouts():
+            return "Real stores need Crossmint production keys"
+        if not self.signed_in():
+            return "Sign in first"
+        if not s.address:
+            return "Add your shipping address first"
+        if not s.address_at_crossmint:
+            return "Save your address again: Crossmint doesn't have it yet"
+        if not s.payment_method_id:
+            return "Add your card first"
+        if not self.card_ready(s):
+            return "Your card isn't enrolled for agent payments yet"
+        return ""
 
     # --- Payment approvals ------------------------------------------------------------------------
 
@@ -526,14 +619,14 @@ class Wallet:
 
     # --- Real money ---------------------------------------------------------------------------
 
-    def set_real(self, on: bool, typed: str = "") -> dict[str, Any]:
+    def set_real(self, on: bool) -> dict[str, Any]:
+        """The Real purchases switch. On only when everything is ready."""
         with self._lock:
             s = self.state()
             if on:
-                if typed.strip() != "BUY":
-                    raise ValueError("type BUY to turn real purchases on")
-                if not self.ready(s):
-                    raise ValueError("sign in, add your card and your shipping address first")
+                missing = self.missing(s)
+                if missing:
+                    raise ValueError(missing)
             s.real_on = on
             self._save(s, "real purchases on" if on else "real purchases off")
         return self.view()

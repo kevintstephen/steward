@@ -26,7 +26,7 @@ from steward.sandbox.world import ServiceError
 PT = timezone(timedelta(hours=-8))
 NOW = datetime(2026, 11, 29, 9, tzinfo=PT)
 URL = "https://shop.example.com/products/sticker-pack"
-ENV_ON = {"STEWARD_REAL_PURCHASE": "1"}
+ENV_ON: dict[str, str] = {}
 ADDRESS = {
     "first_name": "Kevin",
     "last_name": "Stephen",
@@ -77,7 +77,7 @@ def wallet(
     if address:
         w.save_address(ADDRESS)
     if real:
-        w.set_real(True, "BUY")
+        w.set_real(True)
     return w
 
 
@@ -170,12 +170,15 @@ def test_the_session_never_leaves_the_wallet():
     assert "jwt-secret-signature" not in seen and token() not in seen
 
 
-def test_signing_in_as_another_account_clears_the_card_and_address():
+def test_signing_in_as_another_account_clears_the_card_and_keeps_your_address():
     w = wallet(real=True)
+    old_profile = w.state().buyer_profile_id
     w.set_session(token(user="someone-else"), "other@example.com")
     v = w.view()
-    assert (v["card"], v["address"], v["real_on"]) == (None, None, False)
-    assert "card and address cleared" in v["history"][0]["what"]
+    assert (v["card"], v["real_on"]) == (None, False)
+    assert "card cleared" in v["history"][0]["what"]
+    # The address is yours: it's saved at Crossmint again, for this account.
+    assert v["address"]["at_crossmint"] and w.state().buyer_profile_id != old_profile
 
 
 def test_the_old_pasted_ids_are_cleared_at_the_first_sign_in():
@@ -240,12 +243,31 @@ def test_a_card_number_or_a_bad_id_is_refused():
 
 
 def test_signed_out_nothing_reaches_crossmint():
-    w = wallet(card=False)
+    w = wallet(card=False, address=False)
     w.sign_out()
     with pytest.raises(CrossmintError, match="signed out"):
         w.save_card(account_of(w).add_card(), "Visa")
-    with pytest.raises(CrossmintError, match="signed out"):
-        w.save_address(ADDRESS)
+    v = w.save_address(ADDRESS)  # saved here for every order, not at Crossmint yet
+    assert v["address"]["ship_to"].startswith("Kevin Stephen") and not v["address"]["at_crossmint"]
+    assert account_of(w).profiles == {}
+
+
+def test_an_address_saved_before_signing_in_goes_to_crossmint_at_sign_in():
+    account = FakeCrossmintAccount()
+    w = Wallet(book(), env=ENV_ON, clock=lambda: NOW, account=account)
+    w.save_address(ADDRESS)
+    w.set_session(token(), "kevin@example.com")
+    assert w.view()["address"]["at_crossmint"] and len(account.profiles) == 1
+
+
+def test_the_phone_goes_to_crossmint_in_its_format():
+    w = wallet(address=False)
+    w.save_address({**ADDRESS, "phone": "(908) 655-8574"})
+    (profile,) = account_of(w).profiles.values()
+    assert profile["contact"]["phone"] == "+19086558574"
+    assert w.view()["address"]["fields"]["phone"] == "+19086558574"
+    with pytest.raises(ValueError, match="phone"):
+        w.save_address({**ADDRESS, "phone": "555-1234"})
 
 
 def test_the_address_becomes_one_buyer_profile_updated_in_place():
@@ -280,15 +302,25 @@ def test_a_bad_address_is_refused():
 # --- Real money -------------------------------------------------------------------------------
 
 
-def test_real_money_needs_the_env_switch_typed_buy_a_card_and_an_address():
+def test_the_switch_turns_on_only_with_a_card_and_an_address():
     w = wallet()
-    with pytest.raises(ValueError, match="type BUY"):
-        w.set_real(True, "yes")
-    w.set_real(True, "BUY")
-    assert w.real_enabled()
-    assert not wallet(env={}, real=True).real_enabled()  # no STEWARD_REAL_PURCHASE=1
-    with pytest.raises(ValueError, match="address"):
-        wallet(address=False).set_real(True, "BUY")
+    w.set_real(True)
+    assert w.real_enabled() and w.view()["missing"] == ""
+    w.set_real(False)
+    assert not w.real_enabled()
+    with pytest.raises(ValueError, match="shipping address"):
+        wallet(address=False).set_real(True)
+    with pytest.raises(ValueError, match="card"):
+        wallet(card=False).set_real(True)
+    assert wallet(env={}, real=True).real_enabled()  # no .env switch any more
+
+
+def test_staging_keys_leave_the_switch_off_with_a_reason():
+    env = {"CROSSMINT_CLIENT_API_KEY": "ck_staging_x", "STYTCH_PUBLIC_TOKEN": "public-token-test-x"}
+    w = Wallet(book(), env=env, clock=lambda: NOW)
+    assert "production" in w.missing()
+    with pytest.raises(ValueError, match="production"):
+        w.set_real(True)
 
 
 def test_keys_decide_the_environment_and_staging_has_no_store_checkouts():
@@ -486,7 +518,7 @@ def test_an_approval_for_another_total_or_card_pays_nothing():
     open_offer(c2)
     c2.authorize(c2.offer.id)
     w2.save_card(account_of(w2).add_card("visa", "1111"), "Visa ending 1111")
-    w2.set_real(True, "BUY")
+    w2.set_real(True)
     click(c2)
     assert fake2.payments == [] and "another card" in decided(c2)["reason"]
 
@@ -538,6 +570,22 @@ def test_no_secret_reaches_the_agent_the_page_or_the_saved_chat(tmp_path):
         assert secret not in seen
 
 
+def test_the_chat_ships_to_the_wallet_address_and_the_card_shows_the_budget():
+    w = wallet(address=False)
+    palo_alto = {"line1": "1755 University Ave", "city": "Palo Alto", "postal_code": "94301"}
+    w.save_address({**ADDRESS, **palo_alto})
+    titled = ["offer_purchase", {"merchant": "crossmint", "quote_id": "run-1", "title": "Stickers"}]
+    c, _ = chat(w, steps=[[START], [titled], "Done."])
+    open_offer(c)
+    assert c.memory.state.addresses["home"].line1 == "1755 University Ave"
+    first = next(m for m in c.agent.history if m["role"] == "user")
+    assert "Ship to: Kevin Stephen, 1755 University Ave, Palo Alto, CA 94301" in str(first)
+    offer = c.offer
+    assert offer.title == "Stickers" and offer.ship_to.startswith("Kevin Stephen, 1755")
+    assert (offer.budget_cents, offer.budget_spent_cents) == (20_000, 0)  # household, starter
+    assert offer.budget_period == "this month"
+
+
 def test_without_crossmint_the_chat_has_no_real_store():
     w = Wallet(book(), env={}, clock=lambda: NOW)
     c = ChatSession("t", Oracle([]).model(), w.book, clock=lambda: NOW, wallet=w)
@@ -571,7 +619,7 @@ def test_a_dry_run_card_never_pays_even_if_real_money_comes_on_before_the_click(
     c, fake = chat(w)
     open_offer(c)
     assert c.offer.real is False
-    w.set_real(True, "BUY")
+    w.set_real(True)
     click(c)
     assert fake.payments == [] and decided(c)["outcome"] == "dry_run"
 
@@ -583,7 +631,7 @@ def test_real_money_turned_on_during_the_last_check_does_not_pay():
     open_offer(c)
     c.authorize(c.offer.id)
     w.set_real(False)  # off at the click
-    fake.on_read = lambda: w.set_real(True, "BUY")  # back on while the total is re-read
+    fake.on_read = lambda: w.set_real(True)  # back on while the total is re-read
     click(c)
     assert fake.payments == []
 
@@ -686,7 +734,7 @@ def test_the_card_shows_the_stores_web_address():
     w = wallet(real=True)
     c, _ = chat(w)
     offer = buy(c, yes=False)
-    assert "(shop.example.com)" in offer["detail"]
+    assert "· shop.example.com ·" in offer["detail"]
 
 
 # --- The wallet routes ---------------------------------------------------------------------
@@ -704,7 +752,6 @@ def call(url: str, body: dict[str, Any] | None = None, headers: dict[str, str] |
 
 @pytest.fixture
 def server(tmp_path, monkeypatch):
-    monkeypatch.setenv("STEWARD_REAL_PURCHASE", "1")
     account = FakeCrossmintAccount()
     console = Console(runs_dir=tmp_path, crossmint_account=account)
     httpd = make_server(console, port=0)
@@ -728,8 +775,7 @@ def set_up_over_http(base: str, account: FakeCrossmintAccount) -> dict[str, Any]
 def test_the_page_signs_in_adds_a_card_and_an_address_and_turns_real_money_on(server):
     base, _, account = server
     set_up_over_http(base, account)
-    assert call(f"{base}/api/wallet/real", {"on": True, "typed": "buy"})[0] == 400
-    status, v = call(f"{base}/api/wallet/real", {"on": True, "typed": "BUY"})
+    status, v = call(f"{base}/api/wallet/real", {"on": True})
     assert status == 200 and v["real_money"]
     status, v = call(f"{base}/api/wallet/pause", {"paused": True})
     assert v["paused"] and not v["real_money"]
@@ -745,6 +791,7 @@ def test_the_page_signs_in_adds_a_card_and_an_address_and_turns_real_money_on(se
 def test_bad_wallet_requests_are_refused(server):
     base, _, account = server
     assert call(f"{base}/api/wallet/real", {"on": "yes"})[0] == 400
+    assert call(f"{base}/api/wallet/real", {"on": True})[0] == 400  # nothing set up yet
     assert call(f"{base}/api/wallet/caps", {"per_purchase_cents": "lots"})[0] == 400
     assert call(f"{base}/api/wallet/nope", {})[0] == 404
     assert call(f"{base}/api/wallet/session", {"jwt": "x"})[0] == 400
@@ -756,7 +803,7 @@ def test_other_websites_cannot_sign_in_or_turn_on_real_money(server):
     base, _, account = server
     set_up_over_http(base, account)
     evil = {"Origin": "http://evil.example"}
-    assert call(f"{base}/api/wallet/real", {"on": True, "typed": "BUY"}, evil)[0] == 403
+    assert call(f"{base}/api/wallet/real", {"on": True}, evil)[0] == 403
     assert call(f"{base}/api/wallet/session", {"jwt": token("attacker")}, evil)[0] == 403
     assert not call(f"{base}/api/wallet")[1]["real_money"]
 

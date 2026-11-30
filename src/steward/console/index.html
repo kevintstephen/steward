@@ -104,6 +104,17 @@ a { color: var(--accent); }
 .realtag { display: inline-block; font-size: 12.5px; font-weight: 650; border-radius: 5px; padding: 2px 8px; margin: 6px 0 2px; }
 .realtag.on { background: var(--bad-soft); color: var(--bad); }
 .realtag.off { background: var(--accent-soft); color: var(--accent); }
+.budget { margin: 12px 0 6px; }
+.budget-head { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; font-weight: 600; }
+.budget-head .over { color: var(--bad); }
+.bbar { display: flex; height: 8px; background: #eceeef; border-radius: 4px; overflow: hidden; margin: 6px 0 5px; }
+.bbar i { display: block; height: 100%; }
+.bbar .spent { background: #a7b1ad; }
+.bbar .this { background: var(--accent); }
+.bbar .this.near { background: #c8931e; }
+.bbar .this.over { background: var(--bad); }
+.budget-foot { font-size: 12.5px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+.budget-foot b { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; vertical-align: 0; }
 .receipt { border: 1px solid #b9dcc6; background: var(--ok-soft); border-radius: 12px; padding: 10px 14px; margin: 0 0 18px; }
 .receipt.bad { border-color: #efc2bf; background: var(--bad-soft); }
 
@@ -235,6 +246,18 @@ input.money { width: 96px; text-align: right; }
 .waiting .what { flex: 1; min-width: 240px; }
 .hist { max-width: 1060px; }
 .hist .line { border-bottom: 1px solid #eeeff1; }
+
+.switch { display: inline-flex; align-items: center; gap: 12px; cursor: pointer; font-weight: 650; position: relative; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch .slider { width: 46px; height: 26px; border-radius: 13px; background: #c9ccd0; position: relative; transition: background .15s; flex: none; }
+.switch .slider::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .15s; }
+.switch input:checked + .slider { background: var(--ok); }
+.switch input:checked + .slider::after { transform: translateX(20px); }
+.switch input:disabled + .slider { opacity: .45; }
+.switch input:disabled ~ span { color: var(--faint); }
+.switch input:focus-visible + .slider { outline: 2px solid var(--accent); outline-offset: 2px; }
+.realrow { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+details.hist summary { cursor: pointer; color: var(--muted); font-size: 14px; margin-top: 12px; }
 
 /* The bank's check and the security code, over everything */
 #modal { position: fixed; inset: 0; background: rgba(20,24,28,.38); display: flex; align-items: center; justify-content: center; z-index: 10; padding: 16px; }
@@ -530,26 +553,50 @@ const you = text => el("div", { class: "m user" }, text);
 
 function offerCard(p, open) {
   const isOpen = open && open.id === p.id && isChat() && !S.savedChat;
-  const left = p.budget_left_cents;
   const busy = S.buying && S.buying.id === p.id;
   return el("div", { class: "offer" + (isOpen ? " open" : "") },
     el("div", { class: "store" }, p.store),
     el("div", { class: "name" }, p.title),
     p.detail && el("div", { class: "muted" }, p.detail),
     el("div", { class: "total" }, money(p.total_cents)),
-    el("div", { class: "lines" }, p.lines.map(l => el("div", {}, el("span", {}, l.description), el("span", {}, money(l.amount_cents))))),
-    p.category && el("div", { class: "muted" }, left === null || left === undefined
-      ? `Counts as ${humanize(p.category).toLowerCase()}.`
-      : `Counts as ${humanize(p.category).toLowerCase()}: ${money(left)} left this month before this.`),
-    p.why && el("div", { class: "why" }, p.why),
+    // A breakdown only when there's one: a single line just repeats the item and the total.
+    p.lines.length > 1 && el("div", { class: "lines" }, p.lines.map(l => el("div", {}, el("span", {}, l.description), el("span", {}, money(l.amount_cents))))),
+    p.ship_to && el("div", { class: "muted" }, `Ships to ${p.ship_to}`),
+    budgetBar(p),
     p.real === true && el("div", { class: "realtag on" }, "Real money: Buy asks your card to approve this exact total"),
-    p.real === false && el("div", { class: "realtag off" }, "Real purchases are off: Buy stops at the payment step"),
-    safeHref(p.link) && el("div", {}, el("a", { href: safeHref(p.link), target: "_blank", rel: "noopener noreferrer" }, "View the product page")),
-    safeHref(p.live_view) && el("div", {}, el("a", { href: safeHref(p.live_view), target: "_blank", rel: "noopener noreferrer" }, "Watch Crossmint's browser")),
+    p.real === false && el("div", { class: "realtag off" }, "Real purchases are off: Buy stops at the payment step. ", el("a", { href: "#/wallet" }, "Turn them on")),
+    el("div", { class: "radd", style: "margin-top:6px;gap:16px" },
+      safeHref(p.link) && el("a", { href: safeHref(p.link), target: "_blank", rel: "noopener noreferrer" }, "View the product page"),
+      safeHref(p.live_view) && el("a", { href: safeHref(p.live_view), target: "_blank", rel: "noopener noreferrer" }, "Watch Crossmint's browser")),
     isOpen && el("div", { class: "btns" },
       el("button", { class: "yes", disabled: !!S.buying, onclick: () => decideOffer(p.id, true) }, `Buy for ${money(p.total_cents)}`),
       el("button", { class: "no", disabled: !!S.buying, onclick: () => decideOffer(p.id, false) }, "Not now"),
       busy && S.buying.text && el("span", { class: "status-line" }, S.buying.text)));
+}
+
+// What this purchase does to its category's budget: spent so far, this purchase, what's left.
+function budgetBar(p) {
+  if (!p.category) return null;
+  const name = humanize(p.category);
+  if (p.budget_cents === null || p.budget_cents === undefined || p.budget_spent_cents === null || p.budget_spent_cents === undefined) {
+    return el("div", { class: "muted", style: "margin-top:8px" }, `${name}: no budget set`);
+  }
+  const budget = p.budget_cents, before = p.budget_spent_cents, after = before + p.total_cents;
+  const scale = Math.max(budget, after, 1);
+  const pct = c => `${(100 * Math.max(0, c) / scale).toFixed(2)}%`;
+  const over = after > budget;
+  const cls = over ? "over" : after >= 0.8 * budget ? "near" : "";
+  return el("div", { class: "budget" },
+    el("div", { class: "budget-head" },
+      el("span", {}, `${name} budget, ${p.budget_period || "this month"}`),
+      el("span", { class: over ? "over" : "" }, over ? `${money(after - budget)} over budget` : `${money(budget - after)} left after this`)),
+    el("div", { class: "bbar", role: "img", "aria-label": `${money(before)} spent, ${money(p.total_cents)} this purchase, of ${money(budget)}` },
+      el("i", { class: "spent", style: `width:${pct(before)}` }),
+      el("i", { class: "this " + cls, style: `width:${pct(p.total_cents)}` })),
+    el("div", { class: "budget-foot" },
+      el("span", {}, el("b", { style: "background:#a7b1ad" }), `Spent ${money(before)}`),
+      el("span", {}, el("b", { class: "this", style: `background:${over ? "var(--bad)" : cls ? "#c8931e" : "var(--accent)"}` }), `This ${money(p.total_cents)}`),
+      el("span", {}, `of ${money(budget)}`)));
 }
 
 function offerOutcome(p) {
@@ -1075,7 +1122,7 @@ async function pushSession(refresh) {
   if (s) view = await post("/api/wallet/session", { jwt: s.jwt, email: s.email });
   else if (S.wallet?.signed_in) view = await post("/api/wallet/signout", {});
   if (view) {
-    // Redraw only on a change, so a half-typed cap or BUY survives the refresh.
+    // Redraw only on a change, so a half-typed limit or address survives the refresh.
     const changed = JSON.stringify(view) !== JSON.stringify(S.wallet);
     S.wallet = view; drawNav();
     if (changed && S.page === "wallet") drawWallet();
@@ -1250,17 +1297,17 @@ async function showWallet() {
     const node = el("div", { class: "step" }, el("div", { class: "sh" }, num, el("span", { class: "st" }, title)), desc && el("div", { class: "sd" }, desc), body);
     return { node, body, num };
   };
-  W_.signin = section(1, "Sign in", "With your email. Crossmint keeps your card for this account.");
-  W_.card = section(2, "Your card", "Typed into Crossmint's secure form. The number goes to Crossmint's vault; Steward never sees it.");
+  W_.address = section(1, "Shipping address", "Every order ships here, from the sandbox store or a real one. US addresses for now.");
+  W_.signin = section(2, "Sign in to Crossmint", "With your email. Crossmint keeps your card and a copy of your address for this account.");
+  W_.card = section(3, "Your card", "Typed into Crossmint's secure form. The number goes to Crossmint's vault; Steward never sees it.");
   W_.card.body.append(el("div", { id: "cardInfo" }), W_.frame, el("div", { id: "cardActions" }));
-  W_.address = section(3, "Shipping address", "Saved at Crossmint, so real stores ship to you. US addresses for now.");
   W_.check = section(4, "Check the card (optional)", "Asks your card to approve $1.00 at a test store, runs your bank's check if it wants one, then withdraws it. Nothing is charged.");
-  W_.real = section(5, "Real purchases", "Off until you turn them on. Every purchase still needs your Buy click, and each Buy gets its own approval for that exact total.");
+  W_.real = section(5, "Real purchases", "When this is on, Buy on a real store charges your card. Every purchase still waits for your Buy click, and each one gets its own approval for that exact total.");
   box.replaceChildren(
     el("h2", {}, "Wallet"),
     el("p", { class: "lead" }, "Pay real stores with your own card, through Crossmint. Steward finds the item and the total; you click Buy; your card approves that one payment."),
     el("div", { id: "walletNotes" }),
-    W_.signin.node, W_.card.node, W_.address.node, W_.check.node, W_.real.node);
+    W_.address.node, W_.signin.node, W_.card.node, W_.check.node, W_.real.node);
   const [config, view] = await Promise.all([get("/api/wallet/config"), get("/api/wallet")]);
   if (config) S.walletConfig = config;
   if (view) S.wallet = view;
@@ -1304,7 +1351,7 @@ function setDone(section, done) { section.num.classList.toggle("done", !!done); 
 
 function drawSignin(w, usable) {
   const sec = W_.signin;
-  sec.num.dataset.n = "1"; setDone(sec, w.signed_in);
+  sec.num.dataset.n = "2"; setDone(sec, w.signed_in);
   if (!usable) { sec.body.replaceChildren(el("div", { class: "muted" }, "Needs Crossmint connected (above).")); return; }
   if (w.signed_in) {
     sec.body.replaceChildren(el("div", { class: "line", style: "max-width:520px" }, el("span", { class: "ok-line" }, `Signed in as ${w.email || "you"}`),
@@ -1360,7 +1407,7 @@ function unmountCardForm() {
 
 async function drawCard(w, usable) {
   const sec = W_.card;
-  sec.num.dataset.n = "2"; setDone(sec, w.card?.ready);
+  sec.num.dataset.n = "3"; setDone(sec, w.card?.ready);
   const info = $("cardInfo"), actions = $("cardActions");
   const showForm = usable && w.signed_in && (!w.card || W_.changing);
   W_.frame.hidden = !showForm;
@@ -1425,17 +1472,24 @@ async function saveCard(pm) {
   }
 }
 
+const phoneOut = p => /^\+1\d{10}$/.test(p) ? `(${p.slice(2, 5)}) ${p.slice(5, 8)}-${p.slice(8)}` : p;
+
 function drawAddress(w, usable) {
   const sec = W_.address;
-  sec.num.dataset.n = "3"; setDone(sec, !!w.address);
-  if (!usable || !w.signed_in) { sec.body.replaceChildren(el("div", { class: "muted" }, w.address ? w.address.ship_to : "Sign in first.")); return; }
+  sec.num.dataset.n = "1"; setDone(sec, !!w.address);
   if (w.address && !W_.editingAddress) {
-    sec.body.replaceChildren(el("div", { class: "line", style: "max-width:620px" }, el("span", { class: "ok-line" }, w.address.ship_to),
-      el("button", { class: "lnk", onclick: () => { W_.editingAddress = true; drawWallet(); } }, "Edit")));
+    const where = !usable ? "" : w.address.at_crossmint ? "Saved at Crossmint too." : w.signed_in ? "Not at Crossmint yet: save it again." : "Saved here. Sign in below to save it at Crossmint too.";
+    sec.body.replaceChildren(
+      el("div", { class: "line", style: "max-width:640px" }, el("span", { class: "ok-line" }, w.address.ship_to),
+        el("button", { class: "lnk", onclick: () => { W_.editingAddress = true; sec.body.replaceChildren(); drawWallet(); } }, "Edit")),
+      w.address.fields.phone && el("div", { class: "muted" }, `Phone ${phoneOut(w.address.fields.phone)}`),
+      where && el("div", { class: "muted" }, where));
     return;
   }
   if (sec.body.querySelector("form")) return;  // keep what's typed
-  const f = (name, label, cls, attrs) => el("label", { class: "field " + cls }, label, el("input", { name, autocomplete: attrs?.ac || "on", ...(attrs?.extra || {}) }));
+  const saved = w.address?.fields || {};
+  const f = (name, label, cls, attrs) => el("label", { class: "field " + cls }, label,
+    el("input", { name, value: saved[name] || "", autocomplete: attrs?.ac || "on", ...(attrs?.extra || {}) }));
   const form = el("form", { class: "fgrid", onsubmit: async e => {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(form).entries());
@@ -1446,7 +1500,7 @@ function drawAddress(w, usable) {
     f("line1", "Address", "w6", { ac: "address-line1" }), f("line2", "Apartment, suite (optional)", "w6", { ac: "address-line2" }),
     f("city", "City", "w2", { ac: "address-level2" }), f("state", "State", "w2", { ac: "address-level1", extra: { maxlength: 2, placeholder: "CA" } }),
     f("postal_code", "ZIP code", "w2", { ac: "postal-code", extra: { inputmode: "numeric" } }),
-    f("phone", "Phone (optional; some stores ask)", "w3", { ac: "tel" }),
+    f("phone", "Phone (stores ask for one)", "w3", { ac: "tel", extra: { type: "tel", placeholder: "650 555 0123" } }),
     el("div", { class: "w6 radd" }, el("button", { class: "btn" }, "Save address"),
       w.address && el("button", { type: "button", class: "lnk", onclick: () => { W_.editingAddress = false; sec.body.replaceChildren(); drawWallet(); } }, "Cancel")));
   sec.body.replaceChildren(form);
@@ -1487,31 +1541,42 @@ async function checkCard() {
 function drawReal(w) {
   const sec = W_.real;
   sec.num.dataset.n = "5"; setDone(sec, w.real_money);
-  const yesno = (ok, yes, no) => el("div", {}, el("b", {}, ok ? "✓ " : "✗ "), ok ? yes : no);
-  const typed = el("input", { id: "wTyped", placeholder: "type BUY", "aria-label": "Type BUY to turn on real purchases", autocomplete: "off", style: "width:110px" });
-  const toggle = w.real_on
-    ? el("button", { class: "btn", onclick: () => walletPost("real", { on: false }) }, "Turn real purchases off")
-    : el("span", { class: "radd", style: "margin:0" }, typed, el("button", { class: "btn ghost", onclick: () => walletPost("real", { on: true, typed: typed.value }) }, "Turn real purchases on"));
-  const per = el("input", { class: "money", value: dollarsOut(w.per_purchase_cap_cents), "aria-label": "Cap per purchase" });
-  const month = el("input", { class: "money", value: dollarsOut(w.monthly_cap_cents), "aria-label": "Monthly cap" });
+  const card = w.card?.label || "your card";
+  const status = w.paused ? "Paused (see above)."
+    : w.real_money ? `Buy on a real store charges ${card}.`
+    : w.real_on && w.missing ? `Not ready: ${w.missing}.`
+    : w.missing ? `${w.missing}.`
+    : "Buy on a real store stops at the payment step. Nothing is charged.";
+  const box = el("input", { type: "checkbox", id: "realSwitch", role: "switch", "aria-label": "Real purchases",
+    checked: w.real_on, disabled: !w.real_on && !!w.missing, onchange: e => setReal(e.target, w) });
+  const per = el("input", { class: "money", value: dollarsOut(w.per_purchase_cap_cents), "aria-label": "Limit per purchase" });
+  const month = el("input", { class: "money", value: dollarsOut(w.monthly_cap_cents), "aria-label": "Limit per month" });
   put(sec.body,
     w.paused && el("div", { class: "paused" }, el("b", {}, "Real purchases are paused. "), w.pause_reason || "", " ",
       el("button", { class: "lnk", onclick: () => walletPost("pause", { paused: false }) }, "Resume")),
-    el("div", { class: "statusgrid" },
-      yesno(w.agent_checkouts, "Crossmint live (production)", "Store checkouts need production keys"),
-      yesno(w.env_switch, ".env allows real money", "STEWARD_REAL_PURCHASE isn't 1 in .env"),
-      yesno(w.ready, "Signed in, card and address set", "Sign in, add a card and an address"),
-      yesno(w.real_money, "ON: Buy can charge your card", "Off: Buy stops at the payment step")),
-    el("div", { class: "radd" }, toggle),
-    el("div", { class: "radd" }, el("span", { class: "muted" }, "Cap per purchase"), per, el("span", { class: "muted" }, "per month"), month,
+    el("div", { class: "realrow" },
+      el("label", { class: "switch" }, box, el("span", { class: "slider" }), el("span", {}, w.real_on ? "On" : "Off")),
+      el("span", { class: "muted" }, status)),
+    el("div", { class: "radd", style: "margin-top:14px" }, el("span", { class: "muted" }, "Limits: up to"), per, el("span", { class: "muted" }, "a purchase and"), month,
+      el("span", { class: "muted" }, "a month"),
       el("button", { class: "lnk", onclick: () => {
         const a = dollarsIn(per.value), b = dollarsIn(month.value);
-        if (!a || !b || Number.isNaN(a) || Number.isNaN(b)) { showError("Caps must be dollars, like 25."); return; }
+        if (!a || !b || Number.isNaN(a) || Number.isNaN(b)) { showError("Limits must be dollars, like 25."); return; }
         walletPost("caps", { per_purchase_cents: a, monthly_cents: b });
-      } }, "Save caps")),
-    el("div", { class: "muted", style: "margin-top:8px" }, `Real spending this month: ${money(w.real_spent_this_month_cents)} of ${money(w.monthly_cap_cents)}.`),
-    !w.paused && el("div", { class: "radd" }, el("button", { class: "lnk bad", onclick: () => walletPost("pause", { paused: true }) }, "Pause real purchases")),
-    w.history.length ? el("div", { class: "hist", style: "margin-top:10px" }, w.history.map(h => el("div", { class: "line muted" }, el("span", {}, h.what), el("span", {}, `${dayName(h.at)} ${clockTime(h.at)}`)))) : "");
+      } }, "Save")),
+    el("div", { class: "muted", style: "margin-top:8px" }, `Spent with real money this month: ${money(w.real_spent_this_month_cents)} of ${money(w.monthly_cap_cents)}.`),
+    w.history.length ? el("details", { class: "hist" }, el("summary", {}, "History"),
+      w.history.map(h => el("div", { class: "line muted" }, el("span", {}, h.what), el("span", {}, `${dayName(h.at)} ${clockTime(h.at)}`)))) : "");
+}
+
+async function setReal(box, w) {
+  const on = box.checked;
+  if (on && !window.confirm(`Turn on real purchases? Buy on a real store will charge ${w.card?.label || "your card"}, up to ${money(w.per_purchase_cap_cents)} a purchase and ${money(w.monthly_cap_cents)} a month. Every purchase still waits for your Buy click.`)) {
+    box.checked = false;
+    return;
+  }
+  const view = await walletPost("real", { on });
+  if (!view) box.checked = !on;
 }
 
 // --- Rules: the user's own spending rules, saved on this machine ------------------------------

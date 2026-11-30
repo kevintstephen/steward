@@ -44,8 +44,19 @@ at a test store, runs your bank's check if it asks, and withdraws it.
 
 **For a real purchase:** the same in production: a `ck_production_` key (same scopes and origin),
 Stytch's **Live** environment (`public-token-live-`, same SDK settings, registered in Crossmint's
-production console), a real low-limit card, and `STEWARD_REAL_PURCHASE=1`. Then type BUY on the
-Wallet, paste a small store's product link in a chat, and click Buy.
+production console), and a real low-limit card. Then turn on Real purchases on the Wallet, paste a
+small store's product link in a chat, and click Buy.
+
+**Follow-up (same branch):**
+- The Wallet's shipping address is the one address for every order. It's saved without signing
+  in, goes to the chat each turn (memory's "home" and a "Ship to" line in the context), and to
+  Crossmint as the buyer profile once you're signed in. The chat no longer starts with a made-up
+  address. Phones go to Crossmint as +1XXXXXXXXXX (it refused other formats).
+- Real purchases are one On/Off switch on the Wallet (the page asks you to confirm On). No more
+  `STEWARD_REAL_PURCHASE` or typing BUY. The switch can't turn on until you're signed in with
+  production keys and the address and card are set; it says what's missing.
+- The offer card: a short title from the agent (`offer_purchase` takes `title`), "Ships to", a bar
+  for the category's budget (spent, this purchase, left after), and no repeated lines.
 
 ## Real purchases through Crossmint (same branch) (superseded by the Wallet page above)
 

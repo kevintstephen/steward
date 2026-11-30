@@ -48,7 +48,6 @@ from steward.tools.base import Tool
 
 STAGING_API = "https://staging.crossmint.com/api/unstable"
 PRODUCTION_API = "https://www.crossmint.com/api/unstable"
-REAL_PURCHASE_ENV = "STEWARD_REAL_PURCHASE"
 STOPPED = {"awaiting_input", "succeeded", "blocked", "failed", "cancelled"}
 UNFINISHED = {"queued", "running", "awaiting_input"}
 _NOT_CHARGED = "Nothing was charged."
@@ -204,7 +203,10 @@ def _error_text(e: urllib.error.HTTPError) -> str:
     message = body.get("message") or body.get("error") or ""
     if isinstance(message, list):
         message = "; ".join(map(str, message))
-    return str(message)[:300]
+    # Crossmint's "Invalid request" says which field in the rest of the body.
+    rest = {k: v for k, v in body.items() if k not in ("message", "error", "statusCode", "status")}
+    text = f"{message} {json.dumps(rest)}" if rest else str(message)
+    return text[:500]
 
 
 def next_step(intent: dict[str, Any]) -> str:

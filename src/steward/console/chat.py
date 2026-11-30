@@ -44,6 +44,7 @@ from steward.commerce.rules_book import RulesBook, local_now
 from steward.commerce.vault import Vault
 from steward.commerce.wallet import Wallet, mark_real
 from steward.sandbox.merchants.apparel import UNIQLO_SANDBOX, ApparelStore
+from steward.sandbox.orders import Address
 from steward.sandbox.services import Memory
 from steward.sandbox.world import ServiceError, World
 from steward.tools.base import Tool, Toolbox
@@ -55,21 +56,20 @@ MEMORY_KEY = "chat_memory"
 STORE_NAME = "uniqlo"
 # Outside a chat these exist; inside one, a question is just the reply, and buying is an offer.
 NOT_IN_CHAT = {"checkout", "ask_user"}
-DEFAULT_MEMORY: dict[str, Any] = {
-    "addresses": {
-        "home": {"line1": "450 Serra Mall", "city": "Stanford", "state": "CA", "zip": "94305"}
-    }
-}
+# No made-up address: orders ship to the one on the Wallet page, or Steward asks.
+DEFAULT_MEMORY: dict[str, Any] = {}
 
 CHAT_PROMPT = """\
 You are Steward, a personal shopping assistant, chatting with the user on a web page. Each \
 reply you write ends your turn; the user answers in their next message.
 
 How to work:
-- Start with what you know: memory_read for sizes and addresses, spending_status for budgets.
+- Start with what you know: memory_read for sizes, spending_status for budgets. The user's \
+shipping address is in the context ("Ship to"); it's also memory's "home" address.
 - To buy something: search the store, pick the one item that best fits the request and the \
-user's budget, get a quote in the user's size and color shipped to their address, then call \
-offer_purchase with that quote. That shows the user a card with the item, the total and a \
+user's budget, get a quote in the user's size and color shipped to that address, then call \
+offer_purchase with that quote and a short title for the item. If there's no address, ask for \
+it, and say they can save it on the Wallet page. That shows the user a card with the item, the total and a \
 link, and Buy and Not now buttons. You cannot buy any other way, and you must not say \
 anything was bought until offer_purchase returns "bought".
 - If you don't know the user's size, ask before quoting, and save the answer with \
@@ -87,10 +87,12 @@ REAL_STORE_PROMPT = """
 Real stores (Crossmint):
 - When the user gives you a product link from a real store, or asks for something from one, \
 use real_store_start with the product page URL, plain instructions (quantity, size, color, \
-standard shipping), a max total that fits their limits, and the budget category. It takes \
-about a minute; say so before you start.
-- If the store asks something (a size, a shipping option), answer with real_store_answer from \
-memory, or ask the user.
+standard shipping), a max total within the user's real-purchase limit (in the context) and \
+their budget, and the budget category. Don't put the address or phone in the instructions: \
+Crossmint ships to the address on the Wallet page. It takes about a minute; say so before \
+you start.
+- If the store asks something (a size, a shipping option, a phone number), answer with \
+real_store_answer from the context or memory, or ask the user.
 - When it returns ready_to_pay, call offer_purchase with merchant "crossmint" and the \
 checkout's id. The card says whether real money is on; if it's off, Buy stops at the payment \
 step and nothing is charged.
@@ -111,6 +113,10 @@ class Offer(BaseModel):
     why: str = ""
     category: str | None = None
     budget_left_cents: int | None = None
+    budget_cents: int | None = None  # the category's budget, and what's spent before this
+    budget_spent_cents: int | None = None
+    budget_period: str = ""
+    ship_to: str = ""
     real: bool | None = Field(
         default=None, description="None for a sandbox store; for a real one, whether Buy pays"
     )
@@ -120,6 +126,9 @@ class Offer(BaseModel):
 class OfferArgs(BaseModel):
     merchant: str
     quote_id: str = Field(description="A quote you just got for the item, in the user's size")
+    title: str = Field(
+        default="", description="A short name for the item, like 'Heattech socks, size M'"
+    )
     why: str = Field(default="", description="One line on why this item fits the request")
 
 
@@ -443,6 +452,10 @@ class ChatSession:
             # The wallet may have changed on the page since the last turn.
             self.wallet.refresh(self.real_store.client)
             self.real_store.cap_cents = self.wallet.state().per_purchase_cap_cents
+        home = self.wallet.home_address() if self.wallet is not None else None
+        if home is not None:
+            # The Wallet page's address is the one every order ships to.
+            self.memory.state.addresses["home"] = Address.model_validate(home)
         self._seed = self.book.seed()
         self.policy.reset(self._seed.rules)
         self.ledger.set_records(self._seed.history)
@@ -489,13 +502,21 @@ class ChatSession:
         return Tool(tool.name, tool.description, tool.params, handler)
 
     def _context(self) -> str:
-        return (
-            "<context>\n"
-            f"Current time: {self.world.now().isoformat()}\n"
-            f"Stores you can use:\n{describe_environment(self.world)}\n"
-            f"{self.engine.summary()}\n"
-            "</context>"
-        )
+        ship_to = self.wallet.ship_to_line() if self.wallet is not None else ""
+        lines = [
+            f"Current time: {self.world.now().isoformat()}",
+            f"Ship to: {ship_to or 'no address saved yet'}",
+            f"Stores you can use:\n{describe_environment(self.world)}",
+            self.engine.summary(),
+        ]
+        if self.real_store is not None and self.wallet is not None:
+            w = self.wallet.state()
+            state = "on" if self.wallet.real_enabled() else "off (Buy stops at the payment step)"
+            lines.append(
+                f"Real purchases: {state}; limit {dollars(w.per_purchase_cap_cents)} a purchase, "
+                f"shipping and tax included."
+            )
+        return "<context>\n" + "\n".join(lines) + "\n</context>"
 
     # --- The offer card --------------------------------------------------------------------------
 
@@ -518,26 +539,30 @@ class ChatSession:
         merchant = self.gateway.merchant(a.merchant)
         amount = merchant.quote_amount(a.quote_id)  # raises for an unknown or expired quote
         lines = merchant.quote_lines(a.quote_id)
-        title, detail, link = lines[0].description, "", None
+        title, detail, link, ship_to = lines[0].description, "", None, ""
         real, live_view = None, None
         if isinstance(merchant, UniversalCheckout):
             run = merchant.get_run(a.quote_id)
             title = run.instructions or "Item"
             host = urlparse(run.url).hostname or run.url
-            detail = f"at {run.store} ({host}); total read from the store's own checkout"
+            detail = f"{run.store} · {host} · total from the store's own checkout"
             link, live_view, real = run.url, merchant.live_view, merchant.real_now()
+            ship_to = self.wallet.state().ship_to if self.wallet is not None else ""
         elif isinstance(merchant, ApparelStore):
             q = merchant.get_quote(a.quote_id)
             title = q.name
             detail = f"{q.color}, size {q.size}" + (f", qty {q.qty}" if q.qty > 1 else "")
-            detail += f"; ships to {q.ship_to.line1}, {q.ship_to.city}"
+            ship_to = f"{q.ship_to.line1}, {q.ship_to.city}, {q.ship_to.state} {q.ship_to.zip}"
             link = q.link
+        title = " ".join(a.title.split())[:120] or title
         category = resolve_category(self.engine.policy, lines[0].category)
-        left = None
+        left = budget = spent = None
+        period = ""
         if category is not None:
             rows = self.engine.status(category)["categories"]
             if rows and rows[0].get("remaining_cents") is not None:
-                left = rows[0]["remaining_cents"]
+                left, budget = rows[0]["remaining_cents"], rows[0]["budget_cents"]
+                spent, period = rows[0]["spent_cents"], rows[0].get("period", "")
         with self._cv:
             self._offers += 1
             n = self._offers
@@ -554,6 +579,10 @@ class ChatSession:
             why=a.why,
             category=category,
             budget_left_cents=left,
+            budget_cents=budget,
+            budget_spent_cents=spent,
+            budget_period=period,
+            ship_to=ship_to,
             real=real,
             live_view=live_view,
         )

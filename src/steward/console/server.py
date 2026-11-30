@@ -217,7 +217,7 @@ class Console:
             "card-refresh": w.refresh_card,
             "remove-card": w.remove_card,
             "address": lambda: w.save_address(body),
-            "real": lambda: w.set_real(_bool(body, "on"), str(body.get("typed", ""))),
+            "real": lambda: w.set_real(_bool(body, "on")),
             "pause": lambda: w.set_paused(
                 _bool(body, "paused"), "paused on the Wallet page" if body.get("paused") else ""
             ),
