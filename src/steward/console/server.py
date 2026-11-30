@@ -23,6 +23,7 @@ from steward.agent.model import Model
 from steward.commerce.policy import dollars
 from steward.commerce.rules_book import RulesBook
 from steward.commerce.store import SqliteStore
+from steward.commerce.wallet import Wallet
 from steward.console.chat import ChatSession
 from steward.console.scenes import ROOT, Scene, all_scenes
 from steward.console.session import Run, task_summary
@@ -57,6 +58,7 @@ class Console:
         self,
         runs_dir: Path = ROOT / "runs" / "console",
         chat_model: Callable[[], Model] | None = None,
+        crossmint_client: Callable[[], Any] | None = None,
     ) -> None:
         self.runs_dir = runs_dir
         self.scenes = {scene.id: scene for scene in all_scenes()}
@@ -69,6 +71,9 @@ class Console:
         self.chats: dict[str, ChatSession] = {}
         self._chat_ids = count(1)
         self.catalog = ApparelStore(UNIQLO_SANDBOX, name="uniqlo")  # for product pages
+        # Your Crossmint card and the real-money switches. Tests pass a fake Crossmint client.
+        self.wallet = Wallet(self.book)
+        self.crossmint_client = crossmint_client
 
     # --- Chat ---------------------------------------------------------------------------------
 
@@ -83,7 +88,14 @@ class Console:
             )
         model = self.chat_model() if self.chat_model else claude_model()
         chat_id = str(next(self._chat_ids))
-        chat = ChatSession(chat_id, model, self.book, chats_dir=self.runs_dir / "chats")
+        chat = ChatSession(
+            chat_id,
+            model,
+            self.book,
+            chats_dir=self.runs_dir / "chats",
+            wallet=self.wallet,
+            crossmint_client=self.crossmint_client() if self.crossmint_client else None,
+        )
         self.chats[chat_id] = chat
         return chat.state()
 
@@ -115,6 +127,39 @@ class Console:
         if not self.chat(chat_id).reply(body.get("value"), body.get("id")):
             raise BadRequest("nothing is waiting for that answer")
         return {"ok": True}
+
+    # --- Wallet -------------------------------------------------------------------------------
+
+    def wallet_view(self) -> dict[str, Any]:
+        return self.wallet.view()
+
+    def wallet_call(self, action: str, body: dict[str, Any]) -> dict[str, Any]:
+        w = self.wallet
+        try:
+            if action == "card":
+                return w.set_card(
+                    str(body.get("crossmint_user_id", "")),
+                    str(body.get("buyer_profile_id", "")),
+                    str(body.get("order_intent_id", "")),
+                    str(body.get("card_label", "")),
+                )
+            if action == "remove":
+                return w.remove_card()
+            if action == "real":
+                on = body.get("on")
+                if not isinstance(on, bool):
+                    raise BadRequest("send {on: true, typed: 'BUY'} or {on: false}")
+                return w.set_real(on, str(body.get("typed", "")))
+            if action == "pause":
+                paused = body.get("paused")
+                if not isinstance(paused, bool):
+                    raise BadRequest("send {paused: true} or {paused: false}")
+                return w.set_paused(paused, "paused on the Wallet section" if paused else "")
+            if action == "caps":
+                return w.set_caps(body.get("per_purchase_cents"), body.get("monthly_cents"))  # type: ignore[arg-type]
+        except ValueError as e:
+            raise BadRequest(str(e)) from None
+        raise NotFound(f"no wallet action {action!r}")
 
     def product_page(self, store: str, sku: str) -> bytes:
         if store != self.catalog.name:
@@ -291,6 +336,8 @@ def make_server(console: Console, port: int = 8329) -> ThreadingHTTPServer:
                 self._send_json(200, console.results())
             elif path == "/api/rules":
                 self._send_json(200, console.rules())
+            elif path == "/api/wallet":
+                self._send_json(200, console.wallet_view())
             elif parts[:2] == ["api", "chat"] and len(parts) == 3:
                 self._send_json(200, console.chat(parts[2]).state())
             elif parts[0] == "store" and len(parts) == 3:
@@ -324,6 +371,8 @@ def make_server(console: Console, port: int = 8329) -> ThreadingHTTPServer:
                 self._send_json(200, console.chat_reply(parts[2], body))
             elif parts[:2] == ["api", "chat"] and len(parts) == 5 and parts[3] == "offer":
                 self._send_json(200, console.chat_offer(parts[2], parts[4], body))
+            elif parts[:2] == ["api", "wallet"] and len(parts) == 3:
+                self._send_json(200, console.wallet_call(parts[2], body))
             elif parts == ["api", "rules", "change"]:
                 self._send_json(200, console.rules_change(body))
             elif parts[:3] == ["api", "rules", "waiting"] and len(parts) == 4:

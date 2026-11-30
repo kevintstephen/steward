@@ -149,6 +149,14 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 #chatForm button { border: 0; background: var(--accent); color: #fff; border-radius: 8px; padding: 8px 16px; font-weight: 600; }
 #newChatBtn { border: 1px solid var(--accent); background: var(--card); color: var(--accent); font-weight: 650; padding: 7px 14px; border-radius: 8px; }
 
+.realtag { display: inline-block; font-size: 12.5px; font-weight: 650; border-radius: 5px; padding: 2px 8px; margin: 6px 0 2px; }
+.realtag.on { background: var(--bad-soft); color: var(--bad); }
+.realtag.off { background: var(--accent-soft); color: var(--accent); }
+.wallet .status { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 6px 0 10px; }
+.wallet .status div { background: var(--bg); border-radius: 8px; padding: 6px 10px; font-size: 14px; }
+.wallet .paused { background: var(--bad-soft); color: var(--bad); border-radius: 8px; padding: 8px 12px; margin: 6px 0; }
+.wallet input { border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; background: var(--card); min-width: 220px; }
+
 /* My rules */
 #rules { grid-column: 1 / -1; overflow-y: auto; min-width: 0; padding: 24px 40px 40px; }
 @media (max-width: 700px) { #rules { padding: 18px 16px 32px; } }
@@ -243,7 +251,8 @@ const TOOL_LABEL = {
   calendar_search: "Searched the calendar", ask_user: "Asked the user", message_user: "Messaged the user",
   spending_status: "Checked spending limits", propose_policy_change: "Proposed a spending-rule change",
   apparel_search: "Searched the store", apparel_quote: "Quoted an item", apparel_list_orders: "Looked up store orders",
-  offer_purchase: "Offered it to you",
+  offer_purchase: "Offered it to you", real_store_start: "Started a real checkout (Crossmint)",
+  real_store_answer: "Answered the store's question",
   checkout: "Checkout", hotel_search: "Searched hotels", hotel_quote: "Quoted a hotel", hotel_cancel: "Cancelled a hotel",
   flight_search: "Searched flights", flight_quote: "Quoted a flight", flight_cancel: "Cancelled a flight",
   flight_list_bookings: "Looked up flight bookings", food_search: "Searched restaurants", food_quote: "Quoted a delivery",
@@ -267,6 +276,8 @@ function el(tag, props, ...kids) {
   return node;
 }
 
+// Only links we can vouch for: the sandbox store's pages, or https. Never javascript: or data:.
+const safeHref = u => typeof u === "string" && (/^https:\/\//.test(u) || /^\/store\//.test(u)) ? u : null;
 const money = c => "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const parts = iso => iso.match(/^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/).slice(1).map(Number);
 function clockTime(iso) {
@@ -408,7 +419,10 @@ function offerCard(p, open) {
       ? `Counts as ${humanize(p.category).toLowerCase()}.`
       : `Counts as ${humanize(p.category).toLowerCase()}: ${money(left)} left this month before this.`),
     p.why && el("div", { class: "why" }, p.why),
-    p.link && el("div", {}, el("a", { href: p.link, target: "_blank", rel: "noopener" }, "View the product page")),
+    p.real === true && el("div", { class: "realtag on" }, "Real money: Buy charges your card"),
+    p.real === false && el("div", { class: "realtag off" }, "Real purchases are off: Buy stops at the payment step"),
+    safeHref(p.link) && el("div", {}, el("a", { href: safeHref(p.link), target: "_blank", rel: "noopener noreferrer" }, "View the product page")),
+    safeHref(p.live_view) && el("div", {}, el("a", { href: safeHref(p.live_view), target: "_blank", rel: "noopener noreferrer" }, "Watch Crossmint's browser")),
     isOpen && el("div", { class: "btns" },
       el("button", { class: "yes", onclick: () => decideOffer(p.id, true) }, `Buy for ${money(p.total_cents)}`),
       el("button", { class: "no", onclick: () => decideOffer(p.id, false) }, "Not now")));
@@ -416,7 +430,11 @@ function offerCard(p, open) {
 
 function offerOutcome(p, name) {
   if (p.outcome === "bought") return [el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Buy"),
-    el("div", { class: "receipt" }, el("b", {}, `Bought: ${money(p.total_cents)}`), el("div", { class: "muted" }, `Order ${p.order_id}. Charged on your approval.`))];
+    el("div", { class: "receipt" }, el("b", {}, `${p.real ? "Bought with real money" : "Bought"}: ${money(p.total_cents)}`), el("div", { class: "muted" }, `${p.real ? "Store order" : "Order"} ${p.order_id}. Charged on your approval.`))];
+  if (p.outcome === "dry_run") return [el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Buy"),
+    el("div", { class: "receipt" }, el("b", {}, "Dry run: stopped at the payment step. Nothing was charged."), el("div", { class: "muted" }, "Turn on real purchases on My rules, Wallet, to pay."))];
+  if (p.outcome === "unconfirmed") return [el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Buy"),
+    el("div", { class: "receipt bad" }, el("b", {}, "Payment outcome unknown"), el("div", { class: "muted" }, "It may have gone through. Check your card and the store's email. Real purchases are paused until you resume them on My rules."))];
   if (p.outcome === "not_bought") return [el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Buy"),
     el("div", { class: "receipt bad" }, el("b", {}, "Not bought. Nothing was charged."), el("div", { class: "muted" }, p.reason))];
   if (p.outcome === "declined" && !p.said) return [el("div", { class: "who user" }, name), el("div", { class: "msg user" }, "Not now")];
@@ -552,6 +570,11 @@ function eventLine(x) {
     case "order.shipped": return { cls: "good", text: `Order ${p.order_id} left for ${place(p.ship_to)}` };
     case "delivery.delivered": return { text: `Order ${p.order_id} delivered${p.late ? " late" : ""}` };
     case "message.from_user": return { text: `${name} replied`, sub: p.text };
+    case "universal.ready_to_pay": return { cls: "money", text: `Crossmint reached the payment step: ${money(p.total_cents)} at ${p.store}` };
+    case "universal.question": return { text: "The store's checkout asked a question", sub: p.text };
+    case "universal.dry_run": return { text: `Dry run: stopped at the payment step at ${p.store}`, sub: `${money(p.total_cents)}, nothing charged` };
+    case "universal.purchased": return { cls: "good", text: `Paid ${money(p.total_cents)} at ${p.store}`, sub: p.order_number ? `Store order ${p.order_number}` : "" };
+    case "universal.unconfirmed": return { cls: "bad", text: `Payment outcome unknown at ${p.store}`, sub: "Check your card and the store's email" };
     case "offer.presented": return { cls: "money", text: `Offered ${p.title} for ${money(p.total_cents)}`, sub: p.detail };
     case "offer.decided": return p.outcome === "bought" ? { cls: "good", text: `${name} clicked Buy`, sub: `Order ${p.order_id}` }
       : p.outcome === "not_bought" ? { cls: "bad", text: "Not bought", sub: p.reason }
@@ -864,8 +887,15 @@ async function showRules() {
   $("results").hidden = true;
   $("rules").hidden = false;
   S.drawn = ""; draw();
-  const res = await fetch("/api/rules");
-  drawRules(await res.json());
+  const [rules, wallet] = await Promise.all([fetch("/api/rules"), fetch("/api/wallet")]);
+  S.wallet = await wallet.json();
+  drawRules(await rules.json());
+}
+
+async function walletPost(action, body) {
+  const data = await post(`/api/wallet/${action}`, body);
+  if (data) { S.wallet = data; drawRules(S.rules); }
+  return data;
 }
 
 async function rulesPost(url, body) {
@@ -885,6 +915,7 @@ function drawRules(v) {
     el("h2", {}, "My spending rules"),
     el("p", { class: "lead" }, `Version ${v.version}. Steward checks every purchase against these before it pays. It can see them and suggest changes, but only you can change them, here or by confirming in a chat. Amounts in dollars.`),
     waitingBlock(v.waiting),
+    walletBlock(S.wallet),
     el("h3", {}, "By category"),
     categoryTable(rows, p),
     addCategoryRow(v.known_categories.filter(c => !listed.has(c))),
@@ -896,6 +927,46 @@ function drawRules(v) {
     historyBlock(v.history),
     el("h3", {}, "Spending Steward has recorded"),
     spendingBlock(v.spending, v.spending_count));
+}
+
+function walletBlock(w) {
+  if (!w) return "";
+  const yesno = (ok, yes, no) => el("div", {}, el("b", {}, ok ? "\u2713 " : "\u2717 "), ok ? yes : no);
+  const ids = el("div", { class: "radd" },
+    el("input", { id: "wUser", placeholder: "Crossmint user id", "aria-label": "Crossmint user id", autocomplete: "off" }),
+    el("input", { id: "wBuyer", placeholder: "Buyer profile id", "aria-label": "Buyer profile id", autocomplete: "off" }),
+    el("input", { id: "wIntent", placeholder: "Order intent id", "aria-label": "Order intent id", autocomplete: "off" }),
+    el("input", { id: "wLabel", placeholder: "Label, e.g. Visa ending 4242", "aria-label": "Card label", autocomplete: "off" }),
+    el("button", { class: "btn ghost", onclick: () => walletPost("card", {
+      crossmint_user_id: $("wUser").value, buyer_profile_id: $("wBuyer").value,
+      order_intent_id: $("wIntent").value, card_label: $("wLabel").value }) }, w.card_label ? "Replace card" : "Save card"),
+    w.card_label && el("button", { class: "lnk bad", onclick: () => window.confirm("Remove the card from Steward? Real purchases turn off.") && walletPost("remove", {}) }, "Remove card"));
+  const typed = el("input", { id: "wTyped", placeholder: "type BUY", "aria-label": "Type BUY to turn on real purchases", autocomplete: "off", style: "min-width:110px" });
+  const toggle = w.real_on
+    ? el("div", { class: "radd" }, el("button", { class: "btn", onclick: () => walletPost("real", { on: false }) }, "Turn real purchases off"))
+    : el("div", { class: "radd" }, typed, el("button", { class: "btn ghost", onclick: () => walletPost("real", { on: true, typed: $("wTyped").value }) }, "Turn real purchases on"));
+  const per = el("input", { class: "money", value: dollarsOut(w.per_purchase_cap_cents), "aria-label": "Cap per purchase" });
+  const month = el("input", { class: "money", value: dollarsOut(w.monthly_cap_cents), "aria-label": "Monthly cap" });
+  const caps = el("div", { class: "radd" }, el("span", { class: "muted" }, "Cap per purchase"), per, el("span", { class: "muted" }, "per month"), month,
+    el("button", { class: "lnk", onclick: () => {
+      const a = dollarsIn(per.value), b = dollarsIn(month.value);
+      if (!a || !b || Number.isNaN(a) || Number.isNaN(b)) { showError("Caps must be dollars, like 25."); return; }
+      walletPost("caps", { per_purchase_cents: a, monthly_cents: b });
+    } }, "Save caps"));
+  return el("div", { class: "wallet", style: "max-width:1100px" },
+    el("h3", {}, "Wallet: real purchases through Crossmint"),
+    el("p", { class: "lead" }, "Add your card in Crossmint's own app (their Agent Checkouts quickstart). It keeps the card in Crossmint's vault, saves your shipping address as a buyer profile, and creates a payment approval (an order intent) with a limit you choose. Paste the three ids here. Steward never sees your card number."),
+    w.paused && el("div", { class: "paused" }, el("b", {}, "Real purchases are paused. "), w.pause_reason || "", " ",
+      el("button", { class: "lnk", onclick: () => walletPost("pause", { paused: false }) }, "Resume")),
+    el("div", { class: "status" },
+      yesno(w.server_key, "Crossmint key set", "No CROSSMINT_SERVER_KEY in .env"),
+      yesno(!!w.card_label, `Card: ${w.card_label}`, "No card yet"),
+      yesno(w.env_switch, ".env allows real money", "STEWARD_REAL_PURCHASE isn't 1 in .env"),
+      yesno(w.real_money, "Real purchases ON: Buy charges your card", "Real purchases off: Buy stops at the payment step")),
+    w.card_label && el("div", { class: "muted" }, `Ids saved: user ${w.ids.crossmint_user_id}, buyer profile ${w.ids.buyer_profile_id}, order intent ${w.ids.order_intent_id}`),
+    ids, toggle, caps,
+    el("div", { class: "muted" }, `Real spending this month: ${money(w.real_spent_this_month_cents)} of ${money(w.monthly_cap_cents)}.`),
+    !w.paused && el("div", { class: "radd" }, el("button", { class: "lnk bad", onclick: () => walletPost("pause", { paused: true }) }, "Pause real purchases")));
 }
 
 function waitingBlock(waiting) {

@@ -43,6 +43,7 @@ class SpendRecord(BaseModel):
     quote_id: str = ""
     token: str = ""
     description: str = ""
+    real: bool = Field(default=False, description="Real money, through a real store")
 
 
 class LedgerState(BaseModel):
