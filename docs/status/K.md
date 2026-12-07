@@ -2,6 +2,16 @@
 
 A running digest for Pranav and Alex, newest first.
 
+## Design: real-shopping benchmark and live checkout (branch `k/shopping-design`)
+
+`docs/shopping-design.md` proposes the next phase: a frozen slice of real shopping (captured search results,
+product pages and store policies) that the agent searches by keyword, a benchmark of 80–100 tasks on top of it,
+and a live pipeline from keyword to Crossmint checkout. The work is split into 17 packages (§10) with suggested
+owners by lane. S1 (data model and tool interface) lands first so the rest can start in parallel. Please claim
+packages in §10 and weigh in on the decisions in §13.
+
+Also: `k/spending-policy` (below) is merged; `main` is at the same commit.
+
 ## A simpler console, and the Wallet in the app (same branch)
 
 **The console** (`python -m steward.console`) now opens to a chat, Claude-style: the conversation in
