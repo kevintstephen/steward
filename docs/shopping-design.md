@@ -1,7 +1,11 @@
 # Real-shopping benchmark and live checkout: design
 
-**Status:** proposed, Mon Dec 7, 2026. **Author:** Kevin (drafted with Claude). **For:** Pranav, Alex and their agents.
+**Status:** proposed, Mon Dec 7, 2026 (historical design). **Author:** Kevin (drafted with Claude). **For:** Pranav, Alex and their agents.
 Comments go on the PR for branch `k/shopping-design` or in the team thread. To take a piece of work, go to §10.
+
+**Current plan (Dec 8):** what shipped vs this doc, and the next work packages, are in
+[`docs/commercebench/NEXT.md`](commercebench/NEXT.md). Hard-wave calibration is in
+[`docs/commercebench/HARD.md`](commercebench/HARD.md).
 
 ## At a glance
 

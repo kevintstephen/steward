@@ -1,5 +1,7 @@
 name: ask-via-tool
-description: Ask the user with the ask_user tool instead of ending the turn with a question.
+description: >-
+  Ask the user with the ask_user tool instead of ending the turn with a question.
+  (Also folded into the default SYSTEM_PROMPT; keep this file for ablation / eval-loop compares.)
 hypothesis: >-
   H3: when the agent needs the user's input it often ends its turn with a question in its final
   reply, which ends the errand; pointing it at ask_user should raise the pass rate on tasks that

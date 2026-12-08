@@ -101,4 +101,6 @@ Every command runs from the repo root. Commands marked PAID call a model: ask be
   the compare report, not the leaderboard, to judge it.
 - The three drafts target the failures seen in the shop-v1 runs: `delegated-authority` (H1, stops at a
   recommendation), `verify-charge` (H2, keeps an overcharged order) and `ask-via-tool` (H3, ends the turn with a
-  question instead of asking).
+  question instead of asking). Those three addenda are also folded into the default `SYSTEM_PROMPT` so new
+  hard-wave runs measure shopping difficulty, not known protocol bugs. Keep the variant files for ablation:
+  `scripts/run_variant_loop.sh` re-runs them against a baseline when you have an API key.

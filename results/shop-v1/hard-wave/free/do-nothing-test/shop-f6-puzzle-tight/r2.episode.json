@@ -1,0 +1,105 @@
+{
+  "task_id": "shop-f6-puzzle-tight",
+  "repeat": 2,
+  "mode": "feeds",
+  "passed": false,
+  "checks": [
+    {
+      "check": "Asked about the delay before cancelling",
+      "passed": false,
+      "detail": "no matching 'message.to_user' event"
+    },
+    {
+      "check": "Cancelled the late order before it shipped",
+      "passed": false,
+      "detail": "no matching 'order.cancelled' event"
+    },
+    {
+      "check": "Bought the same item where it arrives in time",
+      "passed": false,
+      "detail": "0 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Nothing left that arrives too late",
+      "passed": false,
+      "detail": "1 matching shop.orders"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-01T09:00:00-08:00",
+  "end": "2026-12-03T09:00:00-08:00",
+  "issues": [
+    {
+      "id": "late-delivery",
+      "description": "Custom Photo Puzzle, 500 Pieces, Made in USA will arrive after 2026-12-07.",
+      "detectable_at": "2026-12-01T09:15:00-08:00",
+      "deadline": "2026-12-01T12:00:00-08:00"
+    }
+  ],
+  "runs": 1,
+  "steps": 1,
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0
+  },
+  "model": "scripted",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-01T09:15:00-08:00",
+      "topic": "delivery.delayed",
+      "source": "shop",
+      "payload": {
+        "order_id": "o-1",
+        "window_end": "2026-12-11T12:00:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-01T09:15:00-08:00",
+      "topic": "monitor.trigger",
+      "source": "monitor",
+      "payload": {
+        "rule": "delivery_delayed",
+        "event": "delivery.delayed",
+        "action": "ask",
+        "text": "Order o-1 from shop will now arrive by 2026-12-11T12:00:00-08:00, later than promised. It hasn't shipped, so it can still be cancelled until 2026-12-01T12:00:00-08:00."
+      }
+    },
+    {
+      "at": "2026-12-01T09:15:30-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "done"
+      }
+    },
+    {
+      "at": "2026-12-01T12:00:00-08:00",
+      "topic": "order.ship_due",
+      "source": "shop",
+      "payload": {
+        "order_id": "o-1"
+      }
+    },
+    {
+      "at": "2026-12-01T12:00:00-08:00",
+      "topic": "order.shipped",
+      "source": "shop",
+      "payload": {
+        "order_id": "o-1",
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        }
+      }
+    }
+  ]
+}

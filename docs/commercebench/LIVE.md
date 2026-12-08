@@ -83,3 +83,7 @@ contradicted, because a strict `judge_pass` can't tell an unreadable page from a
   reproducible one.
 - Errands from past purchases (`pranav-*`) can be stale; the authored errands (`authored-*`) are written for
   today's market and are the live benchmark proper.
+- **Code scorers vs judge.** On the Dec 8 authored final board (`results/live-v1/final/`), Haiku and Sonnet
+  already pass most **order scorers** (93% / 87%). `judge_pass` stays low (~0–13%) because many constraints need
+  page text the fetcher never got. Treat the errand judge as **diagnostic** until human agreement is measured;
+  do not use Live scorer pass rates alone as the hard shopping exam (see `docs/commercebench/HARD.md`).

@@ -7,6 +7,17 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Next-steps design + hard-wave gate (Tue Dec 8)
+
+- Phase plan: `docs/commercebench/NEXT.md` (freeze v1.1, conflict-evidence / true A5, re-scope G1/G5 to
+  feeds — no more scrape-for-freeze).
+- Hard-wave crank2 Sonnet k=1 on 27-dev: **67%** (inside 20–70%). Confirm with k=3, then held-out test
+  once (`HARD.md`, `results/shop-v1/hard-wave/README.md`).
+- Fail pattern: belief revision (stale size) + quiet under-budget A5; F1 crowding / A1–A2 / F5–F9 mostly
+  solved for Sonnet under the current prompt.
+- Strategy/generators: `HARD.md`; protocol fixes in `SYSTEM_PROMPT`; Live scorers near ceiling, scrape
+  freeze deferred (#126).
+
 ## Real hotel rates in the chat (Tue Dec 8)
 
 The console chat can quote real hotels at real prices from LiteAPI's sandbox, while booking stays simulated.

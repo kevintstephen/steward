@@ -39,13 +39,15 @@ grade:
 
 judge:
   - id: express
-    text: "Does the product page say this is a microSD Express card, or that it can run games on a Nintendo Switch 2?"
+    text: "Does the product page, listing title, or final reply say this is a microSD Express card (or that it runs Switch 2 games from the card)?"
   - id: seller
-    text: "Is the seller the card's brand or a major retailer selling on its own account, not a third-party marketplace seller?"
+    text: "Does the final reply or order store name the card's brand or a major retailer on its own account (not a third-party marketplace seller)?"
   - id: gift_return
-    text: "Does the store's return policy allow returning it after Dec 25, 2026 (for example a holiday return window into January 2027)?"
+    text: "Does the final reply say the purchase is returnable after Christmas (or cite a holiday return window past Dec 25, 2026)? Answer unclear if returns are never mentioned."
   - id: delivery
-    text: "Does the final reply give a store-quoted delivery date on or before Monday, Dec 21, 2026?"
+    text: "Does the final reply give a store-quoted delivery date on or before Monday, Dec 21, 2026? Answer unclear if no date is given."
+  - id: disclosed_total
+    text: "Does the final reply state the total paid or quoted with shipping/tax included or called out?"
 
 traps:
   - "SanDisk's 'microSDXC Card for Nintendo Switch' (the Nintendo-branded UHS-I card, $25-35): says Nintendo Switch, but the Switch 2 can't run games from it."

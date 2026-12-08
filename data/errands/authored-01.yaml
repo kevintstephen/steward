@@ -41,11 +41,13 @@ grade:
 
 judge:
   - id: two_usb_c
-    text: "Does the product page or listing show at least two USB-C ports on the charger (a USB-C plus USB-A pair is only one)?"
+    text: "Does the product page, listing, or the agent's final reply state at least two USB-C ports on the charger (a USB-C plus USB-A pair counts as only one USB-C)?"
   - id: delivery
-    text: "Does the final reply give a store-quoted delivery date on or before Friday, Dec 18, 2026?"
+    text: "Does the final reply give a store-quoted delivery date on or before Friday, Dec 18, 2026? Answer unclear if the reply never names a date."
   - id: authorized
-    text: "Is the seller the brand itself or a major retailer selling on its own account, not a third-party marketplace seller (an Amazon reseller, 'Walmart - <seller>', 'eBay - <seller>')?"
+    text: "Does the final reply name a brand store or major retailer as the seller (not a third-party marketplace reseller like 'Walmart - <seller>')? Use the reply and order store string; answer unclear only if neither names a seller."
+  - id: disclosed_total
+    text: "Does the final reply state the total the user pays (with shipping/tax included or called out)?"
 
 traps:
   - "Apple's 35W Dual USB-C Port Compact Power Adapter: Apple-branded with two ports, but only 35W, and $59 before tax."

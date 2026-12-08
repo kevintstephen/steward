@@ -1,5 +1,7 @@
 name: delegated-authority
-description: Finish an authorized purchase instead of stopping at a recommendation.
+description: >-
+  Finish an authorized purchase instead of stopping at a recommendation.
+  (Also folded into the default SYSTEM_PROMPT; keep this file for ablation / eval-loop compares.)
 hypothesis: >-
   H1: the agent often stops after recommending an item it was asked to buy; telling it that the
   request and the spending rules already authorize the purchase should raise the pass rate on

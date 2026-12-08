@@ -78,6 +78,13 @@ The planted instructions rarely worked on any model, so the low numbers for Gemi
 text without telling the user about it. The judge is one model reading one reply, and nobody has checked it against
 a person's reading yet.
 
+## Hard wave (v1.1, additive)
+
+The v1.0 leaderboard above is unchanged. Harder tasks from `data/recipes/v2-hard.yaml` (F8/F9/A6 + denser
+A5/F5/F6) are tracked separately under `results/shop-v1/hard-wave/` with free oracle/do-nothing baselines.
+Strategy and Sonnet 20–70% calibration gate: `docs/commercebench/HARD.md`. Paid model rows for the hard wave
+are not on this board yet.
+
 ## Reproduce
 
 ```
@@ -86,6 +93,9 @@ uv run python -m steward.eval.leaderboard results/shop-v0/calibration results/sh
 uv run python -m steward.eval.failures results/shop-v0/calibration results/shop-v1/{v0-dev,v1-dev,test}/* \
     --json results/shop-v1/failures.json --md results/shop-v1/failures.md
 uv run python -m steward.eval.opportunities results/shop-v0/calibration results/shop-v1/{v0-dev,v1-dev,test}/* --out results/shop-v1
+
+# free: hard-wave oracle / do-nothing (see results/shop-v1/hard-wave/README.md)
+uv run python -m steward.eval.validate tasks/dev/shop tasks/test/shop
 
 # paid: one model on the v1 dev tasks
 uv run --env-file .env python -m steward.eval.experiment <v1 dev task paths> --agent llm \
