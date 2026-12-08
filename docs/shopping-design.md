@@ -438,15 +438,15 @@ Every task must meet all of these:
 | WP | Title | Depends on | Est. | Owner | Main files |
 |---|---|---|---|---|---|
 | S0 | Decisions and accounts (D1–D5) | none | 1 h | | `.env.example`, this doc |
-| S1 | Data model, tool interface, fake backend | none | 0.5 d | | `shopping/{models,tools,backend}.py`, `testing/fake_shopping.py` |
-| S2 | Search provider and cache | S0 (D1), S1 | 0.5 d | | `shopping/live/search.py` |
+| S1 | Data model, tool interface, fake backend | none | 0.5 d | Pranav | `shopping/{models,tools,backend}.py`, `testing/fake_shopping.py` |
+| S2 | Search provider and cache | S0 (D1), S1 | 0.5 d | Pranav | `shopping/live/search.py` |
 | S3 | Page reader | S1 | 1 d | | `shopping/live/pages.py`, `tests/fixtures/shopping/` |
 | S4 | Policy reader | S3 | 0.5 d | | `shopping/live/policies.py` |
 | S5 | Recorder and capture command | S2, S3, S4, S0 (D2) | 0.5 d | | `shopping/capture.py` |
 | S6 | Live checkout in the chat | S1, S2, S3, S0 (D3) | 1 d | | `shopping/live/backend.py`, `console/chat.py`, `commerce/crossmint.py` |
-| S7 | Index builder | S1 (fixtures first), S5 (real data) | 1 d | | `shopping/index.py` |
-| S8 | Catalog store | S1, S7 | 1.5 d | | `sandbox/merchants/catalog.py`, `sandbox/orders.py`, registry line |
-| S9 | Overlays, task seed, monitor rules | S8 | 0.5 d | | `sandbox/merchants/catalog.py`, `tasks/spec.py`, `monitor/rules/` |
+| S7 | Index builder | S1 (fixtures first), S5 (real data) | 1 d | Pranav | `shopping/index.py` |
+| S8 | Catalog store | S1, S7 | 1.5 d | Pranav | `sandbox/merchants/catalog.py`, `sandbox/orders.py`, registry line |
+| S9 | Overlays, task seed, monitor rules | S8 | 0.5 d | Pranav (overlays); seed, `meta` and monitor rules still open | `sandbox/merchants/catalog.py`, `tasks/spec.py`, `monitor/rules/` |
 | S10 | Grader changes, metrics, near-miss runs | none | 0.5 d | | `eval/checks.py`, `eval/metrics.py`, `eval/validate.py` |
 | S11 | Errand seeds, 10 each | S1 (template) | 1–2 h each | | `data/errands/` |
 | S12 | Generators, solvers, calibration | S5, S8, S9, S10, S11 | 2–3 d | | `tasks/gen/`, `tasks/{dev,test}/shop/` |
