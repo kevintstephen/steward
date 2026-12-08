@@ -13,6 +13,7 @@ import time
 from typing import Any
 
 import pytest
+from pydantic import BaseModel
 from test_chat import (
     BUY_STEPS,
     HOME,
@@ -39,6 +40,7 @@ from steward.console.chat import ChatSession
 from steward.console.server import Console, make_server
 from steward.eval.validate import Oracle
 from steward.shopping.live.search import SerpApiSearch
+from steward.tools.base import Tool
 
 
 def clothing(book: RulesBook) -> dict[str, Any]:
@@ -146,11 +148,6 @@ def test_over_budget_decline_leaves_the_rules_as_they_were():
     assert clothing(book)["budget_cents"] == 5_000 and clothing(book)["spent_cents"] == 0
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="a rule edited on My rules while a card is open is ignored at the Buy click: "
-    "ChatSession._buy refreshes spending but not the rules (chat.py:654-663)",
-)
 def test_a_budget_lowered_on_my_rules_while_the_card_is_open_blocks_the_buy():
     book = RulesBook(MemoryStore(), clock=lambda: NOW)
     chat = chat_with(BUY_STEPS, book)
@@ -160,6 +157,45 @@ def test_a_budget_lowered_on_my_rules_while_the_card_is_open_blocks_the_buy():
     chat.decide(chat.offer.id, True)
     wait(lambda: chat.status == "idle")
     assert payments(chat) == []  # demo-day.md: "rules ... are checked again at that moment"
+
+
+def test_an_exception_confirmed_in_the_chat_still_buys_after_my_rules_change():
+    book = RulesBook(MemoryStore(), clock=lambda: NOW)
+    book.change({"kind": "set_category", "category": "clothing", "max_item_cents": 5_000})
+    exception = [
+        "propose_policy_change",
+        {"change": {"kind": "exception", "merchant": "uniqlo", "quote_id": "q-1"}},
+    ]
+    chat = chat_with([[QUOTE], [OFFER], [exception], [OFFER], "Bought, as an exception."], book)
+    chat.send("Buy me the down jacket")
+    wait(lambda: chat.offer is not None)
+    chat.decide(chat.offer.id, True)  # blocked: over the $50 cap for one item
+    wait(lambda: chat.pending is not None)
+    assert chat.reply(True, chat.pending["quote_id"])
+    wait(lambda: chat.offer is not None and chat.offer.id == "offer-2")
+    book.change({"kind": "set_category", "category": "clothing", "budget_cents": 5_000})
+    chat.decide("offer-2", True)
+    wait(lambda: chat.status == "idle")
+    assert [p["amount_cents"] for p in payments(chat)] == [JACKET_TOTAL]
+    assert chat.policy.policy.categories["clothing"].budget_cents == 5_000  # reloaded at Buy
+    assert chat.policy.state.exceptions[0].used_at is not None
+
+
+def test_a_raise_confirmed_in_the_chat_still_counts_after_my_rules_change():
+    book = RulesBook(MemoryStore(), clock=lambda: NOW)
+    chat = blocked_then_raise(book)
+    assert chat.reply(True, chat.pending["quote_id"])
+    wait(lambda: chat.offer is not None and chat.offer.id == "offer-2")
+    book.change({"kind": "set_category", "category": "electronics", "budget_cents": 1_000})
+    chat.decide("offer-2", True)
+    wait(lambda: chat.status == "idle")
+    assert [p["amount_cents"] for p in payments(chat)] == [JACKET_TOTAL]
+    categories = chat.policy.policy.categories
+    assert (categories["clothing"].budget_cents, categories["electronics"].budget_cents) == (
+        9_000,
+        1_000,
+    )
+    assert clothing(book)["budget_cents"] == 9_000
 
 
 # --- Memory across chats ----------------------------------------------------------------------
@@ -184,11 +220,6 @@ def test_an_address_and_a_size_saved_in_one_chat_are_known_in_the_next():
     assert "450 Serra Mall" in json.dumps(tool_result(second, "jacket_size"))
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="each chat loads memory once and saves its whole copy after every turn, so an older "
-    "open chat erases what a newer one saved (chat.py:199-202, 507)",
-)
 def test_a_size_saved_in_one_chat_survives_a_turn_in_another_open_chat():
     book = RulesBook(MemoryStore(), clock=lambda: NOW)
     older = chat_with(["Hi."], book)  # opened first, e.g. an earlier visitor's chat
@@ -198,6 +229,77 @@ def test_a_size_saved_in_one_chat_survives_a_turn_in_another_open_chat():
     older.send("hello")
     wait(lambda: older.status == "idle")
     assert book.store.get("chat_memory")["preferences"] == {"jacket_size": "M"}
+
+
+def remember(**preferences: Any) -> list:
+    return [["memory_write", {"preferences": preferences}]]
+
+
+def saved_preferences(book: RulesBook) -> dict[str, Any]:
+    return book.store.get("chat_memory")["preferences"]
+
+
+def test_two_open_chats_saving_different_keys_keep_both():
+    book = RulesBook(MemoryStore(), clock=lambda: NOW)
+    a = chat_with([remember(jacket_size="M"), "Saved.", "Hi."], book)
+    b = chat_with([remember(shoe_size="9"), "Saved.", "Hi."], book)
+    a.send("I wear M")
+    wait(lambda: a.status == "idle")
+    b.send("My shoes are 9")
+    wait(lambda: b.status == "idle")
+    assert saved_preferences(book) == {"jacket_size": "M", "shoe_size": "9"}
+    a.send("hello")
+    wait(lambda: a.status == "idle")
+    assert saved_preferences(book) == {"jacket_size": "M", "shoe_size": "9"}
+    assert a.memory.read()["preferences"]["shoe_size"] == "9"  # refreshed at the turn's start
+
+
+def test_two_open_chats_saving_the_same_key_keep_the_last_turns_value():
+    book = RulesBook(MemoryStore(), clock=lambda: NOW)
+    a = chat_with(
+        [remember(jacket_size="M"), "Saved.", "Hi.", remember(jacket_size="S"), "Ok."], book
+    )
+    b = chat_with([remember(jacket_size="L"), "Saved."], book)
+    a.send("I wear M")
+    wait(lambda: a.status == "idle")
+    b.send("Actually L")
+    wait(lambda: b.status == "idle")
+    a.send("hello")  # a turn that doesn't touch the size leaves b's L
+    wait(lambda: a.status == "idle")
+    assert saved_preferences(book) == {"jacket_size": "L"}
+    assert a.memory.read()["preferences"] == {"jacket_size": "L"}
+    a.send("Make it S")
+    wait(lambda: a.status == "idle")
+    assert saved_preferences(book) == {"jacket_size": "S"}
+
+
+class ForgetArgs(BaseModel):
+    pass
+
+
+def test_a_key_deleted_in_one_chat_stays_deleted_after_a_turn_in_another():
+    book = RulesBook(MemoryStore(), clock=lambda: NOW)
+    a = chat_with(
+        [remember(jacket_size="M", shoe_size="9"), "Saved.", [["forget", {}]], "Ok."], book
+    )
+    a.send("I wear M and 9")
+    wait(lambda: a.status == "idle")
+    b = chat_with(["Hi."], book)  # opened knowing both sizes
+    assert b.memory.read()["preferences"] == {"jacket_size": "M", "shoe_size": "9"}
+
+    def forget(_: Any) -> dict[str, Any]:
+        a.memory.state.preferences.pop("jacket_size")
+        return a.memory.read()
+
+    # No tool deletes from memory yet; this one stands in for one.
+    a.toolbox.tools["forget"] = Tool("forget", "Forget the jacket size", ForgetArgs, forget)
+    a.send("Forget my jacket size")
+    wait(lambda: a.status == "idle")
+    assert saved_preferences(book) == {"shoe_size": "9"}
+    b.send("hello")
+    wait(lambda: b.status == "idle")
+    assert saved_preferences(book) == {"shoe_size": "9"}
+    assert b.memory.read()["preferences"] == {"shoe_size": "9"}
 
 
 # --- Two chats, one budget, simultaneous clicks -----------------------------------------------
