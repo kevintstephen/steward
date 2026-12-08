@@ -7,6 +7,36 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Package tracking (Telegram) (Tue Dec 8)
+
+Steward watches packages through EasyPost's test mode and tells the linked Telegram chat when one moves. Tests use a
+fake transport and a fake clock only (`tests/test_easypost.py`, the Packages section of `tests/test_telegram.py`).
+
+- **Run it.** Put an EasyPost **test** key in `.env` as `EASYPOST_TEST_API_KEY` and start the bridge as usual
+  (`uv run --env-file .env python -m steward.telegram`). It prints `Package tracking: on (EasyPost test mode).`
+  Without the key, tracking is off and `/track` says how to turn it on. A key that doesn't start with `EZTK` (a
+  production `EZAK...` key, say) is refused before any request is built, so it's never sent.
+- **Commands.** `/track <code> [carrier]` makes an EasyPost tracker and replies with its status in plain words.
+  EasyPost's test codes (`EZ1000000001` to `EZ7000000007`) default to USPS. `/packages` lists the watched ones, and
+  `/untrack <code>` stops one. They're saved in `runs/tracking.json` (gitignored), so a restart keeps them. Only the
+  linked chat can use them; strangers still get "This Steward is private."
+- **Alerts.** The bridge's watcher thread reads every tracker about once a minute (`TRACK_SECONDS`). It pushes a
+  message when a package goes out for delivery, is delivered, fails, goes back to the sender, gets a carrier
+  exception (`status_detail` like `delivery_exception`), or its estimated date moves later. For example: "Your
+  package (USPS …0003) is out for delivery, expected today." A tracker that's already in one of those states when
+  you `/track` it says so in the reply.
+- **Asking Steward.** On a problem (failure, return, exception, later estimate), the bridge also sends Steward a
+  message in the linked console chat, labelled `[Sent for me by Steward's package watcher]`: "My package
+  EZ6000000006 from USPS couldn't be delivered. What are my options?" It goes only when the chat is idle (no turn
+  running, no card open), so it never answers a card. Otherwise it waits in a queue. Steward's reply comes back as
+  usual. Like any message, it can at most lead to an offer card that you tap.
+- **Code.** `src/steward/integrations/easypost.py` is the client (urllib, Basic auth, 429 and 5xx retried at most
+  twice, errors that name the method and status only). `integrations/tracking.py` is the `PackageWatcher`: what
+  changed, what's worth an alert, the plain words. The bridge only wires it to commands and the watcher thread.
+- **EasyPost's docs** say a test tracker sends a single tracking event and nothing follows. So in test mode, a code's
+  status shouldn't change after `/track`: the demo shows the reply for `EZ3000000003` and the Steward question for
+  `EZ6000000006`. Changes over time (and a later estimate) are covered by the tests.
+
 ## The benchmark runs any OpenRouter model (Tue Dec 8)
 
 - `--agent llm --model <openrouter id>` runs the shopping tasks on any model, not only Claude. `--agent claude` still
