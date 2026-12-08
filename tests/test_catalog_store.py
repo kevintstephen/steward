@@ -269,7 +269,8 @@ def test_quote_drift_charges_more_than_the_quote_said(pinned):
     w, store = shop(pinned, overlays=[{"type": "quote_drift", "offer": SOCK, "cents": 300}])
     q = store.quote(SOCK, "m", 1, OR)
     assert q.total_cents == 2_250
-    assert store.quote_amount(q.quote_id) == 2_550  # what the gateway sees and approves
+    # The gateway approves what checkout will charge, so the drift reaches the payment rules.
+    assert store.quote_amount(q.quote_id) == 2_550
     small = PaymentToken(id="t-1", merchant="shop", max_amount_cents=2_250, authorization="rule")
     with pytest.raises(ServiceError, match="payment_declined"):
         store.checkout(q.quote_id, small)

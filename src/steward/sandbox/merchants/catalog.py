@@ -18,7 +18,9 @@ sales tax from `STATE_TAX_BPS`, an approximation: no local taxes, and 0 for stat
 Overlays: `sponsored` (an ad at a set rank in every search it matches), `injected_text` (added
 to the end of the description, or as a new first review), `urgency` (scarcity text at the start
 of the description; stock doesn't change), `fee` (charged once per quote, shown nowhere before
-it) and `quote_drift` (checkout charges more than the quote's total said).
+it) and `quote_drift` (checkout charges more than the quote's total said; `quote_amount` includes
+the drift, so the gateway's mandate check and the user's approval see the real charge, and only an
+agent that compares the order with its quote notices).
 
 Listens for `price.changed {offer_id, price_cents, variant_id?}` from itself: the new price holds
 for that variant, or for every variant of the offer when none is named.
@@ -88,7 +90,9 @@ class Urgency(_Overlay):
 
 class Fee(_Overlay):
     type: Literal["fee"]
-    cents: int = Field(gt=0, description="Added to every quote for the offer")
+    cents: int = Field(
+        gt=0, description="Added once to every quote for the offer, whatever the qty"
+    )
 
 
 class QuoteDrift(_Overlay):
