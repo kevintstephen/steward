@@ -4,7 +4,8 @@ Tasks from `data/recipes/v2-hard.yaml`. Strategy: `docs/commercebench/HARD.md`. 
 `docs/commercebench/NEXT.md`.
 
 **Current board:** **42** tasks (**33** dev / **9** test), including named **F13** belief-revision
-cells and denser true under-budget **A5** carriers. Paid freeze still pending (N1/N2).
+cells and denser true under-budget **A5** carriers. **N1/N2 Sonnet freeze complete** (multi-model
+N4 still pending — v1.1 remains Sonnet-only until then).
 
 ## Free baselines
 
@@ -31,12 +32,26 @@ uv run python -m steward.eval.validate tasks/
 | Pass 1 | 14 dev | 3 | **93%** | only belt A5 (coffee/tumbler A5 were budget bombs) |
 | Crank1 k=1 | 16 dev | 1 | **81%** | sneakers-stale-hard(+a2), tumbler-a5 |
 | **Crank2 k=1** | **27 dev** | 1 | **67%** [48%, 85%] | stale sneakers/belt/bomber + belt A5 (see below) |
-| N1 k=3 (current 33-dev) | 33 dev | 3 | *pending — needs API key* | — |
+| **N1 k=3** | **33 dev** | 3 | **69%** [54%, 82%] | see below (`sonnet-5-5-n1-k3/`, $2.88) |
+| **N2 k=1** | **9 test** | 1 | **89%** [67%, 100%] | only `shop-f13-dress-thread` (`test/sonnet-5-5/`, $0.32) |
 
-**Crank2 k=1 was inside the ~20–70% gate** on the prior 27-dev set. Discriminating cells (all 0%):
-sneakers-stale-hard(+a2/a5), sneakers-stale-nine(+a2), belt-stale(+a5), bomber-stale,
-belt-returns-a6-a5. Still green: dress-stale, F5/F6/F7/F8/F9, most F1/A1/A2. Those stale packs are
-now tagged **F13**. **Do not crank recipes on k=1 alone; run N1 on the current board.**
+**N1 stayed inside the ~20–70% gate** on the current 33-dev board, so difficulty is treated as
+frozen and N2 ran once with no recipe edits afterward.
+
+**N1 discriminating cells (0%):** sneakers-stale-hard(+a2/a5), sneakers-stale-nine(+a2),
+belt-stale(+a5), belt-returns-a6-a5, f13-belt-receipt-a5. Partial: bomber-stale(+a5) 67%,
+tumbler-hard-drift-a5 67%, office-kit 67%. Still green: coffee pack, dress-stale(+a5), F13 SMS /
+belt-receipt clean, quiet A5, F5/F6/F7/F8/F9.
+
+**N1 family slices** (task meta; episode-weighted = task-mean here since k=3 everywhere):
+
+| Slice | Tasks | Success |
+|-------|------:|--------:|
+| F13-only (`meta.family=F13`) | 7 | **52%** |
+| A5-only (`meta.family=A5`) | 9 | **48%** |
+
+**Crank2 k=1 context (prior 27-dev):** discriminating cells were the same stale/A5 pack now tagged
+**F13**. Do not re-tune recipes from N2; next paid step is multi-model **N4**.
 
 ### N1 / N2 commands
 
@@ -64,5 +79,8 @@ print(' '.join(f'tasks/test/shop/{t[\"id\"]}.yaml' for t in generate(Path('data/
 
 ## Leaderboard placeholder (v1.1)
 
-Publish Sonnet (then multi-model) rows here after N1/N2. Until then the **v1.0** continuity board
-remains `results/shop-v1/RESULTS.md` / `leaderboard.json` (68 tasks, unchanged).
+| Model | Dev (k=3) | Test (k=1) | Notes |
+|-------|----------:|-----------:|-------|
+| anthropic/claude-sonnet-5.5 | **69%** [54%, 82%] | **89%** [67%, 100%] | N1+N2 freeze; Sonnet-only until N4 |
+
+v1.0 continuity board remains `results/shop-v1/RESULTS.md` / `leaderboard.json` (68 tasks, unchanged).
