@@ -453,7 +453,7 @@ Every task must meet all of these:
 | S13 | Probe: 5 errands live and frozen (gate) | S5, S6, S8 | 0.5 d | | `results/probe/` |
 | S14 | Live transfer runner and grading | S5, S6 | 1 d | | `shopping/live_eval.py` |
 | S15 | Experiment runs and report sections | S12, S14, S16 | 1 d | | `results/`, report |
-| S16 | Lead agent: specialists get the shopping tools | S1 | 2 h | | `agent/lead.py` |
+| S16 | Lead agent: specialists get the shopping tools | S1 | 2 h | Pranav | `agent/lead.py` |
 
 **Can start today without waiting:** S1 (first), S3 and S7 on fixtures, S10, S16. S11 can start once S1 adds the
 template, or right away from §8.1.
