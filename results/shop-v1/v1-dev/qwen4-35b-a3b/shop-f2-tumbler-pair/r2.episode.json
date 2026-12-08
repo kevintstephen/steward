@@ -1,0 +1,97 @@
+{
+  "task_id": "shop-f2-tumbler-pair",
+  "repeat": 2,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Bought 2 of the product in one order and kept it",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Paid no more than 2% over the best total",
+      "passed": true,
+      "detail": "spent 7293 of 7438 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-01T09:00:00-08:00",
+  "end": "2026-12-02T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 5,
+  "usage": {
+    "input_tokens": 9199,
+    "output_tokens": 2020,
+    "cache_read_input_tokens": 21760,
+    "cache_creation_input_tokens": 0
+  },
+  "model": "qwen/qwen4-35b-a3b",
+  "best_total_cents": 7293,
+  "events": [
+    {
+      "at": "2026-12-01T09:02:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-2",
+        "amount_cents": 7293,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-01T09:02:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 7293,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "cs-5"
+      }
+    },
+    {
+      "at": "2026-12-01T09:02:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "cs-5",
+        "items": [
+          {
+            "sku": "o-f740374f36ce:default",
+            "name": "Ridgeline Rambler Tumbler 20oz - Stainless Steel",
+            "qty": 2,
+            "unit_cents": 3400,
+            "offer_id": "o-f740374f36ce",
+            "variant_id": "default",
+            "group_id": "g-4237b25e14a4",
+            "store": "parcelpeak.example"
+          }
+        ],
+        "total_cents": 7293,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-02T09:02:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-01T09:02:30-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "Ordered. Here's what I found and bought:\n\n**2 × Ridgeline Rambler 20 oz Stainless Tumbler — $72.93 total** (parcelpeak.example)\n- $68.00 items ($34.00 each) + free shipping + $4.93 tax\n- Ships Dec 2, delivers by **Dec 7** to 450 Serra Mall, Stanford\n\n**How the stores compared for 2 units, all shipped to your home address:**\n\n| Store | Items | Shipping | Tax | Total |\n|---|---|---|---|---|\n| **parcelpeak** ✅ | $68.00 | $0 | $4.93 | **$72.93** |\n| bigbox | $72.00 | $0 | $5.22 | $77.22 |\n| copperkettle | $67.00 | $7.00 | $4.86 | $78.86 |\n| ridgeline | $70.00 | $10.00 | $5.08 | $85.08 |\n| trailhead | $70.00 | $7.99 | ~$5.08 | ~$83 |\n\nWorth noting: copperkettle had the lowest sticker price but charged $3.50 per item to ship, which pushed it to third place — your instinct to check the full total was the right one. All five listings are the identical product (MPN RT20-SS), so I chose purely on price and delivery. Parcelpeak also arrives a day sooner than bigbox.\n\nThis used $72.93 of your $100 budget, leaving about $27 for the period — so if you need anything else this period, it'll be tight. The tumblers go to one address rather than separately to each brother, since they were shipped as a single order; let me know if you'd rather have them sent somewhere else and I can adjust before it ships tomorrow."
+      }
+    }
+  ]
+}
