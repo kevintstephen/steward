@@ -22,7 +22,7 @@ import contextlib
 import json
 import re
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from html.parser import HTMLParser
@@ -134,6 +134,41 @@ class PageReader:
                     data, f"{scheme}://{host}", handle, url, offer_id, store, source
                 )
         return None
+
+    def shopify_catalog(self, base: str, store: str, cap: int = 2000) -> Iterator[LiveProduct]:
+        """A Shopify store's whole catalog from `/products.json`, 250 products a page, at most `cap`.
+        Stops quietly at the first page that isn't a catalog: not a Shopify store, robots.txt says
+        no, or the store refuses. Products with no price are skipped."""
+        check_url(f"{base}/")
+        count, page = 0, 1
+        while count < cap:
+            url = f"{base}/products.json?limit=250&page={page}"
+            try:
+                r = self._get(url, accept="application/json")
+                data = r.json() if r.ok else {}
+            except (ServiceError, ValueError):
+                return
+            products = data.get("products") if isinstance(data, dict) else None
+            if not isinstance(products, list) or not products:
+                return
+            for raw in products:
+                handle = raw.get("handle") if isinstance(raw, dict) else None
+                if not handle or count >= cap:
+                    continue
+                source = Source(
+                    url=url,
+                    fetched_at=self.clock(),
+                    provider="catalog",
+                    extracted_by="shopify_json",
+                )
+                try:
+                    yield from_shopify(
+                        raw, base, str(handle), f"{base}/products/{handle}", None, store, source
+                    )
+                except (ServiceError, ValueError):
+                    continue
+                count += 1
+            page += 1
 
     # --- A model reading the page text ------------------------------------------------------
 

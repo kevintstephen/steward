@@ -92,6 +92,9 @@ class SerpApiSearch:
         self.language = language
         self.location = location
         self.billed = 0  # searches SerpApi charged for in this process
+        # Called with (request, response) for every answer, cached or not: the capture command
+        # uses it to keep each raw response with the capture. The response has no key in it.
+        self.record: Callable[[dict[str, str], dict[str, Any]], None] | None = None
 
     @classmethod
     def from_env(cls, **kwargs: Any) -> SerpApiSearch | None:
@@ -101,27 +104,43 @@ class SerpApiSearch:
 
     def search(self, query: str) -> list[SearchHit]:
         """Every listing Google returns for `query`: one billed search per query per day."""
-        params: dict[str, str] = {
-            "engine": "google_shopping",
-            "q": " ".join(query.split()),
-            "gl": self.country,
-            "hl": self.language,
-        }
-        if self.location:
-            params["location"] = self.location
-        return parse_shopping(self._get(params))
+        return parse_shopping(self._get(self.search_request(query)))
 
     def offers(self, token: str) -> list[StoreOffer]:
         """A product's offers at several stores, with links to each store's page."""
-        return parse_offers(self._get({"engine": "google_immersive_product", "page_token": token}))
+        return parse_offers(self._get(self.offers_request(token)))
+
+    def search_request(self, query: str) -> dict[str, str]:
+        params = {"engine": "google_shopping", "q": " ".join(query.split())}
+        params |= {"gl": self.country, "hl": self.language}
+        if self.location:
+            params["location"] = self.location
+        return params
+
+    def offers_request(self, token: str) -> dict[str, str]:
+        return {"engine": "google_immersive_product", "page_token": token}
+
+    def would_bill(self, params: dict[str, str]) -> bool:
+        """Whether this request would cost a SerpApi search (it isn't in today's cache)."""
+        cached = self._cached(params)
+        return cached is None
+
+    def _cached(self, params: dict[str, str]) -> dict[str, Any] | None:
+        path = self._cache_path(params)
+        if path is None or not path.exists():
+            return None
+        try:
+            return json.loads(path.read_text())["response"]
+        except (ValueError, KeyError, TypeError):
+            return None  # a damaged cache file is a miss: search again and rewrite it
 
     def _get(self, params: dict[str, str]) -> dict[str, Any]:
+        cached = self._cached(params)
+        if cached is not None:
+            if self.record is not None:
+                self.record(params, cached)
+            return cached
         path = self._cache_path(params)
-        if path is not None and path.exists():
-            try:
-                return json.loads(path.read_text())["response"]
-            except (ValueError, KeyError, TypeError):
-                pass  # a damaged cache file is a miss: search again and rewrite it
         url = f"{SERPAPI_URL}?{urlencode({**params, 'api_key': self.api_key})}"
         response = self.fetch(url, {"Accept": "application/json"})
         try:
@@ -150,6 +169,8 @@ class SerpApiSearch:
             os.replace(tmp, path)
             with (path.parent.parent / "usage.jsonl").open("a") as f:
                 f.write(json.dumps({"at": self.clock().isoformat(), **params}) + "\n")
+        if self.record is not None:
+            self.record(params, body)
         return body
 
     def _cache_path(self, params: dict[str, str]) -> Path | None:

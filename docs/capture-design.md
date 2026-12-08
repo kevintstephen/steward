@@ -1,6 +1,7 @@
 # The capture command (S5): design
 
-**Status:** proposed, Dec 8, 2026. **Author:** Kevin (drafted with Claude). Part of `docs/shopping-design.md` (§6.4,
+**Status:** built (branch `k/S5-capture`), Dec 8, 2026; the defaults follow §8's recommendations. **Author:** Kevin
+(drafted with Claude). Part of `docs/shopping-design.md` (§6.4,
 §8.2, decision D2). Code goes in `src/steward/shopping/capture.py`.
 
 ## In one paragraph
@@ -133,7 +134,10 @@ uv run --env-file .env python -m steward.shopping.capture data/errands/kevin-*.y
 ```
 
 - `--dry-run` prints the plan and its cost estimate (searches, offers calls, pages) without spending anything.
-- `--budget` stops before the next billed SerpApi call once that many have been used; the run can be resumed.
+- `--budget` (default 300) stops before the next billed SerpApi call once that many have been used in this run;
+  rerun to continue. The manifest keeps the running total across runs (`serpapi_billed`).
+- `--out-root` (default `data/captures`) is where the capture's folder goes; tests point it elsewhere.
+- Resuming with different options (other than `--budget`) is refused: use a new `--id` instead.
 - Rerunning the same `--id` resumes: finished errands are skipped, cached searches cost nothing that day.
 - At the end it prints a summary: products and stores per errand, pages that failed and why, SerpApi calls used,
   and the capture's size on disk. Then:
