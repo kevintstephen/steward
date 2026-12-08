@@ -15,8 +15,10 @@ import {
   OrderIntentVerification,
 } from "@crossmint/client-sdk-react-ui";
 
-// Stytch's default ceiling for SDK sessions. The page extends it while it's open.
-const SESSION_MINUTES = 60;
+// 30 days. Must not exceed the Stytch Dashboard → Frontend SDK → max session duration
+// (set that to at least 43200 minutes in Test and Live). The JWT itself lasts minutes;
+// Stytch's session_token in the browser is what survives reloads for this long.
+const SESSION_MINUTES = 30 * 24 * 60;
 // A module constant: the card form reloads its frame when this array changes.
 const MODES = ["new", "existing"];
 

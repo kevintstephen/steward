@@ -2,8 +2,11 @@
 
 All of it is set up on the Wallet page, with Crossmint's own components:
 1. Sign in with your email (Stytch, which Crossmint trusts). The page sends the session's JWT
-   here and keeps it fresh while it's open. It's held in memory only: never saved, logged, or
-   shown to the agent.
+   here and keeps it fresh while it's open. The JWT is held in memory and, when a path is
+   given, mirrored to a local gitignored file so a console restart can pick it up again.
+   Never logged or shown to the agent. Sign-out and expiry clear the file. Stytch's own
+   session (30 days, in the browser) is what survives a reload; the page refreshes the JWT
+   and posts it here again.
 2. Add your card in Crossmint's card form, a secure frame on the page. The number goes to
    Crossmint's vault and never reaches Steward, which keeps the card's id and a label ("Visa
    ending 4242") and enrolls the card for agent payments.
@@ -40,6 +43,7 @@ import threading
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from pathlib import Path
 from typing import Any
 
 from pydantic import AwareDatetime, BaseModel, Field
@@ -67,6 +71,8 @@ MAX_PER_PURCHASE_CENTS = 20_000  # caps can't be set above these on the page
 MAX_MONTHLY_CENTS = 50_000
 APPROVAL_LIFETIME = timedelta(minutes=30)  # long enough for the bank's check, then it lapses
 JWT_MARGIN = timedelta(seconds=15)
+# Filename only: the console puts it under runs/console/ (gitignored). Never commit this file.
+SESSION_FILE_NAME = "crossmint-session.json"
 CHECK_CENTS = 100
 CHECK_MERCHANT = {"name": "Steward card check", "url": "https://example.com", "countryCode": "US"}
 IN_FLIGHT = "a payment is in flight for checkout"
@@ -223,16 +229,20 @@ class Wallet:
         env: Mapping[str, str] | None = None,
         clock: Callable[[], datetime] = local_now,
         account: Any = None,
+        session_file: Path | None = None,
     ) -> None:
         self.book = book
         self.env = os.environ if env is None else env
         self.clock = clock
         # A stand-in for Crossmint's account calls (FakeCrossmintAccount), for tests and checks.
         self._account = account
+        # Local file for the session JWT across console restarts (gitignored). None in most tests.
+        self._session_file = Path(session_file) if session_file is not None else None
         self._session: Session | None = None
         self._origin = DEFAULT_ORIGIN
         self._lock = threading.RLock()
         self._open_approvals: set[str] = set()  # made here, not yet used or withdrawn
+        self._restore_session()
 
     # --- Configuration (.env) ---------------------------------------------------------------
 
@@ -283,6 +293,63 @@ class Wallet:
 
     def set_session(self, jwt: Any, email: Any = "", origin: str | None = None) -> dict[str, Any]:
         """The page's signed-in session, sent again whenever it refreshes."""
+        parsed = self._parse_session(jwt, email)
+        with self._lock:
+            self._session = parsed
+            if origin:
+                self._origin = origin
+            self._persist_session()
+            s = self.state()
+            if s.user_id != parsed.user_id:
+                if s.payment_method_id or s.buyer_profile_id:
+                    # Another account's (or the old pasted-ids setup's): they can't pay here.
+                    # Your address stays; it's saved at Crossmint again for this account.
+                    s.payment_method_id = s.card_label = s.buyer_profile_id = ""
+                    s.card_rails = []
+                    s.real_on = False
+                    s.address_at_crossmint = False
+                    if not s.address:
+                        s.ship_to = ""  # only the old setup's id was there, not an address
+                    what = f"signed in as {parsed.email or 'another account'}: card cleared"
+                else:
+                    what = f"signed in as {parsed.email or 'you'}"
+                s.user_id, s.email = parsed.user_id, parsed.email
+                self._save(s, what)
+            elif parsed.email and parsed.email != s.email:
+                s.email = parsed.email
+                self._save(s, f"email is now {parsed.email}")
+            unsynced = bool(s.address) and not s.address_at_crossmint
+        if unsynced and self.configured():
+            try:
+                self._address_to_crossmint()
+            except (ServiceError, ValueError):
+                pass  # the page shows it isn't at Crossmint yet; saving again retries
+        return self.view()
+
+    def sign_out(self) -> dict[str, Any]:
+        # Withdraw approvals not yet used while the session can still do it.
+        for order_intent_id in list(self._open_approvals):
+            self.cancel_approval(order_intent_id)
+        with self._lock:
+            self._session = None
+            self._clear_persisted_session()
+        return self.view()
+
+    def jwt(self) -> str | None:
+        with self._lock:
+            session = self._session
+            if session is None:
+                return None
+            if session.expires is not None and session.expires - JWT_MARGIN <= self.clock():
+                self._session = None
+                self._clear_persisted_session()
+                return None
+            return session.jwt
+
+    def signed_in(self) -> bool:
+        return self.jwt() is not None
+
+    def _parse_session(self, jwt: Any, email: Any = "") -> Session:
         if not isinstance(jwt, str) or not 20 < len(jwt) < 8_000 or not _JWT.match(jwt):
             raise ValueError("that isn't a session token")
         claims = jwt_claims(jwt)
@@ -300,55 +367,71 @@ class Wallet:
         email = email.strip() if isinstance(email, str) else ""
         if email and not _EMAIL.match(email):
             email = ""
+        return Session(jwt, user_id, email, expires)
+
+    def _restore_session(self) -> None:
+        """Load a still-valid session from disk after a console restart. Bad/expired files go."""
+        path = self._session_file
+        if path is None or not path.is_file():
+            return
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            self._clear_persisted_session()
+            return
+        if not isinstance(data, dict):
+            self._clear_persisted_session()
+            return
+        try:
+            session = self._parse_session(data.get("jwt"), data.get("email", ""))
+        except ValueError:
+            self._clear_persisted_session()
+            return
+        origin = data.get("origin")
         with self._lock:
-            self._session = Session(jwt, user_id, email, expires)
-            if origin:
+            self._session = session
+            if isinstance(origin, str) and origin.startswith("http"):
                 self._origin = origin
-            s = self.state()
-            if s.user_id != user_id:
-                if s.payment_method_id or s.buyer_profile_id:
-                    # Another account's (or the old pasted-ids setup's): they can't pay here.
-                    # Your address stays; it's saved at Crossmint again for this account.
-                    s.payment_method_id = s.card_label = s.buyer_profile_id = ""
-                    s.card_rails = []
-                    s.real_on = False
-                    s.address_at_crossmint = False
-                    if not s.address:
-                        s.ship_to = ""  # only the old setup's id was there, not an address
-                    what = f"signed in as {email or 'another account'}: card cleared"
-                else:
-                    what = f"signed in as {email or 'you'}"
-                s.user_id, s.email = user_id, email
-                self._save(s, what)
-            elif email and email != s.email:
-                s.email = email
-                self._save(s, f"email is now {email}")
-            unsynced = bool(s.address) and not s.address_at_crossmint
-        if unsynced and self.configured():
-            try:
-                self._address_to_crossmint()
-            except (ServiceError, ValueError):
-                pass  # the page shows it isn't at Crossmint yet; saving again retries
-        return self.view()
 
-    def sign_out(self) -> dict[str, Any]:
-        # Withdraw approvals not yet used while the session can still do it.
-        for order_intent_id in list(self._open_approvals):
-            self.cancel_approval(order_intent_id)
-        with self._lock:
-            self._session = None
-        return self.view()
-
-    def jwt(self) -> str | None:
-        session = self._session
+    def _persist_session(self) -> None:
+        """Write the current session JWT to the local file. Never logs the token."""
+        path, session = self._session_file, self._session
+        if path is None:
+            return
         if session is None:
-            return None
-        if session.expires is not None and session.expires - JWT_MARGIN <= self.clock():
-            return None
-        return session.jwt
+            self._clear_persisted_session()
+            return
+        payload = {
+            "jwt": session.jwt,
+            "email": session.email,
+            "user_id": session.user_id,
+            "origin": self._origin,
+        }
+        if session.expires is not None:
+            payload["expires"] = session.expires.isoformat()
+        tmp = path.with_suffix(path.suffix + ".tmp")
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            tmp.write_text(json.dumps(payload), encoding="utf-8")
+            os.chmod(tmp, 0o600)
+            tmp.replace(path)
+            os.chmod(path, 0o600)
+        except OSError:
+            # A disk blip shouldn't block sign-in; the in-memory session still works.
+            try:
+                tmp.unlink(missing_ok=True)
+            except OSError:
+                pass
 
-    def signed_in(self) -> bool:
-        return self.jwt() is not None
+    def _clear_persisted_session(self) -> None:
+        path = self._session_file
+        if path is None:
+            return
+        try:
+            path.unlink(missing_ok=True)
+            path.with_suffix(path.suffix + ".tmp").unlink(missing_ok=True)
+        except OSError:
+            pass
 
     def account(self) -> Any:
         """Crossmint, as the signed-in user."""

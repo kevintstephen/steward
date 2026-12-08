@@ -11,6 +11,9 @@ build/
 .ruff_cache/
 .DS_Store
 runs/
+# Crossmint/Stytch session JWT (also under runs/console/; listed so it never lands in git)
+**/crossmint-session.json
+**/crossmint-session.json.tmp
 traces/
 node_modules/
 # Crossmint's quickstarts, cloned here for reference only
