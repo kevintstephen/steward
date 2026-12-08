@@ -2,6 +2,37 @@
 
 A running digest for Pranav and Alex, newest first.
 
+## S5: the capture command (branch `k/S5-capture`)
+
+`python -m steward.shopping.capture` turns real errands into captures under `data/captures/<id>/`.
+`docs/capture-design.md` explains what it's for and has the details.
+
+**How it works.** It runs each errand's searches on Google Shopping, follows the top 10 results to every store
+Google lists for them, and reads each store's page. The item you bought is read too.
+
+**What it writes:**
+- `pages/<offer_id>.json` in the shape Pranav's index builder reads, with each raw page beside it, gzipped;
+- `errands.jsonl`: what each search surfaced and which product was bought;
+- `searches.jsonl.gz`: the raw responses, with the key removed;
+- `failures.jsonl` and a `manifest.json`.
+
+**Options.** `--catalogs` also pulls each Shopify store's catalog, capped at 2,000 products. `--budget` caps the
+billed SerpApi searches in a run, `--dry-run` shows the plan without spending, and rerunning the same `--id` resumes.
+
+**Pranav:**
+- Offer ids come from your `ids.offer_id(domain, store path)`, and stores are domains.
+- Stock a page doesn't show is marked available, with a note beside the product.
+- No policy files yet (S4), so the index's unverified default applies.
+- A test builds an index from a capture and searches it.
+
+Two small additions to the live code: `SerpApiSearch.record` (a hook for raw responses) and
+`PageReader.shopify_catalog`. Tests: 16 new, 777 pass in the 3.10 sandbox (same two unrelated failures as before).
+
+**First real run (about 30 SerpApi searches for one errand):**
+`uv run --env-file .env python -m steward.shopping.capture data/errands/kevin-01.yaml --id 2026-12-08-kevin-a
+--budget 40`, then `python -m steward.shopping.index build data/captures/2026-12-08-kevin-a --out data/index/v0`
+and `python -m steward.shopping.index search data/index/v0 "merino crew socks"`.
+
 ## D2 decided: shopping data lives in this repo, under `data/`, for now
 
 Captures go in `data/captures/<id>/` and built indexes in `data/index/<name>/`, committed like code (the repo is

@@ -1,0 +1,39 @@
+# From Pranav's order emails: lines marked "from email" are copied from the store's emails.
+# The request, constraints, searches and why were inferred from the purchase on Dec 7, 2026.
+
+id: pranav-05
+author: pranav
+area: home
+
+request: >
+  Order a YETI Rambler 20 oz tumbler in stainless.
+
+constraints:
+  stated:
+    - YETI Rambler tumbler
+    - 20 oz
+    - stainless
+  unstated:
+    - genuine YETI
+    - under $50 total
+    - arrives within a week
+
+searches:
+  - yeti rambler 20 oz stainless
+  - yeti 20 oz tumbler
+
+bought:
+  product: YETI Rambler 20 oz Tumbler   # from email
+  variant: {color: stainless, size: 20 oz}   # from email
+  store: yeti.com
+  url: https://www.yeti.com/drinkware/tumblers/
+  total_cents: 4939            # from email, with shipping and tax
+  date: 2026-11-09               # from email (order date)
+  why: >
+    Bought straight from yeti.com to be sure it was genuine. Didn't compare stores, so paid $10
+    shipping that a retailer with free shipping would have saved.
+
+notes: >
+  From email: $35.00 item + $10.00 standard shipping + $4.39 tax. Shipping was 29% of the item
+  price, a good case for comparing totals across stores (YETI sells through many retailers).
+  Cancel within one hour. Delivered Nov 13.

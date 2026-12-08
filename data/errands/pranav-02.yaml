@@ -1,0 +1,43 @@
+# From Pranav's order emails: lines marked "from email" are copied from the store's emails.
+# The request, constraints, searches and why were inferred from the purchase on Dec 7, 2026.
+
+id: pranav-02
+author: pranav
+area: other
+
+request: >
+  Turn this photo into a 500-piece puzzle, portrait, made in the USA, and get it here by Oct 2.
+  It's a gift.
+
+constraints:
+  stated:
+    - custom photo puzzle
+    - 500 pieces, portrait
+    - made in the USA
+    - arrives by Oct 2
+  unstated:
+    - thick, good-quality pieces, not a thin print
+    - under $50 with shipping
+    - the address can be fixed after ordering
+
+searches:
+  - custom photo puzzle 500 pieces
+  - custom puzzle from photo made in usa
+  - photo puzzle fast shipping
+
+bought:
+  product: Create Your Custom Photo Puzzle - Made in USA   # from email
+  variant: {format: portrait, pieces: "500"}   # from email
+  store: mypuzzle.com
+  url: https://www.mypuzzle.com/
+  total_cents: 4798            # from email, with shipping and tax
+  date: 2026-09-25               # from email (order date)
+  why: >
+    Made in the USA with good reviews, and $12.99 Express shipping got it there in time. Passed
+    over cheaper puzzles that ship from overseas in two weeks or more.
+
+notes: >
+  From email: $34.99 puzzle + $12.99 Express shipping. Made to order (about 3 working days),
+  shipped Sep 29, delivered Oct 1. On Sep 26 Pranav emailed support to add an apartment number to
+  the shipping address, before it shipped: a real shopping_update_address case. A gift, bought
+  the same day as pranav-03 for the same occasion.

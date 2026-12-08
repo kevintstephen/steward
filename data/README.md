@@ -10,12 +10,14 @@ their own repo before this one is ever made public (see the end of this file).
 data/
   errands/           real errands that seed captures (start from TEMPLATE.yaml)
   recipes/<index>.yaml  what the task generators build on that index (S12)
-  captures/<id>/     one capture run, written by the capture command (S5)
-    manifest.json      capture id, date, search provider, git commit, counts, sizes
+  captures/<id>/     one capture run, written by the capture command (S5, docs/capture-design.md)
+    manifest.json      capture id, date, search provider, git commit, options, counts, sizes, costs
+    errands.jsonl      per errand: its queries, the products each surfaced, the bought item
     searches.jsonl.gz  every search: query, raw response, parsed listings
-    pages/<sha>.json   one product page, parsed (raw HTML beside it as <sha>.html.gz)
-    policies/<domain>.json
-    catalogs/<domain>.jsonl.gz   a store's full catalog, when pulled
+    pages/<offer_id>.json      one product page, parsed (raw page beside it as <offer_id>.html.gz)
+    policies/<domain>.json     a store's policy (once the policy reader, S4, exists)
+    catalogs/<domain>.jsonl    a store's full catalog, when pulled (plain: the index reads it as is)
+    failures.jsonl     pages that couldn't be read, and why
   index/<name>/      a built index: python -m steward.shopping.index build ... --out data/index/<name>
     catalog.db
     manifest.json      capture ids, counts, and catalog.db's sha256
@@ -31,7 +33,7 @@ data/
    `<date>-<name>-<letter>`, for example `2026-12-08-kevin-a`.
 4. **Stay under GitHub's limits.** GitHub blocks any file over 100 MB, caps a single push at 2 GB, and
    recommends repos stay under about 1 GB. So:
-   - raw HTML, raw search responses and full store catalogs are gzipped;
+   - raw pages and raw search responses are gzipped (store catalogs stay plain until the index reads `.gz`);
    - full-catalog pulls stop at about 2,000 products per store;
    - push each capture as you make it, not several at once;
    - check growth with `du -sh data/captures data/index` and `git count-objects -vH`.

@@ -1,0 +1,38 @@
+# From Pranav's order emails: lines marked "from email" are copied from the store's emails.
+# The request, constraints, searches and why were inferred from the purchase on Dec 7, 2026.
+
+id: pranav-08
+author: pranav
+area: other
+
+request: >
+  Find a 300 lb Olympic weight set I can pick up today near Sunnyvale, under $350.
+
+constraints:
+  stated:
+    - 300 lb Olympic weight set (bar and plates)
+    - pickup today near Sunnyvale
+    - under $350
+  unstated:
+    - no shipping, since it's too heavy
+    - a 7 ft bar that takes 2-inch plates
+
+searches:
+  - 300 lb olympic weight set
+  - olympic barbell set in stock near me
+  - 300 lb weight set pickup today
+
+bought:
+  product: Fitness Gear 300 lb. Olympic Weight Set (SKU 10404936)   # from email
+  variant: {}   # from email
+  store: dickssportinggoods.com
+  url: https://www.dickssportinggoods.com/
+  total_cents: 32924            # from email, with shipping and tax
+  date: 2026-10-04               # from email (order date)
+  why: >
+    In stock for same-day pickup, so no freight shipping. Compared Amazon and Walmart, where a set
+    that heavy was slow or expensive to ship.
+
+notes: >
+  From email: $299.99 + $29.25 tax, ordered online for in-store pickup (Sunnyvale) the same day,
+  ready within an hour. Too heavy to ship cheaply: pickup was the point.

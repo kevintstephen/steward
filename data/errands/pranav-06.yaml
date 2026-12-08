@@ -1,0 +1,41 @@
+# From Pranav's order emails: lines marked "from email" are copied from the store's emails.
+# The request, constraints, searches and why were inferred from the purchase on Dec 7, 2026.
+
+id: pranav-06
+author: pranav
+area: apparel
+
+request: >
+  Find a burgundy faux leather bomber jacket in US 0, under $90 shipped, that arrives this week.
+
+constraints:
+  stated:
+    - faux leather bomber jacket
+    - burgundy
+    - US 0
+    - under $90 with shipping
+    - arrives this week
+  unstated:
+    - on sale rather than full price
+    - easy returns, since sizing varies
+
+searches:
+  - burgundy faux leather bomber jacket
+  - princess polly burgundy bomber jacket
+  - faux leather bomber jacket sale
+
+bought:
+  product: Goldsmith Faux Leather Bomber Jacket Burgundy   # from email
+  variant: {size: US 0, color: burgundy}   # from email
+  store: princesspolly.com
+  url: https://us.princesspolly.com/
+  total_cents: 8274            # from email, with shipping and tax
+  date: 2025-03-20               # from email (order date)
+  why: >
+    It was 25% off as a sale price, so it came to $82.74 with $3.99 Express shipping. Passed over
+    similar jackets at full price.
+
+notes: >
+  From email: listed $105.00, charged $78.75 (25% off), + $3.99 Express 3-4 business day
+  shipping, no tax. Arrived Mar 24, 2025. The 25% off was a site-wide sale price, not a code.
+  Probably a gift, like pranav-01 from the same month.
