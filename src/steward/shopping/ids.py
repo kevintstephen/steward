@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import unicodedata
 
 
 def _short_hash(text: str) -> str:
@@ -20,15 +21,28 @@ def offer_id(domain: str, store_product_id: str) -> str:
 
 
 def normalize_title(title: str) -> str:
-    """Lowercase words and digits only: "Merino Crew-Neck, Navy" -> "merino crew neck navy"."""
-    return " ".join(re.findall(r"[a-z0-9]+", title.casefold()))
+    """Lowercase words and digits, accents dropped: "Crème Crew-Neck, Navy" -> "creme crew neck
+    navy". Letters in any script count."""
+    plain = "".join(
+        c for c in unicodedata.normalize("NFKD", title.casefold()) if not unicodedata.combining(c)
+    )
+    return " ".join(re.findall(r"[^\W_]+", plain))
+
+
+def _real_gtin(gtin: str | None) -> str | None:
+    """The barcode's digits without leading zeros, or None for a placeholder or a typo."""
+    digits = re.sub(r"[\s-]", "", gtin or "")
+    if not digits.isdigit() or not 8 <= len(digits) <= 14 or not digits.strip("0"):
+        return None
+    return digits.lstrip("0")
 
 
 def group_key(brand: str, title: str, gtin: str | None = None, mpn: str | None = None) -> str:
-    """GTIN when the page has one, else brand plus MPN, else brand plus normalized title."""
-    if gtin:
-        return "gtin:" + gtin.lstrip("0")
-    if mpn:
+    """A real GTIN when the page has one, else brand plus MPN, else brand plus normalized title."""
+    real = _real_gtin(gtin)
+    if real:
+        return "gtin:" + real
+    if mpn and normalize_title(brand):
         return f"mpn:{normalize_title(brand)}:{mpn.casefold()}"
     return f"title:{normalize_title(brand)}:{normalize_title(title)}"
 

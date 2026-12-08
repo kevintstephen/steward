@@ -37,7 +37,7 @@ def write_capture(root, name, pages=(), catalogs=None, policies=None):
 
 
 NORTHLINE = [
-    raw("northline.example", "crew", "Merino Crewneck Sweater", 8_900, gtin="00012345"),
+    raw("northline.example", "crew", "Merino Crewneck Sweater", 8_900, gtin="0012345678905"),
     raw("northline.example", "vest", "Merino Sweater Vest", 6_000),
     raw(
         "northline.example",
@@ -56,7 +56,7 @@ NORTHLINE = [
         description="Pairs well with a merino crewneck. " + "Soft cotton jersey. " * 20,
     ),
 ]
-OAKBAY = [raw("oakbay.example", "c-1", "Merino Crew Neck Sweater", 7_200, gtin="12345")]
+OAKBAY = [raw("oakbay.example", "c-1", "Merino Crew Neck Sweater", 7_200, gtin="12345678905")]
 POLICIES = {
     "northline.example": {"store": "northline.example", "verified_by": "pranav"},
     "oakbay.example": {"store": "oakbay.example", "shipping": {"flat_cents": 600}},
@@ -91,7 +91,12 @@ def oid(store, sku):
 
 def test_the_same_item_groups_by_gtin_then_mpn_then_brand_and_title():
     assert normalize_title("Merino Crew-Neck, Navy") == "merino crew neck navy"
-    assert group_id("A", "x", gtin="00012345") == group_id("B", "y", gtin="12345")
+    assert group_id("A", "x", gtin="0012345678905") == group_id("B", "y", gtin="12345678905")
+    assert group_id("A", "x", gtin="000000000000") != group_id("A", "y", gtin="0")
+    assert group_id("A", "x", gtin="1234-5678-9050") == group_id("B", "y", gtin="12345678905 0")
+    assert normalize_title("Crème Brûlée") == "creme brulee"
+    assert group_id("Ito", "抹茶") != group_id("Ito", "煎茶")
+    assert group_id("", "Mug", mpn="X1") != group_id("", "Lamp", mpn="X1")
     assert group_id("Acme", "x", mpn="K-1") == group_id("ACME", "y", mpn="k-1")
     assert group_id("Acme", "Crew Neck!") == group_id("acme", "crew neck")
     assert group_id("Acme", "Crew Neck") != group_id("Other", "Crew Neck")
@@ -132,7 +137,9 @@ def test_products_get_their_group_and_their_store_policy(index):
 
 def test_a_later_capture_replaces_an_earlier_copy(tmp_path):
     first = write_capture(tmp_path, "cap-a", catalogs={"northline.example": NORTHLINE})
-    cheaper = raw("northline.example", "crew", "Merino Crewneck Sweater", 7_900, gtin="00012345")
+    cheaper = raw(
+        "northline.example", "crew", "Merino Crewneck Sweater", 7_900, gtin="0012345678905"
+    )
     second = write_capture(tmp_path, "cap-b", pages=[cheaper])
     build([first, second], tmp_path / "v1")
     index = CatalogIndex(tmp_path / "v1")
@@ -239,3 +246,63 @@ def test_the_command_line_builds_and_searches(tmp_path, capsys):
     assert main(["search", str(tmp_path / "v1"), "merino crewneck", "--max-price", "9000"]) == 0
     assert "Merino Crewneck Sweater" in capsys.readouterr().out.splitlines()[0]
     assert main(["search", str(tmp_path / "v1"), "parka"]) == 1
+
+
+# --- Review findings -----------------------------------------------------------------------
+
+
+def test_a_relative_index_path_opens(tmp_path, monkeypatch):
+    capture = write_capture(tmp_path, "cap-a", catalogs={"northline.example": NORTHLINE})
+    build([capture], tmp_path / "v1")
+    monkeypatch.chdir(tmp_path)
+    index = CatalogIndex("v1")
+    try:
+        assert index.search("merino").listings
+    finally:
+        index.close()
+
+
+def test_a_policy_applies_whatever_the_case_of_the_domain(tmp_path):
+    shouty = {"store": "NorthLine.Example", "verified_by": "pranav"}
+    capture = write_capture(
+        tmp_path,
+        "cap-a",
+        catalogs={"northline.example": NORTHLINE},
+        policies={"northline.example": shouty},
+    )
+    assert build([capture], tmp_path / "v1")["stores_without_policy"] == []
+
+
+def test_a_product_page_wins_over_its_catalog_line(tmp_path):
+    page = {**NORTHLINE[0], "reviews": [{"rating": 5, "text": "Warm."}]}
+    capture = write_capture(
+        tmp_path, "cap-a", pages=[page], catalogs={"northline.example": NORTHLINE}
+    )
+    build([capture], tmp_path / "v1")
+    index = CatalogIndex(tmp_path / "v1")
+    try:
+        assert index.product(page["offer_id"]).reviews[0].text == "Warm."
+    finally:
+        index.close()
+
+
+def test_a_relisted_product_keeps_the_newer_capture(tmp_path):
+    old = raw("northline.example", "crew", "Merino Crewneck Sweater", 10_000)
+    new = raw("northline.example", "crew-2", "Merino Crewneck Sweater", 8_000)
+    first = write_capture(tmp_path, "cap-a", pages=[old])
+    second = write_capture(tmp_path, "cap-b", pages=[new])
+    for order, kept in (([first, second], new), ([second, first], old)):
+        out = tmp_path / f"v-{kept['offer_id']}"
+        build(order, out)
+        index = CatalogIndex(out)
+        try:
+            assert ids(index.search("crewneck")) == [kept["offer_id"]]
+        finally:
+            index.close()
+
+
+def test_page_zero_is_refused_and_a_missing_index_is_a_clean_error(index, tmp_path, capsys):
+    with pytest.raises(ServiceError, match="invalid_page"):
+        index.search("merino", page=0)
+    assert main(["search", str(tmp_path / "nope"), "merino"]) == 1
+    assert "no index at" in capsys.readouterr().err

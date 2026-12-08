@@ -4,17 +4,20 @@ Build:   python -m steward.shopping.index build data/captures/<id> [<id> ...] --
 Search:  python -m steward.shopping.index search data/index/<name> "merino crewneck" [--max-price 9000]
 
 **What a build reads** from each capture folder (the layout S5 writes):
-- `pages/*.json`: `{"product": {...}}`, one product page each.
 - `catalogs/*.jsonl`: one product per line, from a store's full catalog.
+- `pages/*.json`: `{"product": {...}}`, one product page each. A page replaces the same product's
+  catalog line, since pages carry reviews, specs and their source.
 - `policies/<domain>.json`: `{"policy": {...}}`, a `StorePolicy` for that store.
 
 A product is a `Product` without `group_id`, and usually without `policy`: the build sets both.
+Store names are domains and are lowercased, in products and policies alike.
 A store with no policy file gets the default `StorePolicy`, unverified; `manifest.json` counts
 those stores, and tasks should only plant answers at stores with a verified policy.
 
-**Merging captures.** Captures are read in the order given, and a later capture replaces an
-earlier one's copy of the same `offer_id` or store policy. Then each store keeps one product per
-group: the one with the smallest `offer_id`, so builds don't depend on file order.
+**Merging captures.** Captures are read in the order given, so list the oldest first. A later
+capture replaces an earlier one's copy of the same `offer_id` or store policy. Then each store
+keeps one product per group: the one from the latest capture, and among those the smallest
+`offer_id`, so builds don't depend on file order.
 
 **What a build writes:** `catalog.db` (SQLite) and `manifest.json` with the capture ids, counts and
 the database's sha256, which a task pins as `index_sha256`.
@@ -32,7 +35,8 @@ import json
 import re
 import sqlite3
 import sys
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
+from contextlib import closing
 from pathlib import Path
 from typing import Any, Literal
 
@@ -72,39 +76,44 @@ CREATE VIRTUAL TABLE products_fts USING fts5(
 
 def build(captures: list[Path], out: Path) -> dict[str, Any]:
     """Build `out/catalog.db` and `out/manifest.json` from capture folders. Returns the manifest."""
-    raw_products: dict[str, dict[str, Any]] = {}
+    raw_products: dict[str, tuple[int, dict[str, Any]]] = {}  # offer_id: (capture number, raw)
     policies: dict[str, StorePolicy] = {}
-    for capture in captures:
+    for number, capture in enumerate(captures):
         if not capture.is_dir():
             raise FileNotFoundError(f"no capture folder {capture}")
         for raw in _read_products(capture):
-            raw_products[raw["offer_id"]] = raw
+            raw_products[raw["offer_id"]] = (number, {**raw, "store": raw["store"].casefold()})
         for path in sorted((capture / "policies").glob("*.json")):
             policy = StorePolicy.model_validate(_read_json(path)["policy"])
+            policy.store = policy.store.casefold()
             policies[policy.store] = policy
 
-    stores = sorted({raw["store"] for raw in raw_products.values()})
+    stores = sorted({raw["store"] for _, raw in raw_products.values()})
     unverified = [s for s in stores if s not in policies]
     for store in unverified:
         policies[store] = StorePolicy(store=store)
 
     products = _one_per_store_and_group(
-        Product.model_validate(
-            {
-                **raw,
-                "group_id": group_id(
-                    raw.get("brand", ""), raw["title"], raw.get("gtin"), raw.get("mpn")
-                ),
-                "policy": policies[raw["store"]],
-            }
+        (
+            number,
+            Product.model_validate(
+                {
+                    **raw,
+                    "group_id": group_id(
+                        raw.get("brand", ""), raw["title"], raw.get("gtin"), raw.get("mpn")
+                    ),
+                    "policy": policies[raw["store"]],
+                }
+            ),
         )
-        for raw in raw_products.values()
+        for number, raw in raw_products.values()
     )
 
     out.mkdir(parents=True, exist_ok=True)
     db_path = out / DB_NAME
+    (out / MANIFEST_NAME).unlink(missing_ok=True)
     db_path.unlink(missing_ok=True)
-    with sqlite3.connect(db_path) as db:
+    with closing(sqlite3.connect(db_path)) as db, db:
         db.executescript(_SCHEMA)
         for p in products:
             db.execute(
@@ -126,7 +135,6 @@ def build(captures: list[Path], out: Path) -> dict[str, Any]:
             db.execute(
                 "INSERT INTO policies VALUES (?, ?)", (store, policies[store].model_dump_json())
             )
-    db.close()
 
     manifest = {
         "name": out.name,
@@ -145,26 +153,28 @@ def build(captures: list[Path], out: Path) -> dict[str, Any]:
 
 
 def _read_products(capture: Path) -> Iterator[dict[str, Any]]:
-    for path in sorted((capture / "pages").glob("*.json")):
-        yield _read_json(path)["product"]
+    """Catalog lines first, then pages, so a page replaces its product's catalog line."""
     for path in sorted((capture / "catalogs").glob("*.jsonl")):
         with path.open(encoding="utf-8") as f:
             for line in f:
                 if line.strip():
                     yield json.loads(line)
+    for path in sorted((capture / "pages").glob("*.json")):
+        yield _read_json(path)["product"]
 
 
 def _read_json(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def _one_per_store_and_group(products: Iterator[Product]) -> list[Product]:
-    kept: dict[tuple[str, str], Product] = {}
-    for p in products:
+def _one_per_store_and_group(products: Iterable[tuple[int, Product]]) -> list[Product]:
+    """Per store and group, the product from the latest capture, then the smallest offer_id."""
+    kept: dict[tuple[str, str], tuple[int, Product]] = {}
+    for number, p in products:
         key = (p.store, p.group_id)
-        if key not in kept or p.offer_id < kept[key].offer_id:
-            kept[key] = p
-    return sorted(kept.values(), key=lambda p: p.offer_id)
+        if key not in kept or (-number, p.offer_id) < (-kept[key][0], kept[key][1].offer_id):
+            kept[key] = (number, p)
+    return sorted((p for _, p in kept.values()), key=lambda p: p.offer_id)
 
 
 def _listed_price(product: Product) -> int:
@@ -184,7 +194,7 @@ class CatalogIndex:
         if not db_path.is_file():
             raise FileNotFoundError(f"no index at {db_path}")
         self.manifest: dict[str, Any] = _read_json(self.path / MANIFEST_NAME)
-        self._db = sqlite3.connect(f"{db_path.as_uri()}?mode=ro", uri=True)
+        self._db = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)
 
     def close(self) -> None:
         self._db.close()
@@ -197,6 +207,8 @@ class CatalogIndex:
         sort: Literal["relevance", "price"] = "relevance",
         page: int = 1,
     ) -> SearchPage:
+        if page < 1:
+            raise ServiceError("invalid_page", "pages start at 1")
         words = re.findall(r"\w+", query.casefold())
         if not words:
             raise ServiceError("no_results", "the search has no words")
@@ -284,7 +296,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "build":
         print(json.dumps(build(args.captures, args.out), indent=2))
         return 0
-    index = CatalogIndex(args.index)
+    try:
+        index = CatalogIndex(args.index)
+    except FileNotFoundError as e:
+        print(e, file=sys.stderr)
+        return 1
     try:
         found = index.search(args.query, args.max_price_cents, args.store, args.sort, args.page)
     except ServiceError as e:
