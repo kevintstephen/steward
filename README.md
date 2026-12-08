@@ -43,7 +43,8 @@ uv run python -m steward.eval.validate tasks/      # replays each task's ideal s
 uv run python -m steward.tracing.show docs/status/A-demo-samples/live/wrong-address.trace.jsonl
 ```
 
-The last command prints a saved live run as a tree. The monitor flags an order shipping to an old address, the agent
+The last command prints a saved live run as a tree. On Windows, use `uv run python -X utf8 -m steward.tracing.show ...`:
+the tree has arrows that the Windows console can't print otherwise. The monitor flags an order shipping to an old address, the agent
 checks the order, asks the user, and fixes it.
 
 ## Set up an API key (for live runs)
@@ -81,7 +82,7 @@ and an episode file (`*.episode.json`, the grader's checks and every event in th
 Other things to try:
 - `tasks/dev/proactive/wrong-address.yaml --answer "Yes, send it there."`: a proactive task. The monitor wakes the
   agent, and the scripted user answers its question.
-- `tasks/dev` runs all 12 tasks (about 20 cents).
+- `tasks/dev` runs all 46 dev tasks (about $1).
 - Options:
   - `--agent lead`: the lead agent with specialists
   - `--monitor polling`: hourly checks instead of reacting to each event
@@ -106,7 +107,9 @@ is new and hasn't had a full test yet, so use `steward-run` above for a dependab
 ## Reproduce the midpoint results
 
 `results/midpoint/README.md` has the exact command behind every number in the report, and the saved reports to
-compare against. In short:
+compare against. These numbers were run at commit `344e295`, when `tasks/` held 12 tasks; check that commit out
+to reproduce them exactly. `tasks/` has grown since (56 tasks on main, where the oracle passes 55/55 and doing
+nothing fails all 56). In short:
 
 | Report claim | Command | Cost |
 |---|---|---|
@@ -131,6 +134,7 @@ The shopping tasks in `tasks/{dev,test}/shop/` are generated from recipes, on a 
 | Check the task files match the recipes | `uv run python -m steward.tasks.gen data/recipes/v0-synthetic.yaml --check` | free |
 | Scripted ideal agent passes 38/38 | `uv run python -m steward.eval.experiment tasks/dev/shop tasks/test/shop --agent oracle --k 1 --out runs/shop-oracle` | free |
 | A do-nothing agent passes 0/38 | `uv run python -m steward.eval.experiment tasks/dev/shop tasks/test/shop --agent none --k 1 --out runs/shop-none` | free |
+| Calibration: Sonnet 5.5 passes 84/84 on dev (k = 3) | `uv run --env-file .env python -m steward.eval.experiment tasks/dev/shop --agent claude --k 3 --monitor feeds --price-in 2 --price-out 10 --price-cache-read 0.2 --price-cache-write 2.5 --cost-cap 5 --out runs/shop-calib` | about $2 |
 
 Saved reports to compare against are in `results/shop-v0/`.
 
@@ -149,7 +153,7 @@ src/steward/
   shopping/   shopping tools over any backend; live/ searches Google Shopping (SerpApi), reads
               store pages and quotes through Crossmint (docs/shopping-design.md)
   tasks/      task format and loader
-tasks/dev/    the 12 tasks (YAML)
+tasks/        task files (YAML): 18 errand tasks in dev/, 38 shopping tasks in dev/shop/ and test/shop/
 tests/        unit tests (no model calls)
 results/      saved results behind the report
 docs/         midpoint report, interfaces (contracts.md), team plan and status notes
