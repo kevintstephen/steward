@@ -9,6 +9,7 @@ from types import ModuleType, SimpleNamespace
 
 import pytest
 
+import steward.eval
 import steward.eval.braintrust_sync as bt
 from steward.agent.model import ScriptedModel
 from steward.agent.react import SYSTEM_PROMPT
@@ -323,6 +324,8 @@ def test_compare_bootstrap_is_degenerate_when_every_task_moves_alike():
 def test_compare_counts_failure_categories_when_the_module_exists(monkeypatch):
     base = side("b", [rec("a", 0, False, failing=["x"]), rec("b", 0, False)])
     cand = side("c", [rec("a", 0, True), rec("b", 0, False)])
+    # The real module may already be imported (and set on the package) by other tests.
+    monkeypatch.delattr(steward.eval, "failures", raising=False)
     monkeypatch.setitem(sys.modules, "steward.eval.failures", None)  # import fails
     assert cmp.compare(base, cand).failure_categories is None
     fake = ModuleType("steward.eval.failures")

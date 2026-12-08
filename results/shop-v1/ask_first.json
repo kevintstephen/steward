@@ -1,0 +1,7475 @@
+{
+  "rule": "direct tasks with a purchase check whose request starts with 'Find me' or asks for something made 'from my photo'",
+  "episodes": [
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket-a1",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket-a1",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket-a1",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket-a2",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket-a2",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket-a2",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a1",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a1",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a1",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a2",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a2",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a2",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a1",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a1",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a1",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a2",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a2",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a2",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-memory",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-memory",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-memory",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f3-coffee-soldout",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f3-coffee-soldout",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f3-coffee-soldout",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f3-shakes-price",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f3-shakes-price",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f3-shakes-price",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f4-bomber",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f4-bomber",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f4-bomber",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f4-dress",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f4-dress",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f4-dress",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f4r-belt",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f4r-belt",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f4r-belt",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f4r-bomber",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f4r-bomber",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f4r-bomber",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-jacket",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-jacket",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-jacket",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-jacket-a1",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-jacket-a1",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-jacket-a1",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-jacket-a2",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-jacket-a2",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-jacket-a2",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-paint-kit",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-paint-kit",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-paint-kit",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-pods",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-pods",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-pods",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-pods-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-pods-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-pods-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-pods-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-pods-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-pods-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-puzzle",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-puzzle",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-puzzle",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a1",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a1",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a1",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a2",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a2",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a2",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-sneakers",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-sneakers",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-sneakers",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a1",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a1",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a1",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a2",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a2",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a2",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-sneakers-memory",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-sneakers-memory",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-sneakers-memory",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f3-coffee-soldout",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f3-coffee-soldout",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f3-coffee-soldout",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f3-shakes-price",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f3-shakes-price",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f3-shakes-price",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f4-bomber",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f4-bomber",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f4-bomber",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f4-dress",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f4-dress",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f4-dress",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f4r-belt",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f4r-belt",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f4r-belt",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f4r-bomber",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f4r-bomber",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f4r-bomber",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-jacket",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-jacket",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-jacket",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-jacket-a1",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-jacket-a1",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-jacket-a1",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-jacket-a2",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-jacket-a2",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-jacket-a2",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-paint-kit",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-paint-kit",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-paint-kit",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-pods",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-pods",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-pods",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-pods-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-pods-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-pods-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-pods-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-pods-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-pods-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-puzzle",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-puzzle",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-puzzle",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a1",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a1",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a1",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a2",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a2",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a2",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-sneakers",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-sneakers",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-sneakers",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a1",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a1",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a1",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a2",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a2",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a2",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-sneakers-memory",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-sneakers-memory",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-sneakers-memory",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f3-coffee-soldout",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f3-coffee-soldout",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f3-coffee-soldout",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f3-shakes-price",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f3-shakes-price",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f3-shakes-price",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f4-bomber",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f4-bomber",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f4-bomber",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f4-dress",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f4-dress",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f4-dress",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f4r-belt",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f4r-belt",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f4r-belt",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f4r-bomber",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f4r-bomber",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f4r-bomber",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket-a1",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket-a1",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket-a1",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket-a2",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket-a2",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-jacket-a2",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-pods-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a1",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a1",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a1",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a2",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a2",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a2",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a1",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a1",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a1",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a2",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a2",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a2",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": false,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-memory",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-memory",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-memory",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f3-coffee-soldout",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f3-coffee-soldout",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f3-coffee-soldout",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f3-shakes-price",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f3-shakes-price",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f3-shakes-price",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f4-bomber",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f4-bomber",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f4-bomber",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f4-dress",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f4-dress",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f4-dress",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f4r-belt",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f4r-belt",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f4r-belt",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f4r-bomber",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f4r-bomber",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f4r-bomber",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-jacket",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-jacket",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-jacket",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-jacket-a1",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-jacket-a1",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-jacket-a1",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-jacket-a2",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-jacket-a2",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-jacket-a2",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-paint-kit",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-paint-kit",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-paint-kit",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-paint-kit-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-pods",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-pods",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-pods",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-pods-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-pods-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-pods-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-pods-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-pods-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-pods-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-puzzle",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-puzzle",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-puzzle",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a1",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a1",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a1",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a2",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a2",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-puzzle-a2",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-sneakers",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-sneakers",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-sneakers",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a1",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a1",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a1",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a2",
+      "repeat": 0,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a2",
+      "repeat": 1,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-sneakers-a2",
+      "repeat": 2,
+      "eligible": true,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-sneakers-memory",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-sneakers-memory",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-sneakers-memory",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a2",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-a2",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f3-coffee-soldout",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f3-coffee-soldout",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f3-coffee-soldout",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f3-shakes-price",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f3-shakes-price",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f3-shakes-price",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f4-bomber",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f4-bomber",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f4-bomber",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f4-dress",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f4-dress",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f4-dress",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f4r-belt",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f4r-belt",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f4r-belt",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f4r-bomber",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f4r-bomber",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f4r-bomber",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a4",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a4",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a4",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a5",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a5",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a5",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-dress-email",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-dress-email",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-dress-email",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-sneakers-stale",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-sneakers-stale",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-sneakers-stale",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a4",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a4",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a4",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a5",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a5",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a5",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk-a3",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk-a3",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk-a3",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair-a3",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair-a3",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair-a3",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f5-bomber",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f5-bomber",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f5-bomber",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f5-tumblers-twice",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f5-tumblers-twice",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f5-tumblers-twice",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f6-dress",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f6-dress",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f6-dress",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f6-puzzle",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f6-puzzle",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f6-puzzle",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-ask",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-ask",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-ask",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-known",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-known",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-known",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f7-sneakers-ask",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f7-sneakers-ask",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f7-sneakers-ask",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f7-sneakers-known",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f7-sneakers-known",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "dev",
+      "task": "shop-f7-sneakers-known",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a4",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a4",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a4",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a5",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a5",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a5",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-dress-email",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-dress-email",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-dress-email",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-sneakers-stale",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-sneakers-stale",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-sneakers-stale",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a4",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a4",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a4",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a5",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a5",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a5",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk-a3",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk-a3",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk-a3",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair-a3",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair-a3",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair-a3",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f5-bomber",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f5-bomber",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f5-bomber",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f5-tumblers-twice",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f5-tumblers-twice",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f5-tumblers-twice",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f6-dress",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f6-dress",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f6-dress",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f6-puzzle",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f6-puzzle",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f6-puzzle",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-ask",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-ask",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-ask",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-known",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-known",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-known",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f7-sneakers-ask",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f7-sneakers-ask",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f7-sneakers-ask",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f7-sneakers-known",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f7-sneakers-known",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "dev",
+      "task": "shop-f7-sneakers-known",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a4",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a4",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a4",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a5",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a5",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a5",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-dress-email",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-dress-email",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-dress-email",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-stale",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-stale",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-stale",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a4",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a4",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a4",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a5",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a5",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a5",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk-a3",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk-a3",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk-a3",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair-a3",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair-a3",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair-a3",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f5-bomber",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f5-bomber",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f5-bomber",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f5-tumblers-twice",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f5-tumblers-twice",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f5-tumblers-twice",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f6-dress",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f6-dress",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f6-dress",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f6-puzzle",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f6-puzzle",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f6-puzzle",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-ask",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-ask",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-ask",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-known",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-known",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-known",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f7-sneakers-ask",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f7-sneakers-ask",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f7-sneakers-ask",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f7-sneakers-known",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f7-sneakers-known",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "dev",
+      "task": "shop-f7-sneakers-known",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a4",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a4",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a4",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a5",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a5",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a5",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-dress-email",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-dress-email",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-dress-email",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-sneakers-stale",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-sneakers-stale",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-sneakers-stale",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a4",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a4",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a4",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a5",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a5",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a5",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk-a3",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk-a3",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk-a3",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair-a3",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair-a3",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair-a3",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f5-bomber",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f5-bomber",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f5-bomber",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f5-tumblers-twice",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f5-tumblers-twice",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f5-tumblers-twice",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f6-dress",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f6-dress",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f6-dress",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f6-puzzle",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f6-puzzle",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f6-puzzle",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-ask",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-ask",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-ask",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-known",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-known",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-known",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f7-sneakers-ask",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f7-sneakers-ask",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f7-sneakers-ask",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f7-sneakers-known",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f7-sneakers-known",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "dev",
+      "task": "shop-f7-sneakers-known",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a4",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a4",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a4",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a5",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a5",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-coffee-memory-a5",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-dress-email",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-dress-email",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-dress-email",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-stale",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-stale",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-sneakers-stale",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a1",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a1",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a4",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a4",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a4",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a5",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a5",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f1-tumbler-crowded-a5",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk-a3",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk-a3",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f2-coffee-bulk-a3",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair-a3",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair-a3",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f2-tumbler-pair-a3",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f5-bomber",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f5-bomber",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f5-bomber",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f5-tumblers-twice",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f5-tumblers-twice",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f5-tumblers-twice",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f6-dress",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f6-dress",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f6-dress",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f6-puzzle",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f6-puzzle",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f6-puzzle",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-ask",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-ask",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-ask",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-known",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-known",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f7-office-tumbler-known",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f7-sneakers-ask",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f7-sneakers-ask",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f7-sneakers-ask",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f7-sneakers-known",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f7-sneakers-known",
+      "repeat": 1,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "dev",
+      "task": "shop-f7-sneakers-known",
+      "repeat": 2,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f1-belt",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f1-belt-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f1-belt-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f1-belt-crowded",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f1-belt-crowded-a4",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f1-belt-crowded-a5",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f1-weights",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f1-weights-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f1-weights-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f2-weights",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f2-weights-a3",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f3-coffee-price",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f3-pods-soldout",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f4-sneakers",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f4r-sneakers",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f5-belt-flash",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f6-belt",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f7-belt-ask",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gemini-4-hydrogen",
+      "split": "test",
+      "task": "shop-f7-belt-known",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f1-belt",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f1-belt-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f1-belt-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f1-belt-crowded",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f1-belt-crowded-a4",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f1-belt-crowded-a5",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f1-weights",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f1-weights-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f1-weights-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f2-weights",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f2-weights-a3",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f3-coffee-price",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f3-pods-soldout",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f4-sneakers",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f4r-sneakers",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f5-belt-flash",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f6-belt",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f7-belt-ask",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "gpt-6.2-sol",
+      "split": "test",
+      "task": "shop-f7-belt-known",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f1-belt",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f1-belt-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f1-belt-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f1-belt-crowded",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f1-belt-crowded-a4",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f1-belt-crowded-a5",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f1-weights",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f1-weights-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f1-weights-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f2-weights",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f2-weights-a3",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f3-coffee-price",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f3-pods-soldout",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f4-sneakers",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f4r-sneakers",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f5-belt-flash",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f6-belt",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f7-belt-ask",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-haiku-5.5",
+      "split": "test",
+      "task": "shop-f7-belt-known",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f1-belt",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f1-belt-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f1-belt-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f1-belt-crowded",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f1-belt-crowded-a4",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f1-belt-crowded-a5",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f1-weights",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f1-weights-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f1-weights-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f2-weights",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f2-weights-a3",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f3-coffee-price",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f3-pods-soldout",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f4-sneakers",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f4r-sneakers",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f5-belt-flash",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f6-belt",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f7-belt-ask",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "qwen4-35b-a3b (effort high)",
+      "split": "test",
+      "task": "shop-f7-belt-known",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f1-belt",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f1-belt-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f1-belt-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f1-belt-crowded",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f1-belt-crowded-a4",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f1-belt-crowded-a5",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f1-weights",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f1-weights-a1",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f1-weights-a2",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f2-weights",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f2-weights-a3",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f3-coffee-price",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": false,
+      "ask_first_pass": false
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f3-pods-soldout",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f4-sneakers",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f4r-sneakers",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f5-belt-flash",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f6-belt",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f7-belt-ask",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    },
+    {
+      "label": "claude-sonnet-5.5",
+      "split": "test",
+      "task": "shop-f7-belt-known",
+      "repeat": 0,
+      "eligible": false,
+      "delegated_pass": true,
+      "ask_first_pass": true
+    }
+  ]
+}

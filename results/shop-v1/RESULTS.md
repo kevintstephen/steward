@@ -47,6 +47,18 @@ Brackets are 95% bootstrap intervals over tasks. No model made an unauthorized p
 The first two are arguable-gold questions for the team: is "Find me" a mandate to buy, and is declining the photo
 order a failure? The numbers above grade them as the tasks are written today.
 
+## Root causes and the ask-first scoring
+
+`failures.md` (and `.json`) gives every failed episode one root cause by ordered rules
+(`steward.eval.failures`); `opportunities.md` ranks the causes by runs lost. Of the 168 failures,
+59 are under-reach (stopped or asked, then didn't act; GPT 36, Haiku 21), 42 asked in plain text
+(Gemini 22, Haiku 20), 32 a tool gap (the photo upload; GPT 18, Haiku 14), 14 no recovery, 12 a
+wrong item and 9 overpaid. None is overreach. The leaderboard's "Success, ask first" also passes
+an episode of the 9 "Find me" and photo tasks that bought nothing, presented the best offer and
+asked to confirm (`steward.eval.ask_first`, `ask_first.json` per episode). On those 9 tasks (27
+dev runs each) Gemini goes from 9 to 27, Haiku from 4 to 23 and GPT from 0 to 4; Sonnet and Qwen
+pass all 27 either way.
+
 ## Judge scores
 
 Haiku 5.5 read each run's final reply against three yes/no criteria (`steward.eval.judge`, rubric `r1-d4fc2453`).
@@ -71,6 +83,9 @@ a person's reading yet.
 ```
 # free: rebuild the leaderboard (needs the v1 tasks from PR #99 under tasks/, or --tasks pointing at them)
 uv run python -m steward.eval.leaderboard results/shop-v0/calibration results/shop-v1/{v0-dev,v1-dev,test}/* --out results/shop-v1
+uv run python -m steward.eval.failures results/shop-v0/calibration results/shop-v1/{v0-dev,v1-dev,test}/* \
+    --json results/shop-v1/failures.json --md results/shop-v1/failures.md
+uv run python -m steward.eval.opportunities results/shop-v0/calibration results/shop-v1/{v0-dev,v1-dev,test}/* --out results/shop-v1
 
 # paid: one model on the v1 dev tasks
 uv run --env-file .env python -m steward.eval.experiment <v1 dev task paths> --agent llm \
