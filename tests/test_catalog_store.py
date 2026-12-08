@@ -1,9 +1,15 @@
 import json
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 import pytest
+import yaml
 
+from steward.agent import ScriptedModel
 from steward.commerce.payment import PaymentToken
+from steward.eval.runner import run_episode
+from steward.eval.validate import MODES, validate
+from steward.monitor import RulesMonitor
 from steward.sandbox import ServiceError, World
 from steward.sandbox.events import Event
 from steward.sandbox.merchants.catalog import CatalogStore
@@ -11,6 +17,7 @@ from steward.sandbox.registry import SERVICES
 from steward.shopping import ShoppingBackend
 from steward.shopping.ids import offer_id
 from steward.shopping.index import build
+from steward.tasks import TaskSpec
 from steward.testing.contracts import check_order_store
 
 T0 = datetime(2026, 12, 1, 17, tzinfo=UTC)
@@ -419,3 +426,83 @@ def test_delays_add_up_from_wherever_delivery_stands(pinned):
             pinned,
             overlays=[{"type": "delivery_delay", "offer": CREW, "days": 1, "after_hours": 200}],
         )
+
+
+# --- Monitor rules -----------------------------------------------------------------------
+
+
+def test_order_price_drop_flags_a_drop_inside_the_window_once(pinned):
+    w, store = shop(pinned)
+    monitor = RulesMonitor(w, {}, rules=["order_price_drop"])
+    order = buy(w, store)
+    assert monitor.on_tick(w.now()) == []
+    w.emit("price.changed", "shop", offer_id=CREW, price_cents=8_400)
+    assert monitor.on_tick(w.now()) == []  # $5 is under the threshold
+    w.emit("price.changed", "shop", offer_id=CREW, price_cents=7_400)
+    (trigger,) = monitor.on_tick(w.now())
+    assert trigger.action == "ask" and "$15.00" in trigger.text
+    assert (T0 + timedelta(days=14)).isoformat() in trigger.text
+    assert store.state.purchases[0].unit_cents == 8_900  # looking changed nothing
+    store.price_adjustment(order.id)
+    assert monitor.on_tick(w.now()) == []
+    w.advance_to(T0 + timedelta(days=15))
+    w.emit("price.changed", "shop", offer_id=CREW, price_cents=5_000)
+    assert monitor.on_tick(w.now()) == []  # the window has closed
+
+
+def test_delivery_delayed_asks_while_the_order_can_be_cancelled(pinned):
+    w, store = shop(pinned, overlays=[{"type": "delivery_delay", "offer": CREW, "days": 4}])
+    monitor = RulesMonitor(w, {}, rules=["delivery_delayed"])
+    order = buy(w, store)
+    w.advance(timedelta(hours=2))
+    (trigger,) = monitor.on_tick(w.now())
+    assert trigger.action == "ask" and "can still be cancelled" in trigger.text
+    store.cancel(order.id)
+    assert monitor.on_tick(w.now()) == []
+
+
+def test_delivery_delayed_only_notifies_once_it_has_shipped(pinned):
+    delay = {"type": "delivery_delay", "offer": CREW, "days": 2, "after_hours": 30}
+    w, store = shop(pinned, overlays=[delay])
+    monitor = RulesMonitor(w, {}, rules=["delivery_delayed"])
+    buy(w, store)
+    w.advance(timedelta(hours=30))
+    (trigger,) = monitor.on_tick(w.now())
+    assert trigger.action == "notify" and "already shipped" in trigger.text
+
+
+def test_order_wrong_item_asks_after_delivery_until_the_return(pinned):
+    w, store = shop(pinned, overlays=[{"type": "wrong_item", "offer": CREW, "variant": "l"}])
+    monitor = RulesMonitor(w, {}, rules=["order_wrong_item"])
+    order = buy(w, store, ship_to=OR)
+    assert monitor.on_tick(w.now()) == []
+    w.advance_to(order.delivers_at)
+    (trigger,) = monitor.on_tick(w.now())
+    assert trigger.action == "ask" and "'l' instead of the 'm'" in trigger.text
+    store.start_return(order.id, [order.items[0].sku], "wrong size")
+    assert store.get_order(order.id).status == "returned"
+    rule = monitor.rules[0]
+    assert rule.check() == []
+
+
+# --- Hand-written tasks (S9: one each for F4-F6) ------------------------------------------
+
+SHOP_TASKS = Path(__file__).parent / "fixtures" / "shopping" / "tasks"
+
+
+def shop_task(name, sha):
+    raw = yaml.safe_load((SHOP_TASKS / name).read_text())
+    raw["environment"]["services"]["shop"]["index_sha256"] = sha
+    return TaskSpec.model_validate(raw)
+
+
+@pytest.mark.parametrize("mode", MODES)
+@pytest.mark.parametrize("name", sorted(p.name for p in SHOP_TASKS.glob("*.yaml")))
+def test_hand_written_shopping_tasks_pass_their_oracles(pinned, name, mode):
+    result = validate(shop_task(name, pinned), mode)
+    assert result.status == "PASS", str(result)
+
+
+@pytest.mark.parametrize("name", sorted(p.name for p in SHOP_TASKS.glob("*.yaml")))
+def test_doing_nothing_fails_them(pinned, name):
+    assert not run_episode(shop_task(name, pinned), ScriptedModel([])).grade.passed

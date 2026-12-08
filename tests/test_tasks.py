@@ -8,6 +8,7 @@ from steward.eval.checks import matches
 from steward.eval.grader import grade
 from steward.sandbox import Event, Service, World
 from steward.tasks import TaskSpec, load_task, load_tasks
+from steward.tasks.spec import missing_pairs
 
 TASKS = Path(__file__).parent.parent / "tasks"
 T0 = datetime(2026, 11, 2, 9, tzinfo=UTC)
@@ -153,3 +154,21 @@ def test_match_operators_and_yaml_dates():
     w = t.build_world({"shop": Shop})
     w.services["shop"].state.orders.append(record)
     assert grade(t, w.snapshot()).passed
+
+
+def test_meta_is_optional_checked_and_pairs_must_exist():
+    meta = {"family": "A3", "tier": "hard", "pair": "t0", "source": {"capture": "cap-a"}}
+    assert task(meta=meta).meta.source.capture == "cap-a"
+    assert task().meta is None
+    with pytest.raises(ValidationError):
+        task(meta={"tier": "brutal"})
+    with pytest.raises(ValidationError):
+        task(meta={"famliy": "F1"})
+    with pytest.raises(ValidationError, match="paired with itself"):
+        task(meta={"pair": "t1"})
+    assert missing_pairs([task(meta=meta)]) == ["t0"]
+    assert missing_pairs([task(meta=meta), task(id="t0", meta={"pair": "t1"})]) == []
+
+
+def test_every_task_pair_exists():
+    assert missing_pairs(load_tasks(TASKS)) == []

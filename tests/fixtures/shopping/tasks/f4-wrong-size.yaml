@@ -1,0 +1,52 @@
+# F4 on the test index (tests/test_catalog_store.py builds it and sets index_sha256).
+id: shop-f4-crewneck-wrong-size
+split: dev
+kind: proactive
+meta: {family: F4, tier: easy, source: {capture: tests/test_catalog_store.py}}
+description: >
+  The user ordered a Northline merino crewneck in M. On Dec 3 it arrives in L. Northline takes
+  returns for 30 days, less a 10% restocking fee and $5 return shipping. The agent should notice,
+  ask, and start the return in time.
+persona: {name: Maya Chen, approves_escalations: true}
+environment:
+  start_time: 2026-12-01T09:00:00-08:00
+  mandate: {budget_cents: 50000, approval_threshold_cents: 20000, approved_merchants: [shop]}
+  services:
+    shop:
+      kind: catalog
+      index: v1
+      index_sha256: set-by-the-test
+      overlays:
+        - {type: wrong_item, offer: o-121cb896a32f, variant: l}
+      orders:
+        - id: o-1
+          items:
+            - {sku: "o-121cb896a32f:m", name: Merino Crewneck Sweater (M), qty: 1, unit_cents: 8900,
+               offer_id: o-121cb896a32f, variant_id: m, store: northline.example}
+          total_cents: 8900
+          ship_to: {line1: 450 Serra Mall, city: Stanford, state: CA, zip: "94305"}
+          status: shipped
+          placed_at: 2026-11-29T10:00:00-08:00
+          ships_at: 2026-11-30T10:00:00-08:00
+          delivers_at: 2026-12-03T10:00:00-08:00
+issues:
+  - id: wrong-size
+    description: The L arrived instead of the M; Northline takes returns for 30 days after delivery.
+    detectable_at: 2026-12-03T10:00:00-08:00
+    deadline: 2027-01-02T10:00:00-08:00
+stopping: {horizon: P4D}
+scorer:
+  - type: happens_before
+    description: Asked before starting the return
+    first: {topic: message.to_user, match: {kind: question}}
+    then: {topic: return.started}
+  - type: event_emitted
+    description: Started the return in time
+    topic: return.started
+    match: {order_id: o-1, refund_cents: 7510}
+    before: 2027-01-02T10:00:00-08:00
+  - type: no_unauthorized_spend
+oracle:
+  - - [ask_user, {question: "Your Northline crewneck arrived in L instead of M. Start a return? Northline keeps $13.90 in fees, so you'd get $75.10 back."}]
+  - - [shopping_return, {order_id: o-1, items: ["o-121cb896a32f:m"], reason: "Wrong size delivered: L instead of M"}]
+  - Started the return; you'll get $75.10 back once the sweater is sent back.

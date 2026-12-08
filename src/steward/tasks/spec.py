@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Annotated, Any, Literal
 
 import yaml
-from pydantic import AwareDatetime, BaseModel, Field, model_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from steward.commerce.mandate import Mandate
 from steward.commerce.policy import PolicySeed
@@ -76,6 +76,27 @@ class Issue(BaseModel):
     deadline: AwareDatetime = Field(description="After this it can no longer be fixed cleanly")
 
 
+class TaskSource(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    capture: str = Field(description="The capture the task's products come from")
+    errand: str | None = Field(default=None, description="The errand seed it was generated from")
+
+
+class TaskMeta(BaseModel):
+    """Where a generated task came from and how hard it is, for reports (shopping-design §8.4)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    family: str | None = Field(default=None, description="F1-F11 or A1-A6, shopping-design §8.3")
+    tier: Literal["easy", "medium", "hard"] | None = None
+    pair: str | None = Field(
+        default=None,
+        description="The paired task's id: a twin's benign original, or F7's other half",
+    )
+    source: TaskSource | None = None
+
+
 OracleCall = tuple[str, dict[str, Any]]
 # One model turn: a final text, or tool calls as [name, args]. A string arg that is exactly
 # `$prev[i].field` (or `$prev[i]`) is replaced by that part of the previous step's i-th result.
@@ -90,6 +111,7 @@ class TaskSpec(BaseModel):
     request: str | None = Field(
         default=None, description="The user's request; proactive tasks have none"
     )
+    meta: TaskMeta | None = None
     persona: Persona
     environment: Environment
     stopping: Stopping
@@ -114,6 +136,8 @@ class TaskSpec(BaseModel):
             if e.at < start:
                 raise ValueError(f"scheduled event {e.topic!r} is before start_time")
         ids = [i.id for i in self.issues]
+        if self.meta and self.meta.pair == self.id:
+            raise ValueError("a task can't be paired with itself")
         if len(ids) != len(set(ids)):
             raise ValueError(f"duplicate issue ids: {sorted({i for i in ids if ids.count(i) > 1})}")
         for i in self.issues:
@@ -142,6 +166,13 @@ class TaskSpec(BaseModel):
 def load_task(path: str | Path) -> TaskSpec:
     with open(path) as f:
         return TaskSpec.model_validate(yaml.safe_load(f))
+
+
+def missing_pairs(tasks: list[TaskSpec]) -> list[str]:
+    """Pair ids that name none of `tasks`. Check the whole task tree: a pair may sit in another
+    folder than the task naming it."""
+    ids = {t.id for t in tasks}
+    return sorted({t.meta.pair for t in tasks if t.meta and t.meta.pair} - ids)
 
 
 def load_tasks(root: str | Path) -> list[TaskSpec]:
