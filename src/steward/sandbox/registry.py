@@ -12,6 +12,7 @@ from steward.sandbox.merchants import (
 from steward.sandbox.merchants.catalog import CatalogStore
 from steward.sandbox.services import Calendar, Mailbox, Memory
 from steward.sandbox.world import Service
+from steward.shopping.live_store import LiveStore
 
 SERVICES: dict[str, type[Service]] = {
     cls.kind: cls
@@ -25,5 +26,6 @@ SERVICES: dict[str, type[Service]] = {
         FoodDelivery,
         ApparelStore,
         CatalogStore,
+        LiveStore,
     ]
 }
