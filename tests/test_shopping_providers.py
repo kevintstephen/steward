@@ -336,3 +336,14 @@ def test_without_a_cache_the_cap_counts_this_process(tmp_path):
 )
 def test_a_domain_loosely_matches_a_store_name(url, store, same):
     assert domain_matches_store(url, store) is same
+
+
+def test_the_live_store_track_uses_the_same_choice(monkeypatch):
+    from steward.shopping.live_store import make_search
+
+    monkeypatch.setenv("SERPAPI_API_KEY", "k1")
+    monkeypatch.setenv("SEARCHAPI_API_KEY", "k3")
+    assert type(make_search()) is SerpApiSearch
+    assert type(make_search("searchapi")) is SearchApiSearch
+    with pytest.raises(ServiceError, match="search_unavailable"):
+        make_search("serper")
