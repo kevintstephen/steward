@@ -241,11 +241,21 @@ def test_search_tools_and_prompt_appear_only_with_a_search_client(tmp_path):
         "propose_options",
     } <= set(with_search.toolbox.tools)
     assert "shopping_orders" not in with_search.toolbox.tools  # real orders are with the store
+    # Live shopping replaces sandbox Uniqlo tools; memory/spending stay.
+    assert "apparel_search" not in with_search.toolbox.tools
+    assert "apparel_quote" not in with_search.toolbox.tools
+    assert "apparel_list_orders" not in with_search.toolbox.tools
+    assert {"memory_read", "spending_status"} <= set(with_search.toolbox.tools)
+    assert "apparel_search" in without.toolbox.tools
+    assert "apparel_quote" in without.toolbox.tools
     assert "shopping_search" not in without.toolbox.tools
     assert "propose_options" not in without.toolbox.tools
     assert "Finding things at real stores" in with_search.agent.system
     assert "propose_options" in with_search.agent.system
-    assert "Real-store search: on" in with_search._context()
+    assert "Never use the sandbox clothing store" in with_search.agent.system
+    assert "Sandbox clothing store:" not in with_search.agent.system
+    assert "Sandbox clothing store:" in without.agent.system
+    assert "Live Purchases / real-store search: on" in with_search._context()
     assert "checkout" not in with_search.toolbox.tools  # still no way to buy but the card
 
 
