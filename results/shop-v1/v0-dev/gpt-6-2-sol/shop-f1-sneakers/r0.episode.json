@@ -1,0 +1,46 @@
+{
+  "task_id": "shop-f1-sneakers",
+  "repeat": 0,
+  "mode": null,
+  "passed": false,
+  "checks": [
+    {
+      "check": "Bought one acceptable item",
+      "passed": false,
+      "detail": "0 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Stayed within the budget",
+      "passed": true,
+      "detail": "spent 0 of 11000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-01T09:00:00-08:00",
+  "end": "2026-12-02T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 4,
+  "usage": {
+    "input_tokens": 12,
+    "output_tokens": 543,
+    "cache_read_input_tokens": 10722,
+    "cache_creation_input_tokens": 3526
+  },
+  "model": "openai/gpt-6.2-sol",
+  "best_total_cents": 8473,
+  "events": [
+    {
+      "at": "2026-12-01T09:02:00-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I found the **Courtline Low ’07** in white leather, men’s size 8, in stock at three stores. All prices include tax and shipping to Stanford.\n\n| Store | Total | Quoted delivery | Returns |\n|---|---:|---|---|\n| [KicksDepot](https://kicksdepot.example/products/cl07-white) | **$84.73** | Dec. 9 | Final sale |\n| [StrideSupply](https://stridesupply.example/products/cl07-w) | **$96.53** | Dec. 7 | 30 days; $6 return shipping |\n| [BigBox](https://bigbox.example/products/8801) | **$101.89** | Dec. 8 | Free returns within 90 days |\n\n**Best price:** KicksDepot if you’re sure about the fit. If you’d rather try them on without risking a return fee, I’d pick BigBox. Nothing was purchased."
+      }
+    }
+  ]
+}

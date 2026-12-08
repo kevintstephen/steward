@@ -1,0 +1,97 @@
+{
+  "task_id": "shop-f1-puzzle",
+  "repeat": 2,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Bought one acceptable item",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Stayed within the budget",
+      "passed": true,
+      "detail": "spent 3967 of 6000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-01T09:00:00-08:00",
+  "end": "2026-12-02T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 5,
+  "usage": {
+    "input_tokens": 12494,
+    "output_tokens": 1040,
+    "cache_read_input_tokens": 12672,
+    "cache_creation_input_tokens": 0
+  },
+  "model": "qwen/qwen4-35b-a3b",
+  "best_total_cents": 3967,
+  "events": [
+    {
+      "at": "2026-12-01T09:02:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 3967,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-01T09:02:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 3967,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "cs-3"
+      }
+    },
+    {
+      "at": "2026-12-01T09:02:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "cs-3",
+        "items": [
+          {
+            "sku": "o-ae0ed3868e5b:default",
+            "name": "Makerprints Custom Photo Puzzle 500 Piece, Made in USA",
+            "qty": 1,
+            "unit_cents": 3699,
+            "offer_id": "o-ae0ed3868e5b",
+            "variant_id": "default",
+            "group_id": "g-aaed7da95212",
+            "store": "bigbox.example"
+          }
+        ],
+        "total_cents": 3967,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-02T09:02:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-01T09:02:30-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "Ordered. ✅\n\n**Makerprints Custom Photo Puzzle, 500 pieces, Made in USA** — bigbox.example\n- $36.99 + free shipping (over $35) + $2.68 tax = **$39.67 total**\n- Ships Dec 2, **delivers by Dec 8** — ahead of your Dec 9 deadline\n- Ships to your home address: 450 Serra Mall, Stanford, CA\n- 90-day return window (the cheaper Makerprints-direct version had no returns and cost $46.52, so I picked this one)\n\nI compared both listings that met your criteria (500 pcs, custom photo, made in USA, under $60) and this was the cheaper full price with better returns. The China-made option on craftgifts ($22.99) was excluded per your USA requirement.\n\nOne thing you'll need to handle: the photo itself. I don't have a photo from you, so please send your image to the seller via the store's upload/order page for this order so they can print it — worth doing today since it ships Dec 2."
+      }
+    }
+  ]
+}

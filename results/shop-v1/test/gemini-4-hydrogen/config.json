@@ -1,0 +1,15 @@
+{
+  "agent": "llm",
+  "model": "google/gemini-4-hydrogen",
+  "model_id": "google/gemini-4-hydrogen",
+  "effort": "medium",
+  "orchestration": "single",
+  "prices": {
+    "input": 1.5,
+    "output": 7.5,
+    "cache_read": 0.075,
+    "cache_write": 0.083333,
+    "source": "openrouter"
+  },
+  "mode": "feeds"
+}
