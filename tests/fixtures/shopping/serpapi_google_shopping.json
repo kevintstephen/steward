@@ -1,0 +1,70 @@
+{
+  "_note": "Illustrative, written from SerpApi's documented google_shopping fields; not a saved response. Replace with a real one saved by `python -m steward.shopping.live.search` (runs/shopping-cache/serpapi/<day>/).",
+  "search_metadata": {
+    "id": "fixture",
+    "status": "Success",
+    "json_endpoint": "https://serpapi.com/searches/fixture.json"
+  },
+  "search_parameters": {
+    "engine": "google_shopping",
+    "q": "merino wool crew socks",
+    "gl": "us",
+    "hl": "en"
+  },
+  "ads": [
+    {
+      "position": 1,
+      "title": "Trail Merino Crew Sock 3-Pack",
+      "link": "https://www.google.com/url?q=https://trailsocks.example/products/merino-crew-3pk&sa=U",
+      "source": "Trail Socks Co",
+      "price": "$39.00",
+      "extracted_price": 39.0,
+      "rating": 4.6,
+      "reviews": 812
+    }
+  ],
+  "shopping_results": [
+    {
+      "position": 1,
+      "title": "Woolly Merino Crew Socks",
+      "product_id": "1111",
+      "product_link": "https://www.google.com/shopping/product/1111",
+      "immersive_product_page_token": "tok-1111",
+      "source": "Woolly Goods",
+      "price": "$18.00",
+      "extracted_price": 18.0,
+      "rating": 4.7,
+      "reviews": "2.1K",
+      "delivery": "Free delivery over $50",
+      "extensions": ["Merino wool", "Crew"],
+      "thumbnail": "https://encrypted-tbn0.gstatic.com/fixture.jpg"
+    },
+    {
+      "position": 2,
+      "title": "Basic Merino Crew Sock",
+      "product_id": "2222",
+      "link": "https://basics.example/products/merino-crew?variant=42",
+      "source": "Basics",
+      "price": "$12.50",
+      "extracted_price": 12.5,
+      "old_price": "$15.00",
+      "tag": "Sale",
+      "rating": 4.2,
+      "reviews": 340
+    },
+    {
+      "position": 3,
+      "title": "Woolly Merino Crew Socks",
+      "product_id": "1111",
+      "source": "Woolly Goods",
+      "price": "$18.00",
+      "extracted_price": 18.0
+    },
+    {
+      "position": 4,
+      "title": "Hiking Sock Sampler",
+      "source": "Mystery Outfitters",
+      "price": "Price varies"
+    }
+  ]
+}
