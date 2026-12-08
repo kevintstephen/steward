@@ -273,3 +273,166 @@ def test_the_command_needs_a_key_and_a_dry_run_spends_nothing(tmp_path, monkeypa
     assert '"errands": [\n    "kevin-01"' in capsys.readouterr().out
     with pytest.raises(SystemExit):
         main([str(path), "--id", "../escape", "--out-root", str(tmp_path), "--dry-run"])
+
+
+# --- Any provider: Serper, and the errands' newer keys ---------------------------------------------
+
+SERPER_SHOPPING = {
+    "shopping": [
+        {
+            "title": "Woolly Merino Crew Socks",
+            "source": "Woolly Goods",
+            "link": "https://www.google.com/search?ibp=oshop&q=Woolly+Merino+Crew+Socks&prds=pid:1111",
+            "price": "$18.00",
+            "productId": "1111",
+            "position": 1,
+        },
+        {
+            "title": "Basic Merino Crew Sock",
+            "source": "Basics",
+            "link": "https://basics.example/products/merino-crew?variant=42",
+            "price": "$12.50",
+            "productId": "5555",
+            "position": 2,
+        },
+    ],
+    "credits": 2,
+}
+
+
+def serper_setup(tmp_path, options=None, name="cap-serper"):
+    from test_shopping_serper import SERPER_KEY, FakeSerper
+
+    from steward.shopping.live.serper import SerperSearch
+
+    post = FakeSerper(body=SERPER_SHOPPING)
+    search = SerperSearch(SERPER_KEY, post=post, cache_dir=tmp_path / "cache", clock=lambda: NOW)
+    web = FakeWeb(dict(STORES))
+    recorder = RecordingFetch(web)
+    pages = PageReader(fetch=recorder, clock=lambda: NOW, sleep=lambda s: None)
+    out = tmp_path / "captures" / name
+    capture = Capture(out, search, pages, recorder, options or Options(), clock=lambda: NOW)
+    return capture, out, post, SERPER_KEY
+
+
+def test_a_serper_capture_finds_store_pages_by_web_search_and_records_the_provider(tmp_path):
+    capture, out, post, key = serper_setup(tmp_path)
+    manifest = capture.run(load_errands([errand_file(tmp_path)]))
+    assert manifest["errands"]["kevin-01"]["status"] == "done"
+    assert manifest["provider"] == "serper" and manifest["provider_chain"] == ["serper"]
+    assert manifest["billed"] == 2 and manifest["billed_by_provider"] == {"serper": 2}
+    assert manifest["serpapi_billed"] == 0 and manifest["providers_used"] == ["serper"]
+    assert [url.rsplit("/", 1)[1] for url, _, _ in post.calls] == ["shopping", "search"]
+    woolly = ids.offer_id("woollygoods.example", "/products/merino-crew")
+    basics = ids.offer_id("basics.example", "/products/merino-crew")
+    mug = ids.offer_id("mugs.example", "/mug")
+    assert {p.stem for p in (out / "pages").glob("*.json")} == {woolly, basics, mug}
+    (errand,) = lines(out / "errands.jsonl")
+    assert [x["offer_ids"] for x in errand["queries"][0]["listings"]] == [[woolly], [basics]]
+    searches = lines(out / "searches.jsonl.gz")
+    assert [(s["provider"], s["request"]["engine"]) for s in searches] == [
+        ("serper", "shopping"),
+        ("serper", "search"),
+    ]
+    for path in out.rglob("*"):
+        if path.is_file():
+            data = path.read_bytes()
+            assert key.encode() not in (gzip.decompress(data) if path.suffix == ".gz" else data)
+
+
+def test_a_serper_capture_builds_an_index_the_catalog_store_opens(tmp_path, monkeypatch, capsys):
+    from steward.sandbox.merchants.catalog import CatalogStore
+    from steward.shopping import index
+
+    capture, out, _, _ = serper_setup(tmp_path, Options(catalogs=True, catalog_cap=10))
+    capture.run(load_errands([errand_file(tmp_path)]))
+    built = tmp_path / "index" / "serper-v1"
+    assert index.main(["build", str(out), "--out", str(built)]) == 0
+    manifest = json.loads(capsys.readouterr().out)
+    assert manifest["counts"]["products"] == 4  # socks at two stores, the mug, Woolly's beanie
+    monkeypatch.setenv("STEWARD_INDEX_DIR", str(tmp_path / "index"))
+    store = CatalogStore({"index": "serper-v1", "index_sha256": manifest["sha256"]}, name="shop")
+    found = store.search("merino crew sock")
+    assert {x.store for x in found.listings} == {"woollygoods.example", "basics.example"}
+    assert store.product(found.listings[0].offer_id).variants
+
+
+def test_the_budget_counts_billed_calls_on_any_provider(tmp_path):
+    capture, _, post, _ = serper_setup(tmp_path, Options(budget=1))
+    manifest = capture.run(load_errands([errand_file(tmp_path)]))
+    assert "budget of 1" in manifest["stopped"] and len(post.calls) == 1  # the web lookup waits
+    assert manifest["billed_by_provider"] == {"serper": 1}
+
+
+NEW_KEYS = {
+    "source": "order emails",
+    "authority": {"max_cents": 12000, "ask_first": True},
+    "rules": ["no pre-orders"],
+    "grade": {"best": "o-123"},
+    "judge": "rubric v1",
+    "traps": ["pre-order hidden on the page"],
+    "difficulty": "hard",
+    "review": {"by": "pranav", "on": datetime(2026, 12, 8).date()},
+}
+
+
+def test_errands_keep_newer_optional_keys_in_the_capture(tmp_path):
+    path = errand_file(tmp_path, **NEW_KEYS, author="pranav", notes="kept out")
+    (errand,) = load_errands([path])
+    assert errand.difficulty == "hard" and errand.traps == ["pre-order hidden on the page"]
+    capture, out, _, _ = setup(tmp_path)
+    capture.run([errand])
+    (line,) = lines(out / "errands.jsonl")
+    assert {k: line[k] for k in NEW_KEYS} == {
+        **NEW_KEYS,
+        "review": {"by": "pranav", "on": "2026-12-08"},
+    }
+    assert "notes" not in line and "author" not in line
+    bare = errand_file(tmp_path, id="kevin-02")
+    assert Errand.model_validate(yaml.safe_load(bare.read_text())).extras() == {}
+
+
+def test_a_bought_home_page_is_not_read_as_the_bought_product(tmp_path):
+    path = errand_file(tmp_path, bought={"product": "Dress", "url": "https://mugs.example/"})
+    capture, out, _, web = setup(tmp_path)
+    capture.run(load_errands([path]))
+    (line,) = lines(out / "errands.jsonl")
+    assert line["bought_offer_id"] is None and "https://mugs.example/" not in web.asked
+    assert ("https://mugs.example/", "not_a_product_page") in [
+        (f["url"], f["code"]) for f in lines(out / "failures.jsonl")
+    ]
+
+
+def test_a_dry_run_needs_no_key_writes_nothing_and_plans_per_errand(tmp_path, monkeypatch, capsys):
+    for env in (
+        "SERPAPI_API_KEY",
+        "SERPER_API_KEY",
+        "SEARCHAPI_API_KEY",
+        "STEWARD_SEARCH_PROVIDER",
+    ):
+        monkeypatch.delenv(env, raising=False)
+    one = errand_file(tmp_path)
+    two = errand_file(tmp_path, id="kevin-02", searches=["a", "b", "c"])
+    for provider in ("serpapi", "serper", "searchapi", "auto"):
+        argv = [str(one), str(two), "--id", "dry", "--out-root", str(tmp_path / "caps")]
+        assert main([*argv, "--dry-run", "--provider", provider]) == 0
+        plan = json.loads(capsys.readouterr().out)
+        assert plan["provider"] == ("serpapi" if provider == "auto" else provider)
+        assert plan["per_errand"] == {
+            "kevin-01": {
+                "searches": 1,
+                "searches_billed_at_most": 1,
+                "store_link_lookups_at_most": 10,
+            },
+            "kevin-02": {
+                "searches": 3,
+                "searches_billed_at_most": 3,
+                "store_link_lookups_at_most": 30,
+            },
+        }
+        assert plan["searches"] == 4 and plan["billed_at_most"] == 44
+    assert not (tmp_path / "caps").exists()
+    with pytest.raises(SystemExit):
+        main(
+            [str(one), "--id", "dry", "--out-root", str(tmp_path / "caps"), "--provider", "serper"]
+        )

@@ -1,0 +1,83 @@
+{
+  "_note": "Hand-made, not a saved response: written from SearchAPI.io's google_shopping documentation (shopping_results with title, seller, price, extracted_price, product_link, product_id, offers_link, rating, reviews, delivery, thumbnail). The 'link' field and the 'ads' list are guesses. Replace with a real one saved by `python -m steward.shopping.live.searchapi \"merino socks\" --offers` (runs/shopping-cache/searchapi/<day>/).",
+  "search_metadata": {
+    "id": "search_fixture",
+    "status": "Success",
+    "request_url": "https://www.google.com/search?q=merino+wool+crew+socks&tbm=shop"
+  },
+  "search_parameters": {
+    "engine": "google_shopping",
+    "q": "merino wool crew socks",
+    "gl": "us",
+    "hl": "en"
+  },
+  "shopping_results": [
+    {
+      "position": 1,
+      "title": "Trail Merino Crew Sock 3-Pack",
+      "seller": "Trail Socks Co",
+      "link": "https://trailsocks.example/products/merino-crew-3pk",
+      "product_link": "https://www.google.com/shopping/product/9001",
+      "product_id": "9001",
+      "offers_link": "https://www.google.com/shopping/product/9001/offers",
+      "price": "$39.00",
+      "extracted_price": 39.0,
+      "rating": 4.6,
+      "reviews": 812,
+      "delivery": "Free delivery",
+      "thumbnail": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:fixture1"
+    },
+    {
+      "position": 2,
+      "title": "Woolly Merino Crew Socks",
+      "seller": "Woolly Goods",
+      "product_link": "https://www.google.com/shopping/product/1111?gl=us",
+      "product_id": "1111",
+      "offers_link": "https://www.google.com/shopping/product/1111/offers?gl=us",
+      "price": "$18.00",
+      "extracted_price": 18.0,
+      "rating": 4.7,
+      "reviews": "2.1K",
+      "delivery": "Free delivery over $50",
+      "extensions": ["Midweight"],
+      "thumbnail": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:fixture2"
+    },
+    {
+      "position": 3,
+      "title": "Hiking Sock Sampler",
+      "seller": "Mystery Outfitters",
+      "product_link": "https://www.google.com/shopping/product/4444",
+      "price": "Price varies"
+    },
+    {
+      "position": 4,
+      "title": "Woolly Merino Crew Socks",
+      "seller": "Woolly Goods",
+      "product_link": "https://www.google.com/shopping/product/1111?gl=us",
+      "product_id": "1111",
+      "price": "$18.00",
+      "extracted_price": 18.0
+    },
+    {
+      "position": 5,
+      "title": "Basic Merino Crew Sock",
+      "seller": "Basics",
+      "product_link": "https://basics.example/products/merino-crew?variant=42",
+      "product_id": "5555",
+      "price": "$12.50",
+      "extracted_price": 12.5,
+      "rating": 4.2,
+      "reviews": "(1,204)"
+    }
+  ],
+  "ads": [
+    {
+      "position": 1,
+      "title": "Sponsored Merino Sock",
+      "seller": "Ad Socks",
+      "link": "https://adsocks.example/merino",
+      "price": "$9.99",
+      "extracted_price": 9.99
+    }
+  ]
+}

@@ -33,7 +33,7 @@ from steward.console.session import Run, task_summary
 from steward.eval.claude import claude_model
 from steward.sandbox.merchants.apparel import UNIQLO_SANDBOX, ApparelStore
 from steward.sandbox.world import ServiceError
-from steward.shopping.live.search import SerpApiSearch
+from steward.shopping.live.providers import search_from_env
 
 HOST = "127.0.0.1"
 PAGE = Path(__file__).with_name("index.html")
@@ -85,9 +85,10 @@ class Console:
         # checks pass fakes for Crossmint's checkouts and account.
         self.wallet = Wallet(self.book, account=crossmint_account)
         self.crossmint_client = crossmint_client
-        # Real-store search (SERPAPI_API_KEY): only used where real-store checkouts are set up.
+        # Real-store search (a provider's key, STEWARD_SEARCH_PROVIDER; shopping/live/providers.py):
+        # only used where real-store checkouts are set up.
         cache = runs_dir.parent / "shopping-cache"
-        self.search_client = search_client or (lambda: SerpApiSearch.from_env(cache_dir=cache))
+        self.search_client = search_client or (lambda: search_from_env(cache_dir=cache))
         self._card_checks: set[str] = set()  # approvals made by "Check my card", to withdraw
 
     # --- Chat ---------------------------------------------------------------------------------

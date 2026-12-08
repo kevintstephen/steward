@@ -175,26 +175,9 @@ def viewed_payload(product: Product) -> dict[str, Any]:
 
 def make_search(provider: str | None = None) -> Any:
     """The configured search client. Raises `search_unavailable` when no provider has a key."""
-    try:
-        from steward.shopping.live import serper  # the provider chain, when present
+    from steward.shopping.live.providers import search_from_env
 
-        make = getattr(serper, "search_from_env", None)
-    except ImportError:
-        make = None
-    client = None
-    if make is not None:
-        try:
-            client = (
-                make(provider=provider, cache_dir=DEFAULT_CACHE)
-                if provider
-                else make(cache_dir=DEFAULT_CACHE)
-            )
-        except TypeError:
-            client = make(cache_dir=DEFAULT_CACHE)
-    else:
-        from steward.shopping.live.search import SerpApiSearch
-
-        client = SerpApiSearch.from_env(cache_dir=DEFAULT_CACHE)
+    client = search_from_env(cache_dir=DEFAULT_CACHE, provider=provider or None)
     if client is None:
         raise ServiceError(
             "search_unavailable",
