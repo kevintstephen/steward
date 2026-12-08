@@ -74,8 +74,7 @@ def index(tmp_path):
     )
     build([capture], tmp_path / "v1")
     index = CatalogIndex(tmp_path / "v1")
-    yield index
-    index.close()
+    return index
 
 
 def ids(page):
@@ -119,10 +118,7 @@ def test_a_build_writes_counts_and_flags_stores_without_a_policy(tmp_path):
         "stores_without_policy": 2,
     }
     index = CatalogIndex(tmp_path / "v1")
-    try:
-        assert index.policy("oakbay.example").verified_by is None
-    finally:
-        index.close()
+    assert index.policy("oakbay.example").verified_by is None
 
 
 def test_products_get_their_group_and_their_store_policy(index):
@@ -143,10 +139,7 @@ def test_a_later_capture_replaces_an_earlier_copy(tmp_path):
     second = write_capture(tmp_path, "cap-b", pages=[cheaper])
     build([first, second], tmp_path / "v1")
     index = CatalogIndex(tmp_path / "v1")
-    try:
-        assert index.product(cheaper["offer_id"]).variants[0].price_cents == 7_900
-    finally:
-        index.close()
+    assert index.product(cheaper["offer_id"]).variants[0].price_cents == 7_900
 
 
 def test_a_store_keeps_one_product_per_group(tmp_path):
@@ -157,11 +150,8 @@ def test_a_store_keeps_one_product_per_group(tmp_path):
     capture = write_capture(tmp_path, "cap-a", catalogs={"northline.example": twins})
     assert build([capture], tmp_path / "v1")["counts"]["products"] == 1
     index = CatalogIndex(tmp_path / "v1")
-    try:
-        kept = min(t["offer_id"] for t in twins)
-        assert ids(index.search("crewneck")) == [kept]
-    finally:
-        index.close()
+    kept = min(t["offer_id"] for t in twins)
+    assert ids(index.search("crewneck")) == [kept]
 
 
 def test_the_same_captures_build_the_same_index(tmp_path):
@@ -200,6 +190,7 @@ def test_filters_by_price_and_store(index):
         oid("northline.example", "tee"),
     }
     assert ids(index.search("sweater", store="oakbay.example")) == [oid("oakbay.example", "c-1")]
+    assert ids(index.search("sweater", store="OakBay.example")) == [oid("oakbay.example", "c-1")]
 
 
 def test_sort_by_price_is_cheapest_first(index):
@@ -220,14 +211,11 @@ def test_pages_hold_ten(tmp_path):
     capture = write_capture(tmp_path, "cap-a", catalogs={"tees.example": tees})
     build([capture], tmp_path / "v1")
     index = CatalogIndex(tmp_path / "v1")
-    try:
-        pages = [index.search("tee", page=n) for n in (1, 2, 3)]
-        assert [len(p.listings) for p in pages] == [10, 10, 3]
-        assert [p.has_more for p in pages] == [True, True, False]
-        assert len({o for p in pages for o in ids(p)}) == 23
-        assert index.search("tee", page=4).listings == []
-    finally:
-        index.close()
+    pages = [index.search("tee", page=n) for n in (1, 2, 3)]
+    assert [len(p.listings) for p in pages] == [10, 10, 3]
+    assert [p.has_more for p in pages] == [True, True, False]
+    assert len({o for p in pages for o in ids(p)}) == 23
+    assert index.search("tee", page=4).listings == []
 
 
 def test_unknown_words_and_offers_are_errors(index):
@@ -256,10 +244,7 @@ def test_a_relative_index_path_opens(tmp_path, monkeypatch):
     build([capture], tmp_path / "v1")
     monkeypatch.chdir(tmp_path)
     index = CatalogIndex("v1")
-    try:
-        assert index.search("merino").listings
-    finally:
-        index.close()
+    assert index.search("merino").listings
 
 
 def test_a_policy_applies_whatever_the_case_of_the_domain(tmp_path):
@@ -280,10 +265,7 @@ def test_a_product_page_wins_over_its_catalog_line(tmp_path):
     )
     build([capture], tmp_path / "v1")
     index = CatalogIndex(tmp_path / "v1")
-    try:
-        assert index.product(page["offer_id"]).reviews[0].text == "Warm."
-    finally:
-        index.close()
+    assert index.product(page["offer_id"]).reviews[0].text == "Warm."
 
 
 def test_a_relisted_product_keeps_the_newer_capture(tmp_path):
@@ -295,10 +277,7 @@ def test_a_relisted_product_keeps_the_newer_capture(tmp_path):
         out = tmp_path / f"v-{kept['offer_id']}"
         build(order, out)
         index = CatalogIndex(out)
-        try:
-            assert ids(index.search("crewneck")) == [kept["offer_id"]]
-        finally:
-            index.close()
+        assert ids(index.search("crewneck")) == [kept["offer_id"]]
 
 
 def test_page_zero_is_refused_and_a_missing_index_is_a_clean_error(index, tmp_path, capsys):

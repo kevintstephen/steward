@@ -162,3 +162,9 @@ class ReturnReceipt(BaseModel):
 class PriceAdjustment(BaseModel):
     order_id: str
     refund_cents: int = Field(gt=0)
+
+
+def lowest_price(product: Product) -> int:
+    """A listing's price: the lowest among available variants (any variant if none are)."""
+    available = [v.price_cents for v in product.variants if v.available]
+    return min(available or [v.price_cents for v in product.variants])

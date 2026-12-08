@@ -38,12 +38,12 @@ import sys
 from collections.abc import Iterable, Iterator
 from contextlib import closing
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, NamedTuple
 
 from steward.sandbox.world import ServiceError
 from steward.shopping.backend import PAGE_SIZE
 from steward.shopping.ids import group_id
-from steward.shopping.models import Listing, Product, SearchPage, StorePolicy
+from steward.shopping.models import Listing, Product, SearchPage, StorePolicy, lowest_price
 
 DB_NAME = "catalog.db"
 MANIFEST_NAME = "manifest.json"
@@ -118,7 +118,7 @@ def build(captures: list[Path], out: Path) -> dict[str, Any]:
         for p in products:
             db.execute(
                 "INSERT INTO products VALUES (?, ?, ?, ?, ?)",
-                (p.offer_id, p.group_id, p.store, _listed_price(p), p.model_dump_json()),
+                (p.offer_id, p.group_id, p.store, lowest_price(p), p.model_dump_json()),
             )
             db.execute(
                 "INSERT INTO products_fts VALUES (?, ?, ?, ?, ?, ?)",
@@ -177,16 +177,19 @@ def _one_per_store_and_group(products: Iterable[tuple[int, Product]]) -> list[Pr
     return sorted((p for _, p in kept.values()), key=lambda p: p.offer_id)
 
 
-def _listed_price(product: Product) -> int:
-    available = [v.price_cents for v in product.variants if v.available]
-    return min(available or [v.price_cents for v in product.variants])
-
-
 # --- Search ------------------------------------------------------------------------------
 
 
+class Hit(NamedTuple):
+    """A product that matched a search: its id, store and listed price."""
+
+    offer_id: str
+    store: str
+    price_cents: int
+
+
 class CatalogIndex:
-    """A built index, opened read-only."""
+    """A built index, read-only. Each query opens and closes its own connection."""
 
     def __init__(self, path: Path | str) -> None:
         self.path = Path(path)
@@ -194,10 +197,25 @@ class CatalogIndex:
         if not db_path.is_file():
             raise FileNotFoundError(f"no index at {db_path}")
         self.manifest: dict[str, Any] = _read_json(self.path / MANIFEST_NAME)
-        self._db = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)
+        self._uri = f"{db_path.resolve().as_uri()}?mode=ro"
 
-    def close(self) -> None:
-        self._db.close()
+    def _rows(self, sql: str, args: Iterable[Any] = ()) -> list[tuple[Any, ...]]:
+        with closing(sqlite3.connect(self._uri, uri=True)) as db:
+            return db.execute(sql, list(args)).fetchall()
+
+    def matches(self, query: str) -> list[Hit]:
+        """Every product with any of the query's words, best first (ties by `offer_id`)."""
+        words = re.findall(r"\w+", query.casefold())
+        if not words:
+            raise ServiceError("no_results", "the search has no words")
+        weights = ", ".join(str(w) for w in _WEIGHTS)
+        rows = self._rows(
+            f"SELECT p.offer_id, p.store, p.price_cents, bm25(products_fts, {weights}) AS rank "
+            "FROM products_fts JOIN products p ON p.offer_id = products_fts.offer_id "
+            "WHERE products_fts MATCH ? ORDER BY rank, p.offer_id",
+            [" OR ".join(f'"{w}"' for w in words)],
+        )
+        return [Hit(offer_id, store, price) for offer_id, store, price, _ in rows]
 
     def search(
         self,
@@ -207,59 +225,78 @@ class CatalogIndex:
         sort: Literal["relevance", "price"] = "relevance",
         page: int = 1,
     ) -> SearchPage:
-        if page < 1:
-            raise ServiceError("invalid_page", "pages start at 1")
-        words = re.findall(r"\w+", query.casefold())
-        if not words:
-            raise ServiceError("no_results", "the search has no words")
-        where = ["products_fts MATCH ?"]
-        args: list[Any] = [" OR ".join(f'"{w}"' for w in words)]
-        if max_price_cents is not None:
-            where.append("p.price_cents <= ?")
-            args.append(max_price_cents)
-        if store is not None:
-            where.append("p.store = ?")
-            args.append(store)
-        weights = ", ".join(str(w) for w in _WEIGHTS)
-        order = "p.price_cents, p.offer_id" if sort == "price" else "rank, p.offer_id"
-        rows = self._db.execute(
-            f"SELECT p.product_json, p.price_cents, bm25(products_fts, {weights}) AS rank "
-            "FROM products_fts JOIN products p ON p.offer_id = products_fts.offer_id "
-            f"WHERE {' AND '.join(where)} ORDER BY {order} LIMIT ? OFFSET ?",
-            [*args, PAGE_SIZE + 1, (page - 1) * PAGE_SIZE],
-        ).fetchall()
-        if not rows and page == 1:
-            raise ServiceError("no_results", f"nothing matches {query!r}")
-        listings = [_listing(Product.model_validate_json(js), price) for js, price, _ in rows]
-        return SearchPage(
-            listings=listings[:PAGE_SIZE], page=page, has_more=len(listings) > PAGE_SIZE
+        hits, has_more = select_page(
+            self.matches(query),
+            query,
+            max_price_cents,
+            None if store is None else {store.casefold()},
+            sort,
+            page,
         )
+        products = self.products([h.offer_id for h in hits])
+        listings = [to_listing(products[h.offer_id], h.price_cents) for h in hits]
+        return SearchPage(listings=listings, page=page, has_more=has_more)
 
     def product(self, offer_id: str) -> Product:
-        row = self._db.execute(
-            "SELECT product_json FROM products WHERE offer_id = ?", (offer_id,)
-        ).fetchone()
-        if row is None:
+        found = self.products([offer_id])
+        if offer_id not in found:
             raise ServiceError("unknown_offer", f"no offer {offer_id!r}")
-        return Product.model_validate_json(row[0])
+        return found[offer_id]
+
+    def products(self, offer_ids: list[str]) -> dict[str, Product]:
+        """The products with these ids; ids not in the index are left out."""
+        if not offer_ids:
+            return {}
+        marks = ", ".join("?" for _ in offer_ids)
+        rows = self._rows(
+            f"SELECT offer_id, product_json FROM products WHERE offer_id IN ({marks})", offer_ids
+        )
+        return {offer_id: Product.model_validate_json(js) for offer_id, js in rows}
 
     def group(self, group_id: str) -> list[Product]:
         """The same product at every store that has it, by `offer_id`. For task solvers."""
-        rows = self._db.execute(
-            "SELECT product_json FROM products WHERE group_id = ? ORDER BY offer_id", (group_id,)
-        ).fetchall()
+        rows = self._rows(
+            "SELECT product_json FROM products WHERE group_id = ? ORDER BY offer_id", [group_id]
+        )
         return [Product.model_validate_json(js) for (js,) in rows]
 
     def policy(self, store: str) -> StorePolicy:
-        row = self._db.execute(
-            "SELECT policy_json FROM policies WHERE store = ?", (store,)
-        ).fetchone()
-        if row is None:
+        rows = self._rows("SELECT policy_json FROM policies WHERE store = ?", [store])
+        if not rows:
             raise ServiceError("unknown_store", f"no store {store!r}")
-        return StorePolicy.model_validate_json(row[0])
+        return StorePolicy.model_validate_json(rows[0][0])
 
 
-def _listing(product: Product, price_cents: int) -> Listing:
+def select_page(
+    hits: list[Hit],
+    query: str,
+    max_price_cents: int | None,
+    stores: set[str] | None,
+    sort: Literal["relevance", "price"],
+    page: int,
+) -> tuple[list[Hit], bool]:
+    """Filter `hits` (best first) by price and store, sort them, and cut out one page.
+
+    Returns the page's hits and whether more pages follow. Raises `invalid_page` for a page below
+    1, and `no_results` if nothing is left after filtering.
+    """
+    if page < 1:
+        raise ServiceError("invalid_page", "pages start at 1")
+    kept = [
+        h
+        for h in hits
+        if (max_price_cents is None or h.price_cents <= max_price_cents)
+        and (stores is None or h.store in stores)
+    ]
+    if not kept:
+        raise ServiceError("no_results", f"nothing matches {query!r}")
+    if sort == "price":
+        kept.sort(key=lambda h: (h.price_cents, h.offer_id))
+    start = (page - 1) * PAGE_SIZE
+    return kept[start : start + PAGE_SIZE], len(kept) > start + PAGE_SIZE
+
+
+def to_listing(product: Product, price_cents: int) -> Listing:
     snippet = product.description[:SNIPPET_CHARS]
     if len(product.description) > SNIPPET_CHARS:
         snippet = snippet.rsplit(" ", 1)[0] + "..."
@@ -306,8 +343,6 @@ def main(argv: list[str] | None = None) -> int:
     except ServiceError as e:
         print(e, file=sys.stderr)
         return 1
-    finally:
-        index.close()
     for x in found.listings:
         print(f"{x.price_cents / 100:>9.2f}  {x.offer_id}  {x.store:<24}  {x.title}")
     if found.has_more:

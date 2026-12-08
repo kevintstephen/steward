@@ -9,6 +9,7 @@ from steward.sandbox.merchants import (
     HomeGoods,
     HotelMerchant,
 )
+from steward.sandbox.merchants.catalog import CatalogStore
 from steward.sandbox.services import Calendar, Mailbox, Memory
 from steward.sandbox.world import Service
 
@@ -23,5 +24,6 @@ SERVICES: dict[str, type[Service]] = {
         FlightMerchant,
         FoodDelivery,
         ApparelStore,
+        CatalogStore,
     ]
 }
