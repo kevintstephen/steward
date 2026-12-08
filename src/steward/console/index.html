@@ -106,6 +106,33 @@ a { color: var(--accent); }
 .offer .struck { text-decoration: line-through; color: var(--muted); }
 .offer .highlight { color: var(--ink); font-weight: 650; }
 @media (max-width: 560px) { .offer .addr-compare { grid-template-columns: 1fr; } }
+.compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 10px 0 6px; }
+.compare-tile { border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; min-width: 0; background: var(--bg, #f7f8f8); }
+.compare-tile.picked { border-color: var(--ok); box-shadow: 0 0 0 2px var(--ok-soft); }
+.compare-tile .pic, .compare-tile .pic-fallback {
+  width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: #e8eaeb;
+}
+.compare-tile .pic-fallback {
+  display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 700;
+  color: var(--faint); text-transform: uppercase;
+}
+.compare-tile .merchant { font-size: 11.5px; font-weight: 650; color: var(--faint); text-transform: uppercase; letter-spacing: .03em; }
+.compare-tile .title { font-size: 13.5px; font-weight: 650; line-height: 1.25; }
+.compare-tile .price { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.compare-tile .attrs { display: flex; flex-wrap: wrap; gap: 4px; }
+.compare-tile .attrs span {
+  font-size: 11.5px; color: var(--muted); background: var(--card); border: 1px solid var(--line);
+  border-radius: 5px; padding: 1px 6px;
+}
+.compare-tile .warn { font-size: 11.5px; color: var(--muted); }
+.compare-tile .yes { width: 100%; justify-content: center; margin-top: auto; }
+@media (max-width: 560px) {
+  .compare-grid { grid-template-columns: 1fr; }
+  .compare-tile { flex-direction: row; flex-wrap: wrap; align-items: flex-start; }
+  .compare-tile .pic, .compare-tile .pic-fallback { width: 72px; height: 72px; aspect-ratio: auto; flex: 0 0 72px; }
+  .compare-tile .body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+  .compare-tile .yes { width: auto; margin-top: 0; margin-left: auto; }
+}
 .status-line { color: var(--muted); font-size: 14px; }
 .realtag { display: inline-block; font-size: 12.5px; font-weight: 650; border-radius: 5px; padding: 2px 8px; margin: 6px 0 2px; }
 .realtag.on { background: var(--bad-soft); color: var(--bad); }
@@ -319,7 +346,7 @@ details.hist summary { cursor: pointer; color: var(--muted); font-size: 14px; ma
     <div id="thread"><div class="wrap" id="chat"></div></div>
     <div id="hero" hidden>
       <h1>What can I buy for you?</h1>
-      <p id="heroText">Ask for something. Steward checks your rules, finds one item, and shows you a card with the total. Nothing is bought until you click Buy.</p>
+      <p id="heroText">Ask for something. Steward checks your rules, compares a few real-store options when it helps, then shows a card with the exact total. Nothing is bought until you click Buy.</p>
     </div>
     <div id="composer" class="wrap"></div>
   </section>
@@ -364,7 +391,10 @@ const TOOL_LABEL = {
   calendar_search: "Searched the calendar", ask_user: "Asked the user", message_user: "Messaged the user",
   spending_status: "Checked spending limits", propose_policy_change: "Proposed a spending-rule change",
   apparel_search: "Searched the store", apparel_quote: "Quoted an item", apparel_list_orders: "Looked up store orders",
-  offer_purchase: "Offered it to you", propose_shipping_address: "Asked you to confirm a shipping address",
+  offer_purchase: "Offered it to you", propose_options: "Showed options to compare",
+  propose_shipping_address: "Asked you to confirm a shipping address",
+  shopping_search: "Searched real stores", shopping_product: "Read a product page",
+  shopping_page: "Read a product link", shopping_quote: "Quoted a real-store checkout",
   real_store_start: "Started a real checkout (Crossmint)",
   real_store_answer: "Answered the store's question",
   checkout: "Checkout", hotel_search: "Searched hotels", hotel_quote: "Quoted a hotel", hotel_cancel: "Cancelled a hotel",
@@ -538,7 +568,7 @@ function drawThread() {
   $("hero").hidden = !empty;
   if (empty) {
     $("heroText").textContent = S.chatAvailable
-      ? "Ask for something. Steward checks your rules, finds one item, and shows you a card with the total. Nothing is bought until you click Buy."
+      ? "Ask for something. Steward checks your rules, compares a few real-store options when it helps, then shows a card with the exact total. Nothing is bought until you click Buy."
       : "Chat needs a model: start the console with uv run --env-file .env python -m steward.console, with OPENROUTER_API_KEY set.";
   }
   if (!chat && task?.request) log.push(el("div", { class: "who user" }, name), el("div", { class: "m user" }, task.request));
@@ -549,6 +579,12 @@ function drawThread() {
     const x = events[i];
     if (x.topic === "offer.presented") { log.push(offerCard(x.p, S.run?.offer)); continue; }
     if (x.topic === "offer.decided") { log.push(...offerOutcome(x.p)); continue; }
+    if (x.topic === "options.proposed") {
+      const decided = events.find(y => y.topic === "options.decided" && y.p.id === x.p.id);
+      log.push(optionsCard(x.p, decided?.p || null, pending));
+      continue;
+    }
+    if (x.topic === "options.decided") continue;  // folded into the compare card
     if (x.topic === "address.change_proposed") {
       const decided = events.find(y => y.topic === "address.change_decided" && y.p.id === x.p.id);
       log.push(addressCard(x.p, decided?.p || null, pending));
@@ -659,6 +695,63 @@ function policyCard(p, pending) {
     open && el("div", { class: "btns" },
       el("button", { class: "yes", onclick: () => sendReply(true, p.id) }, "Confirm"),
       el("button", { class: "no", onclick: () => sendReply(false, p.id) }, "Decline")));
+}
+
+// Real-store compare card: 2–4 options; Select then quotes → offer card. Listed prices only.
+function optionsCard(p, decided, pending) {
+  const open = !decided && pending?.kind === "options" && pending.quote_id === p.id && isChat() && !S.savedChat;
+  const status = decided?.outcome || "";
+  const pickedId = decided?.option_id || "";
+  const when = decided?.at || p.at || "";
+  const stamp = when ? shortTime(when) : "";
+  const ok = status === "selected";
+  const tiles = (p.options || []).map(o => optionTile(o, open, pickedId === o.option_id, p.id));
+  return el("div", { class: "offer" + (open ? " open" : "") },
+    el("div", { class: "store" }, "Compare"),
+    el("div", { class: "name" }, p.title || "Options"),
+    p.summary && el("div", { class: "muted why" }, p.summary),
+    el("div", { class: "muted" }, "Listed prices — the exact total (shipping and tax) comes after you pick one."),
+    el("div", { class: "compare-grid" }, ...tiles),
+    open && el("div", { class: "btns" },
+      el("button", { class: "no", onclick: () => selectOption(p.id, null) }, "Not now")),
+    decided && el("div", {
+      class: "receipt" + (ok ? "" : " bad"),
+      style: "margin:10px 0 0"
+    }, el("b", {}, ok ? `You picked ${decided.merchant || ""}`.trim() : status === "declined" ? "Declined" : "No answer"),
+      ok && decided.price_cents != null && el("div", {}, `${money(decided.price_cents)} listed`),
+      stamp && el("div", { class: "muted" }, stamp)));
+}
+
+function optionTile(o, open, picked, proposalId) {
+  const initial = (o.merchant || o.title || "?").trim().charAt(0) || "?";
+  const img = safeImage(o.image_url);
+  const pic = img
+    ? el("img", {
+        class: "pic", src: img, alt: "", loading: "lazy", referrerpolicy: "no-referrer",
+        onerror: e => { const n = e.target; n.replaceWith(el("div", { class: "pic-fallback" }, initial)); }
+      })
+    : el("div", { class: "pic-fallback" }, initial);
+  const attrs = (o.attributes || []).slice(0, 5).map(a => el("span", {}, a));
+  const body = el("div", { class: "body" },
+    el("div", { class: "merchant" }, o.merchant || ""),
+    el("div", { class: "title" }, o.title || ""),
+    el("div", { class: "price" }, money(o.price_cents)),
+    attrs.length && el("div", { class: "attrs" }, ...attrs),
+    o.page_blocked && el("div", { class: "warn" }, "Details from search listing"),
+    o.why && el("div", { class: "muted" }, o.why));
+  return el("div", { class: "compare-tile" + (picked ? " picked" : "") },
+    pic, body,
+    open && el("button", { class: "yes", onclick: () => selectOption(proposalId, o.option_id) }, "Select"));
+}
+
+function safeImage(url) {
+  return typeof url === "string" && url.startsWith("https://") && url.length < 2000 ? url : "";
+}
+
+async function selectOption(proposalId, optionId) {
+  if (!S.chatId || S.savedChat) return;
+  await post(`/api/chat/${S.chatId}/options/${encodeURIComponent(proposalId)}`, { option_id: optionId });
+  S.drawn = ""; draw();
 }
 
 // Shipping address change: old vs new, Confirm updates the Wallet (never silently).
@@ -836,6 +929,16 @@ function eventLine(x) {
       : p.outcome === "dry_run" ? { text: "Buy stopped at the payment step (dry run)" }
       : p.outcome === "unconfirmed" ? { cls: "bad", text: "Payment outcome unknown" }
       : { text: p.outcome === "declined" ? `${name} declined the offer` : "No answer to the offer", sub: p.said || "" };
+    case "options.proposed": return {
+      cls: "money",
+      text: `Compared ${(p.options || []).length} options`,
+      sub: p.title || p.summary || "",
+    };
+    case "options.decided": return p.outcome === "selected"
+      ? { cls: "good", text: `${name} picked ${p.merchant || p.title || "an option"}`, sub: p.price_cents != null ? `${money(p.price_cents)} listed` : (p.option_id || "") }
+      : p.outcome === "declined"
+        ? { cls: "bad", text: `${name} declined the options` }
+        : { text: "No answer to the options" };
     case "address.change_proposed": return {
       cls: "money",
       text: "Proposed a shipping address change",

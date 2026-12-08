@@ -40,7 +40,7 @@ from pydantic import BaseModel
 
 from steward.sandbox.world import ServiceError
 from steward.shopping.live.http import Fetch, fetch
-from steward.shopping.live.models import make_offer_id, price_cents
+from steward.shopping.live.models import https_image_url, make_offer_id, price_cents
 from steward.shopping.models import Listing
 
 SERPAPI_URL = "https://serpapi.com/search.json"
@@ -308,6 +308,9 @@ def parse_shopping(raw: dict[str, Any]) -> list[SearchHit]:
                 review_count=_whole(r.get("reviews")),
                 sponsored=sponsored or r.get("sponsored") is True,
                 snippet="; ".join(s for s in said if s)[:300],
+                image_url=https_image_url(
+                    r.get("thumbnail") or r.get("image") or r.get("serpapi_thumbnail")
+                ),
             )
             if listing.offer_id in seen:
                 continue

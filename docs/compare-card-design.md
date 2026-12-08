@@ -1,8 +1,8 @@
 # Product comparison card (chat): design
 
-**Status:** proposed, Tue Dec 8, 2026. **Author:** drafted for Kevin. **Code:** none yet —
-this doc only. Branch `cursor/compare-card-design-6542`. Builds on the live shopping path in
-`docs/shopping-design.md` (S6) and the address card in PR #135.
+**Status:** building, Tue Dec 8, 2026. **Author:** drafted for Kevin. Branch
+`cursor/compare-card-design-6542`. Builds on the live shopping path in
+`docs/shopping-design.md` (S6) and the address card in PR #135. **Decisions D1–D7 locked** (§13).
 
 **Today (screenshot behavior):** asking for thick navy socks under boots yields one Crossmint
 offer card (e.g. Bombas, $30.45, Buy / Not now). Kevin wants a few comparable options inline
@@ -294,17 +294,17 @@ saved chat replays the compare + offer; `uv run pytest` green with no network in
 - Optional later: CommerceBench F12 uses the same event fields (store, listed price, differing
   attributes, final buy) — track under N7, not required to merge C1–C6.
 
-## 13. Decisions for Kevin
+## 13. Decisions (locked Dec 8, 2026)
 
-| # | Question | Recommendation |
+| # | Decision | Choice |
 |---|---|---|
-| D1 | Quote **after** select (listed prices on compare) vs quote all options first (exact totals on every tile)? | **After select** — Crossmint quotes are ~1 min each; listed prices match "compare then buy" |
-| D2 | Minimum options: allow 2, or always require 3? | **Allow 2** with a note; 1 skips the card |
-| D3 | Soft-exclude `page_blocked` merchants (adidas-style) from the slate, or show them with a warning chip? | Prefer readable peers; show blocked only if needed to fill 3, with "page blocked" honesty |
-| D4 | Image strategy: hotlink https vs same-origin proxy? | **Hotlink first**; proxy if breakage/privacy bites |
-| D5 | Should compare run for sandbox Uniqlo too, or live/real-store only? | **Live/real-store only** for v1 |
-| D6 | Select continues the same agent turn (tool return) vs ends the turn and waits for a new user message? | **Same turn** via tool return (like Confirm on address) — faster |
-| D7 | Build toward F12 Compare this cycle? | **Shape events for F12**; defer generator (N7 / D9 in NEXT.md) |
+| D1 | When to quote | **After select** — compare shows listed prices; Crossmint total only on the offer card |
+| D2 | Option count | **Flexible 2–4** (tool rejects &lt;2 or &gt;4); 1 skips compare |
+| D3 | `page_blocked` merchants | **Soft-exclude** — prefer readable peers; include blocked only if needed to fill the slate, with honesty |
+| D4 | Images | **Hotlink https** with `referrerpolicy=no-referrer`; placeholder on miss/error |
+| D5 | Scope | **Live/real-store only** (`propose_options` only when shopping tools are on) |
+| D6 | After Select | **Same turn** — tool return continues ReAct (quote → offer) |
+| D7 | F12 | **Shape events** (`options.proposed` / `options.decided` fields) for later F12; defer generator |
 
 ## 14. Risks
 
@@ -329,5 +329,4 @@ saved chat replays the compare + offer; `uv run pytest` green with no network in
 
 ---
 
-Comments on the PR for this doc. Implementation starts only after C0 decisions (especially D1
-and D6).
+Implementation follows C1–C6 on this branch with the locked decisions above.

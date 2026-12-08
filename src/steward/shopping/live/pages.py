@@ -32,7 +32,13 @@ from urllib.parse import urljoin, urlparse
 from steward.agent.model import Model
 from steward.sandbox.world import ServiceError
 from steward.shopping.live.http import Fetch, Response, check_url, fetch
-from steward.shopping.live.models import LiveProduct, LiveVariant, make_offer_id, price_cents
+from steward.shopping.live.models import (
+    LiveProduct,
+    LiveVariant,
+    https_image_url,
+    make_offer_id,
+    price_cents,
+)
 from steward.shopping.models import Review, Source
 
 ROBOTS_AGENT = "StewardResearch"
@@ -374,8 +380,25 @@ def from_shopify(
         ],
         tags=[str(t) for t in tags][:30],
         gtin=gtin or None,
+        image_url=_shopify_image(data, url),
         source=source,
     )
+
+
+def _shopify_image(data: dict[str, Any], page_url: str) -> str | None:
+    """First product image from Shopify JSON (`.js` / `.json`)."""
+    for candidate in (data.get("image"), *(data.get("images") or [])):
+        raw = candidate
+        if isinstance(candidate, dict):
+            raw = candidate.get("src") or candidate.get("url")
+        if isinstance(raw, str) and raw.startswith("//"):
+            raw = "https:" + raw
+        elif isinstance(raw, str) and raw.startswith("/"):
+            raw = urljoin(page_url, raw)
+        found = https_image_url(raw)
+        if found:
+            return found
+    return None
 
 
 def _shopify_price(value: Any) -> int | None:
@@ -494,6 +517,7 @@ def from_json_ld(
         reviews=reviews[:5],
         gtin=gtin or None,
         mpn=mpn or None,
+        image_url=https_image_url(node.get("image")),
         source=source,
     )
 

@@ -34,7 +34,7 @@ from urllib.parse import urlencode, urlparse
 
 from steward.sandbox.world import ServiceError
 from steward.shopping.live.http import MAX_BYTES, USER_AGENT, Fetch, Response, check_url
-from steward.shopping.live.models import make_offer_id, price_cents
+from steward.shopping.live.models import https_image_url, make_offer_id, price_cents
 from steward.shopping.live.search import (
     DEFAULT_CACHE,
     NO_RESULTS,
@@ -227,6 +227,7 @@ def parse_shopping(raw: dict[str, Any]) -> list[SearchHit]:
                 review_count=_whole(r.get("reviews")),
                 sponsored=sponsored or r.get("sponsored") is True,
                 snippet="; ".join(s for s in said if s)[:300],
+                image_url=https_image_url(r.get("thumbnail") or r.get("image")),
             )
             if listing.offer_id in seen:
                 continue

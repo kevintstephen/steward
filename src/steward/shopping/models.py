@@ -26,6 +26,9 @@ class Listing(BaseModel):
     review_count: int | None = None
     sponsored: bool = False
     snippet: str = ""
+    image_url: str | None = Field(
+        default=None, description="https product thumbnail from search, when the provider gave one"
+    )
 
 
 class SearchPage(BaseModel):
@@ -120,6 +123,9 @@ class Product(BaseModel):
     gtin: str | None = None
     mpn: str | None = None
     url: str
+    image_url: str | None = Field(
+        default=None, description="https product image from the page or search, when available"
+    )
     policy: StorePolicy
     source: Source | None = None
 
