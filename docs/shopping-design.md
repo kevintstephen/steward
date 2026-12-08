@@ -205,6 +205,8 @@ Once per store per capture:
 
 ### 6.4 Recorder and capture command
 
+The full design, including the exact layout the index reads, is `docs/capture-design.md`.
+
 - **Record mode:** every backend call is appended to the current capture (§4).
 - **The capture command:**
   `python -m steward.shopping.capture data/errands/<file>.yaml --out data/captures/<id>`
