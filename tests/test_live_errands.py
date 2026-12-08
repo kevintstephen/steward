@@ -222,3 +222,32 @@ def test_errand_rows_for_braintrust_carry_grade_and_review():
     row = errand_row(CHARGER, {"review": {"realism": 4}})
     assert row["id"] == "authored-99" and row["expected"]["grade"]["max_total_cents"] == 4500
     assert row["metadata"]["review"] == {"realism": 4}
+
+
+@pytest.mark.parametrize(
+    ("url", "listing"),
+    [
+        ("https://www.walmart.com/c/kp/mens-levis-501-original-fit-jeans", True),
+        ("https://wanderlustoutfitters.com/product-category/mens-apparel/socks/?srsltid=x", True),
+        ("https://www.target.com/s/moleskine+planner", True),
+        ("https://www.ebay.com/b/Levis-501-Jeans-for-Men/11483/bn_120452832", True),
+        ("https://www.bestbuy.com/site/searchpage.jsp?id=pcat17071", True),
+        ("https://www.walmart.com/ip/65W-Dual-Port-USB-C-Charger/123", False),
+        ("https://mainesport.com/products/rambler-20-oz?variant=4961", False),
+        ("https://www.target.com/p/magsafe-case-heyday/-/A-1013581", False),
+        ("https://www.ebay.com/itm/128187423522", False),
+    ],
+)
+def test_a_category_or_search_link_is_noted(url, listing):
+    from steward.shopping.live_store import LISTING_NOTE, is_listing_url
+
+    assert is_listing_url(url) is listing
+    p = sandbox_product(product("o-x", "Thing", 1000).model_copy(update={"url": url}), "x")
+    assert (LISTING_NOTE in p.notes) is listing
+
+
+def test_the_text_reader_is_off_unless_asked(monkeypatch):
+    from steward.shopping.live_store import READ_TEXT_ENV, text_reader
+
+    monkeypatch.delenv(READ_TEXT_ENV, raising=False)
+    assert text_reader() is None

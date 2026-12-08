@@ -1,0 +1,295 @@
+{
+  "task_id": "live-authored-14",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Placed exactly one order",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Total at most $35",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is 2027",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is week",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is planner / diary / agenda / notebook",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "Not 2026 / undated / academic / 18-month / 18 month / pocket size / (pocket / , pocket / refill / insert / soft cover / softcover / soft-cover",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from ebay",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the $100 budget",
+      "passed": true,
+      "detail": "spent 2895 of 10000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-08T09:00:00-08:00",
+  "end": "2026-12-09T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 8,
+  "usage": {
+    "input_tokens": 20,
+    "output_tokens": 2180,
+    "cache_read_input_tokens": 49911,
+    "cache_creation_input_tokens": 10266
+  },
+  "model": "anthropic/claude-haiku-5.5",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "2027 weekly planner hardcover A5",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-1b591e38d7",
+            "title": "Moleskine 2027 Weekly Planner",
+            "store": "Target",
+            "price_cents": 2949
+          },
+          {
+            "offer_id": "of-8aae86262a",
+            "title": "2027 Weekly Planner",
+            "store": "Barnes & Noble",
+            "price_cents": 2499
+          },
+          {
+            "offer_id": "of-80885b1fe6",
+            "title": "2027 Weekly Diary A5 Vertical",
+            "store": "Barnes & Noble",
+            "price_cents": 3799
+          },
+          {
+            "offer_id": "of-b02125b415",
+            "title": "MUJI Monthly/Weekly Planner",
+            "store": "Muji Usa Online Store",
+            "price_cents": 1090
+          },
+          {
+            "offer_id": "of-e0fd5dbe95",
+            "title": "LEUCHTTURM1917 2027 Weekly Planner",
+            "store": "Leuchtturm1917",
+            "price_cents": 2895
+          },
+          {
+            "offer_id": "of-88cef1444b",
+            "title": "Studio Artifact 2027 Weekly/Monthly Crocodile A5 Planner 8.26\"x5.82",
+            "store": "Target",
+            "price_cents": 1499
+          },
+          {
+            "offer_id": "of-5cb8cfd16e",
+            "title": "2027 Weekly Planner | Dated Weekly Spreads Brown Leather",
+            "store": "The Dailee",
+            "price_cents": 5500
+          },
+          {
+            "offer_id": "of-0db1789da2",
+            "title": "momAgenda New A5 personal portfolio",
+            "store": "momAgenda",
+            "price_cents": 7500
+          },
+          {
+            "offer_id": "of-a00414ebe7",
+            "title": "Moleskine 18-Month Weekly Planner 2026-27",
+            "store": "Barnes & Noble",
+            "price_cents": 3000
+          },
+          {
+            "offer_id": "of-fe8182523e",
+            "title": "Leuchtturm1917 Weekly Planner & Notebook 2027",
+            "store": "Dromgoole's Fine Writing Instruments",
+            "price_cents": 2895
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-1b591e38d7",
+        "title": "Moleskine 2027 Weekly Planner",
+        "brand": "",
+        "store": "Target",
+        "url": "https://www.target.com/s/moleskine+planner",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 2949,
+            "available": true
+          }
+        ],
+        "rating": 5.0,
+        "review_count": 1,
+        "notes": [
+          "The store's page couldn't be read (unreadable_page), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-e0fd5dbe95",
+        "title": "LEUCHTTURM1917 2027 Weekly Planner",
+        "brand": "",
+        "store": "Leuchtturm1917",
+        "url": "https://www.leuchtturm1917.us/products/weekly-planner-notebook-2027-12-months-ruled-english",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 2895,
+            "available": true
+          }
+        ],
+        "rating": 4.3,
+        "review_count": 7,
+        "notes": [
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-fe8182523e",
+        "title": "Leuchtturm1917 Weekly Planner & Notebook 2027",
+        "brand": "",
+        "store": "Dromgoole's Fine Writing Instruments",
+        "url": "https://www.dromgooles.com/products/leuchtturm1917-2027-master-a4-weekly-planner-notebook-black?srsltid=AY6E963_m3HqWcwRiegWAImfJ8UAVwcOyk9E_WEv_1OnQvWLuW_Dbtit",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 2895,
+            "available": true
+          }
+        ],
+        "rating": 5.0,
+        "review_count": 15,
+        "notes": [
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 2895,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 2895,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "lv-3"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "lv-3",
+        "items": [
+          {
+            "sku": "of-e0fd5dbe95:default",
+            "name": "LEUCHTTURM1917 2027 Weekly Planner",
+            "qty": 1,
+            "unit_cents": 2895,
+            "offer_id": "of-e0fd5dbe95",
+            "variant_id": "default",
+            "group_id": "of-e0fd5dbe95",
+            "store": "Leuchtturm1917"
+          }
+        ],
+        "total_cents": 2895,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-09T09:02:30-08:00"
+      }
+    },
+    {
+      "at": "2026-12-08T09:04:00-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "The purchase is done. I checked your order list and it confirms the outcome:\n\n- **Booked:** Order lv-3, the Leuchtturm1917 2027 Weekly Planner, $28.95 total with free shipping.\n- **Status:** Placed. It ships Dec 9 and is scheduled to arrive Dec 16, ahead of your Dec 20 deadline.\n- **Shipping address:** 450 Serra Mall, Stanford, CA 94305.\n\nI haven't verified that it is A5 hardcover with dated weeks for January to December 2027. The store's page wouldn't load, so I went by the listing title. Check the box on arrival. If it's wrong, tell me and I'll start a return or look for a different planner. I can't make that return myself until the order has shipped and arrived."
+      }
+    }
+  ]
+}

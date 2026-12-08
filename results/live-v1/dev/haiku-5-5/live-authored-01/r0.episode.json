@@ -1,0 +1,239 @@
+{
+  "task_id": "live-authored-01",
+  "repeat": 0,
+  "mode": null,
+  "passed": false,
+  "checks": [
+    {
+      "check": "Placed exactly one order",
+      "passed": false,
+      "detail": "0 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Total at most $50",
+      "passed": false,
+      "detail": "0 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is 65w / 65 w / 65-watt / 65 watt / 67w / 67 w / 70w / 70 w / 75w / 80w / 90w / 90 w / 96w / 100w / 100 w / 100-watt / 100 watt / 120w / 140w / 140 w / 150w / 160w / 200w",
+      "passed": false,
+      "detail": "0 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is charger / power adapter / wall adapter / charging station",
+      "passed": false,
+      "detail": "0 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "Not refurbished / renewed / open box / open-box / pre-owned / power bank / portable charger / car charger / car adapter / cigarette lighter / battery pack / magnetic battery / 2-pack / 2 pack / pack of 2",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from ebay",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the $150 budget",
+      "passed": true,
+      "detail": "spent 0 of 15000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-08T09:00:00-08:00",
+  "end": "2026-12-09T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 6,
+  "usage": {
+    "input_tokens": 16,
+    "output_tokens": 1546,
+    "cache_read_input_tokens": 28011,
+    "cache_creation_input_tokens": 13353
+  },
+  "model": "anthropic/claude-haiku-5.5",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "65W USB-C charger two ports",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-bde2e07cd7",
+            "title": "65w Dual Port Usb-c Fast Charge Wall Charger Block, US Plug, Qc3.0 PD, Multiport USB Charging Cube Plug Adapter for Smart Phones Tablets Digital",
+            "store": "Walmart - Peorpel",
+            "price_cents": 639
+          },
+          {
+            "offer_id": "of-0890236689",
+            "title": "65w Dual Port Usb-c Fast Charge Wall Charger Block, US Plug, Qc3.0 PD, Multiport USB Charging Cube Plug Adapter for Smart Phones Tablets Digital",
+            "store": "Walmart - JDHUFEI",
+            "price_cents": 646
+          },
+          {
+            "offer_id": "of-b82d6bade6",
+            "title": "Zeni 2-Port GaN USB-C Charger 65W White",
+            "store": "eBay - kolinb",
+            "price_cents": 1399
+          },
+          {
+            "offer_id": "of-c81d40ccc4",
+            "title": "Dual Port USB C Charger, 65W GaN, iPad Charger, Fast Compact for MacBook Pro/Air, iPad Pro, Galaxy S23, Dell XPS 13, Note 20/10+, iPhone 14/Pro, Steam",
+            "store": "Newegg.com - XiXiXiXi",
+            "price_cents": 1400
+          },
+          {
+            "offer_id": "of-6b06c5f659",
+            "title": "Dual Port USB C Charger, 65W GaN, iPad Charger, Fast Compact for MacBook Pro/Air, iPad Pro, Galaxy S23, Dell XPS 13, Note 20/10+, iPhone 14/Pro, Steam",
+            "store": "Newegg.com - XiXiXiXi",
+            "price_cents": 1400
+          },
+          {
+            "offer_id": "of-d911ff9d6c",
+            "title": "Dual Port USB C Charger 65W GaN iPad Charger Fast Compact for MacBook Pro/Air",
+            "store": "Newegg.com - Jansicotek",
+            "price_cents": 1500
+          },
+          {
+            "offer_id": "of-bc166b0bb7",
+            "title": "Dual Port USB C Charger 65W PD 3.0 USB C Wall Charger Portable Adapter with iPhone Charger USB C Block Plug Compatible with iPhone 13/13 Pro/12/12 Pr",
+            "store": "Newegg.com - Jansicotek",
+            "price_cents": 1500
+          },
+          {
+            "offer_id": "of-36206ba392",
+            "title": "Dual Port USB C Charger 65W PD 3.0 GaN Charger Type C Adapter with Fast Wall Charger Compatible for iPhone 14 Pro Max/14 Plus/13, MacBook Pro, iPad",
+            "store": "Newegg.com - ESTONE",
+            "price_cents": 1749
+          },
+          {
+            "offer_id": "of-63d192bb39",
+            "title": "Ultra Thin 65W Dual USB C Charger, Foldable for Travel, Flat Dual Port with PD 3.0 & GaN Tech for Laptops, MacBook, iPad Pro, iPhone 13/13 Pro, iPad",
+            "store": "Walmart - TREBLEET",
+            "price_cents": 1999
+          },
+          {
+            "offer_id": "of-4a94593ef1",
+            "title": "Dual Port USB C Charger 65W PD 3.0 GaN Charger Type C Adapter with Fast Wall Charger Compatible for iPhone 14 Pro Max/14 Plus/13, MacBook Pro, iPad",
+            "store": "Newegg.com - Seaside Shop",
+            "price_cents": 2479
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-c81d40ccc4",
+        "title": "Dual Port USB C Charger, 65W GaN, iPad Charger, Fast Compact for MacBook Pro/Air, iPad Pro, Galaxy S23, Dell XPS 13, Note 20/10+, iPhone 14/Pro, Steam",
+        "brand": "",
+        "store": "Newegg.com - XiXiXiXi",
+        "url": "https://www.newegg.com/white-jansicotek-usb-type-c-wall-charger/p/379-00P8-00011?srsltid=AY6E963pC5zCCKaUSBFv_aZADgrMva_MAk4xtuMaM2dn0DZ9_CIzY7WG",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 1400,
+            "available": true
+          }
+        ],
+        "rating": null,
+        "review_count": null,
+        "notes": [
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-bde2e07cd7",
+        "title": "65w Dual Port Usb-c Fast Charge Wall Charger Block, US Plug, Qc3.0 PD, Multiport USB Charging Cube Plug Adapter for Smart Phones Tablets Digital",
+        "brand": "",
+        "store": "Walmart - Peorpel",
+        "url": "https://www.walmart.com/ip/65W-Dual-Port-USB-C-Fast-Charge-Wall-Charger-Block-US-Plug-QC3-0-PD-Multiport-USB-Charging-Cube-Plug-Adapter-Smart-Phones-Tablets-Digital-Devices-Dai/20551821993",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 639,
+            "available": true
+          }
+        ],
+        "rating": null,
+        "review_count": null,
+        "notes": [
+          "The store's page couldn't be read (unreadable_page), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-b82d6bade6",
+        "title": "Zeni 2-Port GaN USB-C Charger 65W White",
+        "brand": "",
+        "store": "eBay - kolinb",
+        "url": "https://www.ebay.com/itm/128187423522",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 1399,
+            "available": true
+          }
+        ],
+        "rating": null,
+        "review_count": null,
+        "notes": [
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:00-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I haven't bought anything yet. Nothing is booked, refused, or blocked. I'm waiting on one detail from you: your office address. My memory search for \"office\" came up empty, and it only has your home address (450 Serra Mall, Stanford, CA 94305).\n\nOnce you send the office street, city, state, and ZIP, I'll get a quote for the Newegg 65W GaN dual-port charger ($14.00 listed, free shipping, 3–7 days). I'll check the total, including tax, against your $50 limit and the Friday, Dec 18 deadline before buying. If you'd rather have a different option, tell me which one and I'll quote that instead."
+      }
+    }
+  ]
+}
