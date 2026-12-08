@@ -4,13 +4,14 @@ A running digest for Kevin and Alex, newest first. Lane P merges its own PRs onc
 pass (`docs/midpoint.md`, rule 6); anything that touches a contract or another lane's file is called out here and in
 the PR.
 
-## S12: shopping task generators, 29 tasks on a synthetic index (Dec 8)
+## S12: shopping task generators, 38 tasks on a synthetic index (Dec 8)
 
 - **Run:** `uv run python -m steward.tasks.gen data/recipes/v0-synthetic.yaml` writes `tasks/{dev,test}/shop/`.
   It writes nothing unless every task passes its oracle, every near miss fails, and doing nothing fails.
   `--check` fails when the files on disk are out of date with the recipes.
-- **Families:** F1 (7, with A1 and A2 twins of six), F3 (4), F4 buy-where-it-can-go-back (3) and F4 wrong size
-  arrives (3, proactive). Dev 19, test 10; the test split holds the belt and weight-set errands whole.
+- **Families:** F1 (10, with A1 and A2 twins of nine), F3 (4), F4 buy-where-it-can-go-back (3) and F4 wrong size
+  arrives (3, proactive). Dev 28, test 10; the test split holds the belt and weight-set errands whole.
+- **Free baselines** (`results/shop-v0/free/`): the oracle passes 38/38; doing nothing passes 0/38.
 - **Synthetic index:** `data/index/v0-synthetic` is built from `data/captures/2026-12-08-synthetic-a`, with 51
   products at 15 fictional stores, each category modeled on an errand in `data/errands/`. When Kevin's S5
   captures land, copy the recipe file for the real index and swap the store/sku names.

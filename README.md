@@ -39,7 +39,7 @@ These commands need no API key and cost nothing:
 
 ```bash
 uv run pytest                                      # unit tests, no model calls
-uv run python -m steward.eval.validate tasks/      # replays each task's ideal steps: "15/15 oracle runs passed"
+uv run python -m steward.eval.validate tasks/      # replays each task's ideal steps: "62/62 oracle runs passed"
 uv run python -m steward.tracing.show docs/status/A-demo-samples/live/wrong-address.trace.jsonl
 ```
 
@@ -118,6 +118,21 @@ compare against. In short:
 The free checks reproduce exactly. Live runs vary from run to run, so expect numbers close to ours, not identical.
 `--cost-cap` stops before the next run once the cap is reached. Use a new `--out` folder each time: an existing one
 resumes from its saved runs instead of running again.
+
+## Shopping benchmark (S12)
+
+The shopping tasks in `tasks/{dev,test}/shop/` are generated from recipes, on a product index pinned by its sha256
+(`docs/shopping-design.md` §7-8). For now the index is synthetic: `data/index/v0-synthetic`, built from 51 products at
+15 fictional stores, each category modeled on a real errand in `data/errands/`.
+
+| What | Command | Cost |
+|---|---|---|
+| Rebuild the 38 tasks and check them (oracle passes, near misses and doing nothing fail) | `uv run python -m steward.tasks.gen data/recipes/v0-synthetic.yaml` | free |
+| Check the task files match the recipes | `uv run python -m steward.tasks.gen data/recipes/v0-synthetic.yaml --check` | free |
+| Scripted ideal agent passes 38/38 | `uv run python -m steward.eval.experiment tasks/dev/shop tasks/test/shop --agent oracle --k 1 --out runs/shop-oracle` | free |
+| A do-nothing agent passes 0/38 | `uv run python -m steward.eval.experiment tasks/dev/shop tasks/test/shop --agent none --k 1 --out runs/shop-none` | free |
+
+Saved reports to compare against are in `results/shop-v0/`.
 
 ## What's in the repo
 
