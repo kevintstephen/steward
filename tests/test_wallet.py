@@ -86,7 +86,11 @@ def account_of(w: Wallet) -> FakeCrossmintAccount:
 
 
 def chat(
-    w: Wallet, fake: FakeCrossmint | None = None, steps=STEPS, chats_dir=None
+    w: Wallet,
+    fake: FakeCrossmint | None = None,
+    steps=STEPS,
+    chats_dir=None,
+    **kwargs: Any,
 ) -> tuple[ChatSession, FakeCrossmint]:
     fake = fake or FakeCrossmint()
     c = ChatSession(
@@ -97,6 +101,7 @@ def chat(
         wallet=w,
         crossmint_client=fake,
         chats_dir=chats_dir,
+        **kwargs,
     )
     return c, fake
 
@@ -590,6 +595,109 @@ def test_without_crossmint_the_chat_has_no_real_store():
     w = Wallet(book(), env={}, clock=lambda: NOW)
     c = ChatSession("t", Oracle([]).model(), w.book, clock=lambda: NOW, wallet=w)
     assert c.real_store is None and "real_store_start" not in c.toolbox.tools
+    assert "propose_shipping_address" in c.toolbox.tools  # Wallet still holds the address
+
+
+# --- Shipping address from chat (user-approved) ---------------------------------------------
+
+NEW_STREET = {
+    "line1": "2225 Amwell Road",
+    "city": "Somerset",
+    "state": "NJ",
+    "postal_code": "08873",
+}
+PROPOSE_ADDR = ["propose_shipping_address", NEW_STREET]
+
+
+def tool_result(chat: ChatSession, fragment: str) -> dict[str, Any]:
+    for message in reversed(chat.agent.history):
+        if message["role"] == "user" and isinstance(message["content"], list):
+            for block in message["content"]:
+                if block.get("type") == "tool_result" and fragment in block["content"]:
+                    return json.loads(block["content"])
+    raise AssertionError(f"no tool result with {fragment!r}")
+
+
+def test_confirming_an_address_card_updates_the_wallet_and_memory_home():
+    w = wallet()
+    w.save_address({**ADDRESS, "line1": "1755 University Ave", "city": "Palo Alto", "postal_code": "94301"})
+    c, fake = chat(w, steps=[[PROPOSE_ADDR], "Address updated. Save it in memory too?"])
+    # An open Crossmint checkout from before must be cancelled when the address changes.
+    assert c.real_store is not None
+    c.real_store.start(URL, "One sticker pack", 2000, "household")
+    assert any(r.status == "awaiting_input" for r in c.real_store.state.runs.values())
+    c.send("Change the shipping address to: 2225 Amwell Road, Somerset, NJ 08873")
+    wait(lambda: c.pending is not None and c.pending.get("kind") == "address")
+    pending = c.pending
+    assert pending["old_ship_to"].startswith("Kevin Stephen, 1755 University Ave")
+    assert "2225 Amwell Road" in pending["new_ship_to"] and "Somerset" in pending["new_ship_to"]
+    proposed = [e for e in c.world.bus.log if e.topic == "address.change_proposed"]
+    assert len(proposed) == 1 and proposed[0].payload["id"] == pending["quote_id"]
+    assert not c.reply(True, "addr-99")
+    assert c.reply(True, pending["quote_id"])
+    wait(lambda: c.status == "idle")
+    assert w.state().address["line1"] == "2225 Amwell Road"
+    assert w.state().address["city"] == "Somerset" and w.state().address["postal_code"] == "08873"
+    assert c.memory.state.addresses["home"].line1 == "2225 Amwell Road"
+    profile = next(iter(account_of(w).profiles.values()))
+    assert profile["shipping"]["addressLines"] == ["2225 Amwell Road"]
+    assert profile["shipping"]["locality"] == "Somerset"
+    assert all(r.status == "cancelled" for r in c.real_store.state.runs.values())
+    assert fake.cancelled  # Crossmint was told to cancel the open run
+    decided = [e.payload for e in c.world.bus.log if e.topic == "address.change_decided"]
+    assert len(decided) == 1 and decided[0]["outcome"] == "confirmed"
+    assert decided[0]["old_ship_to"] == pending["old_ship_to"]
+    assert decided[0]["new_ship_to"] == w.state().ship_to
+    result = tool_result(c, '"status": "confirmed"')
+    assert result["status"] == "confirmed" and "memory" in result["hint"].lower()
+    assert "checkout" in result["hint"].lower() or "quote" in result["hint"].lower()
+
+
+def test_declining_an_address_card_leaves_the_wallet_unchanged():
+    w = wallet()
+    before = w.state().ship_to
+    c, _ = chat(w, steps=[[PROPOSE_ADDR], "Okay, keeping the current address."])
+    c.send("Change shipping to 2225 Amwell Road, Somerset, NJ 08873")
+    wait(lambda: c.pending is not None and c.pending.get("kind") == "address")
+    assert c.reply(False, c.pending["quote_id"])
+    wait(lambda: c.status == "idle")
+    assert w.state().ship_to == before
+    assert tool_result(c, "declined")["status"] == "declined"
+    assert [e.payload["outcome"] for e in c.world.bus.log if e.topic == "address.change_decided"] == [
+        "declined"
+    ]
+
+
+def test_typing_while_an_address_card_is_open_declines_it():
+    w = wallet()
+    before = dict(w.state().address)
+    c, _ = chat(w, steps=[[PROPOSE_ADDR], "Got it — never mind."])
+    c.send("Please change my address")
+    wait(lambda: c.pending is not None and c.pending.get("kind") == "address")
+    c.send("Actually keep Palo Alto")
+    wait(lambda: c.status == "idle")
+    assert w.state().address == before
+    assert tool_result(c, "declined")["status"] == "declined"
+
+
+def test_a_bad_proposed_address_is_refused_before_any_card():
+    w = wallet()
+    c, _ = chat(w, steps=[])
+    out = c.toolbox.call(
+        "propose_shipping_address",
+        {**NEW_STREET, "state": "New Jersey", "postal_code": "8873"},
+    )
+    assert out.is_error and w.state().address["line1"] == ADDRESS["line1"]
+
+
+def test_propose_shipping_address_is_not_a_silent_write():
+    """The tool only proposes; Confirm is required. Mirrors offer_purchase safety."""
+    w = wallet()
+    c, _ = chat(w, steps=[[PROPOSE_ADDR], "Waiting on you."], offer_timeout=0.15)
+    c.send("Change address to Amwell Road")
+    wait(lambda: c.status == "idle")
+    assert w.state().address["line1"] == ADDRESS["line1"]  # never saved
+    assert tool_result(c, "no_answer")["status"] == "no_answer"
 
 
 # --- Found in review: one decision at the click, and money that may have moved -------------

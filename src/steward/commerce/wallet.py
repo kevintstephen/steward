@@ -26,7 +26,8 @@ Otherwise a real checkout stops at the payment step and nothing is charged.
 While a payment is in flight, real purchases are paused (saved), and the pause lifts only when
 the outcome is known. A server that dies mid-payment comes back paused, so nothing pays twice.
 
-Saved in the rules book's store under `wallet`, so it lasts. Only the page changes it.
+Saved in the rules book's store under `wallet`, so it lasts. The Wallet page changes it, and
+so can a chat — only after the user Confirms an address-change card (`propose_shipping_address`).
 """
 
 from __future__ import annotations

@@ -100,6 +100,12 @@ a { color: var(--accent); }
 .offer .lines div { display: flex; justify-content: space-between; gap: 10px; }
 .offer .why { margin-top: 6px; }
 .offer a { font-weight: 600; }
+.offer .addr-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0 6px; }
+.offer .addr-compare > div { min-width: 0; }
+.offer .addr-label { font-size: 12px; font-weight: 650; color: var(--faint); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 4px; }
+.offer .struck { text-decoration: line-through; color: var(--muted); }
+.offer .highlight { color: var(--ink); font-weight: 650; }
+@media (max-width: 560px) { .offer .addr-compare { grid-template-columns: 1fr; } }
 .status-line { color: var(--muted); font-size: 14px; }
 .realtag { display: inline-block; font-size: 12.5px; font-weight: 650; border-radius: 5px; padding: 2px 8px; margin: 6px 0 2px; }
 .realtag.on { background: var(--bad-soft); color: var(--bad); }
@@ -358,7 +364,8 @@ const TOOL_LABEL = {
   calendar_search: "Searched the calendar", ask_user: "Asked the user", message_user: "Messaged the user",
   spending_status: "Checked spending limits", propose_policy_change: "Proposed a spending-rule change",
   apparel_search: "Searched the store", apparel_quote: "Quoted an item", apparel_list_orders: "Looked up store orders",
-  offer_purchase: "Offered it to you", real_store_start: "Started a real checkout (Crossmint)",
+  offer_purchase: "Offered it to you", propose_shipping_address: "Asked you to confirm a shipping address",
+  real_store_start: "Started a real checkout (Crossmint)",
   real_store_answer: "Answered the store's question",
   checkout: "Checkout", hotel_search: "Searched hotels", hotel_quote: "Quoted a hotel", hotel_cancel: "Cancelled a hotel",
   flight_search: "Searched flights", flight_quote: "Quoted a flight", flight_cancel: "Cancelled a flight",
@@ -531,9 +538,17 @@ function drawThread() {
   if (!chat && task?.request) log.push(el("div", { class: "who user" }, name), el("div", { class: "m user" }, task.request));
   else if (!chat && task) log.push(el("div", { class: "note" }, `${name} hasn't asked for anything.`));
   const pending = atEnd() ? S.run?.pending : null;
-  for (const x of shown()) {
+  const events = shown();
+  for (let i = 0; i < events.length; i++) {
+    const x = events[i];
     if (x.topic === "offer.presented") { log.push(offerCard(x.p, S.run?.offer)); continue; }
     if (x.topic === "offer.decided") { log.push(...offerOutcome(x.p)); continue; }
+    if (x.topic === "address.change_proposed") {
+      const decided = events.find(y => y.topic === "address.change_decided" && y.p.id === x.p.id);
+      log.push(addressCard(x.p, decided?.p || null, pending));
+      continue;
+    }
+    if (x.topic === "address.change_decided") continue;  // folded into the address card
     if (x.topic === "message.to_user" || x.topic === "agent.finished") log.push(bot(x.p.text));
     else if (x.topic === "message.from_user") log.push(you(x.p.text));
     else if (x.topic === "approval.requested") log.push(approvalCard(x.p, pending));
@@ -638,6 +653,44 @@ function policyCard(p, pending) {
     open && el("div", { class: "btns" },
       el("button", { class: "yes", onclick: () => sendReply(true, p.id) }, "Confirm"),
       el("button", { class: "no", onclick: () => sendReply(false, p.id) }, "Decline")));
+}
+
+// Shipping address change: old vs new, Confirm updates the Wallet (never silently).
+function addressCard(p, decided, pending) {
+  const open = !decided && pending?.kind === "address" && pending.quote_id === p.id && isChat() && !S.savedChat;
+  const status = decided?.outcome || "";
+  const when = decided?.at || p.at || "";
+  const stamp = when ? shortTime(when) : "";
+  const ok = status === "confirmed";
+  const failed = status === "failed";
+  return el("div", { class: "offer" + (open ? " open" : "") },
+    el("div", { class: "store" }, "Shipping address"),
+    el("div", { class: "name" }, "Change where orders ship?"),
+    el("div", { class: "addr-compare" },
+      el("div", {},
+        el("div", { class: "addr-label" }, "Current"),
+        el("div", { class: ok ? "struck" : "" }, p.old_ship_to || "None saved yet")),
+      el("div", {},
+        el("div", { class: "addr-label" }, "New"),
+        el("div", { class: ok || open ? "highlight" : "" }, p.new_ship_to))),
+    el("div", { class: "why muted" }, "Nothing is saved until you confirm. This updates the Wallet address every order ships to."),
+    open && el("div", { class: "btns" },
+      el("button", { class: "yes", onclick: () => sendReply(true, p.id) }, "Confirm"),
+      el("button", { class: "no", onclick: () => sendReply(false, p.id) }, "Decline")),
+    decided && el("div", {
+      class: "receipt" + (ok ? "" : " bad"),
+      style: "margin:10px 0 0"
+    }, el("b", {}, ok ? "Confirmed" : failed ? "Not saved" : status === "declined" ? "Declined" : "No answer"),
+      stamp && el("div", { class: "muted" }, stamp),
+      failed && decided.reason && el("div", { class: "muted" }, decided.reason)));
+}
+
+function shortTime(iso) {
+  try {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso;
+    return d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+  } catch { return iso; }
 }
 
 const SCRIPTED_NOTE = "Scripted run: it plays the same steps whatever you answer. Use Live to see it react.";
@@ -777,6 +830,18 @@ function eventLine(x) {
       : p.outcome === "dry_run" ? { text: "Buy stopped at the payment step (dry run)" }
       : p.outcome === "unconfirmed" ? { cls: "bad", text: "Payment outcome unknown" }
       : { text: p.outcome === "declined" ? `${name} declined the offer` : "No answer to the offer", sub: p.said || "" };
+    case "address.change_proposed": return {
+      cls: "money",
+      text: "Proposed a shipping address change",
+      sub: `${p.old_ship_to || "(none)"} → ${p.new_ship_to}`,
+    };
+    case "address.change_decided": return p.outcome === "confirmed"
+      ? { cls: "good", text: `${name} confirmed the new shipping address`, sub: p.new_ship_to }
+      : p.outcome === "declined"
+        ? { cls: "bad", text: `${name} declined the address change`, sub: p.new_ship_to }
+        : p.outcome === "failed"
+          ? { cls: "bad", text: "Shipping address not saved", sub: p.reason || "" }
+          : { text: "No answer to the address change" };
     case "policy.change_proposed": return { cls: "money", text: `Steward proposed a spending-rule change${p.large ? " (large: Rules page only)" : ""}`, sub: p.summary };
     case "policy.change_applied": return { cls: "good", text: `Spending rules changed (version ${p.version})`, sub: p.summary };
     case "policy.change_declined": return { cls: "bad", text: "Spending-rule change declined" };
