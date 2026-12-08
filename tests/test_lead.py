@@ -1,18 +1,21 @@
 """Lead agent: delegation, nested traces, and the shared loop's promise retries."""
 
+import inspect
 import json
+import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel
 from test_agent import TASK
 
-from steward.agent.lead import append_omitted, lead_agent
+from steward.agent.lead import action_artifacts, append_omitted, lead_agent
 from steward.agent.model import ScriptedModel
 from steward.agent.react import ReActAgent
 from steward.eval.run import resolve_agent
 from steward.eval.runner import run_episode
 from steward.sandbox.world import World
+from steward.tasks.spec import load_task
 from steward.tools import Tool, Toolbox
 from steward.tracing import Tracer
 
@@ -123,6 +126,7 @@ def test_lead_delegates_the_hotel_demo_and_keeps_the_price():
         "memory_read",
         "memory_write",
         "memory_search",
+        "spending_status",
         "ask_user",
         "message_user",
         "delegate_calendar_email",
@@ -297,3 +301,66 @@ def test_proactive_tasks_stay_on_the_single_agent():
     assert resolve_agent("lead", "proactive", model) is model
     assert resolve_agent("single", "direct", model) is model
     assert resolve_agent("single", "proactive", model) is model
+
+
+def _tool_names_in(module) -> set[str]:
+    return set(re.findall(r'Tool\(\s*"(\w+)"', inspect.getsource(module)))
+
+
+def test_every_toolbox_tool_belongs_to_the_lead_or_a_specialist():
+    from steward.agent import lead
+    from steward.commerce import policy_tools
+    from steward.shopping import tools as shopping
+    from steward.tools import sandbox_tools
+
+    made = _tool_names_in(sandbox_tools) | _tool_names_in(shopping) | _tool_names_in(policy_tools)
+    assert {"flight_search", "food_quote", "shopping_return", "email_send"} <= made
+    given = set(
+        lead._LEAD_TOOLS + lead._CALENDAR_TOOLS + lead._PURCHASING_TOOLS + lead._MONITOR_TOOLS
+    )
+    assert made - given == set()
+    assert given - made == set()
+
+
+def test_purchasing_specialist_gets_the_flight_tools_and_monitoring_only_reads():
+    task = load_task("tasks/dev/travel/flight-bag-fee.yaml")
+    model = RecordingModel(
+        [
+            [("delegate_purchasing", {"brief": "Find a flight."})],
+            "No flight found.",
+            [("delegate_monitoring", {"brief": "List flight bookings."})],
+            "No bookings.",
+            "Nothing booked.",
+        ]
+    )
+    run_episode(task, lead_agent(model))
+    lead_tools, purchasing, _, monitoring = model.tools_seen[:4]
+    assert {"flight_search", "flight_quote", "checkout"} <= set(purchasing)
+    assert "flight_list_bookings" in monitoring
+    assert not {"checkout", "flight_quote", "flight_cancel"} & set(monitoring)
+    assert "spending_status" in lead_tools
+    assert "flight_search" not in lead_tools
+
+
+def test_refunds_and_sent_email_reach_the_lead_as_actions():
+    def call(id_, name):
+        return {"role": "assistant", "content": [{"type": "tool_use", "id": id_, "name": name}]}
+
+    def result(id_, payload, is_error=False):
+        block = {"type": "tool_result", "tool_use_id": id_, "content": json.dumps(payload)}
+        return {"role": "user", "content": [block | {"is_error": is_error}]}
+
+    messages = [
+        call("t1", "shopping_return"),
+        result("t1", {"order_id": "o-12", "refund_cents": 4599, "fee_cents": 0}),
+        call("t2", "email_send"),
+        result("t2", {"id": "e-9", "to": ["host@example.com"], "body": "See you then."}),
+        call("t3", "shopping_cancel"),
+        result("t3", {"error": "shipped"}, is_error=True),
+        call("t4", "shopping_orders"),
+        result("t4", {"order_id": "o-12"}),
+    ]
+    assert action_artifacts(messages) == [
+        {"tool": "shopping_return", "order_id": "o-12", "refund_cents": 4599, "fee_cents": 0},
+        {"tool": "email_send", "id": "e-9", "to": ["host@example.com"]},
+    ]
