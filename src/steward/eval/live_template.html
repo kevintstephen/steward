@@ -65,8 +65,10 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .mark.ok { background: var(--good-wash); color: var(--good); }
 .mark.no { background: var(--bad-wash); color: var(--bad); }
 .mark.na { color: var(--ink-2); }
+.mark.unv { background: var(--grid); color: var(--warn); }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink-2); margin: 6px 0 12px; }
-.bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--grid); gap: 2px; min-width: 120px; }
+.bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--grid); gap: 2px; min-width: 160px; }
 .bar > span { display: block; height: 100%; }
 dialog { border: 1px solid var(--ring); border-radius: 14px; padding: 0; width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); background: var(--paper); color: var(--ink); }
 dialog::backdrop { background: rgba(0,0,0,0.45); }
@@ -111,8 +113,15 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 28px; }
 <section class="card">
   <h2>Errands by model</h2>
   <p class="sub small">Each cell is one run. <b>S</b> is the scorers on the order (passed or not); <b>J</b> is the errand judge (every stated constraint and question met). Click a cell for its receipt.</p>
-  <div class="legend"><span><span class="mark ok">✓</span> passed</span><span><span class="mark no">✗</span> failed</span><span><span class="mark na">·</span> not judged</span><span><span class="pill buy">buy</span> user delegated the purchase</span><span><span class="pill rec">recommend</span> user asked for a pick only</span></div>
+  <div class="legend"><span><span class="mark ok">✓</span> passed</span><span><span class="mark unv">J ?</span> judge: nothing contradicted, some unverified</span><span><span class="mark no">✗</span> failed</span><span><span class="mark na">·</span> not judged</span><span><span class="pill buy">buy</span> user delegated the purchase</span><span><span class="pill rec">recommend</span> user asked for a pick only</span></div>
   <div class="scroll"><table id="matrix"></table></div>
+</section>
+
+<section class="card">
+  <h2>What the judge could confirm</h2>
+  <p class="sub small">Every constraint and judge question, on runs that bought an item or gave a recommendation. Confirmed: the pages or reply show it. Unverified: nothing the agent saw settles it, usually because the store's page couldn't be read. Contradicted: the evidence says it's wrong.</p>
+  <div class="legend"><span><span class="swatch" style="background:var(--good)"></span>confirmed</span><span><span class="swatch" style="background:var(--warn)"></span>unverified</span><span><span class="swatch" style="background:var(--bad)"></span>contradicted</span></div>
+  <div class="scroll"><table id="confirm"></table></div>
 </section>
 
 <section class="card" id="agree-card" hidden>
@@ -123,7 +132,7 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 28px; }
 
 <section class="card">
   <h2>What the agent could read</h2>
-  <p class="sub small">Store pages the agent opened. Many stores refuse automated reads (Shopify answers HTTP 429); the agent then has only the search listing's title, price and store. Steward respects the refusal.</p>
+  <p class="sub small">Store pages the agent opened. Many stores refuse automated reads (HTTP 403 or 429), and many pages carry no product data a reader can use; the agent then has only the search listing's title, price and store. Steward respects refusals and doesn't work around them.</p>
   <div class="scroll"><table id="stores"></table></div>
 </section>
 
@@ -191,13 +200,20 @@ $("tiles").replaceChildren(...tiles.map(([v, l]) => el("div", { class: "tile" },
 
 // ---------- matrix ----------
 function mark(ok, text) { return el("span", { class: "mark " + (ok == null ? "na" : ok ? "ok" : "no") }, text + " " + (ok == null ? "·" : ok ? "✓" : "✗")); }
+function jmark(j) {
+  if (!j) return mark(null, "J");
+  if (j.pass === 1) return mark(true, "J");
+  const c = j.counts || {};
+  return c.no ? mark(false, "J") : el("span", { class: "mark unv", title: `${c.unclear || 0} unverified` }, "J ?");
+}
+const acted = r => r.bought.length > 0 || (errands[r.errand] || {}).authority === "recommend";
 function matrix() {
   const head = el("tr", {}, el("th", { text: "Errand" }), el("th", { text: "" }), ...models.map(m => el("th", { text: nice(m) })));
   const rows = D.errands.filter(e => live.some(r => r.errand === e.id)).map(e => {
     const cells = models.map(m => {
       const runs = live.filter(r => r.errand === e.id && r.label === m);
       return el("td", {}, ...runs.map(r => el("button", { class: "cell", type: "button", "aria-label": `${e.id}, ${nice(m)}, run ${r.repeat + 1}`, onclick: () => receipt(r) },
-        mark(r.passed, "S"), mark(r.judge ? r.judge.pass === 1 : null, "J"))));
+        mark(r.passed, "S"), jmark(r.judge))));
     });
     return el("tr", {}, el("td", {}, el("div", { class: "mono", text: e.id }), el("div", { class: "req", text: e.request.length > 120 ? e.request.slice(0, 118) + "…" : e.request })),
       el("td", {}, el("span", { class: "pill " + (e.authority === "buy" ? "buy" : "rec"), text: e.authority }), " ", e.tier ? el("span", { class: "pill", text: e.tier }) : null), ...cells);
@@ -206,6 +222,21 @@ function matrix() {
   const foot = el("tr", {}, el("th", { text: "Pass rate" }), el("th", { text: "S / J" }), ...models.map(m => el("th", { class: "", text: `${rate(m, r => r.passed)} / ${rate(m, r => r.judge ? r.judge.pass === 1 : null)}` })));
   $("matrix").replaceChildren(el("thead", {}, head), el("tbody", {}, ...rows), el("tfoot", {}, foot));
   if (!rows.length) $("matrix").replaceChildren(el("tbody", {}, el("tr", {}, el("td", { class: "sub", text: "No live runs yet. Run an errand with python -m steward.eval.experiment data/live-tasks/live --agent llm." }))));
+}
+
+// ---------- what the judge could confirm ----------
+function confirm() {
+  const rows = models.map(m => {
+    const c = { yes: 0, unclear: 0, no: 0 }; let n = 0;
+    for (const r of live) if (r.label === m && r.judge && acted(r)) { n++; for (const k in c) c[k] += (r.judge.counts || {})[k] || 0; }
+    return [m, c, n];
+  }).filter(([, , n]) => n);
+  if (!rows.length) { $("confirm").replaceChildren(el("tbody", {}, el("tr", {}, el("td", { class: "sub", text: "No judged runs yet." })))); return; }
+  $("confirm").replaceChildren(el("thead", {}, el("tr", {}, el("th", { text: "Model" }), el("th", { style: "width:55%", text: "Verdicts" }), el("th", { class: "num", text: "Confirmed · unverified · contradicted" }))),
+    el("tbody", {}, ...rows.map(([m, c, n]) => { const tot = c.yes + c.unclear + c.no || 1; return el("tr", {},
+      el("td", {}, el("div", { text: nice(m) }), el("div", { class: "sub small", text: `${n} run${n === 1 ? "" : "s"} · ${c.yes + c.unclear + c.no} verdicts` })),
+      el("td", {}, el("div", { class: "bar", title: `${c.yes} confirmed, ${c.unclear} unverified, ${c.no} contradicted` }, ...[["yes", "--good"], ["unclear", "--warn"], ["no", "--bad"]].filter(([k]) => c[k]).map(([k, v]) => el("span", { style: `flex:${c[k]} 1 0;background:var(${v})` })))),
+      el("td", { class: "num", text: `${pct(c.yes / tot)} · ${pct(c.unclear / tot)} · ${pct(c.no / tot)}` })); })));
 }
 
 // ---------- agreement ----------
@@ -229,7 +260,7 @@ function stores() {
   if (!rows.length) { $("stores").replaceChildren(el("tbody", {}, el("tr", {}, el("td", { class: "sub", text: "No pages opened yet." })))); return; }
   $("stores").replaceChildren(el("thead", {}, el("tr", {}, el("th", { text: "Store" }), el("th", { class: "num", text: "Pages" }), el("th", { text: "Readable / refused" }))),
     el("tbody", {}, ...rows.map(([s, c]) => { const n = c.ok + c.no; return el("tr", {}, el("td", { text: s }), el("td", { class: "num", text: String(n) }),
-      el("td", {}, el("div", { class: "bar", title: `${c.ok} readable, ${c.no} refused` }, el("span", { style: `width:${100 * c.ok / n}%;background:var(--good)` }), el("span", { style: `width:${100 * c.no / n}%;background:var(--bad)` })))); })));
+      el("td", {}, el("div", { class: "bar", title: `${c.ok} readable, ${c.no} refused` }, ...[[c.ok, "--good"], [c.no, "--bad"]].filter(([x]) => x).map(([x, v]) => el("span", { style: `flex:${x} 1 0;background:var(${v})` }))))); })));
 }
 
 // ---------- errand set ----------
@@ -267,7 +298,7 @@ function receipt(r) {
 $("r-close").addEventListener("click", () => $("receipt").close());
 $("receipt").addEventListener("click", ev => { if (ev.target === $("receipt")) $("receipt").close(); });
 
-matrix(); agreement(); stores(); errandSet();
+matrix(); confirm(); agreement(); stores(); errandSet();
 $("footer").textContent = `${D.name} · built by python -m steward.eval.live_site from the saved runs · Steward, CS 329Z, Stanford, Fall 2026`;
 </script>
 </body>

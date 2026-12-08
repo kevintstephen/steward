@@ -61,6 +61,8 @@ for size, model, count and price, and for "nothing bought" on a recommend errand
 or in the reply (delivery date, a compatibility claim, whether a recommendation is sound) go to the errand judge,
 which answers yes, no or unclear from the evidence alone. `judge_pass` needs every stated constraint and every
 judge question to be yes. The two are reported side by side, never added.
+The Live page splits the judge's verdicts into confirmed, unverified (nothing the agent saw settles it) and
+contradicted, because a strict `judge_pass` can't tell an unreadable page from a wrong item.
 
 ## Known limits
 

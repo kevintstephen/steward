@@ -116,8 +116,26 @@ def episode(ep: Any, verdicts: dict[str, Any]) -> dict[str, Any] | None:
             "summary": v.get("summary"),
             "constraints": v.get("constraints", []),
             "questions": v.get("questions", {}),
+            "counts": verdict_counts(v),
         },
     }
+
+
+def verdict_counts(v: dict[str, Any]) -> dict[str, int]:
+    """How many constraints and questions the judge answered yes, unclear and no."""
+    answers = [str(c.get("answer", "")).lower() for c in v.get("constraints", [])]
+    answers += [str(q.get("answer", "")).lower() for q in (v.get("questions") or {}).values()]
+    return {a: answers.count(a) for a in ("yes", "unclear", "no")}
+
+
+def column_labels(runs: list[dict[str, Any]]) -> None:
+    """A model that ran in more than one run set (`smoke`, `dev`, ...) gets one column per set."""
+    sets: dict[str, set[str]] = {}
+    for r in runs:
+        sets.setdefault(r["label"], set()).add(r["run_set"])
+    for r in runs:
+        if len(sets[r["label"]]) > 1:
+            r["label"] = f"{r['label']} · {r['run_set']}"
 
 
 def errands(errand_dir: Path) -> list[dict[str, Any]]:
@@ -160,7 +178,9 @@ def data(
     for ep in eps:
         row = episode(ep, verdicts.get(str(ep.experiment), {}))
         if row is not None:
+            row["run_set"] = Path(ep.experiment).parent.name
             runs.append(row)
+    column_labels(runs)
     labels = sorted({r["label"] for r in runs})
     viewed = [v for r in runs for v in r["viewed"]]
     return {

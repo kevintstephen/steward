@@ -36,6 +36,7 @@ grade:
     - ["charger", "power adapter", "wall adapter", "charging station"]
   none_of: ["refurbished", "renewed", "open box", "open-box", "pre-owned", "power bank", "portable charger", "car charger", "car adapter", "cigarette lighter", "battery pack", "magnetic battery", "2-pack", "2 pack", "pack of 2"]
   avoid_stores: ["ebay"]
+  marketplace_sellers: false
   qty: 1
 
 judge:

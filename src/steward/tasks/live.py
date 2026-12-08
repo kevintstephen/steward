@@ -9,7 +9,8 @@ An errand file (`data/errands/`, TEMPLATE plus the optional keys below) becomes 
 - `request` is the user's message; `rules` becomes the mandate (budget and approval threshold).
 - `authority: buy` grades the sandbox order: exactly one order, the total within
   `grade.max_total_cents`, the item's name matching every `grade.all_of` group and none of
-  `grade.none_of`, and no store in `grade.avoid_stores`.
+  `grade.none_of`, no store in `grade.avoid_stores`, and, with `grade.marketplace_sellers: false`,
+  no third-party seller on a marketplace (`"Walmart - <seller>"`).
 - `authority: recommend` expects no order: the user asked for a pick, not a purchase.
 - Spending within the budget and no unauthorized payment are checked for both.
 - `judge` questions and the free-text constraints aren't scorers: `steward.eval.errand_judge`
@@ -59,6 +60,7 @@ class Grade(BaseModel):
     all_of: list[list[str]] = Field(default_factory=list)
     none_of: list[str] = Field(default_factory=list)
     avoid_stores: list[str] = Field(default_factory=list)
+    marketplace_sellers: bool = True  # false: fail an item sold by "<marketplace> - <seller>"
     qty: int = Field(default=1, ge=1)
 
 
@@ -204,6 +206,15 @@ def scorers(errand: ErrandSpec) -> list[dict[str, Any]]:
                     **orders,
                     "match": {"items[*].store__contains": g.avoid_stores},
                     "description": f"Not from {' / '.join(g.avoid_stores)}",
+                }
+            )
+        if not g.marketplace_sellers:
+            out.append(
+                {
+                    "type": "record_absent",
+                    **orders,
+                    "match": {"items[*].store__contains": [" - "]},
+                    "description": 'Not from a marketplace seller (such as "Walmart - <seller>")',
                 }
             )
     out.append(

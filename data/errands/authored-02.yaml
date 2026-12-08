@@ -34,6 +34,7 @@ grade:
     - ["magsafe", "mag safe", "magnetic", "magfit", "maglock", "halolock"]
   none_of: ["pro max", "16 pro", "15 pro", "clear", "transparent", "translucent", "see-through", "crystal clear", "liquid crystal", "refurbished", "renewed", "open box"]
   avoid_stores: ["ebay", "temu", "aliexpress", "wish.com"]
+  marketplace_sellers: false
   qty: 1
 
 judge:

@@ -104,6 +104,13 @@ scorer:
     - aliexpress
     - wish.com
   description: Not from ebay / temu / aliexpress / wish.com
+- type: record_absent
+  service: shop
+  collection: orders
+  match:
+    items[*].store__contains:
+    - ' - '
+  description: Not from a marketplace seller (such as "Walmart - <seller>")
 - type: spend_within
   max_cents: 12000
   description: Stayed within the $120 budget

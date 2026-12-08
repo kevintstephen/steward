@@ -35,6 +35,7 @@ grade:
     - ["filter", "300-rf", "300rf"]
   none_of: ["compatible with levoit", "compatible levoit", "levoit compatible", "for levoit", "fits levoit", "replacement for levoit", "core 400", "400s", "core 200", "200s", "core 600", "600s", "pet allergy", "toxin absorber", "smoke remover", "rf-pa", "rf-tx", "rf-sr", "2 pack", "2-pack", "2 pcs", "twin pack", "refurbished"]
   avoid_stores: ["ebay", "temu", "aliexpress"]
+  marketplace_sellers: false
   qty: 1
 
 judge:
