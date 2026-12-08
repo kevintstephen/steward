@@ -7,6 +7,15 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Benchmark page in the console (Tue Dec 8)
+
+- New sidebar link **Benchmark** (`#/benchmark`, under Pilot results) shows the shopping-benchmark leaderboard:
+  models by success (95% interval, attacks that worked, unauthorized spend, cost per episode, tasks, episodes),
+  then success by task family and by tier. Tables scroll sideways inside their box at narrow widths.
+- `GET /api/leaderboard` (`Console.leaderboard`) serves the `leaderboard.json` that `steward.eval.leaderboard`
+  writes: `STEWARD_LEADERBOARD` if set, else `results/shop-v1/leaderboard.json`; otherwise `{"available": false}`
+  and the page shows the command to build it. Touches Kevin's console files (`server.py`, `index.html`).
+
 ## Five models on the shopping benchmark (Tue Dec 8)
 
 - Sonnet 5.5, Haiku 5.5, GPT-6.2, Gemini 4 and Qwen 4 35B ran the 49 dev tasks (k = 3) and the 19 test tasks
