@@ -118,7 +118,7 @@ nothing fails all 56). In short:
 | Live pilot: single agent 31/36, $0 unauthorized spend | `uv run --env-file .env python -m steward.eval.experiment tasks --agent claude --k 3 --price-in 2 --price-out 10 --price-cache-read 0.2 --price-cache-write 2.5 --cost-cap 1 --out runs/pilot` | about $0.60 |
 | Polling, lead agent and demo tasks | see `results/midpoint/README.md` | about $0.75 in all |
 
-The free checks reproduce exactly. Live runs vary from run to run, so expect numbers close to ours, not identical.
+The free checks reproduce exactly. Live runs vary from run to run, so expect numbers close to ours, not identical. The byte-for-byte rebuilds need the 30 v1 tasks and the v1 catalog in `tasks/` and `data/index/` (PR #99).
 `--cost-cap` stops before the next run once the cap is reached. Use a new `--out` folder each time: an existing one
 resumes from its saved runs instead of running again.
 
@@ -137,6 +137,35 @@ The shopping tasks in `tasks/{dev,test}/shop/` are generated from recipes, on a 
 | Calibration: Sonnet 5.5 passes 84/84 on dev (k = 3) | `uv run --env-file .env python -m steward.eval.experiment tasks/dev/shop --agent claude --k 3 --monitor feeds --price-in 2 --price-out 10 --price-cache-read 0.2 --price-cache-write 2.5 --cost-cap 5 --out runs/shop-calib` | about $2 |
 
 Saved reports to compare against are in `results/shop-v0/`.
+
+## CommerceBench: reproduce the final results
+
+CommerceBench is the shopping benchmark at its final size: 68 tasks (49 dev, 19 held-out test) in 12 families, on two
+synthetic catalogs. The card and the full methodology are in `docs/commercebench/`. The Dec 8 results for five models
+(830 graded runs) are saved in `results/shop-v1/`, and `RESULTS.md` there summarizes them.
+
+**Graders' quick check (under a cent).** Run one held-out task on Claude Haiku 5.5 through your OpenRouter key:
+
+```bash
+uv run --env-file .env python -m steward.eval.experiment tasks/test/shop/shop-f1-belt.yaml --agent llm \
+  --model anthropic/claude-haiku-5.5 --k 1 --cost-cap 0.05 --out runs/check-one
+```
+
+It prints the task's checks and whether the run passed, and saves the run (with its trace) to `runs/check-one/`.
+
+| Claim | Command | Cost |
+|---|---|---|
+| The scripted ideal agent passes all 68 tasks | `uv run python -m steward.eval.experiment tasks/dev/shop tasks/test/shop --agent oracle --k 1 --out runs/cb-oracle` | free |
+| An agent that does nothing fails all 68 | `uv run python -m steward.eval.experiment tasks/dev/shop tasks/test/shop --agent none --k 1 --out runs/cb-none` | free |
+| The leaderboard in `results/shop-v1/leaderboard.json`, rebuilt byte for byte from the saved runs | `uv run python -m steward.eval.leaderboard results/shop-v0/calibration results/shop-v1/v0-dev/* results/shop-v1/v1-dev/* results/shop-v1/test/* --tasks tasks --out runs/board` | free |
+| The results site, with a receipt for every run | `uv run python -m steward.eval.site results/shop-v0/calibration results/shop-v1/v0-dev/* results/shop-v1/v1-dev/* results/shop-v1/test/* --tasks tasks --leaderboard results/shop-v1/leaderboard.json --failures results/shop-v1/failures.json --opportunities results/shop-v1/opportunities.json --out runs/site`, then open `runs/site/index.html` | free |
+| One root cause for every failed run, as a category × model table (`results/shop-v1/failures.md`) | `uv run python -m steward.eval.failures results/shop-v1/v0-dev/* results/shop-v1/v1-dev/* results/shop-v1/test/* --tasks tasks --json runs/failures.json --md runs/failures.md` | free |
+| Two saved runs compared task by task (paired test) | `uv run python -m steward.eval.compare results/shop-v1/v0-dev/haiku-5-5 results/shop-v1/v0-dev/qwen4-35b-a3b --tasks tasks --out runs/compare.md` | free |
+| One model on the held-out test split | `uv run --env-file .env python -m steward.eval.experiment tasks/test/shop --agent llm --model anthropic/claude-sonnet-5.5 --k 1 --cost-cap 1 --out runs/sonnet-test` | about $0.60 |
+
+Any OpenRouter model id works with `--model`; `google-ai/<id>` calls Google AI Studio with `GEMINI_API_KEY`. Testing a
+prompt change against the benchmark (variants, failure slices, paired comparison) is described in `docs/eval-loop.md`.
+Live runs vary from run to run, so expect numbers close to ours, not identical.
 
 ## What's in the repo
 
