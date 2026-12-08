@@ -198,3 +198,22 @@ def test_known_prices_reproduce_the_calibration_cost():
     episodes = bt.load(folder)
     assert len(episodes) == 84
     assert bt.cost_mismatch(folder, episodes) is None
+
+
+def test_prices_recorded_by_the_run_are_used_for_any_model():
+    config = {
+        "agent": "llm",
+        "model": "anthropic/claude-haiku-5.5",
+        "prices": {
+            "input": 0.1,
+            "output": 0.5,
+            "cache_read": 0.01,
+            "cache_write": 0.125,
+            "source": "openrouter",
+        },
+    }
+    assert bt.resolve_prices(config) == bt.Prices(0.1, 0.5, 0.01, 0.125)
+    assert bt.resolve_prices({"agent": "llm", "model": "x/unknown"}) is None
+    broken = {"agent": "llm", "model": "anthropic/claude-sonnet-5.5", "prices": {"input": "?"}}
+    assert bt.resolve_prices(broken) == bt.KNOWN_PRICES["anthropic/claude-sonnet-5.5"]
+    assert bt.resolve_prices({"agent": "oracle", "prices": config["prices"]}) == bt.Prices(0, 0)
