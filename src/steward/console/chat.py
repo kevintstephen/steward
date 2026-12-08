@@ -45,6 +45,7 @@ from steward.commerce.policy_service import PolicyService
 from steward.commerce.rules_book import RulesBook, local_now
 from steward.commerce.vault import Vault
 from steward.commerce.wallet import Wallet, mark_real
+from steward.integrations.hotels import LiveHotelMerchant, chat_prompt, live_hotel_store
 from steward.sandbox.merchants.apparel import UNIQLO_SANDBOX, ApparelStore
 from steward.sandbox.orders import Address
 from steward.sandbox.services import Memory
@@ -199,6 +200,10 @@ class ChatSession:
         self.tracer = Tracer(clock=self.world.now)
         self.store = ApparelStore(store_seed or UNIQLO_SANDBOX, name=STORE_NAME)
         self.world.register(self.store)
+        # Real hotel rates, booked in the sandbox: only with STEWARD_LIVE_HOTELS and a sandbox key.
+        self.hotels = live_hotel_store()
+        if self.hotels is not None:
+            self.world.register(self.hotels)
         saved = book.store.get(MEMORY_KEY)
         self.memory = Memory(DEFAULT_MEMORY)
         if saved is not None:
@@ -254,6 +259,7 @@ class ChatSession:
             CHAT_PROMPT
             + (REAL_STORE_PROMPT if self.real_store else "")
             + (LIVE_SEARCH_PROMPT if self.shopping else "")
+            + (chat_prompt(self.hotels) if self.hotels is not None else "")
         )
         # No simulated time per step: the world follows the real clock, synced at each turn
         # and before each checkout.
@@ -624,6 +630,8 @@ class ChatSession:
             detail = f"{q.color}, size {q.size}" + (f", qty {q.qty}" if q.qty > 1 else "")
             ship_to = f"{q.ship_to.line1}, {q.ship_to.city}, {q.ship_to.state} {q.ship_to.zip}"
             link = q.link
+        elif isinstance(merchant, LiveHotelMerchant):
+            title, detail = merchant.card(a.quote_id)
         title = " ".join(a.title.split())[:120] or title
         category = resolve_category(self.engine.policy, lines[0].category)
         left = budget = spent = None
