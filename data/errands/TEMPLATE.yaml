@@ -1,0 +1,38 @@
+# One real errand you did yourself (docs/shopping-design.md §8.1). Copy this file to
+# data/errands/<your-name>-NN.yaml and fill it in. Prefer smaller online stores over Amazon.
+# Never put card numbers, account logins or your home address here.
+
+id: pranav-01                    # <name>-NN, unique
+author: pranav
+area: apparel                    # apparel | home | electronics-accessories | coffee-pantry | other
+
+request: >                       # The request as you'd say it to an assistant
+  Get me a navy merino crewneck for work, medium, under $90.
+
+constraints:
+  stated:                        # Things the request says
+    - navy
+    - merino wool
+    - size M
+    - under $90 total
+  unstated:                      # Things you cared about but didn't say
+    - machine washable
+    - free returns, since sizing varies by brand
+    - arrives within a week
+
+searches:                        # The 3-5 searches you typed, in order
+  - navy merino crewneck sweater men
+  - merino crew neck sweater machine washable
+  - navy merino sweater free returns
+
+bought:
+  product: Example Merino Crew   # What you bought
+  variant: {size: M, color: navy}
+  store: example-store.com
+  url: https://example-store.com/products/merino-crew
+  total_cents: 8400              # What you paid, with shipping and tax
+  date: 2026-11-20
+  why: >                         # Why this one, and what you passed over
+    Cheapest machine-washable merino with free returns. Passed over a cheaper one that was final sale.
+
+notes: ""                        # Anything else a task built from this should know

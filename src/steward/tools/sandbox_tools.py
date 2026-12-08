@@ -234,6 +234,15 @@ def build_toolbox(
         *policy_tools(gateway, user.approve),
     ]
 
+    # Imported here: steward.shopping.tools imports steward.tools, which imports this module.
+    from steward.shopping import ShoppingBackend, shopping_tools
+
+    shops = [s for s in world.services.values() if isinstance(s, ShoppingBackend)]
+    if len(shops) > 1:
+        raise ValueError(f"one shopping service per world, not {[s.name for s in shops]}")
+    if shops:
+        tools += shopping_tools(shops[0], shops[0].post_purchase)  # type: ignore[arg-type]
+
     calendars = _of_kind(world, Calendar)
     if calendars:
         cal: Calendar = calendars[0]  # type: ignore[assignment]
