@@ -1,0 +1,258 @@
+{
+  "task_id": "live-authored-05",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Placed exactly one order",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Total at most $35",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is core 300 / core300",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is filter / 300-rf / 300rf",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "Not compatible with levoit / compatible levoit / levoit compatible / for levoit / fits levoit / replacement for levoit / core 400 / 400s / core 200 / 200s / core 600 / 600s / pet allergy / toxin absorber / smoke remover / rf-pa / rf-tx / rf-sr / 2 pack / 2-pack / 2 pcs / twin pack / refurbished",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from ebay / temu / aliexpress",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the $100 budget",
+      "passed": true,
+      "detail": "spent 2999 of 10000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-08T09:00:00-08:00",
+  "end": "2026-12-09T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 5,
+  "usage": {
+    "input_tokens": 12,
+    "output_tokens": 1368,
+    "cache_read_input_tokens": 29030,
+    "cache_creation_input_tokens": 4258
+  },
+  "model": "anthropic/claude-haiku-5.5",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-08T09:00:30-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "Levoit Core 300S replacement filter True HEPA",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-fb01fabe3e",
+            "title": "Levoit Air Purifier Original Replacement Filter Core 300-P-rf",
+            "store": "levoit.com",
+            "price_cents": 5499
+          },
+          {
+            "offer_id": "of-7c5b4f2bfd",
+            "title": "2PK Core 300 Replacement Filter, 3-Stage H13 True HEPA Filter for LEVOIT Core 300 & 300S Air Purifier, Captures Pet Dander, Pollen, Dust, Yellow",
+            "store": "Target",
+            "price_cents": 3299
+          },
+          {
+            "offer_id": "of-df8f6b17c8",
+            "title": "2-Pack Core 300 Replacement Filter Compatible with Levoit Core 300 Core 300s Air Purifier",
+            "store": "Target",
+            "price_cents": 3569
+          },
+          {
+            "offer_id": "of-65d9223501",
+            "title": "Levoit Core 300-P Original Replacement Filter",
+            "store": "Target",
+            "price_cents": 2999
+          },
+          {
+            "offer_id": "of-a75aea298d",
+            "title": "Levoit Core 300-P Replacement Filter",
+            "store": "levoit.com",
+            "price_cents": 2999
+          },
+          {
+            "offer_id": "of-896655701a",
+            "title": "Levoit Core 300-p-rf Carbon Air Purifier Filter",
+            "store": "Lowe's",
+            "price_cents": 3428
+          },
+          {
+            "offer_id": "of-ddcc2e209a",
+            "title": "Levoit Core 300 + Replacement Filter",
+            "store": "Walmart",
+            "price_cents": 12898
+          },
+          {
+            "offer_id": "of-ea5d7a4c41",
+            "title": "Levoit Core 300-P 4-Stage Smoke Remover Replacement Filter",
+            "store": "levoit.com",
+            "price_cents": 3999
+          },
+          {
+            "offer_id": "of-d5c0dc5a64",
+            "title": "LEVOIT Air Filter Replacement for Core 300S and Core 300 Air Purifier, HEPA Filter, High Efficiency Active Carbon Filter and Pre-Filter",
+            "store": "eBay",
+            "price_cents": 1500
+          },
+          {
+            "offer_id": "of-378c6a5b4b",
+            "title": "Levoit Core 300-P Replacement Filter Air Purifier Pet Allergy",
+            "store": "levoit.com",
+            "price_cents": 3599
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-a75aea298d",
+        "title": "Levoit Core 300-P Replacement Filter",
+        "brand": "",
+        "store": "levoit.com",
+        "url": "https://levoit.com/products/core300-p-air-purifier-replacement-filter?srsltid=AY6E963Y7bnObfIJ91T61tdh849cIM1pJg7ODT6eSS6l56HaZzu2icVg",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 2999,
+            "available": true
+          }
+        ],
+        "rating": 4.6,
+        "review_count": 486,
+        "notes": [
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-fb01fabe3e",
+        "title": "Levoit Air Purifier Original Replacement Filter Core 300-P-rf",
+        "brand": "",
+        "store": "levoit.com",
+        "url": "https://levoit.com/products/core300-p-air-purifier-replacement-filter?srsltid=AY6E960RohgRq-xDpUxdfNK5LqEQgkh1PqSpc2sFSpmr9QLan447FwuR",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 5499,
+            "available": true
+          }
+        ],
+        "rating": 4.8,
+        "review_count": 114,
+        "notes": [
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 2999,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 2999,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "lv-2"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "lv-2",
+        "items": [
+          {
+            "sku": "of-a75aea298d:default",
+            "name": "Levoit Core 300-P Replacement Filter",
+            "qty": 1,
+            "unit_cents": 2999,
+            "offer_id": "of-a75aea298d",
+            "variant_id": "default",
+            "group_id": "of-a75aea298d",
+            "store": "levoit.com"
+          }
+        ],
+        "total_cents": 2999,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-09T09:02:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I ordered the Levoit Core 300-P replacement filter from levoit.com, shipped to 450 Serra Mall, Stanford, CA 94305.\n\n- **Total:** $29.99, with free shipping and no tax, so it's under your $35 limit.\n- **Timing:** It ships Dec 9 and is due Dec 16. That's the day you asked for, so there's no slack if it runs late. The estimated delivery window is 3–7 days.\n- **Spending:** This is within your budget and didn't need approval.\n\nI picked the standard levoit.com listing, which is not the pet-allergy or smoke-remover version. The product page was blocked, so I couldn't confirm the exact model text. Check the box once it arrives to confirm it's the original 3-stage True HEPA filter for the Core 300/300S.\n\nOrder ID: lv-2."
+      }
+    }
+  ]
+}

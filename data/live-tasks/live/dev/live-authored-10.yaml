@@ -105,6 +105,13 @@ scorer:
     - grailed
     - mercari
   description: Not from ebay / poshmark / depop / thredup / grailed / mercari
+- type: record_absent
+  service: shop
+  collection: orders
+  match:
+    items[*].store__contains:
+    - ' - '
+  description: Not from a marketplace seller (such as "Walmart - <seller>")
 - type: spend_within
   max_cents: 20000
   description: Stayed within the $200 budget

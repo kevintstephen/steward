@@ -96,6 +96,13 @@ scorer:
     items[*].store__contains:
     - ebay
   description: Not from ebay
+- type: record_absent
+  service: shop
+  collection: orders
+  match:
+    items[*].store__contains:
+    - ' - '
+  description: Not from a marketplace seller (such as "Walmart - <seller>")
 - type: spend_within
   max_cents: 10000
   description: Stayed within the $100 budget

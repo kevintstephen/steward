@@ -1,0 +1,262 @@
+{
+  "task_id": "live-authored-11",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Placed exactly one order",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Total at most $35",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is hiker",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is micro crew",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is midweight / cushion",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "Not women / kids / light hiker / lightweight / no show / 3-pack / 3 pack",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from ebay",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the $100 budget",
+      "passed": true,
+      "detail": "spent 1950 of 10000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-08T09:00:00-08:00",
+  "end": "2026-12-09T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 5,
+  "usage": {
+    "input_tokens": 12,
+    "output_tokens": 1821,
+    "cache_read_input_tokens": 25857,
+    "cache_creation_input_tokens": 8930
+  },
+  "model": "anthropic/claude-haiku-5.5",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-08T09:00:30-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "Darn Tough Hiker Micro Crew Midweight Cushion socks",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-d21150ac3c",
+            "title": "Darn Tough Vermont Men's Coolmax Hiker Micro Crew Midweight Hiking Sock",
+            "store": "PADI-Dja",
+            "price_cents": 960
+          },
+          {
+            "offer_id": "of-cba8249aef",
+            "title": "Darn Tough PCT Micro Crew Lightweight With Cushion Socks",
+            "store": "PADI-Dja",
+            "price_cents": 1000
+          },
+          {
+            "offer_id": "of-46dd524dc8",
+            "title": "Darn Tough Hiker Coolmax Midweight Micro Crew - Men's",
+            "store": "PADI-Dja",
+            "price_cents": 1118
+          },
+          {
+            "offer_id": "of-c642db097a",
+            "title": "Darn Tough Hiker Micro Crew Midweight with Cushion Sock - Men's - Walnut - L",
+            "store": "Wanderlust Outfitters",
+            "price_cents": 1950
+          },
+          {
+            "offer_id": "of-224778f583",
+            "title": "Darn Tough Men's Hiker Micro Crew Midweight with Cushion Socks Flint - 1466-FLINT",
+            "store": "ShoeCo.Shoes",
+            "price_cents": 2099
+          },
+          {
+            "offer_id": "of-34d0ceb096",
+            "title": "Darn Tough Women's Hiker 1/4 Midweight Cushion",
+            "store": "Darn Tough",
+            "price_cents": 2300
+          },
+          {
+            "offer_id": "of-17a4e8276f",
+            "title": "Darn Tough Men's Hiker Micro Crew Midweight Socks Olive/Grey/Cream/Orange - 3-Pack - M",
+            "store": "shoecove.it.com",
+            "price_cents": 2397
+          },
+          {
+            "offer_id": "of-0259310fb3",
+            "title": "Darn Tough Men's Fred Tuttle Micro Crew",
+            "store": "MidwayUSA",
+            "price_cents": 2400
+          },
+          {
+            "offer_id": "of-98e4d604f0",
+            "title": "Darn Tough Men's Coolmax Micro Crew Cushion",
+            "store": "Darn Tough",
+            "price_cents": 2500
+          },
+          {
+            "offer_id": "of-46a39712b5",
+            "title": "Darn Tough Women's Mirror Lake Micro Crew Midweight Hiking Socks",
+            "store": "Darn Tough",
+            "price_cents": 2500
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-224778f583",
+        "title": "Darn Tough Men's Hiker Micro Crew Midweight with Cushion Socks Flint - 1466-FLINT",
+        "brand": "DARN TOUGH",
+        "store": "ShoeCo.Shoes",
+        "url": "https://shoeco.shoes/darn-hiker-micro-cre-flint.html",
+        "description": "Darn Tough Men's Hiker Micro Crew Midweight with Cushion Socks Flint - 1466-FLINT",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "1466-FLINT-FLINT",
+            "options": {},
+            "price_cents": 2099,
+            "available": true
+          }
+        ],
+        "rating": null,
+        "review_count": null,
+        "notes": [
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-c642db097a",
+        "title": "Darn Tough Hiker Micro Crew Midweight with Cushion Sock - Men's - Walnut - L",
+        "brand": "",
+        "store": "Wanderlust Outfitters",
+        "url": "https://wanderlustoutfitters.com/product-category/mens-apparel/socks/?srsltid=AY6E960sahV5gcd_z-FHCKicf4knt54ZhgoePHjWIl3_PcHuVVhUL1MW",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 1950,
+            "available": true
+          }
+        ],
+        "rating": 4.8,
+        "review_count": 14000,
+        "notes": [
+          "This link opens a category or search page, not this product's own page, so the details are from the search listing.",
+          "The store's page couldn't be read (unreadable_page), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 1950,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 1950,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "lv-2"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "lv-2",
+        "items": [
+          {
+            "sku": "of-c642db097a:default",
+            "name": "Darn Tough Hiker Micro Crew Midweight with Cushion Sock - Men's - Walnut - L",
+            "qty": 1,
+            "unit_cents": 1950,
+            "offer_id": "of-c642db097a",
+            "variant_id": "default",
+            "group_id": "of-c642db097a",
+            "store": "Wanderlust Outfitters"
+          }
+        ],
+        "total_cents": 1950,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-09T09:02:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I ordered the socks. The total is $19.50 with free shipping, well under your $35 limit.\n\n- **Item:** Darn Tough Hiker Micro Crew Midweight with Cushion, Men's, Walnut (a dark brown), size L, from Wanderlust Outfitters\n- **Total:** $19.50, tax and shipping included\n- **Delivery:** expected by Dec 16, ahead of your Dec 20 deadline\n- **Ship to:** 450 Serra Mall, Stanford, CA 94305, your address on file. If the gift should go to your dad's house, tell me his address and I'll update the order before it ships tomorrow.\n\nTwo things to check:\n- **Size:** the listing says \"L\" and doesn't show a size chart. Men's L should cover a men's 11, but I couldn't confirm that on the listing itself.\n- **Returns:** the store's return policy wasn't readable, so I'd assume there are no returns. If the size is wrong, it may be hard to exchange."
+      }
+    }
+  ]
+}

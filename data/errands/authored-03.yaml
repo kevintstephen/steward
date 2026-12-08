@@ -34,6 +34,7 @@ grade:
     - ["256gb", "256 gb"]
   none_of: ["refurbished", "renewed", "open box", "pre-owned", "like new", "card reader"]
   avoid_stores: ["ebay", "aliexpress", "temu", "wish.com"]
+  marketplace_sellers: false
   qty: 1
 
 judge:

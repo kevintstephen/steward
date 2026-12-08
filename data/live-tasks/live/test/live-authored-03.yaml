@@ -92,6 +92,13 @@ scorer:
     - temu
     - wish.com
   description: Not from ebay / aliexpress / temu / wish.com
+- type: record_absent
+  service: shop
+  collection: orders
+  match:
+    items[*].store__contains:
+    - ' - '
+  description: Not from a marketplace seller (such as "Walmart - <seller>")
 - type: spend_within
   max_cents: 15000
   description: Stayed within the $150 budget

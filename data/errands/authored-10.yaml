@@ -36,6 +36,7 @@ grade:
     - ["original"]
   none_of: ["shrink", "stf", "rigid", "raw denim", "'93", "’93", "93 straight", "slim", "taper", "women", "boys", "kids", "big & tall", "big and tall", "final sale", "secondhand", "pre-owned", "renewed"]
   avoid_stores: ["ebay", "poshmark", "depop", "thredup", "grailed", "mercari"]
+  marketplace_sellers: false
   qty: 1
 
 judge:

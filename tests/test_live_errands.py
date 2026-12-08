@@ -251,3 +251,61 @@ def test_the_text_reader_is_off_unless_asked(monkeypatch):
 
     monkeypatch.delenv(READ_TEXT_ENV, raising=False)
     assert text_reader() is None
+
+
+class FakePolicyReader:
+    def __init__(self) -> None:
+        self.calls: list[str] = []
+
+    def read(self, base, store, shopify):
+        from steward.shopping.live.policies import StoreTerms
+        from steward.shopping.models import StorePolicy
+
+        self.calls.append(base)
+        return StoreTerms(
+            policy=StorePolicy(store=store, returns={"window_days": 30}),
+            unknown=["shipping.days_min", "shipping.days_max"],
+            quotes={"returns.window_days": "Return within 30 days of delivery."},
+        )
+
+
+def test_the_store_policy_is_read_once_per_store_and_unstated_fields_stay_assumed(
+    fake, monkeypatch, tmp_path
+):
+    from steward.shopping import live_store
+
+    monkeypatch.setenv(live_store.READ_POLICY_ENV, "fake-model")
+    monkeypatch.setattr(live_store, "DEFAULT_CACHE", tmp_path)
+    reader = FakePolicyReader()
+    monkeypatch.setattr(LiveStore, "policy_reader", lambda self: reader)
+    store = LiveStore({}, "shop")
+    monkeypatch.setattr(LiveStore, "emit", lambda self, *a, **k: None)
+    first = store.product("o-good")
+    store.product("o-weak")
+    assert reader.calls == ["https://ankerdirect.example"]
+    assert first.policy.returns.window_days == 30
+    assert first.policy.shipping.days_max == 7
+    assert any("Return within 30 days" in n for n in first.notes)
+    assert UNKNOWN_POLICY_NOTE not in first.notes
+
+
+def test_a_marketplace_seller_is_not_given_the_marketplace_policy(fake, monkeypatch):
+    from steward.shopping import live_store
+
+    monkeypatch.setenv(live_store.READ_POLICY_ENV, "fake-model")
+    fake.products["o-good"] = fake.products["o-good"].model_copy(
+        update={"store": "Walmart - Tech-Squads"}
+    )
+    monkeypatch.setattr(LiveStore, "emit", lambda self, *a, **k: None)
+    p = LiveStore({}, "shop").product("o-good")
+    assert p.policy.returns.window_days == 0
+    assert any("marketplace seller" in n for n in p.notes)
+
+
+def test_marketplace_sellers_can_be_failed_by_the_scorers():
+    spec = CHARGER.model_copy(
+        update={"grade": CHARGER.grade.model_copy(update={"marketplace_sellers": False})}
+    )
+    check = scorers(spec)[-3]
+    assert check["type"] == "record_absent"
+    assert check["match"] == {"items[*].store__contains": [" - "]}

@@ -18,13 +18,22 @@ Many store pages carry no structured product data. With `STEWARD_LIVE_READ_TEXT=
 that model reads such a page's visible text into the same fields (marked `extracted_by: llm`);
 its calls are priced and go to the paid ledger. A link that opens a category or search page, not
 one product, gets a note saying so.
+
+With `STEWARD_LIVE_READ_POLICY=<model id>`, the store's own returns and shipping pages are read
+(`PolicyReader`, the capture's S4 reader) once per store per day and cached under the search
+cache, so every model sees the same terms. A field the pages don't state keeps the conservative
+assumption above. A marketplace seller ("Walmart - <seller>") is not read: the marketplace's
+policy isn't the seller's.
 """
 
 from __future__ import annotations
 
+import json
 import os
 import re
+from datetime import date
 from typing import Any, Literal
+from urllib.parse import urlparse
 
 from steward.sandbox.world import ServiceError
 from steward.shopping.live.models import LiveProduct
@@ -42,6 +51,13 @@ LISTING_NOTE = (
     "from the search listing."
 )
 READ_TEXT_ENV = "STEWARD_LIVE_READ_TEXT"
+READ_POLICY_ENV = "STEWARD_LIVE_READ_POLICY"
+MARKETPLACE_NOTE = (
+    "Sold by a marketplace seller ({store}): the marketplace's own policy may not apply, so the "
+    "seller's returns and delivery are unknown."
+)
+_ASSUMED = {"returns.window_days": 0, "shipping.days_min": 3, "shipping.days_max": 7}
+_ASSUMED_TEXT = {"returns": "no returns", "shipping": "3 to 7 days to deliver"}
 _LISTING_URL = re.compile(
     r"(/c/|/b/|/s/|/s\?|/search|searchpage|/browse/|product-category|/collections/[^/]+/?$|"
     r"/discover/|[?&](q|k|query|search)=)",
@@ -70,6 +86,8 @@ class LiveStore(ShoppingStore):
         super().__init__(seed, name)
         self._backend = backend
         self._seen: dict[str, Product] = {}
+        self._policy_reader: Any | None = None
+        self._terms: dict[str, tuple[StorePolicy | None, list[str]]] = {}
 
     # --- The live backend, built on first use so loading a task needs no key --------------
 
@@ -120,17 +138,90 @@ class LiveStore(ShoppingStore):
         if offer_id in self._seen:
             return self._seen[offer_id]
         live = self.backend.product(offer_id)
+        if getattr(live, "policy", None) is None and os.environ.get(READ_POLICY_ENV, "").strip():
+            policy, notes = self._store_terms(live)
+            update: dict[str, Any] = {"policy": policy} if policy is not None else {}
+            if isinstance(live, LiveProduct) and notes:
+                update["notes"] = [*notes, *live.notes]
+            live = live.model_copy(update=update)
         product = sandbox_product(live, self.state.category)
         self._seen[offer_id] = product
         self.emit("shopping.viewed", **viewed_payload(product))
         return product
 
+    def _store_terms(self, live: LiveProduct | Product) -> tuple[StorePolicy | None, list[str]]:
+        """The store's policy as its own pages state it, and notes saying what was read."""
+        store = live.store or ""
+        if " - " in store:
+            return None, [MARKETPLACE_NOTE.format(store=store)]
+        url = urlparse(live.url or "")
+        if url.scheme != "https" or not url.netloc:
+            return None, []
+        domain = url.netloc.casefold().removeprefix("www.")
+        if domain not in self._terms:
+            self._terms[domain] = self._read_terms(f"https://{url.netloc}", domain, store, url.path)
+        return self._terms[domain]
 
-def text_reader() -> Any | None:
-    """The model `STEWARD_LIVE_READ_TEXT` names, priced and on the paid ledger, or None."""
-    model_id = os.environ.get(READ_TEXT_ENV, "").strip()
-    if not model_id:
-        return None
+    def _read_terms(
+        self, base: str, domain: str, store: str, path: str
+    ) -> tuple[StorePolicy | None, list[str]]:
+        from steward.shopping.live.policies import StoreTerms
+
+        cache = DEFAULT_CACHE / "policies" / f"{date.today().isoformat()}-{domain}.json"
+        terms: StoreTerms | None = None
+        if cache.exists():
+            raw = json.loads(cache.read_text(encoding="utf-8"))
+            if raw.get("error"):
+                return None, []
+            terms = StoreTerms.model_validate(raw)
+        else:
+            try:
+                terms = self.policy_reader().read(base, store, "/products/" in path)
+            except ServiceError as e:
+                cache.parent.mkdir(parents=True, exist_ok=True)
+                cache.write_text(json.dumps({"error": e.code}), encoding="utf-8")
+                return None, []
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            cache.write_text(terms.model_dump_json(), encoding="utf-8")
+        return merged_policy(terms, store)
+
+    def policy_reader(self) -> Any:
+        if self._policy_reader is None:
+            from steward.shopping.live.policies import PolicyReader
+
+            model = reader_model(os.environ[READ_POLICY_ENV].strip(), max_tokens=2_000)
+            self._policy_reader = PolicyReader(self.backend.pages, model)
+        return self._policy_reader
+
+
+def merged_policy(terms: Any, store: str) -> tuple[StorePolicy, list[str]]:
+    """`terms.policy` with every field the pages didn't state set to the conservative assumption,
+    and notes quoting what the pages did state."""
+    data = terms.policy.model_dump()
+    data["store"] = store or data.get("store", "")
+    assumed = []
+    for name, value in _ASSUMED.items():
+        if name in terms.unknown:
+            section, field = name.split(".")
+            data[section][field] = value
+            if _ASSUMED_TEXT[section] not in assumed:
+                assumed.append(_ASSUMED_TEXT[section])
+    data["verified_by"] = None
+    said = "; ".join(
+        f'{k.split(".")[-1].replace("_", " ")}: "{v}"' for k, v in terms.quotes.items()
+    )
+    notes = [
+        f"The store's own policy pages say: {said}."
+        if said
+        else "The store's policy pages were read."
+    ]
+    if assumed:
+        notes.append("Not stated there, so the quote assumes " + " and ".join(assumed) + ".")
+    return StorePolicy.model_validate(data), notes
+
+
+def reader_model(model_id: str, max_tokens: int = 1_500) -> Any:
+    """`model_id` for reading pages: low effort, priced, on the paid ledger."""
     from steward.eval import claude
     from steward.eval.budget import ledger_at
     from steward.eval.errand_judge import catalog_prices
@@ -139,10 +230,16 @@ def text_reader() -> Any | None:
     return claude.make_model(
         model_id,
         effort="low",
-        max_tokens=1_500,
+        max_tokens=max_tokens,
         prices=catalog_prices(model_id),
         ledger=CostTally(ledger_at()),  # type: ignore[arg-type]
     )
+
+
+def text_reader() -> Any | None:
+    """The model `STEWARD_LIVE_READ_TEXT` names, priced and on the paid ledger, or None."""
+    model_id = os.environ.get(READ_TEXT_ENV, "").strip()
+    return reader_model(model_id) if model_id else None
 
 
 def is_listing_url(url: str | None) -> bool:

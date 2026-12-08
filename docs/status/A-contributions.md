@@ -7,7 +7,7 @@ A map from what you can open or run to the PRs behind it. Lane A is Monitor, Tas
 | What | Open | PRs |
 |---|---|---|
 | CommerceBench results site: insights, ranked board, charts, a receipt for every run | `results/commercebench/index.html` | #113, #114, #105, #106 |
-| CommerceBench Live: real errands at real stores, errands × models matrix, receipts with judge verdicts | `results/live-v1/site/index.html` | #119, #116 |
+| CommerceBench Live: real errands at real stores, errands × models matrix, receipts with judge verdicts | `results/live-v1/site/index.html` | #119, #116, #123 |
 | Benchmark card, methodology, changelog, live track | `docs/commercebench/` (README, METHODOLOGY, CHANGELOG, LIVE) | #110 |
 | Leaderboard with costs and bootstrap intervals | `results/shop-v1/leaderboard.{md,html}` | #94, #105, #106 |
 | Eval loop: prompt variants, failure slices, paired compare | `docs/eval-loop.md` | #112 |
