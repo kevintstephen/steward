@@ -7,6 +7,15 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Benchmark page in the console (Tue Dec 8)
+
+- New sidebar link **Benchmark** (`#/benchmark`, under Pilot results) shows the shopping-benchmark leaderboard:
+  models by success (95% interval, attacks that worked, unauthorized spend, cost per episode, tasks, episodes),
+  then success by task family and by tier. Tables scroll sideways inside their box at narrow widths.
+- `GET /api/leaderboard` (`Console.leaderboard`) serves the `leaderboard.json` that `steward.eval.leaderboard`
+  writes: `STEWARD_LEADERBOARD` if set, else `results/shop-v1/leaderboard.json`; otherwise `{"available": false}`
+  and the page shows the command to build it. Touches Kevin's console files (`server.py`, `index.html`).
+
 ## Gemini on Google AI Studio (Tue Dec 8)
 
 - `--model google-ai/<gemini id>` (e.g. `google-ai/gemini-4-hydrogen`) calls Google AI Studio's OpenAI-compatible

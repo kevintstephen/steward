@@ -40,6 +40,8 @@ PAGE = Path(__file__).with_name("index.html")
 # Built from web/wallet.jsx (Crossmint's and Stytch's components); see web/README.md.
 STATIC = {"wallet.js": Path(__file__).with_name("static") / "wallet.js"}
 SAMPLES = ROOT / "docs" / "status" / "A-demo-samples"
+# Built by `python -m steward.eval.leaderboard ... --out results/shop-v1`; STEWARD_LEADERBOARD wins.
+LEADERBOARD = ROOT / "results" / "shop-v1" / "leaderboard.json"
 MAX_BODY_BYTES = 64_000
 SAVED_CHAT = re.compile(r"^[0-9]+(-[0-9]+)*$")
 CHAT_LIST_LIMIT = 40
@@ -380,6 +382,17 @@ border-radius:8px}}h1{{margin:.6em 0 .2em}}.price{{font-size:24px;font-weight:70
     def results(self) -> dict[str, str]:
         return {"text": (SAMPLES / "pilot-results.txt").read_text(encoding="utf-8")}
 
+    def leaderboard(self) -> dict[str, Any]:
+        """The benchmark leaderboard's JSON plus `available`; `{"available": False}` if unreadable."""
+        path = Path(os.environ.get("STEWARD_LEADERBOARD") or LEADERBOARD)
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {"available": False}
+        if not isinstance(data, dict) or not isinstance(data.get("entries"), list):
+            return {"available": False}
+        return {**data, "available": True}
+
 
 def _bool(body: dict[str, Any], name: str) -> bool:
     value = body.get(name)
@@ -457,6 +470,8 @@ def make_server(console: Console, port: int = 8329) -> ThreadingHTTPServer:
                 self._send_json(200, console.saved_list())
             elif path == "/api/results":
                 self._send_json(200, console.results())
+            elif path == "/api/leaderboard":
+                self._send_json(200, console.leaderboard())
             elif path == "/api/rules":
                 self._send_json(200, console.rules())
             elif path == "/api/wallet":
