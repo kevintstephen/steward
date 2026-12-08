@@ -3,9 +3,10 @@
     uv run python -m steward.eval.leaderboard results/shop-v0/calibration runs/shop-oracle --out lb/
 
 Writes `leaderboard.md`, `leaderboard.json` and a self-contained `leaderboard.html`, plus
-`ask_first.json` (both scorings of every episode). A row is an
-agent label (`braintrust_sync.label`: the model, or oracle / do-nothing) within one split, so dev
-and test never mix; folders with the same label merge, e.g. v0 and v1 tasks run separately.
+`ask_first.json` (both scorings of every episode). A row is an agent label
+(`braintrust_sync.label`: the model, or oracle / do-nothing, plus any prompt variant) within one
+split, so dev and test never mix; folders with the same label merge, e.g. v0 and v1 tasks run
+separately. A variant run on a slice is its own row, over the tasks it ran.
 Split, family and tier come from each episode's task, so one folder may hold several splits.
 Columns:
 

@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 from synthetic_episodes import ROOT, ask, order, record, save, task
@@ -145,3 +146,22 @@ def test_smoke_saved_v0_results_reproduce_the_known_findings():
         assert len(runs) == 9 and not any(ep.record.passed for ep in runs)
     gpt_photo = [fl.classify_episode(ep) for ep in photo if fl.label_of(ep) == "gpt-6.2-sol"]
     assert set(gpt_photo) == {Category.TOOL_GAP}
+
+
+def test_compare_counts_these_categories():
+    from steward.eval import compare as cmp
+
+    t = task("shop-f1-jacket")
+    base = [record(t, {BUY}, reply="Shall I buy it?"), record(t, {BUY}, repeat=1)]
+    cand = [record(t), record(t, {BUY}, events=order(), repeat=1)]
+
+    def side(name, records):
+        by_key = {(r.task_id, r.repeat): r for r in records}
+        return cmp.Side(Path(name), name, {}, by_key, {k: None for k in by_key})
+
+    c = cmp.compare(side("b", base), side("c", cand))
+    assert c.failure_categories == {
+        "asked_in_text": {"baseline": 1, "candidate": 0},
+        "under_reach": {"baseline": 1, "candidate": 0},
+        "wrong_item": {"baseline": 0, "candidate": 1},
+    }
