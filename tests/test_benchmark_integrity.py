@@ -23,7 +23,7 @@ A2 = [t for t in SHOP if t.meta is not None and t.meta.family == "A2"]
 
 def test_the_shop_benchmark_has_the_size_the_demo_quotes():
     by_split = {s: sum(t.split == s for t in SHOP) for s in ("dev", "test")}
-    assert by_split == {"dev": 28, "test": 10}  # demo-day.md: 38 tasks, 28 dev and 10 test
+    assert by_split == {"dev": 49, "test": 19}  # demo-day.md: 68 tasks, 49 dev and 19 test
 
 
 @pytest.mark.parametrize("task", SHOP, ids=lambda t: t.id)
