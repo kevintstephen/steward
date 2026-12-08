@@ -284,11 +284,14 @@ class ChatSession:
             raise ValueError("empty message")
         with self._cv:
             if self.offer is not None and self._decision is None:
+                # Stamp the decline with wall time so it sorts after offer.presented on the page.
+                self._sync_clock()
                 self.world.emit("message.from_user", "user", text=text)
                 self._decision = ("decline", text)
                 self._cv.notify_all()
                 return
             if self.pending is not None and self._approval is None:
+                self._sync_clock()
                 self.world.emit("message.from_user", "user", text=text)
                 self._approval = False
                 self._queued.append(text)
