@@ -7,6 +7,19 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Five models on the shopping benchmark (Tue Dec 8)
+
+- Sonnet 5.5, Haiku 5.5, GPT-6.2, Gemini 4 and Qwen 4 35B ran the 49 dev tasks (k = 3) and the 19 test tasks
+  (once) through OpenRouter, for $11.86 (#106). Haiku 5.5 judge scores were added for $0.13 (#108). Results,
+  leaderboard and the analysis of the misses are in `results/shop-v1/RESULTS.md`. Every run is also in Braintrust,
+  project `steward-cs329z`.
+- Dev success: Sonnet 97%, Qwen 94%, Gemini 84%, GPT 65%, Haiku 61%. Test: 89%, 79%, 79%, 68% (GPT), 74% (Haiku).
+  There was no unauthorized spend in any of the 830 runs.
+- Two task questions for the team. v0's "Find me" requests are graded as purchase mandates, and GPT and Haiku fail
+  them by showing a comparison and not buying (0 of 18 and 4 of 18). The photo-puzzle tasks have the same question.
+- `resolve_prices` now reads the prices each run saved in `config.json`, so every model gets a cost per episode
+  (#105).
+
 ## Gemini on Google AI Studio (Tue Dec 8)
 
 - `--model google-ai/<gemini id>` (e.g. `google-ai/gemini-4-hydrogen`) calls Google AI Studio's OpenAI-compatible

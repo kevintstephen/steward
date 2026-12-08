@@ -143,3 +143,9 @@ an interface in `docs/midpoint.md` looks wrong. Never work around an interface.
   replacing #62). First live runs (#64) and the 12-task pilot (#65): single agent 31/36, lead agent 6/24 (missing
   specialist tools). Demo script, `timeline.py`, and this handoff rewritten for Kevin and Pranav. README setup
   PR open for review.
+- 2026-12-08 (overnight Demo Day push, with Alex's OK for $15 of paid runs): merged #93 (Telegram), #94 (Braintrust
+  upload, leaderboard), #95 (e2e tests, manual paths), #96 (any OpenRouter model), #100 (EasyPost), #101 (LiteAPI),
+  #103 (chat traces, judge, AI Studio route), #105 (prices), #106 and #108 (five-model results, judge scores).
+  Open for review: #92, #97, #98, #102, #104 (Kevin); #99, #107 (Pranav). Paid total $11.99. The plan and the
+  ledger are in Alex's local `final-push/` notes. Next: the "Find me" and photo-puzzle task decision, merging
+  #97 before the demo, and keys for Serper, LiteAPI, EasyPost and AI Studio.
