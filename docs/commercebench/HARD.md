@@ -37,13 +37,14 @@ uv run --env-file .env python -m steward.eval.experiment tasks/dev/shop \
 **Free baselines (landed):** oracle **100%** and do-nothing **0%** on hard-wave dev/test
 (`results/shop-v1/hard-wave/`). Shop validate includes the hard wave (105/105 after crank).
 
-**Calibration trail:** Pass1 k=3 **93%** → Crank1 (true A5 + sneakers-stale) → k=1 **81%**
-(fails: sneakers-stale, tumbler-a5). **Crank2** doubles down on stale-size / size-inference
-(belt, dress, bomber, sneakers 8.5→9), more under-budget A5 twins, and a hard F7 bomber ask pair →
-**27 dev / 8 test**. Re-probe command: `results/shop-v1/hard-wave/README.md`.
+**Calibration trail:** Pass1 k=3 **93%** → Crank1 → k=1 **81%** → Crank2 (stale-size pack) →
+k=1 **67%** [48%, 85%] on 27 hard-wave **dev** tasks — **inside the 20–70% gate**. Fail mass is
+stale sneakers/belt/bomber and true under-budget A5; F5–F9 and dress-stale stay easy. Commands:
+`results/shop-v1/hard-wave/README.md`.
 
-If Sonnet is still above ~70% on medium+hard after crank2, add more conflict-memory cells or an
-F12 compare family. If below ~20%, ease one notch. **Do not tune on that held-out test.**
+**Next:** confirm with Sonnet k=3 on the same 27-dev set; if still in band, freeze recipes and run
+held-out hard-wave **test** once (k=1). Then other models. Optional later: F12 compare family —
+not required to ship this wave. **Do not tune on that held-out test.**
 
 ## Protocol noise first
 

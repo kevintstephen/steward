@@ -9,9 +9,9 @@
 - Generators: A6 (cheap no-returns) twin, F8 `basket`, F9 sold-out `pick`, denser A5/F5/F6 recipes in
   `data/recipes/v2-hard.yaml`. Free oracle **100%** / do-nothing **0%** on hard-wave splits
   (`results/shop-v1/hard-wave/`).
-- Sonnet k=3 pass 1: **93%**. Crank1 → k=1 **81%** (stale sneakers + tumbler A5). Crank2: more
-  stale-size / size-inference (belt, dress, bomber, 8.5→9 sneakers), more true A5s, F7 bomber ask →
-  **27 dev / 8 test**. Re-probe before freezing hard-wave model rows.
+- Sonnet calibration: pass1 k=3 **93%** → crank1 k=1 **81%** → crank2 k=1 **67%** on 27 hard-wave
+  dev tasks (inside ~20–70% gate). Discriminators: stale-size sneakers/belt/bomber and under-budget
+  A5. Confirm with k=3, then freeze and run held-out hard-wave test once.
 - Live: judge questions on authored-01/03/10 rewritten toward reply-visible evidence so `judge_pass` can score
   without unreadable pages; frozen twins still deferred (see `LIVE.md`).
 
