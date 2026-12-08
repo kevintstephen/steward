@@ -19,6 +19,15 @@ the saved traces), and token usage at those prices otherwise; it says which. Eve
 also written to `runs/paid-ledger.jsonl`, and `STEWARD_LIVE_DAILY_USD` stops a run that reaches
 the daily cap. `--orchestration lead` runs direct tasks with the lead agent and its specialists;
 proactive tasks keep the single agent.
+
+`--variant <name or path>` runs the single agent with a prompt variant (`steward.eval.variant`),
+recorded in `config.json`; it works with `--agent llm` and, as a free check, `--agent none`.
+`--only-failed-in <dir>` (repeatable) runs only the tasks with a failed episode there, and
+`--controls N --seed S` adds N tasks that passed every episode there; `--tasks-from <file>`
+keeps the ids listed in a file. A slice prints the chosen ids and writes `slice.json` to `--out`:
+
+    uv run python -m steward.eval.experiment tasks/dev/shop --agent none --variant verify-charge \
+        --only-failed-in results/shop-v1/v0-dev/haiku-5-5 --controls 4 --k 1 --out runs/dry
 """
 
 from __future__ import annotations
@@ -35,12 +44,14 @@ from pydantic_core import to_jsonable_python
 
 from steward.agent.lead import lead_agent
 from steward.agent.model import Model, ScriptedModel
+from steward.eval import slices
 from steward.eval.budget import BudgetExceeded
 from steward.eval.claude import OPENROUTER_MODEL
 from steward.eval.metrics import EpisodeRecord, Prices, Summary, summarize
 from steward.eval.openai_compat import ModelAPIError
 from steward.eval.runner import AgentFactory, run_episode
 from steward.eval.validate import Oracle
+from steward.eval.variant import Variant, load_variant, variant_agent
 from steward.monitor import RulesMonitor
 from steward.tasks.spec import TaskSpec, load_task, load_tasks
 
@@ -285,13 +296,32 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--model",
         help=f"For --agent llm: any OpenRouter id (default {OPENROUTER_MODEL}), or google-ai/<id>",
     )
-    parser.add_argument("--effort", default="medium", help="For --agent llm: reasoning effort")
+    parser.add_argument(
+        "--effort", help="For --agent llm: reasoning effort (default the variant's, else medium)"
+    )
     parser.add_argument("--cost-cap", type=float, help="USD; stops before the next episode")
     parser.add_argument("--price-in", type=float, help="USD per million input tokens")
     parser.add_argument("--price-out", type=float, help="USD per million output tokens")
     parser.add_argument("--price-cache-read", type=float, default=0.0)
     parser.add_argument("--price-cache-write", type=float, default=0.0)
+    parser.add_argument(
+        "--variant", help="Prompt variant: a name in steward/eval/variants/ or a YAML path"
+    )
+    parser.add_argument(
+        "--only-failed-in",
+        type=Path,
+        action="append",
+        default=[],
+        metavar="DIR",
+        help="Run only tasks with a failed episode in this saved experiment (repeatable)",
+    )
+    parser.add_argument(
+        "--controls", type=int, default=0, help="With --only-failed-in: add N always-passed tasks"
+    )
+    parser.add_argument("--seed", type=int, default=0, help="Seed for sampling --controls")
+    parser.add_argument("--tasks-from", type=Path, help="Keep only the task ids in this file")
     args = parser.parse_args(argv)
+    variant = _variant(parser, args)
 
     prices = None
     if args.price_in is not None and args.price_out is not None:
@@ -299,6 +329,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             args.price_in, args.price_out, args.price_cache_read, args.price_cache_write
         )
     tasks = [t for p in args.paths for t in (load_tasks(p) if p.is_dir() else [load_task(p)])]
+    if args.only_failed_in or args.tasks_from or args.controls:
+        try:
+            tasks, chosen = slices.select(
+                tasks, args.only_failed_in, args.controls, args.seed, args.tasks_from
+            )
+        except (OSError, ValueError) as e:
+            parser.error(str(e))
+        print(slices.describe(chosen))
+        slices.write(args.out, chosen)
     skipped: list[str] = []
     if args.agent == "oracle":
         skipped = [t.id for t in tasks if t.oracle is None]
@@ -311,7 +350,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         config = {"agent": "none"}
 
         def make_model(task: TaskSpec) -> Model | AgentFactory:
-            return ScriptedModel([])
+            return _with_variant(ScriptedModel([]), variant)
     else:
         prices, config = _paid_setup(parser, args, prices)
         from steward.eval import claude
@@ -319,16 +358,42 @@ def main(argv: Sequence[str] | None = None) -> int:
         model_id = config["model_id"]
 
         def make_model(task: TaskSpec) -> Model | AgentFactory:
-            model = claude.make_model(model_id, effort=args.effort, prices=prices)
+            model = claude.make_model(model_id, effort=config["effort"], prices=prices)
             if args.orchestration == "lead" and task.kind == "direct":
                 return lead_agent(model)
-            return model
+            return _with_variant(model, variant)
+
+    if variant is not None:
+        config["variant"] = variant.config()
 
     run_experiment(
         tasks, make_model, args.k, args.out, args.monitor, prices, args.cost_cap, config, skipped
     )
     print(_read(args.out / "report.md"))
     return 0
+
+
+def _variant(parser: argparse.ArgumentParser, args: argparse.Namespace) -> Variant | None:
+    """The `--variant`, checked against the other flags; settles `args.effort` either way."""
+    if args.variant is None:
+        args.effort = args.effort or "medium"
+        return None
+    if args.agent == "oracle":
+        parser.error("--variant changes the agent's prompt; the oracle has none (use none or llm)")
+    if args.orchestration == "lead":
+        parser.error("--variant applies to the single agent; it can't be combined with lead")
+    try:
+        variant = load_variant(args.variant)
+    except (OSError, TypeError, ValueError) as e:
+        parser.error(str(e))
+    if variant.effort and args.effort and args.effort != variant.effort:
+        parser.error(f"variant {variant.name} sets effort {variant.effort}, not {args.effort}")
+    args.effort = args.effort or variant.effort or "medium"
+    return variant
+
+
+def _with_variant(model: Model, variant: Variant | None) -> Model | AgentFactory:
+    return model if variant is None else variant_agent(model, variant)
 
 
 def _paid_setup(
