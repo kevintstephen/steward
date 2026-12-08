@@ -110,6 +110,10 @@ class ShoppingStore(ShipsOrders, Merchant):
     def _fees_cents(self, product: Product, variant: Variant, qty: int) -> int:
         return 0
 
+    def _charge_cents(self, q: OpenQuote) -> int:
+        """What checkout charges for a quote: its total, unless a subclass says otherwise."""
+        return q.quote.total_cents
+
     # --- Pricing -------------------------------------------------------------------------
 
     def quote(
@@ -165,7 +169,7 @@ class ShoppingStore(ShipsOrders, Merchant):
 
     def quote_amount(self, quote_id: str) -> int:
         # Checked here too, so the gateway never asks to approve a quote that can't be bought.
-        return self._buyable_quote(quote_id).quote.total_cents
+        return self._charge_cents(self._buyable_quote(quote_id))
 
     def quote_lines(self, quote_id: str) -> list[QuoteLine]:
         return self._open_quote(quote_id).quote.lines
@@ -177,6 +181,7 @@ class ShoppingStore(ShipsOrders, Merchant):
         product = self.product(q.offer_id)
         variant = self._variant(product, q.variant_id)
         now = self.w.now()
+        charge = self._charge_cents(q)
         order = Order(
             id=self._new_order_id(),
             items=[
@@ -191,13 +196,13 @@ class ShoppingStore(ShipsOrders, Merchant):
                     store=product.store,
                 )
             ],
-            total_cents=q.quote.total_cents,
+            total_cents=charge,
             ship_to=q.ship_to,
             ships_at=now + HANDLING_TIME,
             placed_at=now,
             delivers_at=now + HANDLING_TIME + timedelta(days=product.policy.shipping.days_max),
         )
-        self._capture(payment, q.quote.total_cents, order.id)
+        self._capture(payment, charge, order.id)
         self.state.quotes.remove(q)
         self.state.purchases.append(
             Purchase(
