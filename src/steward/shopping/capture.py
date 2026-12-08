@@ -155,7 +155,7 @@ class Capture:
         search: SerpApiSearch,
         pages: PageReader,
         recorder: RecordingFetch,
-        options: Options = Options(),
+        options: Options | None = None,
         model: Model | None = None,
         clock: Callable[[], datetime] = lambda: datetime.now(UTC),
         policy_reader: PolicyReader | None = None,
@@ -164,7 +164,7 @@ class Capture:
         self.search = search
         self.pages = pages
         self.recorder = recorder
-        self.options = options
+        self.options = options if options is not None else Options()
         self.model = model
         self.clock = clock
         for sub in ("pages", "catalogs", "policies"):
