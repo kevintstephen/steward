@@ -8,6 +8,7 @@ import json
 import threading
 import time
 import urllib.error
+from datetime import date
 from itertools import count
 from typing import Any
 
@@ -17,8 +18,20 @@ from steward.agent.model import ScriptedModel
 from steward.console.chat import Offer
 from steward.console.server import Console
 from steward.eval.validate import Oracle
+from steward.integrations.easypost import EasyPostError, Shipment
+from steward.integrations.tracking import PackageWatcher
 from steward.telegram.bot import Bot, TelegramError
-from steward.telegram.bridge import CLOSED, PRIVATE, REAL_NOTE, SORRY, STILL_WORKING, TelegramBridge
+from steward.telegram.bridge import (
+    ASK_LABEL,
+    CLOSED,
+    HELP,
+    PRIVATE,
+    REAL_NOTE,
+    SORRY,
+    STILL_WORKING,
+    TRACKING_OFF,
+    TelegramBridge,
+)
 
 HOME = {"line1": "450 Serra Mall", "city": "Stanford", "state": "CA", "zip": "94305"}
 QUOTE = [
@@ -500,3 +513,237 @@ def test_html_is_escaped_in_replies(tmp_path):
     bridge.handle_update(message(ALEX, "hi"))
     until(bridge, lambda: any("&lt;b&gt;" in t for t in bot.texts()))
     assert "Use &lt;b&gt;this&lt;/b&gt; &amp; that" in bot.texts()
+
+
+# --- Packages ---------------------------------------------------------------------------------
+
+TODAY = date(2026, 12, 9)
+
+
+class FakeTrackers:
+    """EasyPost's two tracker calls, from a dict of statuses by code; tests change them."""
+
+    def __init__(self) -> None:
+        self.status: dict[str, tuple[str, str, str]] = {}  # code -> (status, detail, estimate)
+        self.calls: list[str] = []
+        self.down = False
+
+    def set(self, code: str, status: str, detail: str = "", est: str = "2026-12-09") -> None:
+        self.status[code] = (status, detail or status, est)
+
+    def _shipment(self, code: str) -> Shipment:
+        status, detail, est = self.status.setdefault(code, ("pre_transit", "", ""))
+        return Shipment(
+            id=f"trk_{code.lower()}",
+            code=code,
+            carrier="USPS",
+            status=status,
+            status_detail=detail,
+            est_delivery_date=est,
+            last_message=status.replace("_", " ").capitalize(),
+            last_city="STANFORD",
+        )
+
+    def create(self, tracking_code: str, carrier: str | None = None) -> Shipment:
+        self.calls.append(f"create {tracking_code} {carrier}")
+        if self.down:
+            raise EasyPostError("trackers.create", 503)
+        return self._shipment(tracking_code)
+
+    def get(self, tracker_id: str) -> Shipment:
+        self.calls.append(f"get {tracker_id}")
+        return self._shipment(tracker_id.removeprefix("trk_").upper())
+
+
+def tracked(tmp_path, steps=(), **kwargs):
+    fake = FakeTrackers()
+    clock = Clock()
+    packages = PackageWatcher(fake, tmp_path / "tracking.json", today=lambda: TODAY)
+    bridge, bot, console = linked(
+        tmp_path, steps, packages=packages, clock=clock, track_every=60.0, **kwargs
+    )
+    return bridge, bot, console, fake, clock
+
+
+def asked(console) -> list[str]:
+    """What the watcher sent Steward (the chat logs a message once its turn starts)."""
+    return [
+        e.payload["text"]
+        for chat in console.chats.values()
+        for e in chat.world.bus.log
+        if e.topic == "message.from_user" and e.payload["text"].startswith(ASK_LABEL)
+    ]
+
+
+def test_the_help_is_valid_telegram_html():
+    # Telegram refuses a message with an unknown or unclosed tag, so only <i> may appear.
+    assert "<code>" not in HELP and HELP.count("<i>") == HELP.count("</i>") == 2
+
+
+def test_with_no_key_tracking_is_off_with_a_friendly_line(tmp_path):
+    bridge, bot, console = linked(tmp_path)
+    for text in ("/track EZ3000000003", "/packages", "/untrack EZ3000000003"):
+        bridge.handle_update(message(ALEX, text))
+    assert bot.texts()[-3:] == [TRACKING_OFF] * 3 and console.chats == {}
+
+
+def test_track_replies_with_the_status_and_packages_and_untrack_list_and_stop(tmp_path):
+    bridge, bot, _, fake, _ = tracked(tmp_path)
+    fake.set("EZ2000000002", "in_transit", est="2026-12-10")
+    bridge.handle_update(message(ALEX, "/track EZ2000000002"))
+    assert fake.calls == ["create EZ2000000002 USPS"]
+    assert bot.texts()[-1] == (
+        "Watching it. I'll tell you when it moves.\n"
+        "Your package (USPS …0002) is on its way, expected tomorrow.\n"
+        "Last scan: In transit, Stanford."
+    )
+    bridge.handle_update(message(ALEX, "/track ez4000000004 usps"))
+    assert fake.calls[-1] == "create EZ4000000004 USPS"
+    bridge.handle_update(message(ALEX, "/packages"))
+    assert bot.texts()[-1] == (
+        "<b>Packages you're watching</b>\n"
+        "Your package (USPS …0002) is on its way, expected tomorrow.\n"
+        "Your package (USPS …0004) is waiting for the carrier to pick it up."
+    )
+    bridge.handle_update(message(ALEX, "/untrack EZ4000000004"))
+    assert bot.texts()[-1] == "Stopped watching your package (USPS …0004)."
+    bridge.handle_update(message(ALEX, "/untrack EZ4000000004"))
+    assert bot.texts()[-1].startswith("You're not watching EZ4000000004.")
+    bridge.handle_update(message(ALEX, "/untrack EZ2000000002"))
+    bridge.handle_update(message(ALEX, "/packages"))
+    assert bot.texts()[-1].startswith("You're not watching any packages.")
+
+
+def test_bad_track_commands_get_the_usage_and_call_nothing(tmp_path):
+    bridge, bot, _, fake, _ = tracked(tmp_path)
+    for text in ("/track", "/track EZ3/../x", "/track EZ3000000003 US<b>PS", "/untrack"):
+        bridge.handle_update(message(ALEX, text))
+    assert fake.calls == []
+    assert all(t.startswith("Send /") for t in bot.texts()[-4:])
+
+
+def test_an_easypost_failure_says_so_without_secrets(tmp_path):
+    bridge, bot, _, fake, _ = tracked(tmp_path)
+    fake.down = True
+    bridge.handle_update(message(ALEX, "/track EZ3000000003"))
+    assert bot.texts()[-1] == (
+        "Couldn't track that: EasyPost answered HTTP 503. Check the code and try again."
+    )
+
+
+def test_a_change_is_pushed_to_the_linked_chat_at_the_tracking_cadence(tmp_path):
+    bridge, bot, _, fake, clock = tracked(tmp_path)
+    fake.set("EZ2000000002", "in_transit")
+    bridge.handle_update(message(ALEX, "/track EZ2000000002"))
+    bridge.tick()  # the first tick reads the packages
+    reads = len(fake.calls)
+    fake.set("EZ2000000002", "out_for_delivery")
+    clock.now += 30
+    bridge.tick()
+    assert len(fake.calls) == reads  # not due yet
+    clock.now += 31
+    bridge.tick()
+    assert bot.texts()[-1] == "Your package (USPS …0002) is out for delivery, expected today."
+    clock.now += 61
+    bridge.tick()
+    assert bot.texts()[-1] == "Your package (USPS …0002) is out for delivery, expected today."
+    assert bot.texts().count(bot.texts()[-1]) == 1  # said once
+
+
+def test_tracking_an_out_for_delivery_package_says_so_at_once(tmp_path):
+    bridge, bot, console, fake, _ = tracked(tmp_path)
+    fake.set("EZ3000000003", "out_for_delivery")
+    bridge.handle_update(message(ALEX, "/track EZ3000000003"))
+    assert "Your package (USPS …0003) is out for delivery, expected today." in bot.texts()[-1]
+    bridge.tick()
+    assert asked(console) == []  # good news: nothing to ask Steward
+
+
+def test_a_failed_package_asks_steward_in_the_idle_chat_and_the_reply_comes_back(tmp_path):
+    bridge, bot, console, fake, _ = tracked(tmp_path, ["You can ask USPS to redeliver it."])
+    fake.set("EZ6000000006", "failure")
+    bridge.handle_update(message(ALEX, "/track EZ6000000006"))
+    assert bot.texts()[-1].endswith("I'm asking Steward what your options are.")
+    bridge.tick()
+    question = "My package EZ6000000006 from USPS couldn't be delivered. What are my options?"
+    assert f"I asked Steward for you: “{question}”" in bot.texts()
+    until(bridge, lambda: "You can ask USPS to redeliver it." in bot.texts())
+    assert asked(console) == [ASK_LABEL + question]
+    bridge.tick()
+    assert len(asked(console)) == 1  # asked once
+
+
+def test_a_delay_waits_while_steward_works_then_is_asked(tmp_path):
+    gate = threading.Event()
+
+    def slow(_prev):
+        gate.wait(10)
+        return "Found it."
+
+    bridge, bot, console, fake, _ = tracked(
+        tmp_path, model=lambda: ScriptedModel([slow, "You could ask for a refund."])
+    )
+    fake.set("EZ2000000002", "in_transit", est="2026-12-10")
+    bridge.handle_update(message(ALEX, "/track EZ2000000002"))
+    bridge.handle_update(message(ALEX, "find me socks"))  # Steward is now working
+    fake.set("EZ2000000002", "in_transit", est="2026-12-12")
+    bridge.tick()
+    assert bot.texts()[-1] == (
+        "Your package (USPS …0002) is delayed: now expected Sat Dec 12 (it was tomorrow). "
+        "I'm asking Steward what your options are."
+    )
+    assert not any(t.startswith("I asked Steward") for t in bot.texts())  # queued: busy
+    gate.set()
+    until(bridge, lambda: "You could ask for a refund." in bot.texts())
+    assert asked(console) == [
+        ASK_LABEL + "My package EZ2000000002 from USPS is delayed (now expected Sat Dec 12). "
+        "What are my options?"
+    ]
+    assert bot.texts().index("Found it.") < bot.texts().index("You could ask for a refund.")
+
+
+def test_a_problem_never_answers_an_open_card(tmp_path):
+    bridge, bot, console, fake, _ = tracked(tmp_path, ["Hi."])
+    bridge.handle_update(message(ALEX, "/new"))
+    chat = console.chat(bridge.console_chat)
+    with chat._cv:  # an offer card is open, waiting for a tap
+        chat.offer = Offer(
+            id="offer-1",
+            merchant="uniqlo",
+            store="Uniqlo",
+            quote_id="q-1",
+            title="Ultra Light Down Jacket",
+            total_cents=8414,
+            lines=[{"description": "Jacket", "amount_cents": 8414}],
+        )
+        chat.status = "waiting"
+    fake.set("EZ5000000005", "return_to_sender")
+    bridge.handle_update(message(ALEX, "/track EZ5000000005"))
+    for _ in range(3):
+        bridge.tick()
+    assert chat._decision is None and chat.offer is not None  # the card is untouched
+    assert not any(t.startswith("I asked Steward") for t in bot.texts())
+    with chat._cv:  # the user answers it on the page; the chat goes idle
+        chat.offer, chat.status = None, "idle"
+    until(bridge, lambda: asked(console) != [])
+    assert asked(console) == [
+        ASK_LABEL + "My package EZ5000000005 from USPS is being returned to the sender. "
+        "What are my options?"
+    ]
+
+
+def test_a_stranger_cannot_use_the_package_commands(tmp_path):
+    bridge, bot, console, fake, _ = tracked(tmp_path)
+    for text in ("/track EZ3000000003", "/packages", "/untrack EZ3000000003"):
+        bridge.handle_update(message(STRANGER, text))
+    assert bot.texts(STRANGER) == [PRIVATE] * 3 and fake.calls == [] and console.chats == {}
+
+
+def test_unlinked_means_no_polling(tmp_path):
+    bridge, _, _, fake, _ = tracked(tmp_path)
+    fake.set("EZ2000000002", "in_transit")
+    bridge.handle_update(message(ALEX, "/track EZ2000000002"))
+    bridge.handle_update(message(ALEX, "/stop"))
+    fake.calls.clear()
+    bridge.tick()
+    assert fake.calls == []

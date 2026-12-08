@@ -14,6 +14,13 @@
   token and bound to the console chat. It counts only from the linked chat, only for the open
   card, and only once. A real-money card (a Crossmint store) has no Buy button: the bank's check
   runs on the console page. Silence never approves; the console's own offer timeout applies.
+- **Packages.** With a `PackageWatcher`, `/track <code> [carrier]`, `/packages` and `/untrack
+  <code>` watch EasyPost trackers. The watcher thread reads them about once a minute and tells the
+  linked chat when one goes out for delivery, is delivered, or has a problem. On a problem (a
+  failure, a return to the sender, a carrier exception, a later estimate) it also asks Steward, in
+  the console chat and labelled as sent by the watcher, what the user's options are. That message
+  waits until the chat is idle (no turn running, no card open), so it never answers a card; like
+  any message, it can at most lead to a card the user taps.
 
 `start()` runs long polling and the watcher in daemon threads; tests call `handle_update()` and
 `tick()` directly instead.
@@ -37,9 +44,19 @@ from typing import Any
 from steward.commerce.policy import dollars
 from steward.console.scenes import ROOT
 from steward.console.server import BadRequest, Console, NotFound
+from steward.integrations.easypost import EasyPostError, valid_carrier, valid_code
+from steward.integrations.tracking import (
+    Change,
+    PackageWatcher,
+    alert_text,
+    status_text,
+    steward_question,
+)
 from steward.telegram.bot import TelegramError, escape
 
 STATE_PATH = ROOT / "runs" / "telegram.json"
+TRACKING_PATH = ROOT / "runs" / "tracking.json"
+TRACK_SECONDS = 60.0  # how often the watched packages are read again
 LINK_SECONDS = 30 * 60.0
 TICK_SECONDS = 1.0
 TYPING_EVERY = 4.5  # Telegram shows "typing" for about 5 seconds
@@ -51,16 +68,29 @@ CLOSED = "That offer is closed."
 STILL_WORKING = "Still working on your last message…"
 SORRY = "Something went wrong; try again."
 REAL_NOTE = "Real purchase: open the console to pay."
+TRACKING_OFF = (
+    "Package tracking is off. To turn it on, put an EasyPost test key (it starts with EZTK) in "
+    "EASYPOST_TEST_API_KEY in .env and restart Steward."
+)
+TRACK_USAGE = (
+    "Send /track and a tracking code, and the carrier if you know it: /track EZ3000000003 USPS"
+)
+ASK_LABEL = "[Sent for me by Steward's package watcher] "
 HELP = (
     "Tell me what to buy, like “a black down jacket in M”. I'll send an offer with Buy and Not "
     "now; nothing is bought until you tap Buy. A message sent while an offer is open answers it "
     "with Not now.\n\n"
-    "/new starts a fresh chat\n/rules shows your budgets\n/stop unlinks this chat"
+    "/new starts a fresh chat\n/rules shows your budgets\n"
+    "/track <i>code</i> watches a package\n/packages lists the packages you're watching\n"
+    "/untrack <i>code</i> stops watching one\n/stop unlinks this chat"
 )
 COMMANDS = [
     ("help", "What Steward can do here"),
     ("new", "Start a fresh chat"),
     ("rules", "Your budgets and what's spent"),
+    ("track", "Watch a package: /track <code> [carrier]"),
+    ("packages", "The packages you're watching"),
+    ("untrack", "Stop watching a package: /untrack <code>"),
     ("stop", "Unlink this chat"),
 ]
 OFFER_OUTCOMES = {
@@ -92,9 +122,15 @@ class TelegramBridge:
         allowed_chat_id: int | None = None,
         clock: Callable[[], float] = time.monotonic,
         log: Callable[[str], None] | None = None,
+        packages: PackageWatcher | None = None,
+        track_every: float = TRACK_SECONDS,
     ) -> None:
         self.console = console
         self.bot = bot
+        self.packages = packages
+        self.track_every = track_every
+        self._track_at = float("-inf")  # the first tick reads the packages
+        self._asks: deque[str] = deque()  # questions for Steward, waiting for an idle chat
         self.state_path = state_path
         self.clock = clock
         self.log = log or (lambda line: print(f"telegram: {line}", file=sys.stderr))
@@ -199,6 +235,7 @@ class TelegramBridge:
         old = self.chat_id
         if old is not None and old != chat_id:
             self._close_console_chat()
+            self._asks.clear()
             self._say(old, "Steward is now linked to another chat.")
         self.chat_id = chat_id
         self._save()
@@ -208,6 +245,7 @@ class TelegramBridge:
     def _unlink(self) -> None:
         chat_id = self.chat_id
         self._close_console_chat()
+        self._asks.clear()
         self.chat_id = None
         self._save()
         if chat_id is not None:
@@ -265,6 +303,8 @@ class TelegramBridge:
             self._say(chat_id, self._rules_text())
         elif command == "/stop":
             self._unlink()
+        elif command in ("/track", "/packages", "/untrack"):
+            self._packages_command(chat_id, command, text.split()[1:])
         elif command:
             self._say(chat_id, HELP)
         elif not text:
@@ -407,30 +447,146 @@ class TelegramBridge:
             lines.append(f"\n{waiting} rule change(s) waiting on the console's My rules page.")
         return "\n".join(lines)
 
+    # --- Packages -----------------------------------------------------------------------------
+
+    def _packages_command(self, chat_id: int, command: str, args: list[str]) -> None:
+        if self.packages is None:
+            self._say(chat_id, escape(TRACKING_OFF))
+            return
+        today = self.packages.today()
+        if command == "/packages":
+            watched = self.packages.packages()
+            if not watched:
+                self._say(chat_id, "You're not watching any packages. Send /track and a code.")
+                return
+            lines = ["<b>Packages you're watching</b>"]
+            lines += [escape(status_text(s, today)) for s in watched]
+            self._say(chat_id, "\n".join(lines))
+            return
+        if not args or not valid_code(args[0]) or (len(args) > 1 and not valid_carrier(args[1])):
+            usage = TRACK_USAGE if command == "/track" else "Send /untrack and the tracking code."
+            self._say(chat_id, escape(usage))
+            return
+        if command == "/untrack":
+            gone = self.packages.remove(args[0])
+            text = (
+                f"Stopped watching your package ({gone.label})."
+                if gone
+                else f"You're not watching {args[0]}. /packages lists the ones you are."
+            )
+            self._say(chat_id, escape(text))
+            return
+        try:
+            change = self.packages.add(args[0], args[1] if len(args) > 1 else None)
+        except ValueError as e:
+            self._say(chat_id, escape(f"Couldn't track that: {e}."))
+            return
+        except EasyPostError as e:
+            self.log(str(e))
+            why = (
+                f"EasyPost answered HTTP {e.status}" if e.status else "EasyPost couldn't be reached"
+            )
+            self._say(chat_id, escape(f"Couldn't track that: {why}. Check the code and try again."))
+            return
+        s = change.shipment
+        lines = [
+            "Already watching it." if change.before else "Watching it. I'll tell you when it moves."
+        ]
+        lines.append(status_text(s, today))
+        if s.last_message:
+            where = f", {s.last_city.title()}" if s.last_city else ""
+            lines.append(f"Last scan: {s.last_message}{where}.")
+        if s.public_url:
+            lines.append(s.public_url)
+        if change.problem:
+            lines.append(self._queue_ask(change))
+        self._say(chat_id, escape("\n".join(lines)))
+
+    def _poll_packages(self) -> list[Change]:
+        if self.packages is None or self.chat_id is None or self.clock() < self._track_at:
+            return []
+        self._track_at = self.clock() + self.track_every
+        try:
+            return self.packages.poll_once()
+        except Exception as e:  # noqa: BLE001 - the watcher must keep going
+            self.log(f"package poll failed ({type(e).__name__})")
+            return []
+
+    def _package_alert(self, change: Change) -> None:
+        if not change.kind or self.chat_id is None or self.packages is None:
+            return
+        text = alert_text(change, self.packages.today())
+        if change.problem:
+            text += " " + self._queue_ask(change)
+        self._say(self.chat_id, escape(text))
+
+    def _queue_ask(self, change: Change) -> str:
+        """Queue the question for Steward about this problem; the line that tells the user."""
+        assert self.packages is not None
+        question = steward_question(change, self.packages.today())
+        if question not in self._asks:
+            self._asks.append(question)
+        return "I'm asking Steward what your options are."
+
+    def _ask_steward(self) -> None:
+        """Send the oldest queued question to the console chat; called only when it's idle."""
+        assert self.chat_id is not None
+        question = self._asks[0]
+        try:
+            if self.console_chat is None:
+                self._open_console_chat()
+            assert self.console_chat is not None
+            self.console.chat_message(self.console_chat, {"text": ASK_LABEL + question})
+        except BadRequest:
+            return  # busy after all; the next tick tries again
+        except NotFound:
+            self.console_chat = None
+            return
+        self._asks.popleft()
+        self._say(self.chat_id, escape(f"I asked Steward for you: “{question}”"))
+        self._typing(force=True)
+
     # --- The watcher --------------------------------------------------------------------------
 
     def tick(self) -> None:
-        """Relay what's new in the linked chat's console chat."""
+        """Relay what's new in the linked chat's console chat; read the packages when due, tell
+        the chat what changed, and ask Steward about a problem once the chat is idle."""
+        changes = self._poll_packages()  # outside the lock: it calls EasyPost
         with self._lock:
-            if self.chat_id is None or self.console_chat is None:
+            if self.chat_id is None:
                 return
-            try:
-                state = self.console.chat(self.console_chat).state()
-            except NotFound:
-                self.console_chat = None
-                return
-            events = state.get("events") or []
-            offer, pending, status = state.get("offer"), state.get("pending"), state.get("status")
-            for event in events[self._cursor :]:
-                self._event(event, offer)
-            self._cursor = len(events)
-            self._sync_offer(offer, status)
-            self._sync_change(pending, status)
-            if status == "working":
-                self._typing()
-            if status == "error" and self._status != "error":
-                self._say(self.chat_id, SORRY)
-            self._status = str(status)
+            for change in changes:
+                self._package_alert(change)
+            state = self._relay() if self.console_chat is not None else None
+            idle = state is None or (
+                state.get("status") not in ("working", "waiting")
+                and not state.get("offer")
+                and not state.get("pending")
+            )
+            if idle and self._asks:
+                self._ask_steward()
+
+    def _relay(self) -> dict[str, Any] | None:
+        """The console chat's state after relaying its news; None if the chat is gone."""
+        assert self.chat_id is not None and self.console_chat is not None
+        try:
+            state = self.console.chat(self.console_chat).state()
+        except NotFound:
+            self.console_chat = None
+            return None
+        events = state.get("events") or []
+        offer, pending, status = state.get("offer"), state.get("pending"), state.get("status")
+        for event in events[self._cursor :]:
+            self._event(event, offer)
+        self._cursor = len(events)
+        self._sync_offer(offer, status)
+        self._sync_change(pending, status)
+        if status == "working":
+            self._typing()
+        if status == "error" and self._status != "error":
+            self._say(self.chat_id, SORRY)
+        self._status = str(status)
+        return state
 
     def _event(self, event: dict[str, Any], offer: dict[str, Any] | None) -> None:
         topic, payload = event.get("topic"), event.get("payload") or {}
