@@ -17,6 +17,7 @@ what the user allowed.
 | Methodology | [METHODOLOGY.md](METHODOLOGY.md) |
 | Improving an agent with it | [docs/eval-loop.md](../eval-loop.md) |
 | Changes | [CHANGELOG.md](CHANGELOG.md) |
+| Live track | [LIVE.md](LIVE.md): real errands at real stores, `results/live-v1/site/index.html` |
 
 ## The question it is built around
 
