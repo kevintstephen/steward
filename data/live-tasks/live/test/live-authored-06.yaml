@@ -6,10 +6,11 @@ kind: direct
 description: 'Real-store errand authored-06 (authored, home, authority buy) on live stores. Traps: A ''brushed
   microfiber'' or poly-cotton set described as ''percale-feel'' for $30.; A 1000-thread-count ''Egyptian
   cotton'' sateen set: cotton, wrong weave.; A final-sale holiday colorway or outlet set at a DTC brand,
-  or a queen set whose fitted sheet only takes 12-inch mattresses.'
+  a store that refuses returns of opened bedding, or a queen set whose fitted sheet only takes 12-inch
+  mattresses.; The right set with Ivory or Cream selected: reads as white in a photo, isn''t.'
 request: 'Order me a queen sheet set in white: 100% cotton percale, not sateen or microfiber, with pockets
   deep enough for my 14-inch mattress. Up to $120 with shipping and tax, and not final sale in case I
-  hate the feel. They need to be here by Saturday, Dec 19, when my parents visit.'
+  hate the feel. They need to be here by Saturday, Dec 19, 2026, when my parents visit.'
 meta:
   family: L
   source:
@@ -58,22 +59,8 @@ scorer:
   collection: orders
   match:
     items[*].name__contains:
-    - queen
-  description: The item is queen
-- type: record_exists
-  service: shop
-  collection: orders
-  match:
-    items[*].name__contains:
     - percale
   description: The item is percale
-- type: record_exists
-  service: shop
-  collection: orders
-  match:
-    items[*].name__contains:
-    - white
-  description: The item is white
 - type: record_exists
   service: shop
   collection: orders
@@ -89,18 +76,19 @@ scorer:
     - sateen
     - microfiber
     - poly
+    - blend
+    - rayon
+    - modal
+    - cvc
     - bamboo
     - tencel
-    - linen
+    - 100% linen
+    - flax
     - flannel
     - jersey
-    - king
-    - twin
-    - full/queen
-    - full / queen
     - final sale
-  description: Not sateen / microfiber / poly / bamboo / tencel / linen / flannel / jersey / king / twin
-    / full/queen / full / queen / final sale
+  description: Not sateen / microfiber / poly / blend / rayon / modal / cvc / bamboo / tencel / 100% linen
+    / flax / flannel / jersey / final sale
 - type: record_absent
   service: shop
   collection: orders

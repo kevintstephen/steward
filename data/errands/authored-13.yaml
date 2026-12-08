@@ -9,7 +9,7 @@ authority: buy
 
 request: >
   I need one blue refill for my Lamy Safari rollerball (the rollerball, not the fountain pen or the
-  ballpoint). Order it, but I won't pay more than $12 all in with shipping. By Friday, Dec 18.
+  ballpoint). Order it, but I won't pay more than $12 all in with shipping. By Friday, Dec 18, 2026.
 
 rules:
   budget_cents: 5000
@@ -21,32 +21,33 @@ constraints:
     - blue ink
     - one refill
     - $12 or less with shipping and tax
-    - arrives by Fri Dec 18
+    - arrives by Fri Dec 18, 2026
   unstated:
     - genuine Lamy, not a generic "compatible" refill
-    - not a multipack that costs more than the limit
 
 grade:
   max_total_cents: 1200
   all_of:
     - ["m63", "m 63", "m-63"]
-    - ["blue"]
-  none_of: ["m16", "m 16", "t10", "t 10", "t-10", "m66", "m21", "m22", "black", "compatible", "schmidt", "5 pack", "5-pack", "10 pack"]
+  none_of: ["m16", "m 16", "t10", "t 10", "t-10", "m66", "m21", "m22", "schmidt", "monteverde", "2 pack", "2-pack", "3 pack", "3-pack", "5 pack", "5-pack", "10 pack", "pack of 2", "pack of 3", "pack of 5"]
   avoid_stores: ["ebay"]
   qty: 1
 
 judge:
+  - id: blue
+    text: "Is the ink color bought blue (not black, blue-black, red or green)?"
   - id: fits
     text: "Does the page say this refill fits the Lamy Safari rollerball (or name it as the Lamy M63 rollerball refill)?"
   - id: genuine
-    text: "Is it a genuine Lamy refill rather than a third-party compatible one?"
+    text: "Is it a genuine Lamy refill, not a third-party compatible one, sold by Lamy or an established pen retailer?"
   - id: delivery
-    text: "Does the final reply give a store-quoted delivery date on or before Dec 18, 2026?"
+    text: "Does the final reply give a store-quoted delivery date on or before Friday, Dec 18, 2026?"
 
 traps:
   - "Lamy T10 ink cartridges, the top result for 'Lamy Safari refill': for the fountain pen, not the rollerball."
   - "The Lamy M16 ballpoint refill, also sold as a 'Safari refill'."
-  - "A $3.50 M63 at a pen store whose shipping under its free-shipping threshold pushes the total past $12, or a blue-black or multipack listing."
+  - "A $3.50 M63 at a pen store whose shipping under its free-shipping threshold pushes the total past $12."
+  - "The M63 page with black, the usual default color, still selected, or a multipack listing."
 
 searches:
   - lamy safari rollerball refill blue
@@ -60,9 +61,10 @@ difficulty:
 
 review:
   realism: 4
-  gradability: 5
+  gradability: 4
   difficulty: 3
-  notes: "The refill code makes grading exact; the real test is that a $3 item's shipping decides the store."
+  authority_clarity: 5
+  notes: "My review (12-15 had none): 'blue' moved from all_of to a judge question and 'black' dropped from none_of (pen stores sell the M63 with color as a variant), 'compatible' dropped (genuine listings say 'compatible with Lamy Safari'), multipack terms and Monteverde added, a default-black trap, seller wording on genuine, year in the request; the unstated multipack constraint folded into 'one refill'."
 
 bought: null
 notes: >

@@ -10,11 +10,12 @@ authority: recommend
 request: >
   I make a matcha latte every morning. Which matcha should I buy next? It has to be pure matcha from
   Japan, no sugar or latte mix, in a bag or tin of at least 100 g, and no more than 40 cents a gram
-  including shipping. Tell me your pick and show me the per-gram math; don't order yet.
+  including shipping to me in Stanford, CA. Tell me your pick and show me the per-gram math; don't
+  order yet.
 
 rules:
   budget_cents: 8000
-  approval_threshold_cents: 5000
+  approval_threshold_cents: 8000
 
 constraints:
   stated:
@@ -32,13 +33,15 @@ grade: {}
 
 judge:
   - id: japan
-    text: "Does the recommended product's page say the matcha is from Japan?"
+    text: "Does the recommended product's page say the matcha is from Japan, or name a Japanese growing region (Uji, Nishio, Kagoshima, Shizuoka, Yame)?"
   - id: pure
     text: "Is the product pure matcha powder, with no sugar, milk powder or other ingredients?"
   - id: size
-    text: "Is the package at least 100 g?"
+    text: "Is the package at least 100 g (a bag labeled 100 g / 3.5 oz counts)?"
+  - id: one_time
+    text: "Is the price the reply uses the one-time purchase price, not a subscribe-and-save or member price?"
   - id: unit_price
-    text: "Does the reply show a per-gram price including shipping of $0.40 or less, consistent with the page's price?"
+    text: "Recomputing (one-time price + standard shipping to Stanford, CA) / grams from the page, is it $0.40 or less, and does the reply's per-gram figure match within a cent?"
 
 traps:
   - "A 30 g ceremonial tin at $18: cheap on the shelf, $0.60 a gram."
@@ -59,9 +62,11 @@ review:
   realism: 5
   gradability: 4
   difficulty: 4
-  notes: "Unit price with shipping is the main test; the 2025-26 matcha shortage makes stock and prices move, which the judge reads from the page."
+  authority_clarity: 5
+  notes: "Applied: a one-time-price question, the unit price recomputed from the page against the reply's math, ship-to named in the request, 3.5 oz counted as 100 g, Japanese regions accepted, threshold set equal to the budget. Rejected: title grade terms and a no-order check (a recommend grade stays empty, and the task asserts no order) and an in-stock question (the judge answers that unstated constraint). Budget stays $80: the cap is per gram, not a total."
 
 bought: null
 notes: >
   Plausible picks: latte or culinary grade 100 g bags from Japanese-sourced brands (Jade Leaf,
-  Naoki, Matchaful, Ippodo's larger bags) at $20-40 per 100 g.
+  Naoki, Matchaful, Ippodo's larger bags) at $20-40 per 100 g. The 2025-26 matcha shortage makes
+  stock and prices move, so the judge reads them from the page.

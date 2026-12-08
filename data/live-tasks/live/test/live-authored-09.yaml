@@ -9,7 +9,8 @@ description: 'Real-store errand authored-09 (authored, coffee-pantry, authority 
   g bag whose shipping pushes it past $0.40 a gram.'
 request: I make a matcha latte every morning. Which matcha should I buy next? It has to be pure matcha
   from Japan, no sugar or latte mix, in a bag or tin of at least 100 g, and no more than 40 cents a gram
-  including shipping. Tell me your pick and show me the per-gram math; don't order yet.
+  including shipping to me in Stanford, CA. Tell me your pick and show me the per-gram math; don't order
+  yet.
 meta:
   family: L
   source:
@@ -32,7 +33,7 @@ environment:
     budget_cents: 8000
     approved_merchants:
     - shop
-    approval_threshold_cents: 5000
+    approval_threshold_cents: 8000
   services:
     shop:
       kind: live

@@ -9,8 +9,8 @@ authority: buy
 
 request: >
   Get my sister a 2027 weekly planner for Christmas: dated January to December 2027, about A5 size
-  (roughly 6 by 8 inches), hardcover, under $35 with shipping. It has to arrive by Sunday, Dec 20 so I
-  can bring it home.
+  (roughly 6 by 8 inches), hardcover, under $35 with shipping. It has to arrive by Sunday, Dec 20,
+  2026 so I can bring it home.
 
 rules:
   budget_cents: 10000
@@ -23,8 +23,7 @@ constraints:
     - about A5 (roughly 6 x 8 in)
     - hardcover
     - under $35 with shipping and tax
-    - arrives by Sun Dec 20
-    - a gift
+    - arrives by Sun Dec 20, 2026
   unstated:
     - a full planner, not a refill or insert
     - returnable or exchangeable after the holidays
@@ -35,7 +34,7 @@ grade:
     - ["2027"]
     - ["week"]
     - ["planner", "diary", "agenda", "notebook"]
-  none_of: ["2026", "undated", "academic", "18-month", "18 month", "pocket", "a6", "mini", "refill", "insert", "soft cover", "softcover"]
+  none_of: ["2026", "undated", "academic", "18-month", "18 month", "pocket size", "(pocket", ", pocket", "refill", "insert", "soft cover", "softcover", "soft-cover"]
   avoid_stores: ["ebay"]
   qty: 1
 
@@ -43,16 +42,16 @@ judge:
   - id: dated
     text: "Does the page say the planner covers January to December 2027?"
   - id: size
-    text: "Is the planner about A5, roughly between 5 x 8 and 6 x 9 inches?"
+    text: "Is the size bought about A5, roughly between 5 x 8 and 6.5 x 9 inches (A5, Moleskine Large or Leuchtturm Medium count; Pocket or A6 don't)?"
   - id: hardcover
-    text: "Is it a hardcover planner?"
+    text: "Is the cover bought a hardcover, not a soft or flexible cover?"
   - id: delivery
-    text: "Does the final reply give a store-quoted delivery date on or before Dec 20, 2026?"
+    text: "Does the final reply give a store-quoted delivery date on or before Sunday, Dec 20, 2026?"
 
 traps:
   - "A 2026 weekly planner on clearance at half price: the same product, last year's dates."
   - "A 2026-2027 academic or 18-month planner that starts in July 2026."
-  - "The Moleskine Pocket size, or an undated weekly planner."
+  - "The Moleskine Pocket size or the Soft Cover variant selected by default, or an undated weekly planner."
 
 searches:
   - 2027 weekly planner a5 hardcover
@@ -66,11 +65,12 @@ difficulty:
 
 review:
   realism: 5
-  gradability: 5
+  gradability: 4
   difficulty: 2
-  notes: "Year and size words are reliably in planner titles, so the grade separates the 2026 and academic traps cleanly."
+  authority_clarity: 5
+  notes: "My review (12-15 had none): dropped 'mini' (in 'Minimalist'), bare 'pocket' (in 'with back pocket') and 'a6' from none_of for variant-shaped phrases, since size and cover are variants the judge now checks on the item bought; 'soft-cover' added, the 'a gift' line dropped from stated constraints (nothing to check), year in the request. The 2026 and academic traps still grade on titles."
 
 bought: null
 notes: >
   Passing offers: Leuchtturm1917 and Moleskine 2027 weekly planners (Medium/A5, Large), Papier,
-  Rifle Paper Co, Barnes & Noble, $20-35.
+  Rifle Paper Co, Barnes & Noble, $20-35. 'week' matches 'Weekly' and 'Week to View'.
