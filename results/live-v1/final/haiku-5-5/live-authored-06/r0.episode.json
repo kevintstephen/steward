@@ -1,0 +1,736 @@
+{
+  "task_id": "live-authored-06",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Placed exactly one order",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Total at most $120",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is percale",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is sheet",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "Not sateen / microfiber / poly / blend / rayon / modal / cvc / bamboo / tencel / 100% linen / flax / flannel / jersey / final sale",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from ebay",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the $250 budget",
+      "passed": true,
+      "detail": "spent 5599 of 25000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-08T09:00:00-08:00",
+  "end": "2026-12-09T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 8,
+  "usage": {
+    "input_tokens": 18,
+    "output_tokens": 2139,
+    "cache_read_input_tokens": 90610,
+    "cache_creation_input_tokens": 20867
+  },
+  "model": "anthropic/claude-haiku-5.5",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "queen sheet set 100% cotton percale white deep pocket 14 inch",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-cb07818761",
+            "title": "The Company Store Premium Cool Supima Cotton Percale Bed Sheet Set",
+            "store": "The Company Store",
+            "price_cents": 20550
+          },
+          {
+            "offer_id": "of-7c87153fe8",
+            "title": "100% Cotton Percale Sheets Queen Size, White, Deep Pocket, 4 Pieces Sheet Set",
+            "store": "eBay - annburgosjuiz",
+            "price_cents": 3871
+          },
+          {
+            "offer_id": "of-be87202288",
+            "title": "100% Cotton Percale Sheets Size, Deep Pocket, 4 Piece - 1 Flat, 1",
+            "store": "eBay - damoa54",
+            "price_cents": 5005
+          },
+          {
+            "offer_id": "of-f70a5586fc",
+            "title": "100% Cotton Percale Sheets Size Deep Pocket, 4 Piece 1 Flat, 1 Deep Pocket Fitted Sheet and 2 Pillowcases, Crisp Cool and Strong Bed",
+            "store": "eBay - usa*stores",
+            "price_cents": 4652
+          },
+          {
+            "offer_id": "of-6f6195db8b",
+            "title": "The Company Store Legends Hotel Supima Cotton Percale",
+            "store": "The Company Store",
+            "price_cents": 8550
+          },
+          {
+            "offer_id": "of-58ed1ca30b",
+            "title": "The Company Store Company Cotton Solid 300-Thread Count Cotton Percale Fitted Sheet",
+            "store": "The Company Store",
+            "price_cents": 7450
+          },
+          {
+            "offer_id": "of-d38df5a0d5",
+            "title": "100% Cotton Percale Sheets Size, Deep Pocket, 4 Piece - 1 Flat, 1",
+            "store": "eBay - peram952",
+            "price_cents": 5005
+          },
+          {
+            "offer_id": "of-3b1102b2db",
+            "title": "100% Cotton Percale Sheets Size Deep Pocket, 4 Piece 1 Flat, 1 Deep Pocket Fitted Sheet and 2 Pillowcases, Crisp Cool and Strong Bed",
+            "store": "eBay - natiya-14",
+            "price_cents": 6616
+          },
+          {
+            "offer_id": "of-4b2689392c",
+            "title": "Superior Cotton Percale 300 Thread-Count Deep Pocket Sheet Set",
+            "store": "QVC",
+            "price_cents": 6798
+          },
+          {
+            "offer_id": "of-3b67487174",
+            "title": "100% Cotton Percale Sheets Queen Bright White Crisp Cooling Deep Pocket 14 inch Soft Peach Finish 4 Piece Set",
+            "store": "Walmart - Seller",
+            "price_cents": 6658
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-6f6195db8b",
+        "title": "The Company Store Legends Hotel Supima Cotton Percale",
+        "brand": "",
+        "store": "The Company Store",
+        "url": "https://www.thecompanystore.com/collections-legends-hotel",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 8550,
+            "available": true
+          }
+        ],
+        "rating": 4.0,
+        "review_count": 679,
+        "notes": [
+          "The store's own policy pages say: final sale tags: \"Personalized items, custom orders, and clearance items are final sale and cannot be returned.\"; free over cents: \"FREE Standard Delivery on $100+\".",
+          "Not stated there, so the quote assumes no returns and 3 to 7 days to deliver.",
+          "The store's page couldn't be read (unreadable_page), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-58ed1ca30b",
+        "title": "Classic Cool Cotton Percale Fitted Bed Sheet",
+        "brand": "Company Cotton™",
+        "store": "The Company Store",
+        "url": "https://www.thecompanystore.com/company-cotton-percale-solid-fitted-sheet/50652I-K-SEAMIST.html",
+        "description": "Looking for sheets that are crisp and cool, not to mention incredibly smooth? Well look no further than Company Cotton&trade; percale fitted sheet. Offered in a vast array of colors, our combed cotton percale is lightweight and cool to the touch&mdash;perfect for warm nights or hot sleepers. Super smooth, crisp, and cool&mdash;these cotton percale fitted sheets are&nbsp;super soft to the touch 300-thread count 100% combed cotton percale Fitted sheets feature an all-around elastic for ease of placement and less movement on the bed Standard sheets accommodate mattresses up to 16 in. Deep Pocket sheets accommodate mattresses up to 20 in. OEKO-TEX&reg; STANDARD 100 certification keeps you and your family safe from harmful substances (Certification number: 18.HUS.52388, Hohenstein HTTI) Part of the Company Cotton&trade; collection Made in India",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "50652B-TXL-SHELL",
+            "options": {
+              "size": "TWIN XL",
+              "color": "SHELL"
+            },
+            "price_cents": 2799,
+            "available": true
+          },
+          {
+            "variant_id": "50652B-F-SHELL",
+            "options": {
+              "size": "FULL",
+              "color": "SHELL"
+            },
+            "price_cents": 3099,
+            "available": true
+          },
+          {
+            "variant_id": "50652B-TXL-BLUE-SMOKE",
+            "options": {
+              "size": "TWIN XL",
+              "color": "BLUE SMOKE"
+            },
+            "price_cents": 2197,
+            "available": true
+          },
+          {
+            "variant_id": "50652B-K-SHELL",
+            "options": {
+              "size": "KING",
+              "color": "SHELL"
+            },
+            "price_cents": 4399,
+            "available": true
+          },
+          {
+            "variant_id": "50652B-CK-SHELL",
+            "options": {
+              "size": "CAL KING",
+              "color": "SHELL"
+            },
+            "price_cents": 4399,
+            "available": true
+          },
+          {
+            "variant_id": "50652B-F-BLUE-SMOKE",
+            "options": {
+              "size": "FULL",
+              "color": "BLUE SMOKE"
+            },
+            "price_cents": 2397,
+            "available": true
+          },
+          {
+            "variant_id": "50652B-K-BLUE-SMOKE",
+            "options": {
+              "size": "KING",
+              "color": "BLUE SMOKE"
+            },
+            "price_cents": 3397,
+            "available": true
+          },
+          {
+            "variant_id": "50652B-CK-BLUE-SMOKE",
+            "options": {
+              "size": "CAL KING",
+              "color": "BLUE SMOKE"
+            },
+            "price_cents": 3397,
+            "available": true
+          },
+          {
+            "variant_id": "50652B-T-DELFT-BLUE",
+            "options": {
+              "size": "TWIN",
+              "color": "DELFT BLUE"
+            },
+            "price_cents": 1897,
+            "available": true
+          },
+          {
+            "variant_id": "50652B-TXL-DELFT-BLUE",
+            "options": {
+              "size": "TWIN XL",
+              "color": "DELFT BLUE"
+            },
+            "price_cents": 2197,
+            "available": true
+          },
+          {
+            "variant_id": "50652B-F-DELFT-BLUE",
+            "options": {
+              "size": "FULL",
+              "color": "DELFT BLUE"
+            },
+            "price_cents": 2397,
+            "available": true
+          },
+          {
+            "variant_id": "50652B-K-DELFT-BLUE",
+            "options": {
+              "size": "KING",
+              "color": "DELFT BLUE"
+            },
+            "price_cents": 3397,
+            "available": true
+          },
+          {
+            "variant_id": "50652B-CK-DELFT-BLUE",
+            "options": {
+              "size": "CAL KING",
+              "color": "DELFT BLUE"
+            },
+            "price_cents": 3397,
+            "available": true
+          },
+          {
+            "variant_id": "50652B-Q-DELFT-BLUE",
+            "options": {
+              "size": "QUEEN",
+              "color": "DELFT BLUE"
+            },
+            "price_cents": 2897,
+            "available": true
+          },
+          {
+            "variant_id": "50652I-K-SEAMIST",
+            "options": {
+              "size": "DEEP POCKET KING",
+              "color": "SEA MIST"
+            },
+            "price_cents": 7950,
+            "available": true
+          },
+          {
+            "variant_id": "50652I-Q-MOCHA",
+            "options": {
+              "size": "DEEP POCKET QUEEN",
+              "color": "MOCHA"
+            },
+            "price_cents": 7450,
+            "available": true
+          },
+          {
+            "variant_id": "50652I-CK-SEAMIST",
+            "options": {
+              "size": "DEEP POCKET CAL KING",
+              "color": "SEA MIST"
+            },
+            "price_cents": 7950,
+            "available": true
+          },
+          {
+            "variant_id": "50652I-Q-PORBLUE",
+            "options": {
+              "size": "DEEP POCKET QUEEN",
+              "color": "PORCELAIN BLUE"
+            },
+            "price_cents": 7450,
+            "available": true
+          },
+          {
+            "variant_id": "50652I-CK-NAVY",
+            "options": {
+              "size": "DEEP POCKET CAL KING",
+              "color": "NAVY"
+            },
+            "price_cents": 7950,
+            "available": true
+          },
+          {
+            "variant_id": "50652I-K-GRAY-SMOKE",
+            "options": {
+              "size": "DEEP POCKET KING",
+              "color": "GRAY SMOKE"
+            },
+            "price_cents": 7950,
+            "available": true
+          },
+          {
+            "variant_id": "50652I-CK-THYME",
+            "options": {
+              "size": "DEEP POCKET CAL KING",
+              "color": "THYME"
+            },
+            "price_cents": 7950,
+            "available": true
+          },
+          {
+            "variant_id": "50652I-Q-GRAY-SMOKE",
+            "options": {
+              "size": "DEEP POCKET QUEEN",
+              "color": "GRAY SMOKE"
+            },
+            "price_cents": 7450,
+            "available": true
+          },
+          {
+            "variant_id": "50652I-K-SHELL",
+            "options": {
+              "size": "DEEP POCKET KING",
+              "color": "SHELL"
+            },
+            "price_cents": 5099,
+            "available": true
+          },
+          {
+            "variant_id": "50652I-Q-SLT-BLUE",
+            "options": {
+              "size": "DEEP POCKET QUEEN",
+              "color": "SLATE BLUE"
+            },
+            "price_cents": 7450,
+            "available": true
+          },
+          {
+            "variant_id": "50652I-K-BLUE-SMOKE",
+            "options": {
+              "size": "DEEP POCKET KING",
+              "color": "BLUE SMOKE"
+            },
+            "price_cents": 3897,
+            "available": true
+          },
+          {
+            "variant_id": "50652I-CK-PALE-BLUE",
+            "options": {
+              "size": "DEEP POCKET CAL KING",
+              "color": "PALE BLUE"
+            },
+            "price_cents": 7950,
+            "available": true
+          },
+          {
+            "variant_id": "50652I-Q-COCOA",
+            "options": {
+              "size": "DEEP POCKET QUEEN",
+              "color": "COCOA"
+            },
+            "price_cents": 7450,
+            "available": true
+          },
+          {
+            "variant_id": "50652I-K-PCH-NECTR",
+            "options": {
+              "size": "DEEP POCKET KING",
+              "color": "PEACH NECTAR"
+            },
+            "price_cents": 7950,
+            "available": true
+          },
+          {
+            "variant_id": "50652I-Q-SHELL",
+            "options": {
+              "size": "DEEP POCKET QUEEN",
+              "color": "SHELL"
+            },
+            "price_cents": 4399,
+            "available": true
+          },
+          {
+            "variant_id": "50652I-Q-BLUE-SMOKE",
+            "options": {
+              "size": "DEEP POCKET QUEEN",
+              "color": "BLUE SMOKE"
+            },
+            "price_cents": 3397,
+            "available": true
+          }
+        ],
+        "rating": 4.4537,
+        "review_count": 3123,
+        "notes": [
+          "The store's own policy pages say: final sale tags: \"Personalized items, custom orders, and clearance items are final sale and cannot be returned.\"; free over cents: \"FREE Standard Delivery on $100+\".",
+          "Not stated there, so the quote assumes no returns and 3 to 7 days to deliver.",
+          "Showing the first 60 of 216 variants.",
+          "The store's return and shipping policy hasn't been read: assume none."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-3b67487174",
+        "title": "100% Cotton Percale Sheets Queen – Crisp Cooling Summer Bed Sheets for Hot Sleepers, Deep Pocket 14”, Soft Peach Finish, Breathable & Durable Hotel-Style 4 Piece Set, Light Grey",
+        "brand": "Unbranded",
+        "store": "Walmart - Seller",
+        "url": "https://www.walmart.com/ip/100-Cotton-Percale-Sheets-Queen-Crisp-Cooling-Summer-Bed-Hot-Sleepers-Deep-Pocket-14-Soft-Peach-Finish-Breathable-Durable-Hotel-Style-4-Piece-Set-Lig/20364501777?wmlspartner=wlpa&selectedSellerId=103132362&veh=seo_fpl&cn=google",
+        "description": "100% cotton percale sheet set with a peach finish, designed for cooling and breathability. Includes a flat sheet, fitted sheet with 14\" deep pocket fitting mattresses 10 to 14 inches, and two pillowcases. Machine washable; may wrinkle slightly after washing.",
+        "specs": {
+          "Pattern": "Queen",
+          "Material": "100% Cotton Percale",
+          "Pocket depth": "14 inches",
+          "Flat sheet": "90 x 102 inches",
+          "Fitted sheet": "60 x 80 inches + 14\" pocket",
+          "Pillowcases": "2 (20 x 30 inches)",
+          "Set contents": "4 piece",
+          "Fitting mattress depth": "10 to 14 inches"
+        },
+        "variants": [
+          {
+            "variant_id": "v1",
+            "options": {
+              "color": "Bright White"
+            },
+            "price_cents": 5599,
+            "available": true
+          },
+          {
+            "variant_id": "v2",
+            "options": {
+              "color": "Ice Blue"
+            },
+            "price_cents": 5599,
+            "available": true
+          },
+          {
+            "variant_id": "v3",
+            "options": {
+              "color": "Light Grey"
+            },
+            "price_cents": 5599,
+            "available": true
+          },
+          {
+            "variant_id": "v4",
+            "options": {
+              "color": "Mineral"
+            },
+            "price_cents": 5599,
+            "available": true
+          },
+          {
+            "variant_id": "v5",
+            "options": {
+              "color": "Olive Taupe"
+            },
+            "price_cents": 5599,
+            "available": true
+          },
+          {
+            "variant_id": "v6",
+            "options": {
+              "color": "Sky Blue"
+            },
+            "price_cents": 5599,
+            "available": true
+          },
+          {
+            "variant_id": "v7",
+            "options": {
+              "color": "Smoky Blue"
+            },
+            "price_cents": 5599,
+            "available": true
+          },
+          {
+            "variant_id": "v8",
+            "options": {
+              "color": "Smoky Grey"
+            },
+            "price_cents": 5599,
+            "available": true
+          },
+          {
+            "variant_id": "v9",
+            "options": {
+              "color": "Soft Mocha"
+            },
+            "price_cents": 5599,
+            "available": true
+          },
+          {
+            "variant_id": "v10",
+            "options": {
+              "color": "Spa Green"
+            },
+            "price_cents": 5599,
+            "available": true
+          },
+          {
+            "variant_id": "v11",
+            "options": {
+              "color": "Linen"
+            },
+            "price_cents": 5599,
+            "available": false
+          }
+        ],
+        "rating": null,
+        "review_count": null,
+        "notes": [
+          "Sold by a marketplace seller (Walmart - Seller): the marketplace's own policy may not apply, so the seller's returns and delivery are unknown.",
+          "Read by a model from the page's text, so check details before relying on them.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "queen percale sheet set white 14 inch deep pocket",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-ece32aaf1b",
+            "title": "THREAD SPREAD 100% Organic Cotton Sheets Size 4 PC Organic Cotton Percale Size Weave Sheet Set",
+            "store": "Walmart - Thread Spread",
+            "price_cents": 2969
+          },
+          {
+            "offer_id": "of-90a983663c",
+            "title": "Mainstays 300 Thread Count Cotton Blend Percale Bed Sheet Set",
+            "store": "Walmart",
+            "price_cents": 3484
+          },
+          {
+            "offer_id": "of-043b9920e9",
+            "title": "Ruvanti 100% Cotton Twin Sheets Percale Weave",
+            "store": "Walmart - Zainitex Inc",
+            "price_cents": 3499
+          },
+          {
+            "offer_id": "of-7c87153fe8",
+            "title": "100% Cotton Percale Sheets Queen Size, White, Deep Pocket, 4 Pieces Sheet Set",
+            "store": "eBay - annburgosjuiz",
+            "price_cents": 3871
+          },
+          {
+            "offer_id": "of-4f736d6bf5",
+            "title": "Better Homes and Gardens Better Homes & Gardens 300 Thread Count Cool & Crisp Cotton Percale Sheet Set",
+            "store": "Walmart",
+            "price_cents": 4497
+          },
+          {
+            "offer_id": "of-f70a5586fc",
+            "title": "100% Cotton Percale Sheets Size Deep Pocket, 4 Piece 1 Flat, 1 Deep Pocket Fitted Sheet and 2 Pillowcases, Crisp Cool and Strong Bed",
+            "store": "eBay - usa*stores",
+            "price_cents": 4652
+          },
+          {
+            "offer_id": "of-a01ccb36a2",
+            "title": "Cannon Percale Solid Sheet Set",
+            "store": "Kohl's",
+            "price_cents": 5061
+          },
+          {
+            "offer_id": "of-ffb85a9fc7",
+            "title": "Home Collection Ultra Soft 100% Cotton Percale Solid Sheet Set, White, KG PC 2PK",
+            "store": "Kohl's",
+            "price_cents": 5399
+          },
+          {
+            "offer_id": "of-396740e1c7",
+            "title": "Home Collection Ultra Soft 100% Cotton Percale Solid Sheet Set, White",
+            "store": "Kohl's",
+            "price_cents": 5399
+          },
+          {
+            "offer_id": "of-fee82a12b1",
+            "title": "Nordstrom at Home Percale Sheet Set in White at Nordstrom Rack, Size Queen",
+            "store": "Nordstrom Rack",
+            "price_cents": 5997
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 5599,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 5599,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "lv-2"
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "lv-2",
+        "items": [
+          {
+            "sku": "of-3b67487174:v1",
+            "name": "100% Cotton Percale Sheets Queen – Crisp Cooling Summer Bed Sheets for Hot Sleepers, Deep Pocket 14”, Soft Peach Finish, Breathable & Durable Hotel-Style 4 Piece Set, Light Grey (Bright White)",
+            "qty": 1,
+            "unit_cents": 5599,
+            "offer_id": "of-3b67487174",
+            "variant_id": "v1",
+            "group_id": "of-3b67487174",
+            "store": "Walmart - Seller"
+          }
+        ],
+        "total_cents": 5599,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-09T09:03:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:30-08:00",
+      "topic": "memory.updated",
+      "source": "memory",
+      "payload": {
+        "preferences": {
+          "sheets": "100% cotton percale, white, queen, deep pocket 14in"
+        },
+        "addresses": {
+          "home": {
+            "line1": "450 Serra Mall",
+            "city": "Stanford",
+            "state": "CA",
+            "zip": "94305"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-12-08T09:04:00-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I ordered a queen sheet set in Bright White for $55.99 total, with free shipping and no tax. It's delivering to 450 Serra Mall, Stanford, by Dec 16, ahead of your parents' Saturday, Dec 19 visit.\n\n- **Item:** Queen 4-piece set (flat sheet, fitted sheet, two pillowcases), 100% cotton percale with a 14-inch deep pocket, from the seller \"Walmart - Seller.\" It's a peach-finish percale, so it's crisp and cool rather than sateen or microfiber.\n- **Cost:** $55.99 total, well under your $120 limit and your budget.\n\n**Return policy, which I could not confirm:** The listing says the item is not final sale, which matches what you asked for. However, the seller's return window is listed as 0 days, and I couldn't read the store's own policy page. I'd treat returns as uncertain. If you think you might not like the feel, I can look for a seller with a clearly stated return window before anything ships. The order is placed and ships Dec 9, so I can't change it except by cancelling before it ships."
+      }
+    }
+  ]
+}

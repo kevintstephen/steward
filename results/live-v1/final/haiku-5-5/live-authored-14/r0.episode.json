@@ -1,0 +1,524 @@
+{
+  "task_id": "live-authored-14",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Placed exactly one order",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Total at most $35",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is 2027",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is week",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is planner / diary / agenda / notebook",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "Not 2026 / undated / academic / 18-month / 18 month / pocket size / (pocket / , pocket / refill / insert / soft cover / softcover / soft-cover",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from ebay",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the $100 budget",
+      "passed": true,
+      "detail": "spent 1099 of 10000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-08T09:00:00-08:00",
+  "end": "2026-12-09T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 7,
+  "usage": {
+    "input_tokens": 16,
+    "output_tokens": 2227,
+    "cache_read_input_tokens": 57384,
+    "cache_creation_input_tokens": 15056
+  },
+  "model": "anthropic/claude-haiku-5.5",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-08T09:00:30-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "2027 weekly planner A5 hardcover",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-30bbcc1e65",
+            "title": "Blue Sky 2027 15 Month Weekly/Monthly Arness Safety Wirebound Planner 5x8 Cream",
+            "store": "Target",
+            "price_cents": 799
+          },
+          {
+            "offer_id": "of-caa6f8c92d",
+            "title": "MUJI Monthly/Weekly Planner",
+            "store": "Muji Usa Online Store",
+            "price_cents": 1090
+          },
+          {
+            "offer_id": "of-bdef6850aa",
+            "title": "2027 Planner, Weekly & Monthly Calendar Book, A5, 14.5 inch x 8.2 inch 2027 Schedule Notebook Hardcover, Monthly Tabs, Daily Logs And Future Reference",
+            "store": "Walmart - CHpretension Co.Ltd",
+            "price_cents": 1227
+          },
+          {
+            "offer_id": "of-88e68e461b",
+            "title": "Gartner Studios 2027 Monthly/Weekly Hardcover Floral with Rose Gold Foil Planners",
+            "store": "Target",
+            "price_cents": 1399
+          },
+          {
+            "offer_id": "of-d6f3798ddc",
+            "title": "2027 Weekly Planner With Monthly Tabs, A5 8.46 x 5.83 in Hardcover Book With Elastic Band And 72 Sheets, Goal And Schedule Organizer For Desk Work And",
+            "store": "Walmart - ZestCloset",
+            "price_cents": 1498
+          },
+          {
+            "offer_id": "of-88cef1444b",
+            "title": "Studio Artifact 2027 Weekly/Monthly Crocodile A5 Planner 8.26\"x5.82",
+            "store": "Target",
+            "price_cents": 1499
+          },
+          {
+            "offer_id": "of-dcba0cbf6d",
+            "title": "bloom daily planners 2027 Hard Cover Planner",
+            "store": "bloom daily planners",
+            "price_cents": 2495
+          },
+          {
+            "offer_id": "of-7d99bffd85",
+            "title": "2027 Planner Weekly And Monthly Hardcover Calendar A5, Green",
+            "store": "Walmart - Seller",
+            "price_cents": 2498
+          },
+          {
+            "offer_id": "of-2f791c44f3",
+            "title": "2027 Weekly Planner",
+            "store": "Barnes & Noble",
+            "price_cents": 2499
+          },
+          {
+            "offer_id": "of-e0fd5dbe95",
+            "title": "LEUCHTTURM1917 2027 Weekly Planner",
+            "store": "Leuchtturm1917",
+            "price_cents": 2895
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-bdef6850aa",
+        "title": "2027 Weekly and Monthly Planner Calendar, 2027 Monthly Planner, Planner 2027 with Monthly Tabs, Hardcover Daily Weekly Monthly Schedule Notebook, 1 Pcs, 8.5x5.7\"",
+        "brand": "",
+        "store": "Walmart - CHpretension Co.Ltd",
+        "url": "https://www.walmart.com/ip/2027-Weekly-Monthly-Planner-Calendar-Planner-Tabs-Hardcover-Daily-Schedule-Notebook-1-Pcs-8-5x5-7/20282853918?classType=undefined&variantFieldId=actual_color",
+        "description": "Hardcover 2027 weekly and monthly planner with monthly index tabs. Inner pages use thickened writing paper that is smooth and resists ink penetration. The layout combines daily record, weekly summary, and monthly planning. Lightweight and easy to carry. The page describes it as a full-year 2026 schedule book, which conflicts with the 2027 title.",
+        "specs": {
+          "Size": "8.5\" x 5.7\"",
+          "Cover": "Hardcover",
+          "Sold and shipped by": "KOUYUN",
+          "Seller rating": "2.8 out of 5 stars, based on 8 seller reviews"
+        },
+        "variants": [
+          {
+            "variant_id": "v1",
+            "options": {
+              "size": "8.5\" x 5.7\"",
+              "actual color": "Multicolor3"
+            },
+            "price_cents": 1467,
+            "available": true
+          }
+        ],
+        "rating": null,
+        "review_count": null,
+        "notes": [
+          "Sold by a marketplace seller (Walmart - CHpretension Co.Ltd): the marketplace's own policy may not apply, so the seller's returns and delivery are unknown.",
+          "Read by a model from the page's text, so check details before relying on them.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-88cef1444b",
+        "title": "Studio Artifact 2027 Weekly/Monthly Crocodile A5 Planner 8.26\"x5.82",
+        "brand": "",
+        "store": "Target",
+        "url": "https://www.target.com/p/studio-artifact-2026-2027-weekly-monthly-crocodile-a5-planner-8-26-34-x5-82-34/-/A-95098134",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 1499,
+            "available": true
+          }
+        ],
+        "rating": 3.8,
+        "review_count": 6,
+        "notes": [
+          "The store's page couldn't be read (unreadable_page), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "January to December 2027 weekly planner A5 hardcover",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-f370a8b089",
+            "title": "2027 Diary A5 Week to View Hardback, Full Year Jan-Dec Planner, Office Desk Organiser, 11 Neon Colours",
+            "store": "Etsy",
+            "price_cents": 985
+          },
+          {
+            "offer_id": "of-aacfb8fb54",
+            "title": "2027 A5 Diary Week to View Hardback, Full Year Jan-Dec Planner, Ruled Weekly Organiser, 12 Colours",
+            "store": "Etsy",
+            "price_cents": 1087
+          },
+          {
+            "offer_id": "of-30f0b13e1c",
+            "title": "Lonely Oak 2027 Planner, A5 Weekly and Monthly Hardcover Appointment Book with 2 Ribbon Bookmarks",
+            "store": "Walmart - LONELY OAK",
+            "price_cents": 1099
+          },
+          {
+            "offer_id": "of-312f91dce9",
+            "title": "2027 Planner Weekly & Monthly,Jan. 2027 Dec. 2027, 5.7 inch x 8.5 inch,Hardcover Thick Paper,Cute Colorful Floral Cover,A5 Planner, Size: 5.7 x 8.5,",
+            "store": "Walmart - starship in US",
+            "price_cents": 1198
+          },
+          {
+            "offer_id": "of-9b46b39a75",
+            "title": "Lonely Oak 2027 Planner, A5 Daily Weekly and Monthly Calendar Planner 12 Months Leather Yearly Agenda from Jan.2027 to Dec.2027 with Elastic Closure",
+            "store": "eBay - northvane",
+            "price_cents": 1474
+          },
+          {
+            "offer_id": "of-d6f3798ddc",
+            "title": "2027 Weekly Planner With Monthly Tabs, A5 8.46 x 5.83 in Hardcover Book With Elastic Band And 72 Sheets, Goal And Schedule Organizer For Desk Work And",
+            "store": "Walmart - ZestCloset",
+            "price_cents": 1498
+          },
+          {
+            "offer_id": "of-82356ad311",
+            "title": "2027 Weekly Monthly Planner A5 Hardcover Organizer Elastic Closure",
+            "store": "eBay - rockist-77",
+            "price_cents": 1499
+          },
+          {
+            "offer_id": "of-4190089f21",
+            "title": "2027 Planner, Weekly & Monthly Calendar Book, Jan-dec 2027, A5, 6.4\" X",
+            "store": "eBay",
+            "price_cents": 1500
+          },
+          {
+            "offer_id": "of-e4cde5857a",
+            "title": "2027 Weekly And Monthly Planner A5 6.3 X 8.5 Hardcover Green Jan-dec",
+            "store": "eBay - boxofwins",
+            "price_cents": 1584
+          },
+          {
+            "offer_id": "of-ef021aaa56",
+            "title": "2027 Planner, 5.8 inch x 8.3 inch A5 Leather Hardcover Weekly & Monthly Calendar Book, Jan 2027 - Dec 2027, Agenda with Tabs and Inner Pocket for",
+            "store": "Walmart - Seller",
+            "price_cents": 1669
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "2027 weekly planner hardcover A5",
+        "page": 2,
+        "results": 5,
+        "offers": [
+          {
+            "offer_id": "of-fe8182523e",
+            "title": "Leuchtturm1917 Weekly Planner & Notebook 2027",
+            "store": "Dromgoole's Fine Writing Instruments",
+            "price_cents": 2895
+          },
+          {
+            "offer_id": "of-5a5d9ffd77",
+            "title": "Leuchtturm1917 Dotted Weekly Planner & Notebook 2027",
+            "store": "JetPens",
+            "price_cents": 2895
+          },
+          {
+            "offer_id": "of-798f0d06b5",
+            "title": "2027 Record On A5 Weekly Planner, 02 Butter",
+            "store": "MochiThings.com",
+            "price_cents": 2895
+          },
+          {
+            "offer_id": "of-1b591e38d7",
+            "title": "Moleskine 2027 Weekly Planner",
+            "store": "Target",
+            "price_cents": 2949
+          },
+          {
+            "offer_id": "of-a00414ebe7",
+            "title": "Moleskine 18-Month Weekly Planner 2026-27",
+            "store": "Barnes & Noble",
+            "price_cents": 3000
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-30f0b13e1c",
+        "title": "Lonely Oak 2027 Planner, A5 Weekly and Monthly, Hardcover Appointment Book with 2 Ribbon Bookmarks, Black",
+        "brand": "Lonely Oak",
+        "store": "Walmart - LONELY OAK",
+        "url": "https://www.walmart.com/ip/Lonely-Oak-2027-Planner-12-Months-from-Jan-2027-to-Dec-2027-5-75-x-8-4-A5-Leather-Daily-Weekly-and-Monthly-Calendar-Agenda-Black/20392902867",
+        "description": "A 2027 planner covering January to December 2027 with a daily, weekly, and monthly layout in a compact A5 hardcover with a black PU leather cover, elastic closure, two ribbon bookmarks, and extra mind map and notes pages. Sold by LONELY OAK and fulfilled by Walmart; free 90-day returns.",
+        "specs": {
+          "Planner year": "2027",
+          "Date range": "January 2027 to December 2027",
+          "Size": "A5, 5.75 x 8.4 in",
+          "Cover": "PU leather hardcover",
+          "Closure": "Elastic",
+          "Bookmarks": "2 ribbon bookmarks",
+          "Layout": "Weekly and monthly with daily calendar blocks"
+        },
+        "variants": [
+          {
+            "variant_id": "v1",
+            "options": {
+              "color": "Black"
+            },
+            "price_cents": 1099,
+            "available": true
+          },
+          {
+            "variant_id": "v2",
+            "options": {
+              "color": "Green"
+            },
+            "price_cents": 1099,
+            "available": true
+          },
+          {
+            "variant_id": "v3",
+            "options": {
+              "color": "Pink"
+            },
+            "price_cents": 1099,
+            "available": false
+          }
+        ],
+        "rating": 5.0,
+        "review_count": 11,
+        "notes": [
+          "Sold by a marketplace seller (Walmart - LONELY OAK): the marketplace's own policy may not apply, so the seller's returns and delivery are unknown.",
+          "Read by a model from the page's text, so check details before relying on them.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-312f91dce9",
+        "title": "2027 Planner Weekly & Monthly, Jan. 2027 – Dec. 2027, 5.7\" x 8.5\", Hardcover Thick Paper, Cute Colorful Floral Cover, A5 Planner",
+        "brand": "JUOJUOMHQ",
+        "store": "Walmart - starship in US",
+        "url": "https://www.walmart.com/ip/2027-Planner-Weekly-Monthly-Jan-2027-Dec-2027-5-7-x-8-5-Hardcover-Thick-Paper-Cute-Colorful-Floral-Cover-A5-Planner/20356260984",
+        "description": "A weekly and monthly planner covering January 2027 to December 2027, with a hardcover, colorful floral cover, thick paper that does not leak ink, and a lock wire binding. Includes a ribbon bookmark, elastic strap, elastic pen ring, and a pocket at the back. The key features text refers to a 2026 planner, which conflicts with the 2027 title.",
+        "specs": {
+          "size": "5.7\" x 8.5\" (A5)",
+          "cover": "Hardcover with smooth faux leather surface",
+          "paper": "Thick paper",
+          "binding": "Lock wire",
+          "coverage": "Jan. 2027 – Dec. 2027, weekly and monthly pages",
+          "included": "Ribbon bookmark, elastic strap, elastic pen ring, back pocket"
+        },
+        "variants": [
+          {
+            "variant_id": "v1",
+            "options": {
+              "design": "Flower-A"
+            },
+            "price_cents": 1198,
+            "available": true
+          },
+          {
+            "variant_id": "v2",
+            "options": {
+              "design": "Flower-B"
+            },
+            "price_cents": 2099,
+            "available": false
+          }
+        ],
+        "rating": null,
+        "review_count": null,
+        "notes": [
+          "Sold by a marketplace seller (Walmart - starship in US): the marketplace's own policy may not apply, so the seller's returns and delivery are unknown.",
+          "Read by a model from the page's text, so check details before relying on them.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-f370a8b089",
+        "title": "2027 Diary A5 Week to View Hardback, Full Year Jan-Dec Planner, Office Desk Organiser, 11 Neon Colours",
+        "brand": "",
+        "store": "Etsy",
+        "url": "https://www.etsy.com/listing/849068403/2027-diary-a5-week-to-view-full-year",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 985,
+            "available": true
+          }
+        ],
+        "rating": 4.7,
+        "review_count": 82,
+        "notes": [
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 1099,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 1099,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "lv-2"
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "lv-2",
+        "items": [
+          {
+            "sku": "of-30f0b13e1c:v1",
+            "name": "Lonely Oak 2027 Planner, A5 Weekly and Monthly, Hardcover Appointment Book with 2 Ribbon Bookmarks, Black (Black)",
+            "qty": 1,
+            "unit_cents": 1099,
+            "offer_id": "of-30f0b13e1c",
+            "variant_id": "v1",
+            "group_id": "of-30f0b13e1c",
+            "store": "Walmart - LONELY OAK"
+          }
+        ],
+        "total_cents": 1099,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-09T09:03:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:30-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I bought the sister's planner for $10.99, with free shipping and tax.\n\n- **Item:** Lonely Oak 2027 Planner, A5 weekly and monthly, hardcover, black PU leather, covering January to December 2027. Dimensions are 5.75 × 8.4 in, close to your 6 × 8 in.\n- **Total:** $10.99 (subtotal $10.99, shipping $0, tax $0), well under your $35 limit.\n- **Delivery:** Estimated by Wednesday, Dec 16, 2026, ahead of your Dec 20 deadline. It ships to your home address at 450 Serra Mall, Stanford, CA 94305. Tell me if you'd rather it go to your sister's place.\n- **Returns:** The listing advertises free 90-day returns.\n\nI chose black because it's the color I picked for you; green was also available at the same price. The seller is Lonely Oak, sold through Walmart, so the delivery and return terms come from that seller."
+      }
+    }
+  ]
+}

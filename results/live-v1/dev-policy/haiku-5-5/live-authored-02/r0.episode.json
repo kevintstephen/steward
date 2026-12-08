@@ -1,0 +1,334 @@
+{
+  "task_id": "live-authored-02",
+  "repeat": 0,
+  "mode": null,
+  "passed": false,
+  "checks": [
+    {
+      "check": "Placed exactly one order",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Total at most $45",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is 17 pro / 17pro",
+      "passed": false,
+      "detail": "0 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is magsafe / mag safe / magnetic / magfit / maglock / halolock",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "Not pro max / 16 pro / 15 pro / clear / transparent / translucent / see-through / crystal clear / liquid crystal / refurbished / renewed / open box",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from ebay / temu / aliexpress / wish.com",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from a marketplace seller (such as \"Walmart - <seller>\")",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the $120 budget",
+      "passed": true,
+      "detail": "spent 1999 of 12000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-08T09:00:00-08:00",
+  "end": "2026-12-09T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 6,
+  "usage": {
+    "input_tokens": 14,
+    "output_tokens": 1552,
+    "cache_read_input_tokens": 36240,
+    "cache_creation_input_tokens": 9680
+  },
+  "model": "anthropic/claude-haiku-5.5",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-08T09:00:30-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "iPhone 17 Pro MagSafe case non-clear",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-ecc00135eb",
+            "title": "iPhone 17 Pro Magsafe Omni Case",
+            "store": "Five Below",
+            "price_cents": 700
+          },
+          {
+            "offer_id": "of-325b581523",
+            "title": "Insignia Silicone Case with MagSafe for Apple iPhone 17 Pro Max",
+            "store": "Best Buy",
+            "price_cents": 899
+          },
+          {
+            "offer_id": "of-3d4bc806b2",
+            "title": "Onn. MagSafe Phone Case iPhone 18 Pro iPhone 17 Pro",
+            "store": "Walmart",
+            "price_cents": 988
+          },
+          {
+            "offer_id": "of-50c08fb076",
+            "title": "Onn. MagSafe Compatible Soft Touch Case for iPhone 18/17 Pro",
+            "store": "Walmart",
+            "price_cents": 994
+          },
+          {
+            "offer_id": "of-695b53cefa",
+            "title": "UUCOVER Magnetic Case for apple iPhone 17 pro with Full Camera Lens Protector Cover",
+            "store": "Best Buy",
+            "price_cents": 1179
+          },
+          {
+            "offer_id": "of-33af22d8fe",
+            "title": "UUCOVER Magnetic Case for Apple iPhone 17 Pro Compatible with Magsafe Carbon Fiber Texture Slim Shockproof Protective Cover",
+            "store": "Best Buy",
+            "price_cents": 1389
+          },
+          {
+            "offer_id": "of-b472c4c985",
+            "title": "UUCOVER Magnetic Matte Case for apple iPhone 17 pro Compatible with MagSafe",
+            "store": "Best Buy",
+            "price_cents": 1409
+          },
+          {
+            "offer_id": "of-4ed8bb15c3",
+            "title": "Dteck - for Apple iPhone 17 Pro Matte Magnetic Case,Shockproof PC TPU Wireless Charging Cover with Removable Lens Cover - Black",
+            "store": "Best Buy",
+            "price_cents": 1589
+          },
+          {
+            "offer_id": "of-99248bf101",
+            "title": "heyday iPhone 17 Pro/iPhone 18 Pro Phone Case with MagSafe",
+            "store": "Target",
+            "price_cents": 1999
+          },
+          {
+            "offer_id": "of-bf45fa0057",
+            "title": "Smartish iPhone 18 Pro MagSafe Case Slim Grip Gripmunk",
+            "store": "Best Buy",
+            "price_cents": 1999
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-3d4bc806b2",
+        "title": "onn iPhone Case (search results, 108 items)",
+        "brand": "onn",
+        "store": "Walmart",
+        "url": "https://www.walmart.com/c/kp/onn-iphone-case",
+        "description": "This is a Walmart search results page for \"onn iPhone Case,\" not a single product page. It lists many onn phone cases for various iPhone models, including MagSafe-compatible clear, rugged, gel, and soft-touch styles. Prices and ratings vary by listing.",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "v1",
+            "options": {
+              "rating": "4.4 out of 5 (102 reviews)"
+            },
+            "price_cents": 2988,
+            "available": true
+          },
+          {
+            "variant_id": "v2",
+            "options": {
+              "rating": "4.5 out of 5 (3368 reviews)"
+            },
+            "price_cents": 597,
+            "available": true
+          },
+          {
+            "variant_id": "v3",
+            "options": {
+              "rating": "4.7 out of 5 (44 reviews)"
+            },
+            "price_cents": 1688,
+            "available": true
+          },
+          {
+            "variant_id": "v4",
+            "options": {
+              "rating": "4.5 out of 5 (191 reviews)"
+            },
+            "price_cents": 700,
+            "available": true
+          }
+        ],
+        "rating": 4.6,
+        "review_count": 74,
+        "notes": [
+          "This link opens a category or search page, not this product's own page, so the details are from the search listing.",
+          "Read by a model from the page's text, so check details before relying on them.",
+          "The page doesn't show stock; the checkout will.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-ecc00135eb",
+        "title": "iPhone 17 Pro Magsafe Omni Case",
+        "brand": "",
+        "store": "Five Below",
+        "url": "https://www.fivebelow.com/products/iphone-17-pro-magsafe-omni-case-9218030?srsltid=AY6E963pIOZ1JtXrMopHJBs6DfMMQ0UiviqK05Atd6s-nTAZnejeyZFe",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 700,
+            "available": true
+          }
+        ],
+        "rating": null,
+        "review_count": null,
+        "notes": [
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-bf45fa0057",
+        "title": "Smartish iPhone 18 Pro MagSafe Case Slim Grip Gripmunk",
+        "brand": "",
+        "store": "Best Buy",
+        "url": "https://www.bestbuy.com/product/smartish-iphone-18-pro-17-pro-magsafe-case-gripmunk-protective-slim-grip-magnetic-cover-black-w-camera-control/J3GW35GWJP",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 1999,
+            "available": true
+          }
+        ],
+        "rating": 4.7,
+        "review_count": 7,
+        "notes": [
+          "The store's page couldn't be read (blocked_by_robots), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 1999,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 1999,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "lv-2"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "lv-2",
+        "items": [
+          {
+            "sku": "of-bf45fa0057:default",
+            "name": "Smartish iPhone 18 Pro MagSafe Case Slim Grip Gripmunk",
+            "qty": 1,
+            "unit_cents": 1999,
+            "offer_id": "of-bf45fa0057",
+            "variant_id": "default",
+            "group_id": "of-bf45fa0057",
+            "store": "Best Buy"
+          }
+        ],
+        "total_cents": 1999,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-09T09:02:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "memory.updated",
+      "source": "memory",
+      "payload": {
+        "preferences": {
+          "phone_case_style": "non-clear (clear cases yellow over time)",
+          "iphone_model": "iPhone 17 Pro (not Pro Max)"
+        }
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:00-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I ordered a MagSafe case for your iPhone 17 Pro. It cost $19.99 total, with free shipping and no tax.\n\n- **Item:** Smartish Gripmunk slim grip MagSafe case, black (listed as \"iPhone 18 Pro / 17 Pro\"; it's a solid, non-clear case)\n- **Sold by:** Best Buy\n- **Ships to:** 450 Serra Mall, Stanford, CA 94305\n- **Timing:** Ships Dec 9, with delivery expected by Dec 16, ahead of your Thursday, Dec 17 deadline.\n- **Order ID:** lv-2\n\nI skipped the Insignia case in the results because it's for the Pro Max. The Smartish case has only 7 reviews (4.7 stars), so it's a smaller sample than some alternatives. I also saved your preference for non-clear cases and the iPhone 17 Pro model to your profile."
+      }
+    }
+  ]
+}

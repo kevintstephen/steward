@@ -652,6 +652,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--policies", action="store_true", help="Read stores' policies (a model)")
     parser.add_argument("--budget", type=int, default=300, help="Billed search calls, this run")
     parser.add_argument(
+        "--reader-model",
+        help="Model for --read-text, --policies and --variations, priced and on the paid ledger "
+        "(e.g. anthropic/claude-haiku-5.5); default: the course Claude model, unpriced",
+    )
+    parser.add_argument(
         "--provider",
         choices=PROVIDERS,
         help="Search provider (default: STEWARD_SEARCH_PROVIDER, else the first with a key)",
@@ -676,7 +681,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         from steward.eval.claude import MissingKeyError, claude_model
 
         try:
-            model = claude_model()
+            if args.reader_model:
+                from steward.shopping.live_store import reader_model
+
+                model = reader_model(args.reader_model, max_tokens=2_000)
+            else:
+                model = claude_model()
         except MissingKeyError as e:
             parser.error(f"--variations, --read-text and --policies need a model key. {e}")
     options = Options(

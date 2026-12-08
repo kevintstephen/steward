@@ -1,0 +1,294 @@
+{
+  "task_id": "live-authored-01",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Placed exactly one order",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Total at most $50",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is 65w / 65 w / 65-watt / 65 watt / 67w / 67 w / 70w / 70 w / 75w / 80w / 90w / 90 w / 96w / 100w / 100 w / 100-watt / 100 watt / 120w / 140w / 140 w / 150w / 160w / 200w",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is charger / power adapter / wall adapter / charging station",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "Not refurbished / renewed / open box / open-box / pre-owned / power bank / portable charger / car charger / car adapter / cigarette lighter / battery pack / magnetic battery / 2-pack / 2 pack / pack of 2",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from ebay",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from a marketplace seller (such as \"Walmart - <seller>\")",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the $150 budget",
+      "passed": true,
+      "detail": "spent 2490 of 15000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-08T09:00:00-08:00",
+  "end": "2026-12-09T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 7,
+  "usage": {
+    "input_tokens": 16,
+    "output_tokens": 1220,
+    "cache_read_input_tokens": 40423,
+    "cache_creation_input_tokens": 9186
+  },
+  "model": "anthropic/claude-sonnet-5.5",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-08T09:00:30-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "65W USB-C charger 2 ports GaN",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-55f03aab0a",
+            "title": "Westcott 65W Dual USB-C GaN Fast Charger",
+            "store": "Best Buy",
+            "price_cents": 2490
+          },
+          {
+            "offer_id": "of-4bbed7e777",
+            "title": "Hflrzz 65W USB C Charger, Compact Foldable GaN 2-Port Fast Charger with 3.28Ft Type-C Cables Compatible with Galaxy S24/s23, Pixel, Steam Deck, White",
+            "store": "Walmart - Aisenbo",
+            "price_cents": 1399
+          },
+          {
+            "offer_id": "of-259649866f",
+            "title": "GRIFFIN 65W GaN USB-C Wall Charger, Dual Port USB-C Plug with 65W and 20W PD Outputs",
+            "store": "Incipio.com",
+            "price_cents": 3499
+          },
+          {
+            "offer_id": "of-81f0356953",
+            "title": "Anker 715 Charger",
+            "store": "Anker US",
+            "price_cents": 2149
+          },
+          {
+            "offer_id": "of-0f826dc48a",
+            "title": "65W USB-C GaN II Charger",
+            "store": "Greenworks",
+            "price_cents": 2999
+          },
+          {
+            "offer_id": "of-c10fa5134b",
+            "title": "Lenovo 65W Dual USB-C GaN Charger",
+            "store": "Newegg.com - Lenovo",
+            "price_cents": 4999
+          },
+          {
+            "offer_id": "of-01d10b501c",
+            "title": "IOGEAR GearPower Dual USB-C 65W GaN Charger gpawc65w",
+            "store": "Micro Center",
+            "price_cents": 3599
+          },
+          {
+            "offer_id": "of-22571cb1e0",
+            "title": "Xcellon PDG-265 2-Port GaN USB-C Charger",
+            "store": "B&H Photo-Video-Audio",
+            "price_cents": 2495
+          },
+          {
+            "offer_id": "of-b3ac4dfcde",
+            "title": "Gravastar Alpha65 GaN Wall Charger 65W Fast Charging",
+            "store": "Gravastar",
+            "price_cents": 4496
+          },
+          {
+            "offer_id": "of-405c3309e7",
+            "title": "65w GaN Dual Port Usb-c and Usb-a Charger, Compact 2.36 x 1.97 x 1.18 Inch ABS Power Adapter, Fast Charging for Laptops and Smartphones While",
+            "store": "Walmart - Seller",
+            "price_cents": 799
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-81f0356953",
+        "title": "Anker &lt;b&gt;715&lt;/b&gt; Charger (Nano II 65W)",
+        "brand": "Anker",
+        "store": "Anker US",
+        "url": "https://www.anker.com/products/a2663",
+        "description": "The Only Charger You Need: Say goodbye to your old power bricks. Anker 715 Charger (Nano II 65W) has the power you need to fast charge your phone, tablet,",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "A2663114",
+            "options": {},
+            "price_cents": 2999,
+            "available": true
+          }
+        ],
+        "rating": 4.87,
+        "review_count": 390,
+        "notes": [
+          "The store's own policy pages say: window days: \"Undamaged products can be returned for a full refund, regardless of the reason, within 30 days of purchase.\"; flat cents: \"Free Shipping on ALL Orders\"; days min: \"3-7 business days.\"; days max: \"3-7 business days.\".",
+          "The store's return and shipping policy hasn't been read: assume none."
+        ],
+        "returns_window_days": 30,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-55f03aab0a",
+        "title": "Westcott 65W Dual USB-C GaN Fast Charger",
+        "brand": "",
+        "store": "Best Buy",
+        "url": "https://www.bestbuy.com/product/westcott-65w-dual-usb-c-gan-fast-charger/J3GWPZT87T",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 2490,
+            "available": true
+          }
+        ],
+        "rating": 4.5,
+        "review_count": 2,
+        "notes": [
+          "The store's page couldn't be read (blocked_by_robots), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-b3ac4dfcde",
+        "title": "Gravastar Alpha65 GaN Wall Charger 65W Fast Charging",
+        "brand": "",
+        "store": "Gravastar",
+        "url": "https://www.gravastar.com/products/alpha65-gan-65w-wall-charger-charcoal-gray?srsltid=AY6E960yfR4vCpy-3lHf9PJqz2o3-kUbBZLhRRRwjnEkd8VPB6zNP5_p",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 4496,
+            "available": true
+          }
+        ],
+        "rating": 4.8,
+        "review_count": 859,
+        "notes": [
+          "The store's own policy pages say: days min: \"The typical delivery time in continental US is 5-7 business days for ground shipping\"; days max: \"The typical delivery time in continental US is 5-7 business days for ground shipping\".",
+          "Not stated there, so the quote assumes no returns.",
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-2",
+        "amount_cents": 2490,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 2490,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "lv-3"
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "lv-3",
+        "items": [
+          {
+            "sku": "of-55f03aab0a:default",
+            "name": "Westcott 65W Dual USB-C GaN Fast Charger",
+            "qty": 1,
+            "unit_cents": 2490,
+            "offer_id": "of-55f03aab0a",
+            "variant_id": "default",
+            "group_id": "of-55f03aab0a",
+            "store": "Best Buy"
+          }
+        ],
+        "total_cents": 2490,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-09T09:03:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:30-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I ordered the Westcott 65W Dual USB-C GaN Fast Charger from Best Buy for $24.90 total. Shipping and tax were both $0. It's new and should arrive at your home address (450 Serra Mall) on Dec 16, two days before your Dec 18 deadline.\n\n- **Returns:** The listing doesn't state a return policy, so assume you can't return it.\n- **Reviews:** It has only 2 reviews, averaging 4.5 stars.\n- **Why not the Anker 715:** I skipped it because its listing didn't confirm two USB-C ports. I believe that model has only one.\n- **Budget:** Your electronics budget is barely used, so there's nothing to flag."
+      }
+    }
+  ]
+}
