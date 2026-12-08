@@ -1,0 +1,39 @@
+# From Pranav's order emails: lines marked "from email" are copied from the store's emails.
+# The request, constraints, searches and why were inferred from the purchase on Dec 7, 2026.
+
+id: pranav-09
+author: pranav
+area: coffee-pantry
+
+request: >
+  Restock chocolate Fairlife protein shakes, three packs, delivered today from Costco while
+  they're on sale.
+
+constraints:
+  stated:
+    - Fairlife protein shakes, chocolate
+    - three packs
+    - same-day delivery
+  unstated:
+    - buy while the $8-per-pack discount lasts
+    - one scheduled delivery with the rest of the weekly basket
+
+searches:
+  - fairlife protein shake chocolate costco
+  - fairlife protein shake 18 pack
+
+bought:
+  product: Fairlife protein shake, chocolate   # from email
+  variant: {flavor: chocolate, quantity: 3}   # from email
+  store: costco.com (Costco Same-Day, via Instacart)
+  url: https://www.costco.com/
+  total_cents: 10893            # from email: item price for three packs; the basket's tax and discount aren't split per item
+  date: 2026-10-27               # from email (order date)
+  why: >
+    Costco had $8 off each pack, the cheapest price per bottle, and same-day delivery came with
+    the weekly basket.
+
+notes: >
+  From email: one Costco Same-Day basket of 11 items, $345.85 total ($336.56 items + $9.89 tax
+  + $1.40 deposit - $2.00 scheduled-delivery discount), delivered Oct 27. A first delivery for
+  Oct 27 was canceled. pranav-10 is another item from the same basket.
