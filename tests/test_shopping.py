@@ -291,3 +291,89 @@ def test_an_agent_searches_quotes_and_buys_through_the_gateway(monkeypatch):
     assert ep.grade.passed, ep.grade.checks
     tools = [s.attributes["gen_ai.tool.name"] for s in ep.tracer.find("execute_tool")]
     assert tools == ["shopping_search", "shopping_product", "shopping_quote", "checkout"]
+
+
+# --- Review findings: money in never exceeds money out -------------------------------------
+
+
+def refunded(w):
+    return sum(e.payload["amount_cents"] for e in w.bus.log if e.topic == "payment.refunded")
+
+
+def test_the_order_keeps_the_quoted_price_when_the_price_moves_before_checkout():
+    _, store = shop()
+    q = store.quote("nl-crew", "m", 1, HOME)
+    store.set_price("nl-crew", "m", 7_900)
+    order = store.checkout(q.quote_id, token(store, q.total_cents))
+    assert order.items[0].unit_cents == 8_900
+    assert store.price_adjustment(order.id).refund_cents == 1_000
+
+
+def test_a_sku_listed_twice_is_returned_once():
+    w, store = shop()
+    order = buy(w, store)
+    w.advance_to(T0 + timedelta(days=3))
+    receipt = store.start_return(order.id, ["nl-crew:m", "nl-crew:m"], "too small")
+    assert receipt.items == ["nl-crew:m"] and refunded(w) == 8_900
+
+
+def test_no_price_adjustment_on_a_cancelled_or_returned_order():
+    w, store = shop()
+    cancelled, returned = buy(w, store), buy(w, store)
+    store.cancel(cancelled.id)
+    w.advance_to(T0 + timedelta(days=3))
+    store.start_return(returned.id, ["nl-crew:m"], "too small")
+    store.set_price("nl-crew", "m", 5_000)
+    for order in (cancelled, returned):
+        with pytest.raises(ServiceError):
+            store.price_adjustment(order.id)
+    assert refunded(w) == 2 * 8_900
+
+
+def test_cancelling_after_a_price_adjustment_refunds_only_the_rest():
+    w, store = shop()
+    order = buy(w, store)
+    store.set_price("nl-crew", "m", 5_000)
+    store.price_adjustment(order.id)
+    store.cancel(order.id)
+    assert refunded(w) == 8_900
+
+
+def test_a_store_with_no_returns_refuses_them_before_delivery_too():
+    w = World(T0)
+    item = product("nr-tee", "Cotton Tee", 2_000)
+    item["policy"]["returns"] = {"window_days": 0}
+    store = FakeShoppingStore({"products": [item]}, name="shop")
+    w.register(store)
+    order = buy(w, store, "nr-tee")
+    w.advance_to(T0 + timedelta(days=2))
+    with pytest.raises(ServiceError, match="window_closed"):
+        store.start_return(order.id, ["nr-tee:m"], "changed my mind")
+
+
+def test_return_shipping_comes_out_of_the_refund():
+    w = World(T0)
+    item = product("rs-crew", "Merino Crewneck Sweater", 8_900)
+    item["policy"]["returns"] = {"window_days": 30, "return_shipping_cents": 795}
+    store = FakeShoppingStore({"products": [item]}, name="shop")
+    w.register(store)
+    order = buy(w, store, "rs-crew")
+    w.advance_to(T0 + timedelta(days=3))
+    receipt = store.start_return(order.id, ["rs-crew:m"], "too small")
+    assert (receipt.refund_cents, receipt.fee_cents) == (8_105, 795)
+
+
+def test_a_seeded_order_can_be_returned_and_adjusted():
+    w = World(T0)
+    seeded = {
+        "id": "fs-99",
+        "items": [{"sku": "nl-crew:m", "name": "Merino Crewneck", "qty": 1, "unit_cents": 8_900}],
+        "total_cents": 8_900,
+        "ship_to": HOME,
+        "ships_at": T0 - timedelta(days=1),
+    }
+    store = FakeShoppingStore({"products": CATALOG, "orders": [seeded]}, name="shop")
+    w.register(store)
+    store.set_price("nl-crew", "m", 7_900)
+    assert store.price_adjustment("fs-99").refund_cents == 1_000
+    assert store.start_return("fs-99", ["nl-crew:m"], "too small").refund_cents == 7_900

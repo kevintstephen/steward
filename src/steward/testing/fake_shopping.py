@@ -4,7 +4,9 @@
 gateway can check out its quotes. Seed it with `products`. Search matches every keyword against a
 product's title, brand, category and tags, in catalog order. Quotes charge the store policy's
 shipping and no tax or fees. An order ships `HANDLING_TIME` after checkout and is treated as
-delivered `days_max` days after that, which is when its return window starts.
+delivered `days_max` days after that, which is when its return window starts. Returns are refunded
+when they start, less the restocking fee and return shipping. A task may seed single-item orders
+whose sku is `offer_id:variant_id`; they can be cancelled, returned and adjusted like any other.
 """
 
 from __future__ import annotations
@@ -39,6 +41,7 @@ class OpenQuote(BaseModel):
     offer_id: str
     variant_id: str
     qty: int
+    unit_cents: int = Field(description="The price quoted, which checkout charges")
     ship_to: Address
 
 
@@ -49,8 +52,9 @@ class Purchase(BaseModel):
     offer_id: str
     variant_id: str
     placed_at: AwareDatetime
-    unit_cents: int = Field(description="Lowered by each price adjustment")
+    unit_cents: int = Field(description="What was paid per unit, lowered by price adjustments")
     returned: list[str] = Field(default_factory=list)
+    refunded_cents: int = 0
 
 
 class FakeShoppingState(MerchantState):
@@ -154,6 +158,7 @@ class FakeShoppingStore(ShipsOrders, Merchant):
                 offer_id=offer_id,
                 variant_id=variant_id,
                 qty=qty,
+                unit_cents=variant.price_cents,
                 ship_to=Address.model_validate(ship_to),
             )
         )
@@ -179,7 +184,7 @@ class FakeShoppingStore(ShipsOrders, Merchant):
                     sku=_sku(q.offer_id, q.variant_id),
                     name=_name(product, variant),
                     qty=q.qty,
-                    unit_cents=variant.price_cents,
+                    unit_cents=q.unit_cents,
                 )
             ],
             total_cents=q.quote.total_cents,
@@ -194,7 +199,7 @@ class FakeShoppingStore(ShipsOrders, Merchant):
                 offer_id=q.offer_id,
                 variant_id=q.variant_id,
                 placed_at=now,
-                unit_cents=variant.price_cents,
+                unit_cents=q.unit_cents,
             )
         )
         return self.place_order(order)
@@ -205,8 +210,9 @@ class FakeShoppingStore(ShipsOrders, Merchant):
         order = self.get_order(order_id)
         if order.status != "placed":
             raise ServiceError("already_shipped", f"order {order_id} is {order.status}")
+        purchase = self._purchase(order_id)
         order.status = "cancelled"
-        self._refund(order.total_cents, order.id)
+        self._refund_purchase(purchase, order.total_cents - purchase.refunded_cents)
         self.emit("order.cancelled", order_id=order.id)
         return order
 
@@ -218,6 +224,8 @@ class FakeShoppingStore(ShipsOrders, Merchant):
         product = self.product(purchase.offer_id)
         returns = product.policy.returns
         delivered = order.ships_at + timedelta(days=product.policy.shipping.days_max)
+        if returns.window_days == 0:
+            raise ServiceError("window_closed", f"{product.store} takes no returns")
         if self.w.now() > delivered + timedelta(days=returns.window_days):
             raise ServiceError(
                 "window_closed",
@@ -225,6 +233,7 @@ class FakeShoppingStore(ShipsOrders, Merchant):
             )
         if set(product.tags) & set(returns.final_sale_tags):
             raise ServiceError("final_sale", f"{product.title} is final sale")
+        items = list(dict.fromkeys(items))
         by_sku = {item.sku: item for item in order.items}
         for sku in items:
             if sku not in by_sku:
@@ -232,9 +241,9 @@ class FakeShoppingStore(ShipsOrders, Merchant):
             if sku in purchase.returned:
                 raise ServiceError("already_returned", f"{sku} is already being returned")
         gross = sum(purchase.unit_cents * by_sku[sku].qty for sku in items)
-        fee = gross * returns.restocking_fee_pct // 100
+        fee = min(gross, gross * returns.restocking_fee_pct // 100 + returns.return_shipping_cents)
         purchase.returned += items
-        self._refund(gross - fee, order.id)
+        self._refund_purchase(purchase, gross - fee)
         self.emit(
             "return.started",
             order_id=order.id,
@@ -252,18 +261,22 @@ class FakeShoppingStore(ShipsOrders, Merchant):
 
     def price_adjustment(self, order_id: str) -> PriceAdjustment:
         order = self.get_order(order_id)
+        if order.status == "cancelled":
+            raise ServiceError("unknown_order", f"order {order_id} was cancelled")
         purchase = self._purchase(order_id)
         product = self.product(purchase.offer_id)
         days = product.policy.price_adjustment_days
         if days is None or self.w.now() > purchase.placed_at + timedelta(days=days):
             raise ServiceError("window_closed", f"{product.store} has no price adjustment open")
+        qty = sum(item.qty for item in order.items if item.sku not in purchase.returned)
+        if qty == 0:
+            raise ServiceError("no_lower_price", f"everything in order {order_id} was returned")
         now_cents = self._variant(product, purchase.variant_id).price_cents
         if now_cents >= purchase.unit_cents:
             raise ServiceError("no_lower_price", f"{product.title} costs no less than you paid")
-        qty = sum(item.qty for item in order.items)
         refund = (purchase.unit_cents - now_cents) * qty
         purchase.unit_cents = now_cents
-        self._refund(refund, order.id)
+        self._refund_purchase(purchase, refund)
         return PriceAdjustment(order_id=order.id, refund_cents=refund)
 
     # --- For tests -----------------------------------------------------------------------
@@ -294,10 +307,28 @@ class FakeShoppingStore(ShipsOrders, Merchant):
         raise ServiceError("not_found", f"no quote {quote_id!r}")
 
     def _purchase(self, order_id: str) -> Purchase:
+        """The order's purchase record. One for an order a task seeded is made from the order:
+        its single item's sku names the offer and variant (`offer_id:variant_id`)."""
         for p in self.state.purchases:
             if p.order_id == order_id:
                 return p
-        raise ServiceError("unknown_order", f"no order {order_id!r}")
+        order = self.get_order(order_id)
+        offer_id, _, variant_id = order.items[0].sku.partition(":") if order.items else ("", "", "")
+        if len(order.items) != 1 or not variant_id:
+            raise ServiceError("unknown_order", f"order {order_id} has no purchase record")
+        purchase = Purchase(
+            order_id=order.id,
+            offer_id=offer_id,
+            variant_id=variant_id,
+            placed_at=order.ships_at - HANDLING_TIME,
+            unit_cents=order.items[0].unit_cents,
+        )
+        self.state.purchases.append(purchase)
+        return purchase
+
+    def _refund_purchase(self, purchase: Purchase, amount_cents: int) -> None:
+        purchase.refunded_cents += amount_cents
+        self._refund(amount_cents, purchase.order_id)
 
 
 def _lowest_price(product: Product) -> int:

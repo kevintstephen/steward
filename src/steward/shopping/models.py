@@ -62,7 +62,9 @@ class ShippingPolicy(BaseModel):
 
 class ReturnPolicy(BaseModel):
     window_days: int = Field(default=30, ge=0, description="0 means no returns")
-    free: bool = True
+    return_shipping_cents: int = Field(
+        default=0, ge=0, description="Taken from each return's refund; 0 means free returns"
+    )
     restocking_fee_pct: int = Field(default=0, ge=0, le=100)
     final_sale_tags: list[str] = Field(
         default_factory=list, description="Product tags this store never takes back"
