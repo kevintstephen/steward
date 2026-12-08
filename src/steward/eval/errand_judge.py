@@ -195,6 +195,14 @@ def judge_experiment(
     return out
 
 
+def catalog_prices(model_id: str):
+    """`model_id`'s prices from OpenRouter's model list, so the cap counts real cost."""
+    from steward.eval import claude
+    from steward.eval.model_catalog import fetch_catalog, lookup
+
+    return lookup(fetch_catalog(), claude.catalog_id(model_id)).prices
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m steward.eval.errand_judge",
@@ -211,7 +219,13 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     errands = {e.id: e for e in load_errands(list(args.errands.glob("*.yaml")))}
     tally = CostTally(ledger_at())
-    model = claude.make_model(args.model, effort="low", max_tokens=MAX_TOKENS, ledger=tally)  # type: ignore[arg-type]
+    model = claude.make_model(
+        args.model,
+        effort="low",
+        max_tokens=MAX_TOKENS,
+        prices=catalog_prices(args.model),
+        ledger=tally,  # type: ignore[arg-type]
+    )
     for exp in args.experiments:
         out = judge_experiment(exp, errands, model, tally, args.cap)
         n = len(out["episodes"])
