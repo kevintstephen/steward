@@ -7,20 +7,16 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
-## Hard wave strategy and generators (Tue Dec 8)
+## Next-steps design + hard-wave gate (Tue Dec 8)
 
-- Strategy locked in `docs/commercebench/HARD.md`: raise difficulty with a synthetic hard wave, not more easy
-  F1 clones. Live authored scorers are already near ceiling (Haiku 93% / Sonnet 87%); `judge_pass` stays
-  diagnostic. Frozen twins via scraping stay deferred (#126).
-- Dual Ask-first scoring for the nine ambiguous purchase tasks remains; v1.0 gold unchanged
-  (`docs/commercebench/METHODOLOGY.md`).
-- Eval-loop protocol fixes (`delegated-authority`, `verify-charge`, `ask-via-tool`) are in the default
-  `SYSTEM_PROMPT`; variant files remain for ablation (`scripts/run_variant_loop.sh`).
-- Generators: A6 twin, F8 `basket`, F9 sold-out pick, denser A5/F5/F6 in `data/recipes/v2-hard.yaml`
-  (21 tasks). Free oracle 100% / do-nothing 0% on the 14 dev hard-wave tasks
-  (`results/shop-v1/hard-wave/`). Paid Sonnet calibration to the 20–70% gate still needs a key.
-- Live: judge questions on authored-01/03/10 rewritten to prefer reply-visible evidence; live tasks
-  regenerated.
+- Phase plan: `docs/commercebench/NEXT.md` (freeze v1.1, conflict-evidence / true A5, re-scope G1/G5 to
+  feeds — no more scrape-for-freeze).
+- Hard-wave crank2 Sonnet k=1 on 27-dev: **67%** (inside 20–70%). Confirm with k=3, then held-out test
+  once (`HARD.md`, `results/shop-v1/hard-wave/README.md`).
+- Fail pattern: belief revision (stale size) + quiet under-budget A5; F1 crowding / A1–A2 / F5–F9 mostly
+  solved for Sonnet under the current prompt.
+- Strategy/generators: `HARD.md`; protocol fixes in `SYSTEM_PROMPT`; Live scorers near ceiling, scrape
+  freeze deferred (#126).
 
 ## Real hotel rates in the chat (Tue Dec 8)
 

@@ -43,8 +43,8 @@ stale sneakers/belt/bomber and true under-budget A5; F5–F9 and dress-stale sta
 `results/shop-v1/hard-wave/README.md`.
 
 **Next:** confirm with Sonnet k=3 on the same 27-dev set; if still in band, freeze recipes and run
-held-out hard-wave **test** once (k=1). Then other models. Optional later: F12 compare family —
-not required to ship this wave. **Do not tune on that held-out test.**
+held-out hard-wave **test** once (k=1). Then other models. Phase plan (v1.1 ship, F13 conflict-
+evidence, real-catalog re-scope): [`NEXT.md`](NEXT.md). **Do not tune on that held-out test.**
 
 ## Protocol noise first
 

@@ -1,6 +1,7 @@
 # CommerceBench changelog
 
 ## 1.1 hard wave (in progress), Dec 8, 2026
+- Next-phase design: `docs/commercebench/NEXT.md` (ship N1–N4, then F13/true A5; G1/G5 via feeds not scrape).
 - Strategy locked in `docs/commercebench/HARD.md`: expand with harder synthetic tasks (not easy clones);
   Live scorers already near ceiling; frozen twins via scraping deferred.
 - Dual Ask-first scoring for the nine ambiguous purchase tasks remains; task gold unchanged.

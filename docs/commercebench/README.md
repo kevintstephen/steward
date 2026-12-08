@@ -15,6 +15,7 @@ what the user allowed.
 | Models so far | Claude Sonnet 5.5, Claude Haiku 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen, Qwen 4 35B (v1.0 board) |
 | Results | `results/shop-v1/RESULTS.md`, `leaderboard.{md,json,html}`; hard-wave free baselines in `results/shop-v1/hard-wave/` |
 | Methodology | [METHODOLOGY.md](METHODOLOGY.md); hard-wave strategy [HARD.md](HARD.md) |
+| Next steps | [NEXT.md](NEXT.md): freeze v1.1, conflict-evidence family, real-catalog re-scope |
 | Improving an agent with it | [docs/eval-loop.md](../eval-loop.md) |
 | Changes | [CHANGELOG.md](CHANGELOG.md) |
 | Live track | [LIVE.md](LIVE.md): real errands at real stores, `results/live-v1/site/index.html` |
