@@ -42,6 +42,7 @@ from steward.shopping import ids
 from steward.shopping.live.http import Fetch, Response, fetch
 from steward.shopping.live.models import LiveProduct
 from steward.shopping.live.pages import PageReader
+from steward.shopping.live.policies import PolicyReader, StoreTerms
 from steward.shopping.live.search import MISSING_KEY, SearchHit, SerpApiSearch
 from steward.shopping.models import Product, StorePolicy
 
@@ -95,6 +96,7 @@ class Options:
     catalogs: bool = False  # pull each Shopify store's whole catalog
     catalog_cap: int = 2000
     read_text: bool = False  # let a model read pages that have no product data
+    policies: bool = False  # read each store's shipping and return policy (S4)
     budget: int = 300  # billed SerpApi searches allowed in one run
 
 
@@ -156,6 +158,7 @@ class Capture:
         options: Options = Options(),
         model: Model | None = None,
         clock: Callable[[], datetime] = lambda: datetime.now(UTC),
+        policy_reader: PolicyReader | None = None,
     ) -> None:
         self.out = out
         self.search = search
@@ -169,6 +172,8 @@ class Capture:
         self.manifest = self._load_manifest()
         self._billed_saved = 0
         self._shopify: dict[str, str] = {}  # domain: https base, for stores read through Shopify
+        self._bases: dict[str, str] = {}  # domain: https base, for every store with a page read
+        self.policy_reader = policy_reader
         self._errand = ""
         search.record = self._record_search
 
@@ -248,6 +253,9 @@ class Capture:
         if self.options.catalogs:
             for domain, base in sorted(self._shopify.items()):
                 self._catalog(domain, base)
+        if self.options.policies:
+            for domain, base in sorted(self._bases.items()):
+                self._policy(domain, base)
         for q in record_queries:
             for listing in q["listings"]:
                 listing["offer_ids"] = offers.get(listing["key"], [])
@@ -337,9 +345,7 @@ class Capture:
         done = self.out / "pages" / f"{offer_id}.json"
         if done.exists():  # already read in this capture (or before a resume)
             source = (json.loads(done.read_text()).get("product") or {}).get("source") or {}
-            if source.get("extracted_by") == "shopify_json":
-                parsed = urlparse(url)
-                self._shopify.setdefault(domain, f"{parsed.scheme}://{parsed.netloc}")
+            self._seen(domain, url, source.get("extracted_by") == "shopify_json")
             return offer_id
         self.recorder.responses.clear()
         try:
@@ -371,11 +377,30 @@ class Capture:
         }
         _write_json(self.out / "pages" / f"{offer_id}.json", page)
         self.recorder.responses.clear()
-        if source is not None and source.extracted_by == "shopify_json":
-            parsed = urlparse(url)
-            self._shopify.setdefault(domain, f"{parsed.scheme}://{parsed.netloc}")
+        self._seen(domain, url, source is not None and source.extracted_by == "shopify_json")
         self.manifest["errands"][self._errand]["products"] += 1
         return offer_id
+
+    def _seen(self, domain: str, url: str, shopify: bool) -> None:
+        parsed = urlparse(url)
+        base = f"{parsed.scheme}://{parsed.netloc}"
+        self._bases.setdefault(domain, base)
+        if shopify:
+            self._shopify.setdefault(domain, base)
+
+    def _policy(self, domain: str, base: str) -> None:
+        if self.policy_reader is None or domain in self.manifest["policies"]:
+            return
+        if (self.out / "policies" / f"{domain}.json").exists():
+            return
+        try:
+            terms = self.policy_reader.read(base, domain, domain in self._shopify)
+        except ServiceError as e:
+            self._fail(base, domain, e.code, e.message)
+            self.manifest["policies"][domain] = e.code
+            return
+        save_policy(self.out, domain, terms, self.policy_reader.raw)
+        self.manifest["policies"][domain] = "read"
 
     def _catalog(self, domain: str, base: str) -> None:
         path = self.out / "catalogs" / f"{domain}.jsonl"
@@ -416,7 +441,10 @@ class Capture:
         options = asdict(self.options)
         if path.exists():
             manifest = json.loads(path.read_text(encoding="utf-8"))
-            saved = {k: v for k, v in manifest.get("options", {}).items() if k != "budget"}
+            manifest.setdefault("policies", {})
+            # Options added since a capture was made count as their defaults.
+            saved = {**asdict(Options()), **manifest.get("options", {})}
+            saved.pop("budget", None)
             if saved != {k: v for k, v in options.items() if k != "budget"}:
                 raise ValueError(
                     f"{self.out} was captured with other options ({manifest.get('options')}); "
@@ -431,6 +459,7 @@ class Capture:
             "options": options,
             "errands": {},
             "catalogs": {},
+            "policies": {},
             "serpapi_billed": 0,
         }
 
@@ -445,6 +474,7 @@ class Capture:
             "errands_done": sum(e.get("status") == "done" for e in m["errands"].values()),
             "pages": len(list((self.out / "pages").glob("*.json"))),
             "catalog_products": sum(m["catalogs"].values()),
+            "policies": sum(v == "read" for v in m.get("policies", {}).values()),
             "failures": len(failures.read_text().splitlines()) if failures.exists() else 0,
         }
         m["sizes_bytes"] = {
@@ -466,6 +496,16 @@ def _write_json(path: Path, data: Any) -> None:
     tmp = path.with_name(f".{path.name}.tmp")
     tmp.write_text(json.dumps(data, indent=1) + "\n", encoding="utf-8")
     os.replace(tmp, path)
+
+
+def save_policy(out: Path, domain: str, terms: StoreTerms, raw: dict[str, bytes]) -> None:
+    """`policies/<domain>.json` (the index reads its `policy`), and each page it came from."""
+    for source in terms.sources:
+        body = raw.get(source.url)
+        if body is not None:
+            path = out / "policies" / f"{domain}.{source.kind}.html.gz"
+            path.write_bytes(gzip.compress(body))
+    _write_json(out / "policies" / f"{domain}.json", terms.model_dump(mode="json"))
 
 
 def _git_commit() -> str:
@@ -514,15 +554,16 @@ def summary(manifest: dict[str, Any], out: Path) -> str:
     lines += [
         (
             f"Pages: {c.get('pages', 0)}. Catalog products: {c.get('catalog_products', 0)}. "
-            f"Failures: {c.get('failures', 0)} (failures.jsonl)."
+            f"Policies: {c.get('policies', 0)}. Failures: {c.get('failures', 0)} (failures.jsonl)."
         ),
         f"SerpApi searches billed so far: {manifest.get('serpapi_billed', 0)}. Size: {size:.1f} MB.",
     ]
     if manifest.get("stopped"):
         lines.append(f"Stopped: {manifest['stopped']}.")
+    index = out.parent.parent / "index" / "<name>"
     lines.append(
-        f"Next: python -m steward.shopping.index build {out} --out data/index/<name>, then commit "
-        "and push the capture."
+        f"Next: python -m steward.shopping.index build {out} --out {index}"
+        + (", then commit and push the capture." if "data" in out.parts else ".")
     )
     return "\n".join(lines)
 
@@ -539,6 +580,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--catalogs", action="store_true", help="Pull Shopify stores' catalogs")
     parser.add_argument("--catalog-cap", type=int, default=2000)
     parser.add_argument("--read-text", action="store_true", help="Let a model read bare pages")
+    parser.add_argument("--policies", action="store_true", help="Read stores' policies (a model)")
     parser.add_argument("--budget", type=int, default=300, help="Billed SerpApi searches, this run")
     parser.add_argument("--dry-run", action="store_true", help="Show the plan; spend nothing")
     args = parser.parse_args(argv)
@@ -552,25 +594,27 @@ def main(argv: Sequence[str] | None = None) -> int:
     if search is None:
         parser.error(MISSING_KEY)
     model = None
-    if args.variations > 0 or args.read_text:
+    if args.variations > 0 or args.read_text or args.policies:
         from steward.eval.claude import MissingKeyError, claude_model
 
         try:
             model = claude_model()
         except MissingKeyError as e:
-            parser.error(f"--variations and --read-text need a model key. {e}")
+            parser.error(f"--variations, --read-text and --policies need a model key. {e}")
     options = Options(
         listings=args.listings,
         variations=args.variations,
         catalogs=args.catalogs,
         catalog_cap=args.catalog_cap,
         read_text=args.read_text,
+        policies=args.policies,
         budget=args.budget,
     )
     recorder = RecordingFetch()
     pages = PageReader(fetch=recorder, model=model if args.read_text else None)
     out = args.out_root / args.id
-    capture = Capture(out, search, pages, recorder, options, model)
+    policy_reader = PolicyReader(pages, model) if args.policies and model is not None else None
+    capture = Capture(out, search, pages, recorder, options, model, policy_reader=policy_reader)
     if args.dry_run:
         print(json.dumps(capture.plan(errands), indent=2))
         return 0
