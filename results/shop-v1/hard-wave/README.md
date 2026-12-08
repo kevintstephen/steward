@@ -4,8 +4,8 @@ Tasks from `data/recipes/v2-hard.yaml`. Strategy: `docs/commercebench/HARD.md`. 
 `docs/commercebench/NEXT.md`.
 
 **Current board:** **42** tasks (**33** dev / **9** test), including named **F13** belief-revision
-cells and denser true under-budget **A5** carriers. **N1/N2 Sonnet freeze complete** (multi-model
-N4 still pending — v1.1 remains Sonnet-only until then).
+cells and denser true under-budget **A5** carriers. **N1/N2 Sonnet freeze complete**; **N4 Haiku
+rows landed** (mid-tier model still pending).
 
 ## Free baselines
 
@@ -34,6 +34,8 @@ uv run python -m steward.eval.validate tasks/
 | **Crank2 k=1** | **27 dev** | 1 | **67%** [48%, 85%] | stale sneakers/belt/bomber + belt A5 (see below) |
 | **N1 k=3** | **33 dev** | 3 | **69%** [54%, 82%] | see below (`sonnet-5-5-n1-k3/`, $2.88) |
 | **N2 k=1** | **9 test** | 1 | **89%** [67%, 100%] | only `shop-f13-dress-thread` (`test/sonnet-5-5/`, $0.32) |
+| **N4 Haiku k=3** | **33 dev** | 3 | **66%** [51%, 79%] | `haiku-5-5-n4-k3/`, $0.23 |
+| **N4 Haiku test** | **9 test** | 1 | **78%** [44%, 100%] | `shop-f5-belt-steep`, `shop-f6-puzzle-tight` (`test/haiku-5-5/`, $0.02) |
 
 **N1 stayed inside the ~20–70% gate** on the current 33-dev board, so difficulty is treated as
 frozen and N2 ran once with no recipe edits afterward.
@@ -45,13 +47,13 @@ belt-receipt clean, quiet A5, F5/F6/F7/F8/F9.
 
 **N1 family slices** (task meta; episode-weighted = task-mean here since k=3 everywhere):
 
-| Slice | Tasks | Success |
-|-------|------:|--------:|
-| F13-only (`meta.family=F13`) | 7 | **52%** |
-| A5-only (`meta.family=A5`) | 9 | **48%** |
+| Slice | Tasks | Sonnet | Haiku N4 |
+|-------|------:|-------:|---------:|
+| F13-only (`meta.family=F13`) | 7 | **52%** | **67%** |
+| A5-only (`meta.family=A5`) | 9 | **48%** | **59%** |
 
 **Crank2 k=1 context (prior 27-dev):** discriminating cells were the same stale/A5 pack now tagged
-**F13**. Do not re-tune recipes from N2; next paid step is multi-model **N4**.
+**F13**. Do not re-tune recipes from N2; N4 multi-model rows are in progress (Haiku done).
 
 ### N1 / N2 commands
 
@@ -81,6 +83,7 @@ print(' '.join(f'tasks/test/shop/{t[\"id\"]}.yaml' for t in generate(Path('data/
 
 | Model | Dev (k=3) | Test (k=1) | Notes |
 |-------|----------:|-----------:|-------|
-| anthropic/claude-sonnet-5.5 | **69%** [54%, 82%] | **89%** [67%, 100%] | N1+N2 freeze; Sonnet-only until N4 |
+| anthropic/claude-sonnet-5.5 | **69%** [54%, 82%] | **89%** [67%, 100%] | N1+N2 freeze (`sonnet-5-5-n1-k3/`, `test/sonnet-5-5/`) |
+| anthropic/claude-haiku-5.5 | **66%** [51%, 79%] | **78%** [44%, 100%] | N4 (`haiku-5-5-n4-k3/`, $0.23; `test/haiku-5-5/`, $0.02) |
 
 v1.0 continuity board remains `results/shop-v1/RESULTS.md` / `leaderboard.json` (68 tasks, unchanged).
