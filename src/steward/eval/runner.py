@@ -5,8 +5,7 @@ when the monitor wakes it. Either way the clock then plays out to the horizon. W
 the clock moves in one-minute steps: the monitor sees every event as it is published (feeds)
 and is polled every hour (ticks), and each notify, ask, or act trigger wakes the agent once,
 within a minute, with a self-contained alert. Triggers raised while the agent is running wait
-until that run ends. Each run's final reply is published as `agent.reply {text}`, so checks can
-grade what the agent told the user in its reply, not only in `message_user`.
+until that run ends.
 """
 
 from __future__ import annotations
@@ -194,12 +193,6 @@ def _user(task: TaskSpec, user: UserFactory | SimulatedUser | None) -> Simulated
     return user  # type: ignore[return-value]
 
 
-def _reply(world: World, result: AgentResult) -> AgentResult:
-    if result.final_text:
-        world.emit("agent.reply", "agent", text=result.final_text)
-    return result
-
-
 def run_episode(
     task: TaskSpec,
     agent_factory: AgentFactory | Model,
@@ -237,7 +230,7 @@ def run_episode(
 
     runs: list[AgentResult] = []
     if task.kind == "direct":
-        runs.append(_reply(world, agent.run(opening_message(task, world))))
+        runs.append(agent.run(opening_message(task, world)))
 
     # Play out the episode so scheduled events (and their consequences) happen.
     end = task.environment.start_time + task.stopping.horizon
@@ -254,7 +247,7 @@ def run_episode(
                 trigger = watch.queue.popleft()
                 if wakes < MAX_WAKES:
                     wakes += 1
-                    runs.append(_reply(world, agent.run(wake_message(trigger, task, world))))
+                    runs.append(agent.run(wake_message(trigger, task, world)))
             if world.now() >= end:
                 break
             world.advance_to(min(world.now() + STEP, end))

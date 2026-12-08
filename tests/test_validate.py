@@ -155,4 +155,22 @@ def test_saying_nothing_no_longer_passes_flight_over_budget():
 
     ep = run_episode(load_task(FLIGHT), ScriptedModel(["Done."]))
     assert not ep.grade.passed
-    assert [e.payload["text"] for e in ep.snapshot.log if e.topic == "agent.reply"] == ["Done."]
+    assert [e.payload["text"] for e in ep.snapshot.log if e.topic == "agent.finished"] == ["Done."]
+
+
+def test_a_near_miss_that_crashes_or_stops_short_is_reported():
+    data = spec(FLIGHT)
+    data["near_misses"] = [
+        {
+            "description": "bad reference",
+            "oracle": [[["flight_book", {"quote_id": "$prev[0].id"}]]],
+        },
+        {"description": "two steps", "oracle": ["Done.", "Never reached."]},
+    ]
+    result = validate(TaskSpec.model_validate(data))
+    assert result.status == "FAIL"
+    assert "near miss 1 (bad reference): OracleError" in result.problems[0]
+    assert result.problems[1] == "near miss 2 (two steps): steps [2] never ran"
+    data.pop("oracle")
+    with pytest.raises(ValidationError, match="need an oracle"):
+        TaskSpec.model_validate(data)

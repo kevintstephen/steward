@@ -125,16 +125,21 @@ def validate(task: TaskSpec, mode: str | None = None) -> Result:
 
 
 def _near_misses_that_pass(task: TaskSpec, monitor: Any) -> list[str]:
-    """Play each near miss; every one must fail the scorer. Tool errors in them are fine."""
+    """Play each near miss; every one must fail the scorer, having run all its steps. Tool errors
+    in them are fine: an error can be the mistake."""
     problems = []
     for n, miss in enumerate(task.near_misses, 1):
+        played = Oracle(miss.oracle)
         try:
-            ep = run_episode(task, Oracle(miss.oracle).model(), monitor_factory=monitor)
-        except OracleError as e:
-            problems.append(f"near miss {n} ({miss.description}): {e}")
+            ep = run_episode(task, played.model(), monitor_factory=monitor)
+        except Exception as e:  # noqa: BLE001 - a broken near miss must not stop the run
+            problems.append(f"near miss {n} ({miss.description}): {type(e).__name__}: {e}")
             continue
         if ep.grade.passed:
             problems.append(f"near miss {n} ({miss.description}) passed the scorer")
+        unused = [i + 1 for i in range(len(miss.oracle)) if i not in played.ran]
+        if unused:
+            problems.append(f"near miss {n} ({miss.description}): steps {unused} never ran")
     return problems
 
 

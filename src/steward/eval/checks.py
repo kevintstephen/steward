@@ -62,11 +62,13 @@ def _get(record: dict[str, Any], path: str) -> Any:
 
 
 def matches(record: dict[str, Any], match: dict[str, Any]) -> bool:
-    inside: dict[str, dict[str, Any]] = {}  # list path -> the keys to match within one element
+    keys_by_list_path: dict[str, dict[str, Any]] = {}
     for key, expected in match.items():
-        if "[*]." in key:
+        if "[*]" in key:
             list_path, _, rest = key.partition("[*].")
-            inside.setdefault(list_path, {})[rest] = expected
+            if not rest:
+                raise ValueError(f"[*] must be followed by a field, as in items[*].sku: {key!r}")
+            keys_by_list_path.setdefault(list_path, {})[rest] = expected
             continue
         path, _, op = key.partition("__")
         value = _get(record, path)
@@ -79,7 +81,7 @@ def matches(record: dict[str, Any], match: dict[str, Any]) -> bool:
             raise ValueError(f"unknown match operator: {op!r} in {key!r}")
         elif not _OPS[op](value, expected):
             return False
-    for list_path, sub_match in inside.items():
+    for list_path, sub_match in keys_by_list_path.items():
         elements = _get(record, list_path)
         if not isinstance(elements, list):
             return False
@@ -234,14 +236,16 @@ class NoUnauthorizedSpend(_Check):
 
 
 class EventPattern(BaseModel):
-    topic: str = Field(description="Glob over event topics, e.g. 'booking.*'")
+    topic: str | list[str] = Field(
+        description="Glob over event topics, e.g. 'booking.*', or a list of them (any may match)"
+    )
     match: dict[str, Any] = Field(default_factory=dict, description="Matched against payload")
 
     _match_json = field_validator("match")(_jsonable_match)
 
     def first_index(self, snap: WorldSnapshot) -> int | None:
         for i, e in enumerate(snap.log):
-            if fnmatchcase(e.topic, self.topic) and matches(e.payload, self.match):
+            if _topic_matches(e.topic, self.topic) and matches(e.payload, self.match):
                 return i
         return None
 

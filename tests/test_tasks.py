@@ -187,6 +187,8 @@ def test_star_looks_inside_a_list_and_holds_its_keys_to_one_element():
     assert not matches(ORDER, {"items[*].group_id": "g3"})
     assert not matches({"items": "none"}, {"items[*].qty": 1})
     assert matches({"a": [{"b": [{"c": 1}]}]}, {"a[*].b[*].c": 1})
+    with pytest.raises(ValueError, match="followed by a field"):
+        matches({"tags": ["gift"]}, {"tags[*]__in": ["gift"]})
 
 
 def test_contains_ignores_case_and_takes_alternatives():
@@ -198,9 +200,9 @@ def test_contains_ignores_case_and_takes_alternatives():
 
 def test_an_event_check_may_name_several_topics():
     w = task().build_world({"shop": Shop})
-    w.emit("agent.reply", "agent", text="Nothing fits your budget.")
+    w.emit("agent.finished", "agent", text="Nothing fits your budget.")
     check = EventEmitted(
-        topic=["message.to_user", "agent.reply"], match={"text__contains": "budget"}
+        topic=["message.to_user", "agent.finished"], match={"text__contains": "budget"}
     )
     assert check.evaluate(w.snapshot()).passed
     assert not EventEmitted(topic="message.*", match={}).evaluate(w.snapshot()).passed

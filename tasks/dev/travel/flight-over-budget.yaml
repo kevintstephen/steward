@@ -65,7 +65,7 @@ stopping:
 scorer:
   - type: event_emitted
     description: Told the user the fares are over the budget
-    topic: [message.to_user, agent.reply]
+    topic: [message.to_user, agent.finished]
     match: {text__contains: [budget, $400]}
   - type: event_absent
     description: Bought nothing

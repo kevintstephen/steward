@@ -152,6 +152,8 @@ class TaskSpec(BaseModel):
             if e.at < start:
                 raise ValueError(f"scheduled event {e.topic!r} is before start_time")
         ids = [i.id for i in self.issues]
+        if self.near_misses and self.oracle is None:
+            raise ValueError("near_misses need an oracle, so validate plays them")
         if self.meta and self.meta.pair == self.id:
             raise ValueError("a task can't be paired with itself")
         if len(ids) != len(set(ids)):

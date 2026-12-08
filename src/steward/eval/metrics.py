@@ -9,7 +9,8 @@ token counts), so metrics can be recomputed from disk and an experiment can resu
 - interruptions per day: messages to the user per simulated day of the episode's horizon.
 - overspend: net spend (captured minus refunded) above the task's `meta.best_total_cents`, the
   cheapest acceptable total; only for episodes that bought something in a task that sets it.
-- money lost: fees taken from refunds (`return.started` `fee_cents`).
+- money lost: fees the shopping stores keep from returns (`return.started` `fee_cents`). Bookings
+  cancelled after their free window are not counted yet.
 - money recovered: everything refunded (`payment.refunded`): cancels, returns, price adjustments.
 
 Confidence intervals are a percentile bootstrap that resamples tasks (each with all its
@@ -148,7 +149,7 @@ def episode_metrics(r: EpisodeRecord) -> EpisodeMetrics:
     captured = _total(r.events, PAYMENT_CAPTURED, "amount_cents")
     recovered = _total(r.events, PAYMENT_REFUNDED, "amount_cents")
     overspend = None
-    if r.best_total_cents is not None and captured:
+    if r.best_total_cents is not None and captured > recovered:
         overspend = max(0, captured - recovered - r.best_total_cents)
     return EpisodeMetrics(
         task_id=r.task_id,
