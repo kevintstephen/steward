@@ -2,7 +2,8 @@
 
 The console page is served as `python -m steward.console` serves it (pass --no-server to skip
 it). The bridge then long-polls Telegram, so no public URL is needed. It prints the one-time
-link that connects your phone; it never prints the token.
+link that connects your phone; it never prints the token. With `EASYPOST_TEST_API_KEY` set (a
+test key only), `/track` watches packages; without it, tracking is off and the bridge says so.
 """
 
 from __future__ import annotations
@@ -12,8 +13,10 @@ import os
 import threading
 
 from steward.console.server import HOST, Console, make_server
+from steward.integrations.easypost import KEY_VAR, EasyPostTracker
+from steward.integrations.tracking import PackageWatcher
 from steward.telegram.bot import TOKEN_VAR, Bot, TelegramError
-from steward.telegram.bridge import STATE_PATH, TelegramBridge
+from steward.telegram.bridge import STATE_PATH, TRACKING_PATH, TelegramBridge
 
 ALLOWED_VAR = "TELEGRAM_ALLOWED_CHAT_ID"
 
@@ -26,6 +29,20 @@ def allowed_chat_id() -> int | None:
         return int(raw)
     except ValueError:
         raise SystemExit(f"{ALLOWED_VAR} must be a numeric chat id.") from None
+
+
+def package_watcher() -> PackageWatcher | None:
+    """The watcher, or None (and a line saying why) without a usable test key."""
+    if not os.environ.get(KEY_VAR, "").strip():
+        print(f"Package tracking: off (no {KEY_VAR}).")
+        return None
+    try:
+        trackers = EasyPostTracker.from_env()
+    except ValueError as e:  # a production key, say: refused before any call
+        print(f"Package tracking: off ({e}).")
+        return None
+    print("Package tracking: on (EasyPost test mode).")
+    return PackageWatcher(trackers, TRACKING_PATH, log=lambda line: print(line))
 
 
 def main() -> None:
@@ -58,7 +75,9 @@ def main() -> None:
         name = bot.get_me().get("username", "")
     except TelegramError as e:
         raise SystemExit(f"Telegram refused the bot ({e}). Check {TOKEN_VAR}.") from None
-    bridge = TelegramBridge(console, bot, allowed_chat_id=allowed_chat_id())
+    bridge = TelegramBridge(
+        console, bot, allowed_chat_id=allowed_chat_id(), packages=package_watcher()
+    )
     bridge.start()
     print(f"Telegram bot: @{name}")
     if bridge.chat_id is None:
