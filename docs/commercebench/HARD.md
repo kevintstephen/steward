@@ -50,10 +50,12 @@ k=1 **67%** [48%, 85%] on **27** hard-wave **dev** tasks — **inside the 20–7
 stale sneakers/belt/bomber and true under-budget A5; F5–F9 and dress-stale stay easy. Commands:
 `results/shop-v1/hard-wave/README.md` and `scripts/run_hard_wave.sh`.
 
-**Board growth (N5/N6 scaffolding):** the wave is now **42** tasks (**33** dev / **9** test) after
-naming F13, adding SMS/receipt/thread variants, and a clean under-budget A5 carrier. Crank2’s 67% is
-historical on the 27-dev set; **re-run N1 (Sonnet k=3) on the current 33-dev list** before freeze.
-Phase plan: [`NEXT.md`](NEXT.md). **Do not tune on held-out test.**
+**Board growth (N5/N6):** **42** tasks (**33** dev / **9** test) after naming F13, SMS/receipt/thread
+variants, and a clean under-budget A5 carrier. **N1 freeze:** Sonnet k=3 **69%** [54%, 82%] on 33-dev
+(`results/shop-v1/hard-wave/sonnet-5-5-n1-k3/`). **N2 held-out:** k=1 **89%** [67%, 100%] on 9-test
+(`results/shop-v1/hard-wave/test/sonnet-5-5/`; only fail `shop-f13-dress-thread`). F13 slice **52%**,
+A5 slice **48%** on N1. Recipes frozen; next paid step is multi-model **N4**. Phase plan:
+[`NEXT.md`](NEXT.md).
 
 ## Protocol noise first
 

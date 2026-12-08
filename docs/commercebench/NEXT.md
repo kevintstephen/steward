@@ -1,9 +1,9 @@
 # CommerceBench next steps
 
 **Status:** draft, Tue Dec 8, 2026. **For:** Kevin, Pranav, Alex.  
-**Scaffolding landed:** N5 (F13 named + recipes), N6 (true-A5 density + quiet carrier), N3 docs
-counts/leaderboard placeholder, N8 `FEEDS.md` stub, `scripts/run_hard_wave.sh`. **Blocked on key:**
-N1/N2/N4 paid runs.  
+**Landed:** N5/N6 scaffolding, N1 Sonnet k=3 **69%** [54%, 82%] (33-dev), N2 test **89%**
+[67%, 100%] (9-test), N3 Sonnet rows + docs, N8 `FEEDS.md` stub. **Open:** N4 multi-model, N10
+report. Recipes frozen after N2 — no further dialing.  
 **Supersedes for planning:** the open work in [`docs/shopping-design.md`](../shopping-design.md) §§8–10 and G1/G5 as originally written.  
 **Does not replace:** v1.0 methodology ([METHODOLOGY.md](METHODOLOGY.md)), Live track notes ([LIVE.md](LIVE.md)), or hard-wave calibration ([HARD.md](HARD.md)).
 

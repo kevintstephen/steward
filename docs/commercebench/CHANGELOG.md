@@ -13,9 +13,10 @@
 - **F13 belief revision** named in the generator (`emails` + `wrong_variant` → `meta.family: F13`);
   SMS / receipt / noisy-thread variants plus a clean under-budget A5 carrier. Hard wave is now **42**
   tasks (33 dev / 9 test). Paid runner helper: `scripts/run_hard_wave.sh`.
-- Sonnet calibration: pass1 k=3 **93%** → crank1 k=1 **81%** → crank2 k=1 **67%** on the prior **27**
-  hard-wave dev tasks (inside ~20–70% gate). Discriminators: stale-size / F13 and under-budget A5.
-  Re-confirm with k=3 on the current 33-dev set (N1), then freeze and run held-out test once (N2).
+- Sonnet calibration: pass1 k=3 **93%** → crank1 k=1 **81%** → crank2 k=1 **67%** (prior 27-dev) →
+  **N1** k=3 **69%** [54%, 82%] on 33-dev → **N2** held-out **89%** [67%, 100%] on 9-test.
+  Discriminators: F13 belief revision (**52%** slice) and under-budget A5 (**48%**). Recipes frozen;
+  multi-model N4 still open (Sonnet-only v1.1 rows until then).
 - Live: judge questions on authored-01/03/10 rewritten toward reply-visible evidence so `judge_pass` can score
   without unreadable pages; frozen twins still deferred (see `LIVE.md`).
 

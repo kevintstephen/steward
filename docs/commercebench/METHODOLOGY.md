@@ -15,9 +15,9 @@ what the numbers do and don't cover. The numbers themselves are in `results/shop
 **Tasks.** The published **v1.0** board is 68 shopping tasks in two sets (the 30 Hard tasks land on main with PR #99),
 all generated from recipes by `python -m steward.tasks.gen` and validated by `python -m steward.eval.validate`.
 An additive **hard wave (v1.1)** from `data/recipes/v2-hard.yaml` sits beside that board; strategy and calibration
-gate are in `docs/commercebench/HARD.md`. Free oracle/do-nothing baselines for the hard wave are in
-`results/shop-v1/hard-wave/`. Paid Sonnet **k=3** on the current hard-wave **dev** set must stay in ~20–70%
-before claiming the wave is frozen for model comparison ([`NEXT.md`](NEXT.md) N1–N3). Real-catalog G1/G5 is
+gate are in `docs/commercebench/HARD.md`. Free oracle/do-nothing baselines and Sonnet freeze rows are in
+`results/shop-v1/hard-wave/` (N1: **69%** [54%, 82%] on 33-dev k=3; N2: **89%** [67%, 100%] on 9-test k=1).
+Recipes are frozen after N2; multi-model rows (N4) still pending ([`NEXT.md`](NEXT.md)). Real-catalog G1/G5 is
 re-scoped to feeds/APIs ([`FEEDS.md`](FEEDS.md)), not HTML scrape.
 
 | Set | Tasks | Dev | Test | Catalog |
