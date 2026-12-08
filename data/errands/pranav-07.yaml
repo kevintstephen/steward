@@ -1,0 +1,39 @@
+# From Pranav's order emails: lines marked "from email" are copied from the store's emails.
+# The request, constraints, searches and why were inferred from the purchase on Dec 7, 2026.
+
+id: pranav-07
+author: pranav
+area: apparel
+
+request: >
+  Get me a black leather dress belt for work, size 32, under $100.
+
+constraints:
+  stated:
+    - black leather dress belt
+    - size 32
+    - under $100
+  unstated:
+    - full-grain leather that lasts, not bonded leather
+    - easy returns if the size is off
+
+searches:
+  - black leather dress belt men 32
+  - j crew italian leather dress belt
+  - men's black dress belt full grain
+
+bought:
+  product: J.Crew Italian leather dress belt (style E3145)   # from email
+  variant: {size: "32", color: black}   # from email
+  store: jcrew.com
+  url: https://www.jcrew.com/
+  total_cents: 8455            # from email, with shipping and tax
+  date: 2026-10-03               # from email (order date)
+  why: >
+    Italian leather from a store whose clothes it matches, at $79.50. Passed over cheaper bonded
+    leather belts.
+
+notes: >
+  From email: bought IN STORE (J.Crew Yale, New Haven), not online: $79.50 + $5.05 CT tax.
+  Kept as an errand because jcrew.com sells the same belt; a task built from it should use the
+  online price and policy. 30-day returns, unworn.

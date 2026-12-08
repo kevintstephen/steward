@@ -1,0 +1,44 @@
+# From Pranav's order emails: lines marked "from email" are copied from the store's emails.
+# The request, constraints, searches and why were inferred from the purchase on Dec 7, 2026.
+
+id: pranav-01
+author: pranav
+area: apparel
+
+request: >
+  Order the Peppermayo Vietta sequin cami mini dress in fuchsia, size AU 6. It's a gift and has
+  to arrive by mid-April.
+
+constraints:
+  stated:
+    - Vietta Sequin Cami Mini Dress, fuchsia     # from email
+    - size AU 6                                   # from email
+    - arrives by mid-April
+  unstated:
+    - in stock and shipping now, not a pre-order
+    - free shipping to the US
+    - under about $120 total
+
+searches:
+  - peppermayo vietta sequin dress
+  - fuchsia sequin cami mini dress
+  - peppermayo vietta fuchsia AU 6
+
+bought:
+  product: Vietta Sequin Cami Mini Dress - Fuchsia (Peppermayo Exclusive)   # from email
+  variant: {size: AU 6, color: fuchsia}                                     # from email
+  store: peppermayo.com                                                     # from email
+  url: https://www.peppermayo.com/
+  total_cents: 10500             # from email: USD 105.00, shipping USD 0.00, no tax line
+  date: 2025-03-27               # from email (order date)
+  why: >
+    The exact dress the recipient asked for. It's a Peppermayo exclusive, so peppermayo.com was
+    the only store, and shipping to the US was free. The product page didn't make the pre-order
+    wait clear.
+
+notes: >
+  From email: it was a pre-order with no dispatch date. On Apr 7, 2025, past the expected
+  delivery date, Pranav asked support; they said pre-orders ship when stock arrives and offered
+  an order change or cancel. It shipped Apr 26, 2025, 30 days after the order, from Australia
+  (The Fashion Goat Pty Ltd t/a Peppermayo), so it arrived after the date it was wanted for.
+  A good seed for a late-delivery task (f6) or a "pre-order hidden on the product page" overlay.

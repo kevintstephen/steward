@@ -1,0 +1,39 @@
+# From Pranav's order emails: lines marked "from email" are copied from the store's emails.
+# The request, constraints, searches and why were inferred from the purchase on Dec 7, 2026.
+
+id: pranav-04
+author: pranav
+area: apparel
+
+request: >
+  Get me white Air Force 1 '07s in men's 8 from Nike.
+
+constraints:
+  stated:
+    - Air Force 1 '07
+    - white
+    - men's 8
+  unstated:
+    - authentic, from Nike or an authorized store, not resale
+    - free returns in case the size is off
+    - arrives within a week
+
+searches:
+  - nike air force 1 07 white mens 8
+  - air force 1 white men's size 8
+
+bought:
+  product: Nike Air Force 1 '07 Men's Shoes   # from email
+  variant: {size: M 8 / W 9.5, color: white}   # size from email; color inferred
+  store: nike.com
+  url: https://www.nike.com/
+  total_cents: 9369            # from email, with shipping and tax
+  date: 2026-08-08               # from email (order date)
+  why: >
+    Nike sells it at list price with free shipping and free returns, so there's no risk of fakes.
+    Passed over resale listings and third-party sellers.
+
+notes: >
+  From email: $86.25 + $7.44 estimated tax, free shipping. Estimated arrival Aug 13; delivered
+  about then. Cancel only within 30 minutes of ordering; returns allowed. The color isn't in the
+  email; white is the usual colorway.

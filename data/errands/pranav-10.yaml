@@ -1,0 +1,36 @@
+# From Pranav's order emails: lines marked "from email" are copied from the store's emails.
+# The request, constraints, searches and why were inferred from the purchase on Dec 7, 2026.
+
+id: pranav-10
+author: pranav
+area: home
+
+request: >
+  Add Tide Pods, the 100-count, to the Costco delivery.
+
+constraints:
+  stated:
+    - Tide Pods
+    - about 100 count
+  unstated:
+    - original scent
+    - cheapest per pod
+    - in the same delivery as the rest of the basket
+
+searches:
+  - tide pods 100 count
+  - tide pods costco
+
+bought:
+  product: Tide Pods, 100 count   # from email
+  variant: {count: "100"}   # from email
+  store: costco.com (Costco Same-Day, via Instacart)
+  url: https://www.costco.com/
+  total_cents: 2836            # from email: item price; the basket's tax and discount aren't split per item
+  date: 2026-10-27               # from email (order date)
+  why: >
+    Costco's bulk pack is the cheapest per pod, and it came in the same delivery as the rest of
+    the basket.
+
+notes: >
+  From email: part of the same Costco Same-Day basket as pranav-09, delivered Oct 27.

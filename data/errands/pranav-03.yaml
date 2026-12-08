@@ -1,0 +1,41 @@
+# From Pranav's order emails: lines marked "from email" are copied from the store's emails.
+# The request, constraints, searches and why were inferred from the purchase on Dec 7, 2026.
+
+id: pranav-03
+author: pranav
+area: home
+
+request: >
+  Make a paint-by-numbers kit from this photo, about 12x16 inches with a frame, shipped from the
+  US so it arrives within 10 days. It's a gift.
+
+constraints:
+  stated:
+    - custom paint by numbers kit from a photo
+    - 30x40cm (about 12x16 in), framed
+    - ships from the US
+    - arrives within 10 days
+  unstated:
+    - under $60
+    - free shipping
+    - enough colors to keep faces recognizable (24 is fine)
+
+searches:
+  - custom paint by numbers from photo
+  - custom paint by numbers ships from usa
+  - paint by numbers from photo with frame
+
+bought:
+  product: Custom Paint by Numbers Kit (Made in USA | Ships From USA)   # from email
+  variant: {size: 30x40cm, colors: "24", frame: with frame}   # from email
+  store: paintwithnumber.com
+  url: https://paintwithnumber.com/
+  total_cents: 5299            # from email, with shipping and tax
+  date: 2026-09-25               # from email (order date)
+  why: >
+    Ships from the US with free shipping, so it arrived in about a week. Passed over cheaper kits
+    that ship from China and take two to four weeks.
+
+notes: >
+  From email: $52.99, free shipping, no tax. Shipped Sep 27, delivered Oct 4. A Shopify store.
+  A gift, bought the same day as pranav-02 for the same occasion.
