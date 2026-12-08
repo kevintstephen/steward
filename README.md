@@ -131,6 +131,8 @@ src/steward/
   eval/       runner, graders, metrics, experiment runner, oracle validation, CLIs
   tracing/    traces and the trace printer
   console/    the local demo page
+  shopping/   shopping tools over any backend; live/ searches Google Shopping (SerpApi), reads
+              store pages and quotes through Crossmint (docs/shopping-design.md)
   tasks/      task format and loader
 tasks/dev/    the 12 tasks (YAML)
 tests/        unit tests (no model calls)

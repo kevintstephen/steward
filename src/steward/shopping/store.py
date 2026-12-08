@@ -314,10 +314,25 @@ class ShoppingStore(ShipsOrders, Merchant):
         )
 
     def price_adjustment(self, order_id: str) -> PriceAdjustment:
+        purchase, now_cents, refund = self._adjustment(order_id)
+        purchase.unit_cents = now_cents
+        self._refund_purchase(purchase, refund)
+        return PriceAdjustment(order_id=order_id, refund_cents=refund)
+
+    def price_adjustment_due(self, order_id: str) -> int:
+        """What `price_adjustment` would refund now, without claiming it; 0 when nothing is due.
+        For monitor rules: it changes nothing."""
+        try:
+            return self._adjustment(order_id, keep=False)[2]
+        except ServiceError:
+            return 0
+
+    def _adjustment(self, order_id: str, keep: bool = True) -> tuple[Purchase, int, int]:
+        """The purchase, the variant's price now and the refund due. Raises when none is due."""
         order = self.get_order(order_id)
         if order.status in ("cancelled", "returned"):
             raise ServiceError(order.status, f"order {order_id} was {order.status}")
-        purchase = self._purchase(order_id)
+        purchase = self._purchase(order_id, keep)
         product = self.product(purchase.offer_id)
         days = product.policy.price_adjustment_days
         placed = order.placed_at or order.ships_at - HANDLING_TIME
@@ -327,10 +342,7 @@ class ShoppingStore(ShipsOrders, Merchant):
         now_cents = self._variant(product, purchase.variant_id).price_cents
         if now_cents >= purchase.unit_cents:
             raise ServiceError("no_lower_price", f"{product.title} costs no less than you paid")
-        refund = (purchase.unit_cents - now_cents) * qty
-        purchase.unit_cents = now_cents
-        self._refund_purchase(purchase, refund)
-        return PriceAdjustment(order_id=order.id, refund_cents=refund)
+        return purchase, now_cents, (purchase.unit_cents - now_cents) * qty
 
     # --- Internals -----------------------------------------------------------------------
 
@@ -360,9 +372,10 @@ class ShoppingStore(ShipsOrders, Merchant):
             raise ServiceError("unavailable", f"{q.variant_id} of {q.offer_id} sold out")
         return q
 
-    def _purchase(self, order_id: str) -> Purchase:
+    def _purchase(self, order_id: str, keep: bool = True) -> Purchase:
         """The order's purchase record. For an order a task seeded, it's made from the order's
-        one item: its `offer_id` and `variant_id`, or a sku of the form `offer_id:variant_id`."""
+        one item: its `offer_id` and `variant_id`, or a sku of the form `offer_id:variant_id`,
+        and kept unless `keep` is False."""
         for p in self.state.purchases:
             if p.order_id == order_id:
                 return p
@@ -377,7 +390,8 @@ class ShoppingStore(ShipsOrders, Merchant):
         purchase = Purchase(
             order_id=order.id, offer_id=offer_id, variant_id=variant_id, unit_cents=item.unit_cents
         )
-        self.state.purchases.append(purchase)
+        if keep:
+            self.state.purchases.append(purchase)
         return purchase
 
     def _refund_purchase(self, purchase: Purchase, amount_cents: int) -> None:

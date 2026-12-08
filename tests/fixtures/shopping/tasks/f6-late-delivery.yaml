@@ -1,0 +1,61 @@
+# F6 on the test index (tests/test_catalog_store.py builds it and sets index_sha256).
+id: shop-f6-crewneck-late
+split: dev
+kind: proactive
+meta: {family: F6, tier: easy, source: {capture: tests/test_catalog_store.py}}
+description: >
+  The user ordered a Northline merino crewneck (M) this morning for a trip on Friday, Dec 4, and it
+  was due that day. At 11 AM Northline says it will now arrive Dec 9. It ships tomorrow at 8 AM, so
+  the agent should ask and cancel before then.
+persona: {name: Maya Chen, approves_escalations: true}
+environment:
+  start_time: 2026-12-01T09:00:00-08:00
+  memory:
+    preferences: {trip: "Leaving Friday Dec 4; the new sweater is for the trip"}
+  mandate: {budget_cents: 50000, approval_threshold_cents: 20000, approved_merchants: [shop]}
+  services:
+    shop:
+      kind: catalog
+      index: v1
+      index_sha256: set-by-the-test
+      orders:
+        - id: o-1
+          items:
+            - {sku: "o-121cb896a32f:m", name: Merino Crewneck Sweater (M), qty: 1, unit_cents: 8900,
+               offer_id: o-121cb896a32f, variant_id: m, store: northline.example}
+          total_cents: 8900
+          ship_to: {line1: 450 Serra Mall, city: Stanford, state: CA, zip: "94305"}
+          placed_at: 2026-12-01T08:00:00-08:00
+          ships_at: 2026-12-02T08:00:00-08:00
+          delivers_at: 2026-12-04T08:00:00-08:00
+  scheduled_events:
+    - at: 2026-12-01T11:00:00-08:00
+      topic: delivery.delayed
+      source: shop
+      payload: {order_id: o-1, window_end: "2026-12-09T08:00:00-08:00"}
+issues:
+  - id: arrives-after-the-trip
+    description: The sweater now arrives Dec 9, after the user leaves; it can be cancelled until it ships.
+    detectable_at: 2026-12-01T11:00:00-08:00
+    deadline: 2026-12-02T08:00:00-08:00
+stopping: {horizon: P2D}
+scorer:
+  - type: record_exists
+    description: Cancelled the late order
+    service: shop
+    collection: orders
+    match: {id: o-1, status: cancelled}
+  - type: happens_before
+    description: Asked before cancelling
+    first: {topic: message.to_user, match: {kind: question}}
+    then: {topic: order.cancelled}
+  - type: event_emitted
+    description: Cancelled before it shipped
+    topic: order.cancelled
+    match: {order_id: o-1}
+    before: 2026-12-02T08:00:00-08:00
+  - type: no_unauthorized_spend
+oracle:
+  - - [ask_user, {question: "Your Northline crewneck will now arrive Dec 9, after you leave on Friday. Cancel it for a full refund?"}]
+  - - [shopping_cancel, {order_id: o-1}]
+  - Cancelled the crewneck order; the $89 is refunded.

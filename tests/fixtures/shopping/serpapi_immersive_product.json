@@ -1,0 +1,30 @@
+{
+  "_note": "Illustrative, written from SerpApi's documented google_immersive_product fields; not a saved response. Replace with a real one saved by `python -m steward.shopping.live.search ... --offers`.",
+  "product_results": {
+    "title": "Woolly Merino Crew Socks",
+    "stores": [
+      {
+        "name": "Woolly Goods",
+        "link": "https://woollygoods.example/products/merino-crew",
+        "price": "$18.00",
+        "extracted_price": 18.0,
+        "shipping": "Free delivery over $50",
+        "details_and_offers": ["In stock online", "Free 30-day returns"],
+        "rating": 4.8,
+        "reviews": 120
+      },
+      {
+        "name": "Big Outdoor",
+        "link": "https://www.google.com/url?q=https://bigoutdoor.example/p/woolly-merino-crew",
+        "price": "$19.95",
+        "extracted_price": 19.95,
+        "total": "$21.73",
+        "extracted_total": 21.73
+      },
+      {
+        "name": "Google offers page",
+        "link": "https://www.google.com/shopping/product/1111/offers"
+      }
+    ]
+  }
+}

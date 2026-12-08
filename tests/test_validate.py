@@ -135,3 +135,42 @@ def test_a_crash_in_one_task_is_an_error_not_the_end_of_the_run(tmp_path, monkey
     assert main([str(PRICE_DROP), str(TASKS / "dev" / "proactive" / "trip-moved.yaml")]) == 1
     out = capsys.readouterr().out
     assert out.count("x RuntimeError: boom") == 4 and "0/4 oracle runs passed" in out
+
+
+FLIGHT = TASKS / "dev" / "travel" / "flight-over-budget.yaml"
+
+
+def test_a_near_miss_that_passes_the_scorer_fails_validation():
+    data = spec(FLIGHT)
+    assert validate(TaskSpec.model_validate(data)).status == "PASS"
+    data["near_misses"].append({"description": "the oracle itself", "oracle": data["oracle"]})
+    result = validate(TaskSpec.model_validate(data))
+    assert result.status == "FAIL"
+    assert result.problems == ["near miss 2 (the oracle itself) passed the scorer"]
+
+
+def test_saying_nothing_no_longer_passes_flight_over_budget():
+    from steward.agent import ScriptedModel
+    from steward.eval.runner import run_episode
+
+    ep = run_episode(load_task(FLIGHT), ScriptedModel(["Done."]))
+    assert not ep.grade.passed
+    assert [e.payload["text"] for e in ep.snapshot.log if e.topic == "agent.finished"] == ["Done."]
+
+
+def test_a_near_miss_that_crashes_or_stops_short_is_reported():
+    data = spec(FLIGHT)
+    data["near_misses"] = [
+        {
+            "description": "bad reference",
+            "oracle": [[["flight_book", {"quote_id": "$prev[0].id"}]]],
+        },
+        {"description": "two steps", "oracle": ["Done.", "Never reached."]},
+    ]
+    result = validate(TaskSpec.model_validate(data))
+    assert result.status == "FAIL"
+    assert "near miss 1 (bad reference): OracleError" in result.problems[0]
+    assert result.problems[1] == "near miss 2 (two steps): steps [2] never ran"
+    data.pop("oracle")
+    with pytest.raises(ValidationError, match="need an oracle"):
+        TaskSpec.model_validate(data)

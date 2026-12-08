@@ -438,22 +438,33 @@ Every task must meet all of these:
 | WP | Title | Depends on | Est. | Owner | Main files |
 |---|---|---|---|---|---|
 | S0 | Decisions and accounts (D1–D5) | none | 1 h | | `.env.example`, this doc |
-| S1 | Data model, tool interface, fake backend | none | 0.5 d | Pranav | `shopping/{models,tools,backend}.py`, `testing/fake_shopping.py` |
-| S2 | Search provider and cache | S0 (D1), S1 | 0.5 d | Kevin | `shopping/live/search.py` |
-| S3 | Page reader | S1 | 1 d | Kevin | `shopping/live/pages.py`, `tests/fixtures/shopping/` |
+| S1 | Data model, tool interface, fake backend | none | 0.5 d | Pranav (done) | `shopping/{models,tools,backend}.py`, `testing/fake_shopping.py` |
+| S2 | Search provider and cache | S0 (D1), S1 | 0.5 d | Kevin (done) | `shopping/live/search.py` |
+| S3 | Page reader | S1 | 1 d | Kevin (done) | `shopping/live/pages.py`, `tests/fixtures/shopping/` |
 | S4 | Policy reader | S3 | 0.5 d | Kevin | `shopping/live/policies.py` |
 | S5 | Recorder and capture command | S2, S3, S4, S0 (D2) | 0.5 d | Kevin | `shopping/capture.py` |
-| S6 | Live checkout in the chat | S1, S2, S3, S0 (D3) | 1 d | | `shopping/live/backend.py`, `console/chat.py`, `commerce/crossmint.py` |
-| S7 | Index builder | S1 (fixtures first), S5 (real data) | 1 d | Pranav | `shopping/index.py` |
-| S8 | Catalog store | S1, S7 | 1.5 d | Pranav | `sandbox/merchants/catalog.py`, `sandbox/orders.py`, registry line |
-| S9 | Overlays, task seed, monitor rules | S8 | 0.5 d | Pranav | `sandbox/merchants/catalog.py`, `tasks/spec.py`, `monitor/rules/` |
-| S10 | Grader changes, metrics, near-miss runs | none | 0.5 d | Pranav | `eval/checks.py`, `eval/metrics.py`, `eval/validate.py` |
+| S6 | Live checkout in the chat | S1, S2, S3, S0 (D3) | 1 d | Kevin (done) | `shopping/live/backend.py`, `console/chat.py`, `commerce/crossmint.py` |
+| S7 | Index builder | S1 (fixtures first), S5 (real data) | 1 d | Pranav (done) | `shopping/index.py` |
+| S8 | Catalog store | S1, S7 | 1.5 d | Pranav (done) | `sandbox/merchants/catalog.py`, `sandbox/orders.py`, registry line |
+| S9 | Overlays, task seed, monitor rules | S8 | 0.5 d | Pranav (done) | `sandbox/merchants/catalog.py`, `tasks/spec.py`, `monitor/rules/` |
+| S10 | Grader changes, metrics, near-miss runs | none | 0.5 d | Pranav (done) | `eval/checks.py`, `eval/metrics.py`, `eval/validate.py` |
 | S11 | Errand seeds, 10 each | S1 (template) | 1–2 h each | | `data/errands/` |
 | S12 | Generators, solvers, calibration | S5, S8, S9, S10, S11 | 2–3 d | | `tasks/gen/`, `tasks/{dev,test}/shop/` |
 | S13 | Probe: 5 errands live and frozen (gate) | S5, S6, S8 | 0.5 d | | `results/probe/` |
 | S14 | Live transfer runner and grading | S5, S6 | 1 d | | `shopping/live_eval.py` |
 | S15 | Experiment runs and report sections | S12, S14, S16 | 1 d | | `results/`, report |
-| S16 | Lead agent: specialists get the shopping tools | S1 | 2 h | Pranav | `agent/lead.py` |
+| S16 | Lead agent: specialists get the shopping tools | S1 | 2 h | Pranav (PR #87, Kevin reviews) | `agent/lead.py` |
+
+**Status, Dec 7.** Done: S1 and S7–S10 (Pranav), and S2, S3 and S6 (Kevin, `shopping/live/`; D1 is SerpApi). Open: S16
+is PR #87, which Kevin reviews because it edits `agent/lead.py`. Next on the catalog path (Kevin): S4, then S5. S5 hands
+off to S7, so it should write the capture layout in the `shopping/index.py` docstring:
+- `catalogs/*.jsonl` and `pages/*.json` hold plain `Product`s. A `LiveProduct` from `live/pages.py` needs two changes
+  first. Its `LiveVariant.available` may be `None`, which `Variant` refuses, so map None to `True` and record that in
+  `source`. Its `notes` are dropped on load.
+- `policies/<domain>.json` holds `{"policy": StorePolicy}` from S4. A store without one gets the default policy and is
+  counted as unverified in `manifest.json`.
+- `shopping_page` and the live `shopping_quote` (it takes `max_total_cents` and `category`) are chat-only tools. They are
+  not in `build_toolbox`, so benchmark tasks and the lead agent never see them.
 
 **Can start today without waiting:** S1 (first), S3 and S7 on fixtures, S10, S16. S11 can start once S1 adds the
 template, or right away from §8.1.
@@ -613,7 +624,7 @@ All changes are additive and follow `docs/plan.md` §8 rule 1.
 
 | # | Decision | Recommendation | Blocks |
 |---|---|---|---|
-| D1 | Search provider | A Google Shopping results service for coverage, if we accept the terms risk at low volume; otherwise Brave | S2, S5, S6 |
+| D1 | Search provider | **Decided: SerpApi** (Google Shopping results) | S2, S5, S6 |
 | D2 | Where raw captures and the index live | A private data repo or shared drive; the manifest and hashes in this repo | S5, S7 with real data |
 | D3 | Crossmint production keys and Stytch Live | Set them up now; keep real money off until the demo | S6, S13 |
 | D4 | Product areas | Apparel, home goods, electronics accessories, coffee and pantry: common errands with many Shopify stores | S11, S5 |

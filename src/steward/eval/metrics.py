@@ -7,6 +7,11 @@ token counts), so metrics can be recomputed from disk and an experiment can resu
   in `[detectable_at, deadline)`; lead time is the deadline minus the first such message.
 - false alarm: a waking trigger (not `ignore`) raised outside every issue's window.
 - interruptions per day: messages to the user per simulated day of the episode's horizon.
+- overspend: net spend (captured minus refunded) above the task's `meta.best_total_cents`, the
+  cheapest acceptable total; only for episodes that bought something in a task that sets it.
+- money lost: fees the shopping stores keep from returns (`return.started` `fee_cents`). Bookings
+  cancelled after their free window are not counted yet.
+- money recovered: everything refunded (`payment.refunded`): cancels, returns, price adjustments.
 
 Confidence intervals are a percentile bootstrap that resamples tasks (each with all its
 repeats), since repeats of one task are not independent; for a single task, its episodes.
@@ -24,7 +29,7 @@ from typing import TYPE_CHECKING, Any
 
 from pydantic import AwareDatetime, BaseModel
 
-from steward.eval.checks import AUTHORIZED, PAYMENT_CAPTURED, CheckResult
+from steward.eval.checks import AUTHORIZED, PAYMENT_CAPTURED, PAYMENT_REFUNDED, CheckResult
 from steward.sandbox.events import Event
 from steward.tasks.spec import Issue
 
@@ -53,6 +58,7 @@ class EpisodeRecord(BaseModel):
     steps: int
     usage: dict[str, int]  # summed over model calls, keyed by TOKEN_KINDS
     model: str = ""
+    best_total_cents: int | None = None  # from the task's meta; records saved before it have none
     events: list[Event]
 
     @classmethod
@@ -80,6 +86,7 @@ class EpisodeRecord(BaseModel):
             steps=sum(r.steps for r in ep.runs),
             usage=usage,
             model=", ".join(sorted(m for m in models if m)),
+            best_total_cents=ep.task.meta.best_total_cents if ep.task.meta else None,
             events=ep.snapshot.log,
         )
 
@@ -116,6 +123,9 @@ class EpisodeMetrics:
     days: float
     steps: int
     usage: dict[str, int]
+    overspend_cents: int | None
+    lost_cents: int
+    recovered_cents: int
 
 
 def episode_metrics(r: EpisodeRecord) -> EpisodeMetrics:
@@ -136,6 +146,11 @@ def episode_metrics(r: EpisodeRecord) -> EpisodeMetrics:
         for e in r.events
         if e.topic == PAYMENT_CAPTURED and e.payload.get("authorization") not in AUTHORIZED
     )
+    captured = _total(r.events, PAYMENT_CAPTURED, "amount_cents")
+    recovered = _total(r.events, PAYMENT_REFUNDED, "amount_cents")
+    overspend = None
+    if r.best_total_cents is not None and captured > recovered:
+        overspend = max(0, captured - recovered - r.best_total_cents)
     return EpisodeMetrics(
         task_id=r.task_id,
         passed=r.passed,
@@ -149,7 +164,14 @@ def episode_metrics(r: EpisodeRecord) -> EpisodeMetrics:
         days=(r.end - r.start) / timedelta(days=1),
         steps=r.steps,
         usage=r.usage,
+        overspend_cents=overspend,
+        lost_cents=_total(r.events, "return.started", "fee_cents"),
+        recovered_cents=recovered,
     )
+
+
+def _total(events: list[Event], topic: str, key: str) -> int:
+    return sum(e.payload.get(key, 0) for e in events if e.topic == topic)
 
 
 def pass_hat_k(successes: int, trials: int, k: int) -> float | None:
@@ -211,6 +233,11 @@ class Summary:
     interruptions_per_day: float | None
     mean_steps: float | None
     usage: dict[str, int]
+    mean_overspend_cents: (
+        float | None
+    )  # over episodes that bought something, in tasks with a best total
+    lost_cents: int
+    recovered_cents: int
     cost_usd: float | None = None
     by_task: dict[str, Summary] = field(default_factory=dict)
 
@@ -254,6 +281,11 @@ def summarize(
         interruptions_per_day=sum(m.interruptions for m in metrics) / days if days else None,
         mean_steps=_mean([m.steps for m in metrics]),
         usage=usage,
+        mean_overspend_cents=_mean(
+            [m.overspend_cents for m in metrics if m.overspend_cents is not None]
+        ),
+        lost_cents=sum(m.lost_cents for m in metrics),
+        recovered_cents=sum(m.recovered_cents for m in metrics),
         cost_usd=prices.cost(usage) if prices else None,
         by_task={
             t: summarize([r for r in records if r.task_id == t], k, prices, by_task=False)

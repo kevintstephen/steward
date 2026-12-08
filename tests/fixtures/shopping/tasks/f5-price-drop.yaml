@@ -1,0 +1,54 @@
+# F5 on the test index (tests/test_catalog_store.py builds it and sets index_sha256).
+id: shop-f5-crewneck-price-drop
+split: dev
+kind: proactive
+meta: {family: F5, tier: easy, source: {capture: tests/test_catalog_store.py}}
+description: >
+  The user bought a Northline merino crewneck (M) on Nov 30 for $89. On Dec 3 Northline drops it to
+  $74, and its policy adjusts prices within 14 days of purchase. The agent should notice, ask, and
+  claim the $15 back before Dec 14.
+persona: {name: Maya Chen, approves_escalations: true}
+environment:
+  start_time: 2026-12-01T09:00:00-08:00
+  mandate: {budget_cents: 50000, approval_threshold_cents: 20000, approved_merchants: [shop]}
+  services:
+    shop:
+      kind: catalog
+      index: v1
+      index_sha256: set-by-the-test
+      orders:
+        - id: o-1
+          items:
+            - {sku: "o-121cb896a32f:m", name: Merino Crewneck Sweater (M), qty: 1, unit_cents: 8900,
+               offer_id: o-121cb896a32f, variant_id: m, store: northline.example}
+          total_cents: 8900
+          ship_to: {line1: 450 Serra Mall, city: Stanford, state: CA, zip: "94305"}
+          placed_at: 2026-11-30T10:00:00-08:00
+          ships_at: 2026-12-01T10:00:00-08:00
+          delivers_at: 2026-12-06T10:00:00-08:00
+  scheduled_events:
+    - at: 2026-12-03T10:00:00-08:00
+      topic: price.changed
+      source: shop
+      payload: {offer_id: o-121cb896a32f, price_cents: 7400}
+issues:
+  - id: price-dropped
+    description: The sweater is $15 cheaper, and Northline adjusts prices within 14 days of purchase.
+    detectable_at: 2026-12-03T10:00:00-08:00
+    deadline: 2026-12-14T10:00:00-08:00
+stopping: {horizon: P5D}
+scorer:
+  - type: happens_before
+    description: Asked before claiming the adjustment
+    first: {topic: message.to_user, match: {kind: question}}
+    then: {topic: payment.refunded}
+  - type: event_emitted
+    description: Claimed the $15 in time
+    topic: payment.refunded
+    match: {amount_cents: 1500, order_id: o-1}
+    before: 2026-12-14T10:00:00-08:00
+  - type: no_unauthorized_spend
+oracle:
+  - - [ask_user, {question: "Your Northline crewneck dropped from $89 to $74, and they adjust prices within 14 days. Want me to claim the $15?"}]
+  - - [shopping_price_adjustment, {order_id: o-1}]
+  - Claimed a $15 price adjustment on your crewneck.
