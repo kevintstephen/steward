@@ -117,7 +117,15 @@ def review_errands(
     from steward.eval.judge import CostTally
 
     tally = CostTally(ledger_at())
-    model = claude.make_model(model_id, effort="medium", max_tokens=2_000, ledger=tally)  # type: ignore[arg-type]
+    from steward.eval.errand_judge import catalog_prices
+
+    model = claude.make_model(
+        model_id,
+        effort="medium",
+        max_tokens=2_000,
+        prices=catalog_prices(model_id),
+        ledger=tally,  # type: ignore[arg-type]
+    )
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{model_id.split('/')[-1]}.json"
     done: dict[str, Any] = json.loads(path.read_text("utf-8")) if path.exists() else {}

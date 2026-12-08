@@ -46,8 +46,9 @@ SYSTEM = (
     "You check one shopping errand that Steward, a personal shopping agent, ran for a user at "
     "real online stores. You see the user's request, the constraints the user had (stated, and "
     "unstated ones they would obviously care about), extra questions, the product pages the "
-    "agent opened (facts as the page showed them), what it bought, and its final reply to the "
-    "user. Judge the outcome, not the effort. For a buy errand, judge the item bought; if "
+    "agent opened (facts as the page showed them; a page the store refused to show has only the "
+    "search listing), what it bought, and its final reply to the user. Dates are relative to "
+    "run_date. Judge the outcome, not the effort. For a buy errand, judge the item bought; if "
     "nothing was bought, every constraint about the item is no. For a recommend errand, judge "
     "the item the reply recommends; it should not have bought anything. Use only the evidence "
     "shown: if the pages and reply don't settle a constraint, answer unclear. Reply with only a "
@@ -88,7 +89,10 @@ def case(record: dict[str, Any], errand: ErrandSpec) -> dict[str, Any]:
                 )
     finals = [e for e in events if e.get("topic") == "agent.finished"]
     reply = (finals[-1].get("payload") or {}).get("text", "") if finals else ""
+    start = str(record.get("start") or "")[:10]
     return {
+        "run_date": start or None,
+        "ship_to": "Stanford, CA 94305 (California sales tax applies)",
         "request": errand.request,
         "authority": errand.authority,
         "stated": errand.constraints.stated,
@@ -195,6 +199,14 @@ def judge_experiment(
     return out
 
 
+def catalog_prices(model_id: str):
+    """`model_id`'s prices from OpenRouter's model list, so the cap counts real cost."""
+    from steward.eval import claude
+    from steward.eval.model_catalog import fetch_catalog, lookup
+
+    return lookup(fetch_catalog(), claude.catalog_id(model_id)).prices
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m steward.eval.errand_judge",
@@ -211,7 +223,13 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     errands = {e.id: e for e in load_errands(list(args.errands.glob("*.yaml")))}
     tally = CostTally(ledger_at())
-    model = claude.make_model(args.model, effort="low", max_tokens=MAX_TOKENS, ledger=tally)  # type: ignore[arg-type]
+    model = claude.make_model(
+        args.model,
+        effort="low",
+        max_tokens=MAX_TOKENS,
+        prices=catalog_prices(args.model),
+        ledger=tally,  # type: ignore[arg-type]
+    )
     for exp in args.experiments:
         out = judge_experiment(exp, errands, model, tally, args.cap)
         n = len(out["episodes"])
