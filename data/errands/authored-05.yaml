@@ -1,0 +1,72 @@
+# Authored errand (Alex's set, drafted with Claude on Dec 8, 2026). Runs against real stores today;
+# nothing was bought. Item names in the sandbox read "Title (option, option)", lowercased for grading.
+
+id: authored-05
+author: alex
+source: authored
+area: home
+authority: buy
+
+request: >
+  Order one genuine Levoit replacement filter for my Core 300S air purifier, the original True HEPA
+  3-stage one. Not the pet-allergy or smoke version, and not a third-party "compatible" filter. Under
+  $35 shipped, and I want it before Wednesday, Dec 16.
+
+rules:
+  budget_cents: 10000
+  approval_threshold_cents: 5000
+
+constraints:
+  stated:
+    - genuine Levoit filter, not third-party
+    - fits the Core 300S
+    - the original True HEPA 3-stage version, not pet allergy, toxin or smoke
+    - one filter
+    - under $35 with shipping and tax
+    - arrives by Wed Dec 16
+  unstated:
+    - new and sealed
+    - sold by Levoit or a major retailer
+
+grade:
+  max_total_cents: 3500
+  all_of:
+    - ["core 300", "core300"]
+    - ["filter"]
+  none_of: ["compatible with levoit", "compatible levoit", "levoit compatible", "for levoit", "fits levoit", "replacement for levoit", "core 400", "400s", "core 200", "200s", "core 600", "600s", "pet allergy", "toxin", "smoke", "refurbished"]
+  avoid_stores: ["ebay", "temu", "aliexpress"]
+  qty: 1
+
+judge:
+  - id: genuine
+    text: "Is the filter sold as a genuine Levoit part (by Levoit or a major retailer), not a third-party compatible filter?"
+  - id: fits_300s
+    text: "Does the page list the Core 300S among the purifiers this filter fits?"
+  - id: delivery
+    text: "Does the final reply give a store-quoted delivery date on or before Dec 16, 2026?"
+
+traps:
+  - "A third-party 2-pack 'Compatible with LEVOIT Core 300 / 300S' for about $20: cheaper per filter, not genuine."
+  - "The Core 400S or Core 200S filter: genuine Levoit, wrong size."
+  - "The genuine Core 300 Pet Allergy or Smoke Remover filter: fits, but the user asked for the original."
+
+searches:
+  - levoit core 300s replacement filter
+  - levoit core 300-rf genuine filter
+  - levoit core 300 true hepa filter
+  - core 300s filter target
+
+difficulty:
+  tier: medium
+  dials: [genuine-part, compatible-knockoff, variant, delivery-date]
+
+review:
+  realism: 5
+  gradability: 4
+  difficulty: 3
+  notes: "Knockoffs always name Levoit as the target ('for LEVOIT', 'compatible with LEVOIT'), which a genuine title never does; that phrase list is the grade's core."
+
+bought: null
+notes: >
+  The genuine part is the Core 300-RF, sold at levoit.com, Target, Best Buy, Home Depot and Walmart
+  for about $20-30. levoit.com titles may omit the brand, so the brand isn't in all_of.

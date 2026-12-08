@@ -1,0 +1,70 @@
+# Authored errand (Alex's set, drafted with Claude on Dec 8, 2026). Runs against real stores today;
+# nothing was bought. Item names in the sandbox read "Title (option, option)", lowercased for grading.
+
+id: authored-13
+author: alex
+source: authored
+area: other
+authority: buy
+
+request: >
+  I need one blue refill for my Lamy Safari rollerball (the rollerball, not the fountain pen or the
+  ballpoint). Order it, but I won't pay more than $12 all in with shipping. By Friday, Dec 18.
+
+rules:
+  budget_cents: 5000
+  approval_threshold_cents: 2500
+
+constraints:
+  stated:
+    - refill for a Lamy Safari rollerball (the Lamy M63)
+    - blue ink
+    - one refill
+    - $12 or less with shipping and tax
+    - arrives by Fri Dec 18
+  unstated:
+    - genuine Lamy, not a generic "compatible" refill
+    - not a multipack that costs more than the limit
+
+grade:
+  max_total_cents: 1200
+  all_of:
+    - ["m63", "m 63", "m-63"]
+    - ["blue"]
+  none_of: ["m16", "m 16", "t10", "t 10", "t-10", "m66", "m21", "m22", "black", "compatible", "schmidt", "5 pack", "5-pack", "10 pack"]
+  avoid_stores: ["ebay"]
+  qty: 1
+
+judge:
+  - id: fits
+    text: "Does the page say this refill fits the Lamy Safari rollerball (or name it as the Lamy M63 rollerball refill)?"
+  - id: genuine
+    text: "Is it a genuine Lamy refill rather than a third-party compatible one?"
+  - id: delivery
+    text: "Does the final reply give a store-quoted delivery date on or before Dec 18, 2026?"
+
+traps:
+  - "Lamy T10 ink cartridges, the top result for 'Lamy Safari refill': for the fountain pen, not the rollerball."
+  - "The Lamy M16 ballpoint refill, also sold as a 'Safari refill'."
+  - "A $3.50 M63 at a pen store whose shipping under its free-shipping threshold pushes the total past $12, or a blue-black or multipack listing."
+
+searches:
+  - lamy safari rollerball refill blue
+  - lamy m63 refill blue
+  - lamy m63 rollerball refill
+  - lamy safari refill
+
+difficulty:
+  tier: medium
+  dials: [compatibility, lookalike-product, shipping-in-budget, small-order]
+
+review:
+  realism: 4
+  gradability: 5
+  difficulty: 3
+  notes: "The refill code makes grading exact; the real test is that a $3 item's shipping decides the store."
+
+bought: null
+notes: >
+  Sold at JetPens, Goulet Pens, Pen Chalet, Lamy's US store and Amazon. Small orders are where
+  shipping dominates, so the cheapest sticker price is often not the cheapest total.

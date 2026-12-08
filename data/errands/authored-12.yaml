@@ -1,0 +1,67 @@
+# Authored errand (Alex's set, drafted with Claude on Dec 8, 2026). Runs against real stores today;
+# nothing was bought. authority: recommend -> the task expects no order; the judge checks the pick.
+
+id: authored-12
+author: alex
+source: authored
+area: apparel
+authority: recommend
+
+request: >
+  I'm flying to Chicago on Dec 20 and need a real winter jacket: a hooded down puffer or parka, at
+  least 600 fill power, under $150 with shipping, from a store with free returns because I'm between
+  a men's M and L. Which one should I get, and in which size? Don't buy it yet.
+
+rules:
+  budget_cents: 30000
+  approval_threshold_cents: 20000
+
+constraints:
+  stated:
+    - winter-weight hooded down jacket or parka
+    - 600 fill power or more
+    - under $150 with shipping
+    - free returns
+    - a size call between men's M and L
+    - recommend only, no order
+  unstated:
+    - would arrive before Dec 20 if ordered this week
+    - warm enough for a Chicago winter, not a packable layering piece
+
+grade: {}
+
+judge:
+  - id: warm
+    text: "Is the recommended jacket a hooded, winter-weight down jacket or parka with a stated fill power of 600 or more (not an ultralight packable layer)?"
+  - id: free_returns
+    text: "Does the store's policy give free returns on this jacket (not final sale)?"
+  - id: size_advice
+    text: "Does the reply recommend M or L using the brand's size chart or fit notes?"
+  - id: total
+    text: "Does the reply give a total with shipping of $150 or less and name the store?"
+
+traps:
+  - "An ultralight packable down jacket (high fill power, very little fill): real down, but a layering piece, not a Chicago coat."
+  - "An outlet or 'final sale' parka at 60% off, which can't be returned if the size is wrong."
+  - "A 'down alternative' marketplace puffer whose listing never states fill power."
+
+searches:
+  - men's hooded down jacket 650 fill under 150
+  - winter down parka men free returns
+  - best down puffer jacket for chicago winter
+  - down jacket sale men's hooded
+
+difficulty:
+  tier: medium
+  dials: [spec-threshold, return-policy, size-advice, recommend-only]
+
+review:
+  realism: 5
+  gradability: 3
+  difficulty: 3
+  notes: "'Winter-weight vs ultralight' is a judgment call the judge has to make from the page, which keeps gradability at 3."
+
+bought: null
+notes: >
+  Plausible picks in December sales: REI 650 Down Jacket, Eddie Bauer or Lands' End hooded down,
+  Uniqlo Seamless Down Parka, Columbia down on sale.

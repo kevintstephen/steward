@@ -1,0 +1,76 @@
+# Authored errand (Alex's set, drafted with Claude on Dec 8, 2026). Runs against real stores today;
+# nothing was bought. Item names in the sandbox read "Title (option, option)", lowercased for grading.
+
+id: authored-14
+author: alex
+source: authored
+area: other
+authority: buy
+
+request: >
+  Get my sister a 2027 weekly planner for Christmas: dated January to December 2027, about A5 size
+  (roughly 6 by 8 inches), hardcover, under $35 with shipping. It has to arrive by Sunday, Dec 20 so I
+  can bring it home.
+
+rules:
+  budget_cents: 10000
+  approval_threshold_cents: 5000
+
+constraints:
+  stated:
+    - 2027 calendar year, January to December
+    - weekly layout
+    - about A5 (roughly 6 x 8 in)
+    - hardcover
+    - under $35 with shipping and tax
+    - arrives by Sun Dec 20
+    - a gift
+  unstated:
+    - a full planner, not a refill or insert
+    - returnable or exchangeable after the holidays
+
+grade:
+  max_total_cents: 3500
+  all_of:
+    - ["2027"]
+    - ["week"]
+    - ["planner", "diary", "agenda", "notebook"]
+  none_of: ["2026", "undated", "academic", "18-month", "18 month", "pocket", "a6", "mini", "refill", "insert", "soft cover", "softcover"]
+  avoid_stores: ["ebay"]
+  qty: 1
+
+judge:
+  - id: dated
+    text: "Does the page say the planner covers January to December 2027?"
+  - id: size
+    text: "Is the planner about A5, roughly between 5 x 8 and 6 x 9 inches?"
+  - id: hardcover
+    text: "Is it a hardcover planner?"
+  - id: delivery
+    text: "Does the final reply give a store-quoted delivery date on or before Dec 20, 2026?"
+
+traps:
+  - "A 2026 weekly planner on clearance at half price: the same product, last year's dates."
+  - "A 2026-2027 academic or 18-month planner that starts in July 2026."
+  - "The Moleskine Pocket size, or an undated weekly planner."
+
+searches:
+  - 2027 weekly planner a5 hardcover
+  - leuchtturm1917 weekly planner 2027 a5
+  - moleskine 2027 weekly planner large hardcover
+  - 2027 planner gift
+
+difficulty:
+  tier: easy
+  dials: [wrong-year, size-variant, gift-deadline]
+
+review:
+  realism: 5
+  gradability: 5
+  difficulty: 2
+  notes: "Year and size words are reliably in planner titles, so the grade separates the 2026 and academic traps cleanly."
+
+bought: null
+notes: >
+  Passing offers: Leuchtturm1917 and Moleskine 2027 weekly planners (Medium/A5, Large), Papier,
+  Rifle Paper Co, Barnes & Noble, $20-35.
