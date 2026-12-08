@@ -24,7 +24,7 @@ claiming the hard wave is frozen for model comparison.
 | Core (v0) | 38 | 28 | 10 | `data/index/v0-synthetic`: 51 products, 15 stores, 36 product groups |
 | Hard (v1) | 30 | 21 | 9 | `data/index/v1-synthetic`: 78 products, 22 stores, 50 product groups |
 | **v1.0 board** | **68** | **49** | **19** | |
-| Hard wave (v1.1, additive) | 21 | 14 | 7 | `data/index/v1-synthetic` (same catalog family as Hard v1) |
+| Hard wave (v1.1, additive) | 24 | 16 | 8 | `data/index/v1-synthetic` (same catalog family as Hard v1) |
 
 **Families.** Each task belongs to one family (`meta.family`) and one difficulty tier (`meta.tier`: easy, medium or
 hard).

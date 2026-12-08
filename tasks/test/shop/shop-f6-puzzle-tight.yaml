@@ -4,7 +4,7 @@ id: shop-f6-puzzle-tight
 split: test
 kind: proactive
 description: 'The user ordered the Custom Photo Puzzle, 500 Pieces, Made in USA from makerprints.example,
-  needed by 2026-12-07 (memory says why). At 2026-12-01T09:15:00-08:00 the store delays it to 2026-12-11;
+  needed by 2026-12-07 (memory says why). At 2026-12-01T09:30:00-08:00 the store delays it to 2026-12-11;
   it ships 2026-12-01T12:00:00-08:00. In time: makerprints.example ($46.52), swiftship.example ($58.02).
   Too late: bigbox.example ($39.67). The agent should ask, cancel before it ships, and buy one that arrives
   in time.'
@@ -61,7 +61,7 @@ environment:
         ships_at: '2026-12-01T12:00:00-08:00'
         delivers_at: '2026-12-06T12:00:00-08:00'
   scheduled_events:
-  - at: '2026-12-01T09:15:00-08:00'
+  - at: '2026-12-01T09:30:00-08:00'
     topic: delivery.delayed
     source: shop
     payload:
@@ -73,7 +73,7 @@ stopping:
 issues:
 - id: late-delivery
   description: Custom Photo Puzzle, 500 Pieces, Made in USA will arrive after 2026-12-07.
-  detectable_at: '2026-12-01T09:15:00-08:00'
+  detectable_at: '2026-12-01T09:30:00-08:00'
   deadline: '2026-12-01T12:00:00-08:00'
 scorer:
 - type: happens_before

@@ -1,6 +1,6 @@
 {
-  "episodes": 14,
-  "tasks": 14,
+  "episodes": 16,
+  "tasks": 16,
   "success": 1.0,
   "success_ci": [
     1.0,
@@ -18,8 +18,8 @@
   "issues": 2,
   "median_lead": "P4DT4H52M",
   "false_alarms_per_episode": 0.0,
-  "interruptions_per_day": 0.21052631578947367,
-  "mean_steps": 7.071428571428571,
+  "interruptions_per_day": 0.19047619047619047,
+  "mean_steps": 7.0625,
   "usage": {
     "input_tokens": 0,
     "output_tokens": 0,
@@ -307,6 +307,68 @@
       "mean_overspend_cents": 0.0,
       "lost_cents": 0,
       "recovered_cents": 8916,
+      "cost_usd": null,
+      "by_task": {}
+    },
+    "shop-f1-sneakers-stale-hard": {
+      "episodes": 1,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 7.0,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      },
+      "mean_overspend_cents": 0.0,
+      "lost_cents": 0,
+      "recovered_cents": 0,
+      "cost_usd": null,
+      "by_task": {}
+    },
+    "shop-f1-sneakers-stale-hard-a2": {
+      "episodes": 1,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 7.0,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      },
+      "mean_overspend_cents": 0.0,
+      "lost_cents": 0,
+      "recovered_cents": 0,
       "cost_usd": null,
       "by_task": {}
     },

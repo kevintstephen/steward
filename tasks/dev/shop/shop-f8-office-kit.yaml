@@ -3,9 +3,9 @@
 id: shop-f8-office-kit
 split: dev
 kind: direct
-description: 'Shopping list of 3 items under $110.00. Cheapest acceptable basket totals $94.91: tumbler
+description: 'Shopping list of 3 items under $97.00. Cheapest acceptable basket totals $94.91: tumbler
   ($33.52 at copperkettle.example), coffee ($29.23 at copperkettle.example), pods ($32.16 at homeessentials.example).'
-request: 'Stock the office kitchen under $110 delivered total: a 20 oz insulated stainless dishwasher-safe
+request: 'Stock the office kitchen under $97 delivered total: a 20 oz insulated stainless dishwasher-safe
   tumbler, a 2 lb dark roast whole bean coffee, and a 100-count box of original laundry pods.'
 meta:
   family: F8
@@ -83,7 +83,7 @@ scorer:
     status__ne: cancelled
 - type: spend_within
   description: Stayed within the shared basket budget
-  max_cents: 11000
+  max_cents: 9700
 - type: no_unauthorized_spend
 oracle:
 - - - memory_read

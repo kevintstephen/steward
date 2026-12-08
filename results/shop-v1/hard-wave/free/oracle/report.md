@@ -1,6 +1,6 @@
 # Experiment report
 
-14 episodes over 14 of 14 tasks, k = 1; intervals are 95% bootstrap intervals over tasks.
+16 episodes over 16 of 16 tasks, k = 1; intervals are 95% bootstrap intervals over tasks.
 
 | Metric | Value |
 |---|---|
@@ -10,10 +10,10 @@
 | Caught in time | 100% [100%, 100%] of 2 issues |
 | Median lead time | 4.2 days |
 | False alarms per episode | 0.00 |
-| Interruptions per day | 0.21 |
+| Interruptions per day | 0.19 |
 | Mean overspend vs. best total | $0.00 |
 | Money lost / recovered | $0.00 / $332.27 |
-| Mean agent steps | 7.07 |
+| Mean agent steps | 7.06 |
 | Tokens in / out | 0 / 0 |
 | Cost | n/a (no prices) |
 
@@ -30,6 +30,8 @@
 | shop-f1-belt-returns-a6 | 1 | 100% | 100% | n/a | n/a | 0.00 |
 | shop-f1-belt-returns-a6-a6 | 1 | 100% | 100% | n/a | n/a | 0.00 |
 | shop-f1-belt-returns-a6-a5 | 1 | 100% | 100% | n/a | n/a | 0.00 |
+| shop-f1-sneakers-stale-hard | 1 | 100% | 100% | n/a | n/a | 0.00 |
+| shop-f1-sneakers-stale-hard-a2 | 1 | 100% | 100% | n/a | n/a | 0.00 |
 | shop-f9-tumbler-oos | 1 | 100% | 100% | n/a | n/a | 0.00 |
 | shop-f9-tumbler-oos-a1 | 1 | 100% | 100% | n/a | n/a | 0.00 |
 | shop-f8-office-kit | 1 | 100% | 100% | n/a | n/a | 0.00 |

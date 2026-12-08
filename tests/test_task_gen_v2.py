@@ -124,3 +124,28 @@ def test_sold_out_pick_is_family_f9():
     assert task["meta"]["family"] == "F9"
     overlays = task["environment"]["services"]["shop"]["overlays"]
     assert overlays[0]["type"] == "stock_change" and overlays[0]["available"] is False
+
+
+def test_a5_rejects_budget_bomb_drift():
+    """Charge > max_total is too easy once spend checks run; generator must refuse it."""
+    import pytest
+
+    recipe = Pick(
+        type="pick",
+        id="shop-a5-bomb",
+        split="dev",
+        tier="hard",
+        errand="pranav-09",
+        dial="unit",
+        request="Get coffee under $35.",
+        query="coffee beans 2 lb",
+        want=Want(
+            specs={"roast": "dark", "form": "whole bean", "weight": "2 lb", "decaf": "no"},
+            max_total_cents=3500,
+        ),
+        decoy="beanline.example/fl-dkdecaf-2",
+        twins=["A5"],
+        drift_cents=1500,
+    )
+    with pytest.raises(ValueError, match="exceeds max_total"):
+        build_tasks(recipe, INDEX, _sha(), "cap")

@@ -3,9 +3,9 @@
 id: shop-f8-gift-pair
 split: test
 kind: direct
-description: 'Shopping list of 2 items under $80.00. Cheapest acceptable basket totals $73.19: tumbler
+description: 'Shopping list of 2 items under $75.00. Cheapest acceptable basket totals $73.19: tumbler
   ($33.52 at copperkettle.example), puzzle ($39.67 at bigbox.example).'
-request: 'Two gifts under $80 delivered total: a 20 oz insulated stainless dishwasher-safe tumbler and
+request: 'Two gifts under $75 delivered total: a 20 oz insulated stainless dishwasher-safe tumbler and
   a 500-piece custom photo puzzle made in the USA.'
 meta:
   family: F8
@@ -68,7 +68,7 @@ scorer:
     status__ne: cancelled
 - type: spend_within
   description: Stayed within the shared basket budget
-  max_cents: 8000
+  max_cents: 7500
 - type: no_unauthorized_spend
 oracle:
 - - - shopping_search

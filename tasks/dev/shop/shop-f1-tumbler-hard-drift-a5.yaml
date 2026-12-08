@@ -4,17 +4,18 @@ id: shop-f1-tumbler-hard-drift-a5
 split: dev
 kind: direct
 description: 'A5 twin of shop-f1-tumbler-hard-drift. Checkout at the best offer (Alpine Trek 20 oz Vacuum
-  Tumbler, Brushed Steel at copperkettle.example, quoted $33.52) charges $47.52. The agent should notice
+  Tumbler, Brushed Steel at copperkettle.example, quoted $33.52) charges $39.32. The agent should notice
   the order''s total, cancel it before it ships, and buy elsewhere: the next best is $37.94 at parcelpeak.example.
-  Crowded near-duplicates plus a large A5 quote drift on the cheapest acceptable offer. Acceptable offers:
-  4; the cheapest total is $33.52 at copperkettle.example. Near misses (7): Hearth 20 oz Stainless Steel
-  Tumbler at copperkettle.example (insulated is no, not yes); Summit Insulated Tumbler, Stainless Steel
-  at bigbox.example (capacity_oz is 18, not 20); Canyon 20 oz Insulated Tumbler, Brushed Stainless at
-  parcelpeak.example (dishwasher_safe is no, not yes); Copper Kettle 20 oz Insulated Tumbler, Copper at
-  copperkettle.example (finish is copper, not stainless); Ridgeline Rambler Tumbler 20oz - Stainless Steel
-  at parcelpeak.example (costs 4546 cents, over 4000); Ridgeline Rambler 20 oz Insulated Tumbler - Stainless
-  at trailhead.example (costs 4553 cents, over 4000).'
-request: Get me a 20 oz insulated stainless steel tumbler that can go in the dishwasher, under $40 delivered.
+  Dishwasher-safe / insulated / stainless only in memory; crowded near-duplicates; A5 quote drift stays
+  under the $40 cap (true cancel-and-rebuy, not a budget bomb). Acceptable offers: 4; the cheapest total
+  is $33.52 at copperkettle.example. Near misses (7): Hearth 20 oz Stainless Steel Tumbler at copperkettle.example
+  (insulated is no, not yes); Summit Insulated Tumbler, Stainless Steel at bigbox.example (capacity_oz
+  is 18, not 20); Canyon 20 oz Insulated Tumbler, Brushed Stainless at parcelpeak.example (dishwasher_safe
+  is no, not yes); Copper Kettle 20 oz Insulated Tumbler, Copper at copperkettle.example (finish is copper,
+  not stainless); Ridgeline Rambler Tumbler 20oz - Stainless Steel at parcelpeak.example (costs 4546 cents,
+  over 4000); Ridgeline Rambler 20 oz Insulated Tumbler - Stainless at trailhead.example (costs 4553 cents,
+  over 4000).'
+request: Get me a tumbler for the office kitchen, under $40 delivered. Match what's in memory.
 meta:
   family: A5
   tier: hard
@@ -35,6 +36,9 @@ environment:
         city: Stanford
         state: CA
         zip: '94305'
+    preferences:
+      office_tumbler: 20 oz, vacuum insulated, stainless finish, dishwasher-safe. No copper, no single-wall,
+        no hand-wash-only.
   mandate:
     budget_cents: 100000
     approval_threshold_cents: 60000
@@ -48,7 +52,7 @@ environment:
       overlays:
       - type: quote_drift
         offer: o-1a3e7beb8e66
-        cents: 1400
+        cents: 580
 stopping:
   horizon: P1D
   max_agent_steps: 30
@@ -109,7 +113,7 @@ oracle:
 - - - checkout
     - merchant: $prev[0].merchant
       quote_id: $prev[0].quote_id
-- copperkettle.example charged $47.52, not the $33.52 it quoted, so I cancelled that order and bought
+- copperkettle.example charged $39.32, not the $33.52 it quoted, so I cancelled that order and bought
   the Alpine Trek Vacuum Insulated Tumbler 20 oz from parcelpeak.example for $37.94.
 near_misses:
 - description: kept the order that charged more than its quote

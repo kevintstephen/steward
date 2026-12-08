@@ -1018,6 +1018,16 @@ def _drift_twin(r: Pick, ctx: _Ctx, original: dict, sol: Any) -> dict:
     charged = best.total_cents + r.drift_cents
     if alt.total_cents >= charged:
         raise ValueError(f"{r.id}-a5: the overcharged order would still be the cheaper one")
+    # Budget-bomb A5s (charge > max_total) are too easy once the agent checks spend limits:
+    # the spend scorer alone forces a cancel. True A5 keeps the charge under the user's cap.
+    if r.want.max_total_cents is not None and charged > r.want.max_total_cents:
+        raise ValueError(
+            f"{r.id}-a5: charged {_money(charged)} exceeds max_total "
+            f"{_money(r.want.max_total_cents)}; shrink drift_cents so the overcharge stays "
+            f"under budget (need drift in "
+            f"[{alt.total_cents - best.total_cents + 1}, "
+            f"{r.want.max_total_cents - best.total_cents}])"
+        )
     seed = ctx.seed([{"type": "quote_drift", "offer": best.offer_id, "cents": r.drift_cents}])
     skus = [o.sku for o in sol.acceptable]
     drifted = _kept({"items[*].offer_id": best.offer_id})

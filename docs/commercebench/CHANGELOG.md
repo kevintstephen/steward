@@ -7,9 +7,11 @@
 - Protocol fixes from the eval-loop variants (`delegated-authority`, `verify-charge`, `ask-via-tool`) folded
   into the default ReAct `SYSTEM_PROMPT`.
 - Generators: A6 (cheap no-returns) twin, F8 `basket`, F9 sold-out `pick`, denser A5/F5/F6 recipes in
-  `data/recipes/v2-hard.yaml` (21 tasks). Free oracle **100%** / do-nothing **0%** on hard-wave dev and
-  held-out test (`results/shop-v1/hard-wave/`). Paid Sonnet calibration to ~20–70% on medium+hard still needed
-  before treating the hard-wave test as frozen for model comparison.
+  `data/recipes/v2-hard.yaml`. Free oracle **100%** / do-nothing **0%** on hard-wave splits
+  (`results/shop-v1/hard-wave/`).
+- Sonnet k=3 pass 1 on the first 14-task wave: **93%** (only under-budget A5 failed). Crank 1: refuse
+  budget-bomb A5 drifts in the generator, memory-only specs, stale-email sneakers, tighter baskets →
+  16 dev / 8 test. Re-calibrate Sonnet before freezing hard-wave model rows.
 - Live: judge questions on authored-01/03/10 rewritten toward reply-visible evidence so `judge_pass` can score
   without unreadable pages; frozen twins still deferred (see `LIVE.md`).
 

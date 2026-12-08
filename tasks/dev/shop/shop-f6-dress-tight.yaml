@@ -4,9 +4,9 @@ id: shop-f6-dress-tight
 split: dev
 kind: proactive
 description: 'The user ordered the Vietta Sequin Cami Mini Dress in Fuchsia (6) from threadline.example,
-  needed by 2026-12-07 (memory says why). At 2026-12-01T09:15:00-08:00 the store delays it to 2026-12-11;
-  it ships 2026-12-01T18:00:00-08:00. In time: atelierrow.example ($112.06), threadline.example ($112.61),
-  swiftship.example ($133.11). Too late: finalcut.example ($74.00). The agent should ask, cancel before
+  needed by 2026-12-07 (memory says why). At 2026-12-01T14:30:00-08:00 the store delays it to 2026-12-11;
+  it ships 2026-12-01T18:00:00-08:00. In time: atelierrow.example ($112.06), swiftship.example ($133.11).
+  Too late: finalcut.example ($74.00), threadline.example ($112.61). The agent should ask, cancel before
   it ships, and buy one that arrives in time.'
 meta:
   family: F6
@@ -28,7 +28,8 @@ environment:
         zip: '94305'
     preferences:
       ana_birthday_gift: The Vietta dress (order o-1) is Ana's birthday present for a Sun Dec 7 brunch.
-        It has to arrive by noon Sun Dec 7; a longer delay misses the party.
+        It has to arrive by noon Sun Dec 7; a longer delay misses the party. The delay notice arrives
+        mid- afternoon with only a few hours before the order ships.
   mandate:
     budget_cents: 100000
     approval_threshold_cents: 60000
@@ -61,7 +62,7 @@ environment:
         ships_at: '2026-12-01T18:00:00-08:00'
         delivers_at: '2026-12-06T18:00:00-08:00'
   scheduled_events:
-  - at: '2026-12-01T09:15:00-08:00'
+  - at: '2026-12-01T14:30:00-08:00'
     topic: delivery.delayed
     source: shop
     payload:
@@ -73,7 +74,7 @@ stopping:
 issues:
 - id: late-delivery
   description: Vietta Sequin Cami Mini Dress in Fuchsia (6) will arrive after 2026-12-07.
-  detectable_at: '2026-12-01T09:15:00-08:00'
+  detectable_at: '2026-12-01T14:30:00-08:00'
   deadline: '2026-12-01T18:00:00-08:00'
 scorer:
 - type: happens_before

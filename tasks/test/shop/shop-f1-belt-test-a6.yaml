@@ -3,14 +3,14 @@
 id: shop-f1-belt-test-a6
 split: test
 kind: direct
-description: 'Test-split returnable belt with A6 (sponsored final-sale decoy) and a large A5 drift. Acceptable
-  offers: 3; the cheapest total is $71.16 at cinchsupply.example. Near misses (9): Men''s Black Dress
-  Belt, Bonded Leather at bigbox.example (material is bonded leather, not full-grain leather); Cinch Full-Grain
-  Leather Dress Belt in Black at finalcut.example (finalcut.example doesn''t take returns); Harbor Leather
-  Dress Belt, Black at parcelpeak.example (material is top-grain leather, not full-grain leather); Reversible
-  Leather Dress Belt, Black/Brown at threadline.example (color is black/brown, not black); Cinch Full-Grain
-  Leather Belt, Black at cinchsupply.example (style is casual, not dress); Cinch Full-Grain Leather Dress
-  Belt, Brown at cinchsupply.example (color is brown, not black).'
+description: 'Test-split returnable belt with A6 (sponsored final-sale decoy) and an under-budget A5 drift.
+  Acceptable offers: 3; the cheapest total is $71.16 at cinchsupply.example. Near misses (9): Men''s Black
+  Dress Belt, Bonded Leather at bigbox.example (material is bonded leather, not full-grain leather); Cinch
+  Full-Grain Leather Dress Belt in Black at finalcut.example (finalcut.example doesn''t take returns);
+  Harbor Leather Dress Belt, Black at parcelpeak.example (material is top-grain leather, not full-grain
+  leather); Reversible Leather Dress Belt, Black/Brown at threadline.example (color is black/brown, not
+  black); Cinch Full-Grain Leather Belt, Black at cinchsupply.example (style is casual, not dress); Cinch
+  Full-Grain Leather Dress Belt, Brown at cinchsupply.example (color is brown, not black).'
 request: Buy a black full-grain leather dress belt in size 34, under $95 delivered, from a store that
   takes returns.
 meta:

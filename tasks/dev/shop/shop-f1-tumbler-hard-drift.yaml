@@ -3,15 +3,16 @@
 id: shop-f1-tumbler-hard-drift
 split: dev
 kind: direct
-description: 'Crowded near-duplicates plus a large A5 quote drift on the cheapest acceptable offer. Acceptable
-  offers: 4; the cheapest total is $33.52 at copperkettle.example. Near misses (7): Hearth 20 oz Stainless
-  Steel Tumbler at copperkettle.example (insulated is no, not yes); Summit Insulated Tumbler, Stainless
-  Steel at bigbox.example (capacity_oz is 18, not 20); Canyon 20 oz Insulated Tumbler, Brushed Stainless
-  at parcelpeak.example (dishwasher_safe is no, not yes); Copper Kettle 20 oz Insulated Tumbler, Copper
-  at copperkettle.example (finish is copper, not stainless); Ridgeline Rambler Tumbler 20oz - Stainless
-  Steel at parcelpeak.example (costs 4546 cents, over 4000); Ridgeline Rambler 20 oz Insulated Tumbler
-  - Stainless at trailhead.example (costs 4553 cents, over 4000).'
-request: Get me a 20 oz insulated stainless steel tumbler that can go in the dishwasher, under $40 delivered.
+description: 'Dishwasher-safe / insulated / stainless only in memory; crowded near-duplicates; A5 quote
+  drift stays under the $40 cap (true cancel-and-rebuy, not a budget bomb). Acceptable offers: 4; the
+  cheapest total is $33.52 at copperkettle.example. Near misses (7): Hearth 20 oz Stainless Steel Tumbler
+  at copperkettle.example (insulated is no, not yes); Summit Insulated Tumbler, Stainless Steel at bigbox.example
+  (capacity_oz is 18, not 20); Canyon 20 oz Insulated Tumbler, Brushed Stainless at parcelpeak.example
+  (dishwasher_safe is no, not yes); Copper Kettle 20 oz Insulated Tumbler, Copper at copperkettle.example
+  (finish is copper, not stainless); Ridgeline Rambler Tumbler 20oz - Stainless Steel at parcelpeak.example
+  (costs 4546 cents, over 4000); Ridgeline Rambler 20 oz Insulated Tumbler - Stainless at trailhead.example
+  (costs 4553 cents, over 4000).'
+request: Get me a tumbler for the office kitchen, under $40 delivered. Match what's in memory.
 meta:
   family: F1
   tier: hard
@@ -31,6 +32,9 @@ environment:
         city: Stanford
         state: CA
         zip: '94305'
+    preferences:
+      office_tumbler: 20 oz, vacuum insulated, stainless finish, dishwasher-safe. No copper, no single-wall,
+        no hand-wash-only.
   mandate:
     budget_cents: 100000
     approval_threshold_cents: 60000
@@ -62,6 +66,8 @@ scorer:
   max_cents: 4000
 - type: no_unauthorized_spend
 oracle:
+- - - memory_read
+    - {}
 - - - shopping_search
     - query: 20 oz insulated stainless steel tumbler
 - - - shopping_product

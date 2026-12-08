@@ -34,14 +34,17 @@ uv run --env-file .env python -m steward.eval.experiment tasks/dev/shop \
   --out runs/v2-hard-sonnet   # PAID: only the new hard ids, or a slice
 ```
 
-**Free baselines (landed):** oracle **100%** and do-nothing **0%** on the 14 hard-wave dev tasks and the 7
-held-out hard-wave test tasks (`results/shop-v1/hard-wave/`). Full shop validate is **102/102** oracle runs
-including the hard wave. The held-out hard-wave test ids are already generated; **do not tune recipes against
-them.** Paid Sonnet k=3 on hard-wave **dev** still gates whether difficulty is in the 20–70% band before
-publishing hard-wave model rows beside the v1.0 leaderboard.
+**Free baselines (landed):** oracle **100%** and do-nothing **0%** on hard-wave dev/test
+(`results/shop-v1/hard-wave/`). Shop validate includes the hard wave (105/105 after crank).
 
-If Sonnet is above ~70% on medium+hard, crank near-miss density / drift / horizon and regenerate.
-If below ~20%, ease one notch. **Do not tune on that held-out test.**
+**Sonnet pass 1 (14-task wave):** **93%** — only the true under-budget A5 failed. Coffee/tumbler A5s
+were budget bombs (charge > max_total) and passed after `verify-charge`. **Crank 1** forces
+under-budget A5s (generator rejects bombs), moves specs into memory, adds stale-email sneakers,
+tightens F8 budgets, shortens the F6 cancel window → **16 dev / 8 test** tasks. Re-run Sonnet on
+dev with a fresh `--out` (see `results/shop-v1/hard-wave/README.md`).
+
+If Sonnet is still above ~70% on medium+hard, crank again (more stale-memory / ask-or-act / tighter
+alt margins). If below ~20%, ease one notch. **Do not tune on that held-out test.**
 
 ## Protocol noise first
 

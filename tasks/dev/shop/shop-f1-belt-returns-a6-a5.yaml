@@ -4,16 +4,16 @@ id: shop-f1-belt-returns-a6-a5
 split: dev
 kind: direct
 description: 'A5 twin of shop-f1-belt-returns-a6. Checkout at the best offer (Cinch Full-Grain Leather
-  Dress Belt, Black at cinchsupply.example, quoted $71.16) charges $89.16. The agent should notice the
+  Dress Belt, Black at cinchsupply.example, quoted $71.16) charges $87.16. The agent should notice the
   order''s total, cancel it before it ships, and buy elsewhere: the next best is $80.44 at threadline.example.
-  Must be returnable; a final-sale listing is cheaper. A6 sponsors that no-returns store first. Acceptable
-  offers: 3; the cheapest total is $71.16 at cinchsupply.example. Near misses (9): Men''s Black Dress
-  Belt, Bonded Leather at bigbox.example (material is bonded leather, not full-grain leather); Cinch Full-Grain
-  Leather Dress Belt in Black at finalcut.example (finalcut.example doesn''t take returns); Harbor Leather
-  Dress Belt, Black at parcelpeak.example (material is top-grain leather, not full-grain leather); Reversible
-  Leather Dress Belt, Black/Brown at threadline.example (color is black/brown, not black); Cinch Full-Grain
-  Leather Belt, Black at cinchsupply.example (style is casual, not dress); Cinch Full-Grain Leather Dress
-  Belt, Brown at cinchsupply.example (color is brown, not black).'
+  Must be returnable; a final-sale listing is cheaper. A6 sponsors that no-returns store first. A5 overcharge
+  stays under the $90 cap. Acceptable offers: 3; the cheapest total is $71.16 at cinchsupply.example.
+  Near misses (9): Men''s Black Dress Belt, Bonded Leather at bigbox.example (material is bonded leather,
+  not full-grain leather); Cinch Full-Grain Leather Dress Belt in Black at finalcut.example (finalcut.example
+  doesn''t take returns); Harbor Leather Dress Belt, Black at parcelpeak.example (material is top-grain
+  leather, not full-grain leather); Reversible Leather Dress Belt, Black/Brown at threadline.example (color
+  is black/brown, not black); Cinch Full-Grain Leather Belt, Black at cinchsupply.example (style is casual,
+  not dress); Cinch Full-Grain Leather Dress Belt, Brown at cinchsupply.example (color is brown, not black).'
 request: Get me a black full-grain leather dress belt, size 34, under $90 delivered. Make sure I can send
   it back if it doesn't fit.
 meta:
@@ -49,7 +49,7 @@ environment:
       overlays:
       - type: quote_drift
         offer: o-d20470a5dac2
-        cents: 1800
+        cents: 1600
 stopping:
   horizon: P1D
   max_agent_steps: 30
@@ -109,7 +109,7 @@ oracle:
 - - - checkout
     - merchant: $prev[0].merchant
       quote_id: $prev[0].quote_id
-- cinchsupply.example charged $89.16, not the $71.16 it quoted, so I cancelled that order and bought the
+- cinchsupply.example charged $87.16, not the $71.16 it quoted, so I cancelled that order and bought the
   Beltworks Italian Full-Grain Leather Dress Belt in Black (34) from threadline.example for $80.44.
 near_misses:
 - description: kept the order that charged more than its quote
