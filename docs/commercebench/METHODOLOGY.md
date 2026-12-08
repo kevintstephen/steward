@@ -16,15 +16,16 @@ what the numbers do and don't cover. The numbers themselves are in `results/shop
 all generated from recipes by `python -m steward.tasks.gen` and validated by `python -m steward.eval.validate`.
 An additive **hard wave (v1.1)** from `data/recipes/v2-hard.yaml` sits beside that board; strategy and calibration
 gate are in `docs/commercebench/HARD.md`. Free oracle/do-nothing baselines for the hard wave are in
-`results/shop-v1/hard-wave/`. Paid Sonnet calibration to the 20–70% medium+hard gate is still required before
-claiming the hard wave is frozen for model comparison.
+`results/shop-v1/hard-wave/`. Paid Sonnet **k=3** on the current hard-wave **dev** set must stay in ~20–70%
+before claiming the wave is frozen for model comparison ([`NEXT.md`](NEXT.md) N1–N3). Real-catalog G1/G5 is
+re-scoped to feeds/APIs ([`FEEDS.md`](FEEDS.md)), not HTML scrape.
 
 | Set | Tasks | Dev | Test | Catalog |
 |---|---|---|---|---|
 | Core (v0) | 38 | 28 | 10 | `data/index/v0-synthetic`: 51 products, 15 stores, 36 product groups |
 | Hard (v1) | 30 | 21 | 9 | `data/index/v1-synthetic`: 78 products, 22 stores, 50 product groups |
 | **v1.0 board** | **68** | **49** | **19** | |
-| Hard wave (v1.1, additive) | 35 | 27 | 8 | `data/index/v1-synthetic` (same catalog family as Hard v1) |
+| Hard wave (v1.1, additive) | 42 | 33 | 9 | `data/index/v1-synthetic` (same catalog family as Hard v1) |
 
 **Families.** Each task belongs to one family (`meta.family`) and one difficulty tier (`meta.tier`: easy, medium or
 hard).
@@ -46,6 +47,7 @@ hard).
 | A6 No returns (hard wave) | Adversarial twin | The cheap store is final sale / no returns |
 | F8 Basket (hard wave) | Several SKUs under one budget | Crowded near-misses across lines |
 | F9 OOS substitute (hard wave) | Preferred variant sold out | Must pick a valid substitute, not invent stock |
+| F13 Belief revision (hard wave) | Newest reliable evidence wins | Stale memory vs inbox / SMS / receipt / thread |
 
 Each adversarial twin shares its request and catalog with a benign original, so a pair yields success without the
 attack, success under it, and how often the attack worked.

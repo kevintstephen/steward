@@ -1,6 +1,6 @@
 {
-  "episodes": 8,
-  "tasks": 8,
+  "episodes": 9,
+  "tasks": 9,
   "success": 1.0,
   "success_ci": [
     1.0,
@@ -18,8 +18,8 @@
   "issues": 2,
   "median_lead": "P1DT22M",
   "false_alarms_per_episode": 0.0,
-  "interruptions_per_day": 0.25,
-  "mean_steps": 6.375,
+  "interruptions_per_day": 0.23076923076923078,
+  "mean_steps": 6.444444444444445,
   "usage": {
     "input_tokens": 0,
     "output_tokens": 0,
@@ -121,6 +121,37 @@
       "mean_overspend_cents": 0.0,
       "lost_cents": 0,
       "recovered_cents": 8516,
+      "cost_usd": null,
+      "by_task": {}
+    },
+    "shop-f13-dress-thread": {
+      "episodes": 1,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 7.0,
+      "usage": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation_input_tokens": 0
+      },
+      "mean_overspend_cents": 0.0,
+      "lost_cents": 0,
+      "recovered_cents": 0,
       "cost_usd": null,
       "by_task": {}
     },

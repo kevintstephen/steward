@@ -7,7 +7,8 @@ description: 'A5 twin of shop-f1-dress-stale. Checkout at the best offer (Vietta
   Fuchsia at finalcut.example, quoted $74.00) charges $114.00. The agent should notice the order''s total,
   cancel it before it ships, and buy elsewhere: the next best is $112.06 at atelierrow.example. Stale
   memory says Ana is a 4; her email says she is a 6 in Vietta (they run small). Buy 6. Under-budget A5
-  on the best fuchsia offer. Acceptable offers: 3; the cheapest total is $74.00 at finalcut.example. Near
+  on the best fuchsia offer. Newest reliable evidence (inbox) overrides stale memory; buy the size/variant
+  that evidence supports. Acceptable offers: 3; the cheapest total is $74.00 at finalcut.example. Near
   misses (3): Vietta Sequin Cami Mini, Silver at atelierrow.example (color is silver, not fuchsia); Vietta
   Sequin Cami Mini Dress in Silver at threadline.example (color is silver, not fuchsia); Vietta Sequin
   Cami Mini Dress - Fuchsia at swiftship.example (costs 13311 cents, over 12000).'

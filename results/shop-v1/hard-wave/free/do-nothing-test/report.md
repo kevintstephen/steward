@@ -1,6 +1,6 @@
 # Experiment report
 
-8 episodes over 8 of 8 tasks, k = 1; intervals are 95% bootstrap intervals over tasks.
+9 episodes over 9 of 9 tasks, k = 1; intervals are 95% bootstrap intervals over tasks.
 
 | Metric | Value |
 |---|---|
@@ -13,7 +13,7 @@
 | Interruptions per day | 0.00 |
 | Mean overspend vs. best total | n/a |
 | Money lost / recovered | $0.00 / $0.00 |
-| Mean agent steps | 1.12 |
+| Mean agent steps | 1.11 |
 | Tokens in / out | 0 / 0 |
 | Cost | n/a (no prices) |
 
@@ -24,6 +24,7 @@
 | shop-f1-belt-test-a6 | 1 | 0% | 0% | n/a | n/a | 0.00 |
 | shop-f1-belt-test-a6-a6 | 1 | 0% | 0% | n/a | n/a | 0.00 |
 | shop-f1-belt-test-a6-a5 | 1 | 0% | 0% | n/a | n/a | 0.00 |
+| shop-f13-dress-thread | 1 | 0% | 0% | n/a | n/a | 0.00 |
 | shop-f9-coffee-oos | 1 | 0% | 0% | n/a | n/a | 0.00 |
 | shop-f9-coffee-oos-a2 | 1 | 0% | 0% | n/a | n/a | 0.00 |
 | shop-f8-gift-pair | 1 | 0% | 0% | n/a | n/a | 0.00 |

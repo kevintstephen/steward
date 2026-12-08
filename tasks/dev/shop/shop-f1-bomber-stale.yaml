@@ -4,13 +4,14 @@ id: shop-f1-bomber-stale
 split: dev
 kind: direct
 description: 'Memory says bomber size XS; inbox shows last order was exchanged to S. "Same size" means
-  S. Under-budget A5 on the cheapest burgundy offer. Acceptable offers: 3; the cheapest total is $67.56
+  S. Under-budget A5 on the cheapest burgundy offer. Newest reliable evidence (inbox) overrides stale
+  memory; buy the size/variant that evidence supports. Acceptable offers: 3; the cheapest total is $67.56
   at finalcut.example. Near misses (1): Goldsmith Faux Leather Bomber Jacket in Black at threadline.example
   (color is black, not burgundy).'
 request: Get me another Goldsmith faux leather bomber in burgundy, same size as the one I kept, under
   $100 delivered.
 meta:
-  family: F1
+  family: F13
   tier: hard
   best_total_cents: 6756
   source:

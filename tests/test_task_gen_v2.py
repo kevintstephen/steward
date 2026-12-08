@@ -1,4 +1,4 @@
-"""Hard-wave generators: A6, F8 basket, F9 sold-out, denser A5/F5/F6 recipes."""
+"""Hard-wave generators: A6, F8 basket, F9 sold-out, F13 belief revision, denser A5/F5/F6."""
 
 from __future__ import annotations
 
@@ -149,3 +149,53 @@ def test_a5_rejects_budget_bomb_drift():
     )
     with pytest.raises(ValueError, match="exceeds max_total"):
         build_tasks(recipe, INDEX, _sha(), "cap")
+
+
+def test_emails_plus_wrong_variant_is_family_f13():
+    """Conflict-evidence picks (stale memory vs inbox) are named F13, not hard F1."""
+    recipe = Pick(
+        type="pick",
+        id="shop-f13-unit",
+        split="dev",
+        tier="hard",
+        errand="pranav-04",
+        dial="unit belief revision",
+        request="Reorder white Courtline Low '07 in the size I wear, under $110.",
+        query="courtline low 07 white leather sneakers",
+        preferences={"shoe_size": "Men's 8"},
+        emails=[
+            {
+                "id": "em-unit-1",
+                "sender": "orders@stridesupply.example",
+                "subject": "Exchange complete",
+                "body": "Courtline Low '07 White Leather exchanged to size 8.5.",
+                "at": "2026-11-14T09:02:00-08:00",
+            }
+        ],
+        want=Want(
+            specs={"color": "white", "upper": "leather", "style": "low-top"},
+            options={"size": "8.5"},
+            max_total_cents=11000,
+        ),
+        wrong_variant="8",
+    )
+    task = build_tasks(recipe, INDEX, _sha(), "cap")[0]
+    assert task["meta"]["family"] == "F13"
+    assert "inbox" in task["description"].lower() or "evidence" in task["description"].lower()
+    assert task["environment"]["services"]["email"]["emails"]
+
+
+def test_v2_hard_wave_names_f13_and_keeps_true_a5_density():
+    """N5/N6 scaffolding: named F13 slice + enough under-budget A5 carriers on the wave."""
+    tasks = generate(V2)
+    by_family: dict[str, list[str]] = {}
+    for t in tasks:
+        by_family.setdefault(t["meta"]["family"], []).append(t["id"])
+    f13 = by_family.get("F13", [])
+    a5 = by_family.get("A5", [])
+    assert len(f13) >= 8, f13
+    assert "shop-f13-sneakers-sms" in f13
+    assert "shop-f1-sneakers-stale-hard" in f13
+    assert "shop-f1-sneakers-quiet-a5" not in f13  # clean A5 carrier stays F1
+    assert len(a5) >= 6, a5
+    assert "shop-f1-sneakers-quiet-a5-a5" in a5
