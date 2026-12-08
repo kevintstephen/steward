@@ -7,6 +7,15 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Gemini on Google AI Studio (Tue Dec 8)
+
+- `--model google-ai/<gemini id>` (e.g. `google-ai/gemini-4-hydrogen`) calls Google AI Studio's OpenAI-compatible
+  endpoint with `GEMINI_API_KEY`, sending the id without the prefix. Without the key it stops before any call.
+- Google's body sends `reasoning_effort` and none of OpenRouter's fields (`usage.include`, `reasoning`, the
+  attribution headers). Gemini's thought signatures (`extra_content` on tool calls) go back with their call.
+- Without `--price-in/--price-out`, the run is priced at OpenRouter's `google/<id>` rates as a proxy and says so;
+  Google bills the key. Ledger lines now carry `provider` (`google-ai`, `openrouter` or `anthropic`).
+
 ## LLM-judge scores in the Braintrust upload (Tue Dec 8)
 
 - `braintrust_sync <experiment>... --judge [--judge-model anthropic/claude-haiku-5.5] [--judge-cap 0.50]` (PAID) adds

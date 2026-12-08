@@ -3,7 +3,7 @@
 `BudgetedModel` wraps any `Model`. Before each call it reads today's spend from the run ledger
 and, when `STEWARD_LIVE_DAILY_USD` sets a cap that is reached, refuses with `BudgetExceeded`
 without calling the model. After each call it appends one JSON line to the ledger
-(`runs/paid-ledger.jsonl`, gitignored): the time, the model, the usage and the cost. The cost is
+(`runs/paid-ledger.jsonl`, gitignored): the time, the provider, the model, the usage and the cost. The cost is
 the provider's own figure when the endpoint reports one (`usage["cost_usd"]`), otherwise the
 token usage at the given prices, otherwise unknown (recorded as null and counted as 0).
 
@@ -54,11 +54,17 @@ class RunLedger:
             return self._read()
 
     def record(
-        self, model: str, turn: ModelTurn, cost_usd: float | None, cost_source: str | None
+        self,
+        model: str,
+        turn: ModelTurn,
+        cost_usd: float | None,
+        cost_source: str | None,
+        provider: str | None = None,
     ) -> dict[str, Any]:
-        """Append one call's line and return it."""
+        """Append one call's line and return it; `provider` is left out when unknown."""
         line = {
             "time": self._clock().astimezone(UTC).isoformat(),
+            **({"provider": provider} if provider else {}),
             "model": model,
             "response_model": turn.model,
             "stop_reason": turn.stop_reason,
@@ -135,7 +141,10 @@ def call_cost(usage: dict[str, Any], prices: Prices | None) -> tuple[float | Non
 
 
 class BudgetedModel:
-    """`model`, recording each call in `ledger` and refusing calls once `cap_usd` is spent today."""
+    """`model`, recording each call in `ledger` and refusing calls once `cap_usd` is spent today.
+
+    `provider` names the endpoint in the ledger; by default the model's own `provider`, if any.
+    """
 
     def __init__(
         self,
@@ -143,11 +152,13 @@ class BudgetedModel:
         ledger: RunLedger,
         cap_usd: float | None = None,
         prices: Prices | None = None,
+        provider: str | None = None,
     ) -> None:
         self.model = model
         self.ledger = ledger
         self.cap_usd = cap_usd
         self.prices = prices
+        self.provider = provider or getattr(model, "provider", None)
 
     @property
     def name(self) -> str:
@@ -165,5 +176,5 @@ class BudgetedModel:
                 )
         turn = self.model.respond(system, messages, tools)
         cost, source = call_cost(turn.usage, self.prices)
-        self.ledger.record(self.model.name, turn, cost, source)
+        self.ledger.record(self.model.name, turn, cost, source, self.provider)
         return turn

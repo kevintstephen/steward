@@ -422,7 +422,7 @@ def _make_judge(parser: argparse.ArgumentParser, args: argparse.Namespace) -> An
             prices, source = Prices(args.judge_price_in, args.judge_price_out), "flags"
         else:
             prices, source = (
-                lookup(fetch_catalog(), claude.openrouter_id(model_id)).prices,
+                lookup(fetch_catalog(), claude.catalog_id(model_id)).prices,
                 "openrouter",
             )
         made = judge.make_judge(model_id, cap, prices, effort=args.judge_effort or "low")
