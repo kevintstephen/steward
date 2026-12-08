@@ -28,7 +28,7 @@ of a live result is the model and how much is the day's search results.
 Free:
 
 ```bash
-uv run python -m steward.tasks.live data/errands --out data/live-tasks        # errands -> tasks
+uv run python -m steward.tasks.live data/errands/[ap]*.yaml --out data/live-tasks/live --date 2026-12-08
 uv run python -m steward.eval.live_site results/live-v1/*/* --out results/live-v1/site
 uv run --with braintrust==0.52.0 --env-file .env python -m steward.eval.errands_braintrust dataset data/errands
 ```
@@ -36,8 +36,8 @@ uv run --with braintrust==0.52.0 --env-file .env python -m steward.eval.errands_
 Paid (search credits and model calls; ask first):
 
 ```bash
-STEWARD_SERPAPI_MONTHLY_CAP=150 uv run --env-file .env python -m steward.eval.experiment \
-    data/live-tasks/live/dev --agent llm --model anthropic/claude-haiku-5.5 --k 1 --cost-cap 1.00 \
+STEWARD_SEARCH_PROVIDER=serper STEWARD_LIVE_READ_TEXT=anthropic/claude-haiku-5.5 \
+    uv run --env-file .env python -m steward.eval.experiment data/live-tasks/live/dev --agent llm --model anthropic/claude-haiku-5.5 --k 1 --cost-cap 1.00 \
     --out results/live-v1/dev/haiku-5-5
 uv run --env-file .env python -m steward.eval.errand_judge results/live-v1/dev/haiku-5-5 --cap 0.50
 uv run --with braintrust==0.52.0 --env-file .env python -m steward.eval.errands_braintrust \
@@ -67,6 +67,10 @@ judge question to be yes. The two are reported side by side, never added.
 - Some stores refuse automated page reads (Shopify answers HTTP 429 to the fetcher). We respect that and do not
   work around bot detection; the agent then has only the search listing, and the page reports the share of pages
   it could read.
+- Many pages have no structured product data. `STEWARD_LIVE_READ_TEXT=<model id>` lets that model read
+  the page's visible text instead (priced, on the paid ledger). Pages that draw their price with
+  JavaScript (Target, TikTok Shop) stay unreadable. A link that opens a category or search page is
+  noted as such.
 - Live results drift with prices and stock. A live score is a dated observation; the frozen twin is the
   reproducible one.
 - Errands from past purchases (`pranav-*`) can be stale; the authored errands (`authored-*`) are written for

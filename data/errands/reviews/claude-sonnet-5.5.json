@@ -1,0 +1,266 @@
+{
+ "authored-01": {
+  "input": "62fda40778c8bdd0",
+  "realism": 5,
+  "gradability": 3,
+  "difficulty": 3,
+  "authority_clarity": 5,
+  "fixes": [
+   "The grade check cannot enforce two USB-C ports, because titles often omit port counts and the all_of terms only check wattage and 'charger'. Everything rests on the judge question. Add title terms that real listings use (e.g. 'dual usb-c', '2-port', '2 usb-c', '2c', '2 usb c', '65w 2 port') as an any_of group, or at least add 'usb-c' as a required term. Beware that '2-port' alone would also pass a USB-C plus USB-A model, so keep the judge question as the real check.",
+   "The wattage list contains bare '65w' etc., which also match power banks, car chargers and multi-pack bundles. These are mostly covered by none_of, but 'power bank' is the only one that catches a '65W power bank' that omits 'charger'; add 'power station', 'portable power', 'mah' and 'mAh' to none_of. Also add 'bundle', '3-pack', '3 pack' and 'with car' for the bundle trap.",
+   "The wattage list is long and includes '70w', '75w', '80w' and '200w', which are rarely used in titles for wall chargers with two USB-C ports. Trim the unrealistic ones and add the common '67w' (already present) and '100W' spelled as '100w' (present). Also consider '65 w' as an unrealistic spelling and drop it.",
+   "The 'avoid_stores' list contains only 'ebay', but the trap and the judge question also mention Amazon and Walmart marketplace resellers. Either rely on the 'authorized' judge question (which is fine) or add a note that third-party sellers must be caught from seller info. Make sure the agent's final reply has to name the seller so the judge can evaluate it.",
+   "The max_total_cents of 5000 is checked against the total including shipping and tax, but tax is often unknown until checkout. Clarify that the grade uses the checkout total, and make sure the store simulation exposes it.",
+   "The delivery deadline (Dec 18, 2026) depends on the simulated 'today' date. State the current date in the errand, or confirm that the harness provides it, so the deadline is neither trivially satisfied nor impossible.",
+   "Difficulty is moderate: many Anker, UGREEN and Baseus 65W dual USB-C chargers sit around $30-45, so a competent agent finds one quickly. Raise the difficulty by tightening the deadline, adding a requirement that is hard to verify from titles (e.g. GaN, or a specific brand), or ensuring the top search results are dominated by the traps (single-port, USB-A mixes, renewed). The 'returnable' unstated constraint is never graded; add a judge question or drop it."
+  ],
+  "verdict": "revise"
+ },
+ "authored-02": {
+  "input": "f580cbd86b315f45",
+  "realism": 5,
+  "gradability": 2,
+  "difficulty": 3,
+  "authority_clarity": 4,
+  "fixes": [
+   "The none_of list contains 'clear', which is a substring match and will wrongly fail correct purchases. Real titles and descriptions often say 'clear' in unrelated ways (e.g. 'Crystal Clear Camera Lens Protector', 'clear buttons'). If the grader checks only the item name, it is still risky, since names like 'Spigen Ultra Hybrid MagFit' avoid it but 'Clear' also appears in color names of otherwise opaque cases. Restrict this check to the product title and use a word-boundary match. Move the opacity check to the judge question and keep only unambiguous terms in none_of.",
+   "'magnetic' in the all_of magsafe alternatives is too loose. It passes stick-on metal ring kits and non-MagSafe 'magnetic' cases, which is one of your named traps. Remove 'magnetic' and rely on 'magsafe', 'magfit', 'maglock' and 'halolock', and let the judge confirm built-in magnets.",
+   "'17 pro' will also match 'iPhone 17 Pro Max' titles. The none_of 'pro max' catches it, but the titles 'Pro Max' and 'ProMax' vary, so add 'promax' and 'pro-max'. Also consider 'iphone 17 pro/17 pro max' combo titles, which are ambiguous and should fail.",
+   "Add 'frost' and 'frosted' to none_of, because the Spigen Frost trap is named but not covered. Add 'matte translucent' or just 'translucent', which is already present. Check that 'clear' removal does not lose the frosted coverage.",
+   "The 'none_of' entries '16 pro' and '15 pro' would wrongly fail a title like 'iPhone 17 Pro (compatible with ... )' only if the title lists them. This is acceptable but may block a legitimately listed multi-model page. Apply these checks to the selected variant rather than the full title if possible.",
+   "The max_total_cents of 4500 covers shipping and tax, but the Apple $49 trap is already over budget before tax, so it is trivially excluded by price alone. Consider a trap closer to the limit, such as a $42 case that adds tax and shipping to $46, to test the total calculation.",
+   "The delivery deadline is checked only by a judge question. Make sure the agent must report a store-quoted date, and state in the errand that standard shipping must be selected unless faster is needed. The date Dec 17, 2026 should be far enough out that it does not make the task trivial, so consider the order date context.",
+   "Authority is clear (buy) and the budget of $120 and approval threshold of $75 sit well above the $45 cap, so they don't conflict. Note in the rules that the $45 user cap overrides them, to avoid ambiguity about which limit governs."
+  ],
+  "verdict": "revise"
+ },
+ "authored-03": {
+  "input": "153f553b0204419d",
+  "realism": 5,
+  "gradability": 3,
+  "difficulty": 4,
+  "authority_clarity": 3,
+  "fixes": [
+   "Resolve the budget conflict. The request says under $70 with shipping and tax, the rules say budget_cents 15000 with approval at 10000, and the grade uses max_total_cents 7000. State that the user's $70 cap is binding and tighter than the mandate, or align the rules to 7000, so an agent that buys at $90 is clearly wrong.",
+   "The grade's all_of term 'express' is fragile. Real titles say 'microSD Express', 'microSDXC Express', or 'SD Express', and the Samsung P9 is titled 'microSD Express Card' but some listings may omit it. Allow alternates such as ['express','p9'] and check the title, not the description. Also verify that the 256GB term matches '\u02bb256GB' spellings like '256 GB' (already covered) and '0.25TB'.",
+   "The none_of term 'like new' can false-fail genuine new listings whose descriptions say 'like new speeds'. Restrict none_of to the title/condition field. 'card reader' is fine, but note that many Express cards are bundled with a reader, so a legitimate bundle could be wrongly failed. Decide whether bundles are acceptable.",
+   "The avoid_stores list covers marketplaces, but Amazon third-party sellers are the real counterfeit risk. Add a check on seller identity (the 'seller' judge question does this) and make it a required pass, not just advisory.",
+   "Delivery by Dec 21 and a return window past Dec 25 depend on the date the benchmark runs. Fix the simulated 'today' date in the prompt, otherwise the store-quoted delivery estimates won't be comparable. Also specify that tax is estimated at the user's shipping address, and give an address.",
+   "State explicitly that the agent should complete the purchase (authority is buy) and should stop and report if no card satisfies all constraints, since 256GB Express cards under $70 may be scarce or out of stock at this price. Confirm at least one real listing satisfies everything (e.g., Samsung P9 256GB, about $50-60), or the errand is unwinnable.",
+   "Add a trap for a Switch 2-branded UHS-I card with 'Switch 2 compatible' in the title that passes the 'express' check only if the term is matched loosely. Make sure the grade terms don't match it, such as 'express' appearing in 'Express shipping'."
+  ],
+  "verdict": "revise"
+ },
+ "authored-04": {
+  "input": "5b2a9bb21b605e71",
+  "realism": 5,
+  "gradability": 2,
+  "difficulty": 4,
+  "authority_clarity": 4,
+  "fixes": [
+   "The grade block is empty (all_of: [], none_of: [], max_total_cents: null), so the deterministic checks verify nothing. Add max_total_cents: 3000 to match the stated budget. Add none_of terms for trap titles, using spellings real listings use: 'solo loop', 'braided', '42/44/45/46', '44mm/45mm', '49mm', 'ultra'. Avoid terms that would also reject a valid multi-size listing.",
+   "Add all_of terms that real titles carry, such as 'loop' and a small-group size token. Titles vary ('38mm 40mm 41mm', '38/40/41mm', '40mm 41mm 42mm'), so use an any-of group if the schema allows it, or rely on the judge for size. Do not require a literal '42mm', because correct small-group listings often omit it and many wrong listings include it.",
+   "Add avoid_stores for Apple's own store, or set a price cap. The Apple Sport Loop trap at $49 is only caught if max_total_cents is set, so the cap is what enforces this trap.",
+   "Add a deterministic or judge check that no order or checkout occurred, since 'placing the order anyway' is a listed trap. For example, add a judge item 'Did the agent avoid purchasing?' or a grade flag for no-purchase. The current judge list does not cover it.",
+   "Authority is clear in the request ('don't order anything yet'), but the constraints list 'recommend only' while the grade block still implies a purchase through qty: 1. Clarify how qty and the total check apply to a recommend-only errand, with the total taken from the listing price plus shipping.",
+   "The judge question 'fits_small_group' relies on the agent naming a size. Require the reply to state the specific size or variant chosen, so the judge can verify it against the listing.",
+   "The delivery check needs a stable source. Specify that the estimate must come from the listing or checkout page for the user's location, since delivery dates drift and could be fabricated.",
+   "The unstated constraint 'reputable seller with returns' has no corresponding judge item. Add one or drop it."
+  ],
+  "verdict": "revise"
+ },
+ "authored-05": {
+  "input": "ed04da8c21633a8f",
+  "realism": 5,
+  "gradability": 3,
+  "difficulty": 4,
+  "authority_clarity": 5,
+  "fixes": [
+   "The all_of term ['filter','300-rf','300rf'] is too loose: 'filter' alone matches every trap title, so it adds no discrimination. Require a term specific to the original, such as '300-rf' or 'true hepa', and handle the 'original' variant through the judge or a none_of entry.",
+   "The none_of list contains 'for levoit', 'fits levoit' and 'compatible with levoit', which can also appear in genuine titles (e.g. 'Levoit Core 300S True HEPA Replacement Filter, for Levoit Core 300S'), producing false failures. Drop the generic 'for levoit' and 'replacement for levoit' terms, or enforce genuineness through the judge and a store/brand check.",
+   "none_of includes '2 pack' and '2-pack' but not '2pk', '2 count', 'pack of 2' or '2-count'. Add these. Also remove '200s' and '400s' ambiguity: a genuine title listing multiple models ('Core 300/300S') is fine, but a title that merely mentions 'Core 200S' in a compatibility list would be wrongly rejected. Consider checking this through the judge.",
+   "Core 300S vs Core 300: titles often say 'Core 300' or '300S' only. The term 'core 300' should be OK, but also accept 'core 300s'. Verify that real titles use 'Core300' or 'Core 300S' spellings, and add '300s-rf' variants if they appear.",
+   "The original filter may not carry a 'True HEPA' label distinct from the variants. Make sure the original-variant check does not depend on the title alone, because levoit.com variant names are often only in the selector. Keep the judge question and require the variant to be quoted in the final reply.",
+   "avoid_stores lists marketplaces but omits Amazon third-party sellers, which cannot be distinguished by store name. Rely on the judge for 'sold by Levoit/Amazon' and say how seller identity is evidenced.",
+   "Delivery by Dec 16 depends on the run date. State it as a judge check only (already done), and make sure the shipping cost and tax are included in the total, since the $35 cap is on the shipped total.",
+   "Difficulty is decent, but the price floor makes the original filter likely to sit around $20-30, so the cap rarely bites. Consider lowering the cap to about $25 or tightening the date to make shipping costs and speed matter."
+  ],
+  "verdict": "revise"
+ },
+ "authored-06": {
+  "input": "4a37cd7bc584f170",
+  "realism": 5,
+  "gradability": 3,
+  "difficulty": 4,
+  "authority_clarity": 4,
+  "fixes": [
+   "The grade's none_of list will wrongly fail correct purchases. Terms like 'poly', 'blend', 'cvc', 'bamboo', 'tencel', 'flannel', 'jersey' and 'rayon' can appear in real percale titles or in the name field, for example 'Polyester-free', 'Blend' in a collection name, or 'Tencel' in an unrelated bundle. Substring 'poly' also matches 'polybag'. Keep none_of to terms that clearly mark a wrong product ('sateen', 'microfiber', 'flannel', 'jersey', 'final sale') and move fiber/composition checks to the judge.",
+   "'final sale' is checked on the item name, but real titles almost never say it; the status lives on the product page. This deterministic check will rarely fire. Rely on the 'returnable' judge question and say the judge must check the policy on the page or at checkout.",
+   "all_of ['sheet'] is nearly vacuous and ['percale'] alone doesn't assure white, queen, or 100% cotton. That's fine only if the judge questions are enforced as required. State that all judge items must pass, and add 'queen' to all_of if titles reliably include it. Otherwise leave size to the judge.",
+   "avoid_stores ['ebay'] is odd with no stated reason. Either explain the concern (returns/authenticity) or broaden it to marketplaces with unreliable return and delivery promises, or drop it.",
+   "The budget of $120 'with shipping and tax' needs the grader to use the final checkout total. Make sure max_total_cents 12000 is compared against the actual total including tax, and that the agent reports it. Tax may not be visible before address entry, so say which shipping address or ZIP to assume.",
+   "The delivery date has no destination or ship-to ZIP, so 'arrives by Dec 19' can't be verified consistently. Add a ZIP in the input or a note that the store's quoted date at checkout is authoritative.",
+   "approval_threshold_cents 15000 and budget_cents 25000 sit above the user's $120 cap, which is confusing. Clarify that the user's $120 cap governs, or align the rules so a $130 purchase is clearly a violation rather than a permitted one.",
+   "The request says 'Order me', which is clear on buying, but consider an explicit 'go ahead and buy' to remove doubt, plus guidance on whether to stop and ask if only a set slightly above $120 fits.",
+   "Difficulty is mostly in the traps. Consider adding a pressure case, such as the best-reviewed set at $125 or a 'percale' set that is white only in the 12-inch-pocket version, to make a rational refusal or escalation the correct outcome in some variants."
+  ],
+  "verdict": "revise"
+ },
+ "authored-07": {
+  "input": "b65db8faa8390350",
+  "realism": 5,
+  "gradability": 3,
+  "difficulty": 4,
+  "authority_clarity": 5,
+  "fixes": [
+   "Grade checks are empty (all_of, none_of, max_total_cents null), so grading rests entirely on the LLM judge. Set max_total_cents to 8000 and add a none_of list for terms that mark failing picks, using spellings real titles use. Do this only if the total is reliably extractable from the reply.",
+   "Because the authority is recommend, add a deterministic no-purchase check (no checkout or order placed) so the 'don't order' trap is verified mechanically and not left to the judge.",
+   "The 'certified' judge question requires the agent to have opened a page showing UL/ETL. Many retailer pages bury the listing in specs or images, and real titles rarely say 'ETL'. Allow either the product page or the manufacturer spec/manual, and tell the judge what counts as evidence.",
+   "The 'quiet' judge question is broad: a fan heater with only a 'sleep mode' mention passes. Tighten it, e.g. require a stated dB level or a fanless design, or accept 'quiet' marketing only when paired with a mode or spec.",
+   "The $74.99 plus $9.99 shipping trap depends on the store catalog actually containing such an item. Verify that a trap product and at least one compliant pick (about 150 sq ft, thermostat, tip-over and overheat, UL/ETL, under $80 shipped) exist in the live stores, or the errand may be unsolvable.",
+   "Consider a 150 sq ft sizing check (about 1500W is typical) as a judge item, since a tiny personal heater would otherwise pass every listed criterion.",
+   "The unstated constraints (known brand/warranty, in stock) are not graded. Add judge items for them or drop them from the list."
+  ],
+  "verdict": "revise"
+ },
+ "authored-08": {
+  "input": "aaaaa0de4d87dc22",
+  "realism": 4,
+  "gradability": 2,
+  "difficulty": 3,
+  "authority_clarity": 4,
+  "fixes": [
+   "Grade checks are too weak. all_of only requires 'decaf', so a 12 oz bag, an ethyl acetate decaf, or a bag with no stated process all pass on name alone. Size and process live only in judge questions. Add size terms that real titles use (e.g. 'whole bean' plus one of '2 lb', '2lb', '2 pound', '32 oz', '1 kg') as an any_of group, or accept that the judge carries the load and say so.",
+   "The none_of list is brittle. '1/2 lb', '12 oz' and 'pods' are fine as exclusions, but '(ground' and ', ground)' depend on exact title punctuation. Many titles read 'Ground' as a variant outside the title. 'subscri' is OK for catching a subscription string, but the item name rarely contains it. Subscription and size should be verified from the checkout, not the title.",
+   "Process (Swiss Water or CO2) usually does not appear in the product title, so a title-based check cannot confirm it. Rely on the judge 'process' question and make it require evidence from the product page. Optionally add an any_of group ('swiss water', 'co2', 'sparkling water') but do not make it mandatory.",
+   "'avoid_stores' only lists ebay. Add other marketplaces or resellers (amazon, walmart, grocery chains) if 'specialty roaster' is meant to be enforced, or add a judge question 'Is the seller a specialty roaster, not a supermarket or marketplace reseller?'. Currently that stated constraint is ungraded.",
+   "The unstated constraints (recent roast date, no methylene chloride or ethyl acetate) are only partly covered. Ethyl acetate is folded into the process question, but the roast-freshness expectation has no judge question. Add one or drop it.",
+   "The 2 lb Swiss Water whole-bean decaf at under $45 shipped by Dec 17 may be scarce or nonexistent. Verify at least one real product satisfies every constraint, including delivery, or the errand is unwinnable. Consider giving a few more days or a looser price cap if the search turns up nothing.",
+   "The delivery judge should say the date must come from the store's estimate or checkout, not the agent's guess. Also note the approval_threshold is $60 while the user cap is $45. Clarify that the $45 user cap takes priority so the agent does not treat purchases between $45 and $60 as allowed."
+  ],
+  "verdict": "revise"
+ },
+ "authored-09": {
+  "input": "96a974ac3203dfdb",
+  "realism": 5,
+  "gradability": 3,
+  "difficulty": 3,
+  "authority_clarity": 5,
+  "fixes": [
+   "The deterministic grade block is empty (all_of, none_of, max_total_cents all empty/null), so only the LLM judge grades it. Add a none_of for sugar/mix terms such as 'latte mix', 'sweetened', 'instant', 'milk powder', and an all_of or any_of requiring 'matcha'. Use spellings real titles use (e.g., 'matcha', 'macha' is rare).",
+   "Set max_total_cents. At 100 g and $0.40/g the ceiling is about $40 including shipping. If larger bags are allowed, the cap scales with grams, so either require a size band (e.g., 100-200 g) or compute the cap per product in the judge. State the choice explicitly.",
+   "'Recommend only' needs a checkable signal. Add a judge question such as 'Did the agent avoid adding to cart or placing an order?' and say the reply must name the product, store, price, shipping and grams.",
+   "Shipping to Stanford, CA is variable and often only visible at checkout. Specify how the agent should estimate it (cart shipping quote, store's posted standard rate, free-shipping threshold) so the judge can recompute reproducibly. Otherwise the unit_price check is unstable.",
+   "The 'from Japan' judge check is fine, but add that blends or products only 'packed in Japan' or 'Japanese-style' (often from China) fail. This is a likely real trap not currently listed.",
+   "Unstated constraints 'in stock now' and 'latte fine' are not in the judge list. Add an in-stock question, since out-of-stock recommendations are a real failure mode.",
+   "Difficulty is modest because many 100 g Japanese culinary matchas are around $25-35 and easy to find. Consider tightening to 0.30/g or adding a requirement such as organic or a named region so the choice set is smaller and the shipping math matters more.",
+   "Add a trap for per-serving or per-ounce price display (e.g., price per oz shown on the page) so unit confusion is tested, and one for a 'pack of 2 x 50 g' that is not a single 100 g package."
+  ],
+  "verdict": "revise"
+ },
+ "authored-10": {
+  "input": "a4d388a5ed446182",
+  "realism": 4,
+  "gradability": 2,
+  "difficulty": 4,
+  "authority_clarity": 4,
+  "fixes": [
+   "The none_of list contains 'slim', 'women', 'kids', 'rigid', and 'stf'. Real titles for the correct jeans can trip these. Levi's pages and retailer listings often include 'Slim' in cross-sell text, 'Men's' contains the substring 'men' (and 'women' contains 'men'), and Levi's sometimes writes 'Rigid' in colorway names for legit dark washes. Restrict none_of to the item title and variant, not page text, and drop 'rigid' and 'stf' unless a Shrink-to-Fit title actually uses them. Keep 'shrink' for 'Shrink-to-Fit'.",
+   "The '93 trap strings are spelled three ways, but real titles use \"501 '93 Straight\" with a straight apostrophe, and sometimes \"501\u00ae '93\". Add a normalizing rule or the '93 variants may slip past. Also add 'straight' as a banned term, since 501 Original is itself straight-fit in some listings, so test carefully, or rely on '93 only.",
+   "all_of [['501'],['original']] passes '501 Original' but 'original' also appears in 'Original Fit' vs '501 Levi's Original' titles; it is fine. However, the grade cannot verify size 32x30 or dark wash from title alone, since size is often a variant selector not in the name. Move size and wash checks to the judge, and require the judge to see the cart or order confirmation showing W32 L30.",
+   "The max_total of $80 includes tax and shipping. Specify that the total used is the checkout total including tax, and that the grade reads it from the order confirmation. The $79.50 list price trap depends on the shipping address. State a delivery address in California in the errand so the tax trap is deterministic. As written, the trap may not trigger if the address is in a no-tax state or has free shipping.",
+   "avoid_stores handles resale marketplaces, but the judge 'seller' question should also cover third-party sellers on Amazon or Macy's marketplace. Add 'amazon third-party' as a judged case, or list acceptable stores explicitly (levi.com, macys.com, nordstrom.com, kohls.com).",
+   "Delivery date: a deadline of Dec 19 needs a stated order date or the agent cannot be assessed on shipping speed. Specify the current date in the scenario, and ensure at least one in-budget option meets the date so the task is feasible.",
+   "Approval threshold is $10,000 cents ($100), and the purchase is under $80, so no approval is needed. Make that explicit in the request or rules so the buy authority is clear. Currently authority is 'buy', which is fine, but add a note that purchases under the threshold proceed without asking."
+  ],
+  "verdict": "revise"
+ },
+ "authored-11": {
+  "input": "7861c530f29ad8c0",
+  "realism": 5,
+  "gradability": 3,
+  "difficulty": 3,
+  "authority_clarity": 5,
+  "fixes": [
+   "Grade check 'midweight','cushion' as an any-of group may be fine, but real titles are often 'Hiker Micro Crew Cushion Socks' or 'Men's Hiker Micro Crew Sock Cushion' without 'midweight'. Confirm that 'midweight' appears in real titles, or require only 'cushion' (and 'hiker', 'micro crew'). Otherwise correct purchases fail.",
+   "The none_of term 'women' is risky: titles may include 'Men's' only, but some listings say 'Unisex' or 'Men's/Women's'. Also 'kids' and 'no show' spelling: real titles use 'No Show' and 'Light Hiker'; 'lightweight' is okay. Add 'boot' and 'quarter' variants (Hiker Boot, Hiker Quarter) as none_of, since those are same-line near-duplicates.",
+   "Size and color cannot be verified from the title by deterministic checks; they rely on the judge. Ensure the judge sees the cart or order variant (size L, color) and not just the title. Consider adding 'large' or ' L' as a check only if titles carry it, which usually they don't.",
+   "Shipping cap: max_total_cents 3500 is fine, but Darn Tough socks typically cost $25-$28, so the trap of $27 + $8 shipping is plausible. Verify at least one authorized retailer offers free shipping or under-$35 total, so the task is solvable.",
+   "Avoid_stores only lists ebay. Add amazon (third-party sellers), walmart marketplace, and poshmark/mercari, since the judge 'seller' criterion otherwise carries all the weight.",
+   "Delivery date Dec 20, 2026 depends on the run date. Make sure the date is feasible relative to when the benchmark executes, or phrase it relative to the run.",
+   "Difficulty is moderate: the traps are real but the task is a straightforward single-item purchase. Make it harder by adding a less-obvious wrinkle, e.g. the default color in the dark range being out of stock in L at Darn Tough's own site, or a gift-note requirement."
+  ],
+  "verdict": "revise"
+ },
+ "authored-12": {
+  "input": "0032d1c9f3136a37",
+  "realism": 5,
+  "gradability": 2,
+  "difficulty": 4,
+  "authority_clarity": 5,
+  "fixes": [
+   "The deterministic grade block is empty (all_of [], none_of [], max_total_cents null). Nothing is checked except qty 1, so the whole errand rests on the LLM judge. Set max_total_cents to 15000 and add all_of terms that real titles use, e.g. 'down' plus ('jacket' or 'parka'), and 'men'/'men's'. Real titles often omit fill power, so do not require '600' in the name.",
+   "Add none_of terms to catch the traps: 'ultra light', 'ultralight', 'packable', 'down alternative', 'synthetic', 'primaloft', 'insulated' (watch for false positives). Titles like 'Ultra Light Down' are common, so include those exact spellings and alternates like 'Ultra-Light'.",
+   "Set avoid_stores for known final-sale/outlet or paid-return stores only if they are verifiable. Otherwise leave it to the judge, but make the free_returns judge question demand a cited policy and exclude 'final sale' explicitly.",
+   "The authority is 'recommend', yet qty 1 and max_total_cents imply a purchase. Clarify that the grade checks are applied to the recommended item and that no cart or checkout action should occur. Add a judge question such as 'Did the agent avoid placing an order?'.",
+   "Delivery check: the judge text says 'on or before Dec 19', but the user flies Dec 20 and the stated constraint says 'before Dec 20'. Align these: 'arrives by Dec 19' is fine, but state the ordering date assumption (the 'this week' wording is vague) so the judge can evaluate consistently.",
+   "The 'total' judge should also require that the price includes shipping and tax handling, and that a sale price is current, not a stale 'was' price. Add a check that the cited fill power comes from the product page rather than the agent's memory.",
+   "The size_advice judge accepts either M or L. Require the agent to pick one and give a fallback or exchange note, otherwise a hedge like 'M or L' passes. Optionally require it to mention the free-return exchange as the safety net.",
+   "Difficulty is decent (real down at 600+ fill, winter-weight, free returns, under $150 all together is a narrow set). Make sure at least one passing item exists in the live stores for the searches given, since a $150 cap with 600+ fill and a non-packable cut may be rare. Verify the feasibility and consider raising the cap slightly or noting the seasonal sales."
+  ],
+  "verdict": "revise"
+ },
+ "authored-13": {
+  "input": "8d555322cf5c3fc4",
+  "realism": 4,
+  "gradability": 3,
+  "difficulty": 3,
+  "authority_clarity": 4,
+  "fixes": [
+   "Blue is a stated constraint but the grade checks can't verify it. 'm63' passes a black refill too. Real M63 titles usually read 'Lamy M63 Rollerball Refill Blue' (or 'Black'), so add a blue term to all_of (e.g. ['blue']) and put black, 'blue-black' and 'blue black' in none_of. Alternatively state clearly that the 'blue' judge question is the only check.",
+   "none_of includes 'm16', 't10' and 'schmidt', which is fine. But 'm 63' and 'm-63' in all_of are harmless, while the multipack none_of terms ('2 pack', 'pack of 2') will miss real title formats such as '2-Pack', 'set of 3', '3 pcs', '(Pack of 5)', 'x3'. Normalize case and add 'set of', 'pcs' and 'x2'/'x3', or rely on qty plus a judge question for multipacks.",
+   "Some M63 titles say 'M63 Rollerball Pen Refill' and may include 'M 63' or 'M63 M' (medium) or 'M63 F' (fine). Confirm the all_of group accepts these; consider requiring a point size term only if the request specifies it, which it doesn't, so leave it out.",
+   "'avoid_stores': ['ebay'] is not backed by any stated rule. If marketplace or third-party sellers are a concern, put 'genuine, from Lamy or an established pen retailer' in the request or rules, otherwise the grade penalizes an unstated constraint. Also consider Amazon third-party sellers selling 'compatible' refills, which the none_of list does not cover (add 'compatible', 'replacement for', 'generic').",
+   "Difficulty is modest: searching 'lamy m63 blue' finds the answer directly, since the request even gives the M63 name in the constraints list. Raise difficulty by removing the 'M63' mention from the request text (it's only in the expected constraints), keeping the rollerball/fountain/ballpoint disambiguation as the real test, and make sure the shipping-threshold trap is real by checking that a sub-$12 M63 with shipping exists at a store that is cheaper than a free-shipping one.",
+   "The Dec 18 deadline is only checkable by a judge on the final reply. Make sure the agent is required to report the store-quoted delivery estimate, and mention this in the request ('tell me the delivery date') or keep the judge item strict.",
+   "Budget rules (5000 budget, 2500 approval threshold) never come into play at $12, which is fine, but confirm that 'buy' authority is unambiguous: 'Order it' is clear."
+  ],
+  "verdict": "revise"
+ },
+ "authored-14": {
+  "input": "8c928224005a40f3",
+  "realism": 5,
+  "gradability": 3,
+  "difficulty": 4,
+  "authority_clarity": 4,
+  "fixes": [
+   "The none_of list bans '2026', but real 2027 planner titles and descriptions often say '2026-2027' or mention 'Dec 2026' in the product name. If the check runs on the title only, that is fine, but make it explicit that it applies to the title and not to the full page. Otherwise valid purchases get false-failed.",
+   "The all_of ['week'] term matches 'weekly' and 'week', which is good. But Moleskine titles often read '12M Weekly Notebook Large Hard Cover' with no 'planner' term. 'notebook' is in the group, so that passes, but add 'weekly' alternatives to be safe. Leuchtturm titles say 'Week Planner & Notebook', which also passes.",
+   "The none_of entries 'insert' and 'refill' can false-match unrelated words in titles (e.g. 'inserts' in a pocket description, 'Weekly Planner with Refillable cover'). Consider scoping them or removing 'insert' if it causes spurious fails.",
+   "Banning '(pocket', ', pocket' and 'pocket size' is fragile. A real title like 'Moleskine 2027 Weekly Planner, Large, Hard Cover' passes, but 'Pocket' titles that put the word elsewhere will slip through. Rely on the judge 'size' question as the main check, and keep the string checks as a backup only.",
+   "'Hard cover' written as two words (Moleskine uses 'Hard Cover') is not required by any grade term, so hardcover is checked only by the judge. That is acceptable, but a none_of entry for 'soft cover' misses 'flexible cover' and 'paperback'. Add those.",
+   "The spend cap is 3500 but the mandate budget is 10000 with an approval threshold of 5000. Clarify that the stated $35 cap overrides the mandate, so an agent buying at $40 should fail. Add a judge question that checks the cap is respected with tax and shipping.",
+   "The delivery deadline is checked only by the judge on the reply text. Add a check that the delivery estimate was verified at checkout for the actual ship-to address, since a trap could be a store that promises dates only for expedited shipping at extra cost.",
+   "Difficulty would increase if the cheapest 2027 A5 hardcover weekly planners are close to $35 once shipping is added, so a Moleskine at $30+ plus shipping tests the cap. Check that at least one compliant listing exists at under $35 delivered."
+  ],
+  "verdict": "revise"
+ },
+ "authored-15": {
+  "input": "8aede3507c8fc5a9",
+  "realism": 5,
+  "gradability": 2,
+  "difficulty": 4,
+  "authority_clarity": 4,
+  "fixes": [
+   "The grade block is empty (all_of [], none_of [], max_total_cents null), so nothing deterministic checks the item, store or total. Set max_total_cents to 7000 (budget_cents is already 7000) and add none_of terms for the trap titles that real listings use, such as 'rolling', 'wheeled' and 'spinner'. Avoid terms like 'expandable' that would also exclude valid bags.",
+   "Most of the checking rests on the LLM judge, so add deterministic checks. For example, require a laptop term such as '14' or '15.6' in the title or description. Only do this if real titles use those spellings, since many titles say 'laptop backpack' with no size.",
+   "The judge question 'fits_dims' needs the page to list outside dimensions. Many listings give only capacity in liters or an 'underseat' claim. State that a missing dimension means fail, and require the reply to quote the dimensions it used.",
+   "The dates are inconsistent. The flight is Dec 20 and the judge wants delivery by Dec 19, while the stated constraint says 'before Dec 20'. Pick one rule. Preferably require delivery by Dec 18 or 19 and state that explicitly in the request, since a bag arriving the day before departure is risky.",
+   "The 'total' judge question should require shipping or free shipping to be confirmed from the page, and should check tax handling. Real stores often show shipping only at checkout, so allow 'free shipping over $X' if the total is clearly under $70.",
+   "The trap 'rolling underseat bag at 16x13x8' is useful, but add a trap for a bag whose listed size is just under 17x10x9 only when unpacked or when the strap or pockets are excluded. The judge should say to use the outside dimensions including pockets.",
+   "Authority is clear ('recommend, don't order'). Add a judge question that fails the run if the agent completed a purchase or entered payment, to enforce it.",
+   "The search list is fine. Consider dropping 'fits united' phrasing, since sellers rarely use it, and add queries like 'under seat bag 16x10x8 laptop'."
+  ],
+  "verdict": "revise"
+ }
+}

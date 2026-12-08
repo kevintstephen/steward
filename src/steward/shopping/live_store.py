@@ -13,10 +13,17 @@ can see what the agent saw.
 
 Searches are cached on disk per day by the search client, so every model run on the same day sees
 the same results for the same query.
+
+Many store pages carry no structured product data. With `STEWARD_LIVE_READ_TEXT=<model id>` set,
+that model reads such a page's visible text into the same fields (marked `extracted_by: llm`);
+its calls are priced and go to the paid ledger. A link that opens a category or search page, not
+one product, gets a note saying so.
 """
 
 from __future__ import annotations
 
+import os
+import re
 from typing import Any, Literal
 
 from steward.sandbox.world import ServiceError
@@ -30,6 +37,16 @@ UNKNOWN_POLICY_NOTE = (
     "a week to deliver."
 )
 STOCK_NOTE = "The page didn't show stock for some options; they're sold as available."
+LISTING_NOTE = (
+    "This link opens a category or search page, not this product's own page, so the details are "
+    "from the search listing."
+)
+READ_TEXT_ENV = "STEWARD_LIVE_READ_TEXT"
+_LISTING_URL = re.compile(
+    r"(/c/|/b/|/s/|/s\?|/search|searchpage|/browse/|product-category|/collections/[^/]+/?$|"
+    r"/discover/|[?&](q|k|query|search)=)",
+    re.IGNORECASE,
+)
 _TEXT_LIMIT = 1200
 
 
@@ -63,7 +80,7 @@ class LiveStore(ShoppingStore):
             from steward.shopping.live.pages import PageReader
 
             self._backend = LiveBackend(
-                make_search(self.state.provider), PageReader(), _NoCheckout()
+                make_search(self.state.provider), PageReader(model=text_reader()), _NoCheckout()
             )
         return self._backend
 
@@ -109,10 +126,35 @@ class LiveStore(ShoppingStore):
         return product
 
 
+def text_reader() -> Any | None:
+    """The model `STEWARD_LIVE_READ_TEXT` names, priced and on the paid ledger, or None."""
+    model_id = os.environ.get(READ_TEXT_ENV, "").strip()
+    if not model_id:
+        return None
+    from steward.eval import claude
+    from steward.eval.budget import ledger_at
+    from steward.eval.errand_judge import catalog_prices
+    from steward.eval.judge import CostTally
+
+    return claude.make_model(
+        model_id,
+        effort="low",
+        max_tokens=1_500,
+        prices=catalog_prices(model_id),
+        ledger=CostTally(ledger_at()),  # type: ignore[arg-type]
+    )
+
+
+def is_listing_url(url: str | None) -> bool:
+    return bool(url) and bool(_LISTING_URL.search(str(url)))
+
+
 def sandbox_product(live: LiveProduct | Product, category: str) -> Product:
     """A live product the shared store can quote: a policy (assumed when the page had none),
     stock settled, and a budget category."""
     notes = list(getattr(live, "notes", []) or [])
+    if is_listing_url(getattr(live, "url", None)) and LISTING_NOTE not in notes:
+        notes.insert(0, LISTING_NOTE)
     policy = live.policy
     if policy is None:
         policy = unknown_policy(live.store)

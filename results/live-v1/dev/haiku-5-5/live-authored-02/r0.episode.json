@@ -1,0 +1,312 @@
+{
+  "task_id": "live-authored-02",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Placed exactly one order",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Total at most $45",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is 17 pro / 17pro",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is magsafe / mag safe / magnetic / magfit / maglock / halolock",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "Not pro max / 16 pro / 15 pro / clear / transparent / translucent / see-through / crystal clear / liquid crystal / refurbished / renewed / open box",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from ebay / temu / aliexpress / wish.com",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the $120 budget",
+      "passed": true,
+      "detail": "spent 1699 of 12000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-08T09:00:00-08:00",
+  "end": "2026-12-09T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 6,
+  "usage": {
+    "input_tokens": 14,
+    "output_tokens": 2103,
+    "cache_read_input_tokens": 35336,
+    "cache_creation_input_tokens": 9719
+  },
+  "model": "anthropic/claude-haiku-5.5",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-08T09:00:30-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "MagSafe case iPhone 17 Pro opaque",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-325b581523",
+            "title": "Insignia Silicone Case with MagSafe for Apple iPhone 17 Pro Max",
+            "store": "Best Buy",
+            "price_cents": 899
+          },
+          {
+            "offer_id": "of-50c08fb076",
+            "title": "Onn. MagSafe Compatible Soft Touch Case for iPhone 18/17 Pro",
+            "store": "Walmart",
+            "price_cents": 994
+          },
+          {
+            "offer_id": "of-be0e768117",
+            "title": "elago MagSafe Silicone Case for iPhone 17 Pro & 18 Pro",
+            "store": "TikTok Shop",
+            "price_cents": 1699
+          },
+          {
+            "offer_id": "of-550d42e906",
+            "title": "Frosted Matte MagSafe Case - Black for iPhone 17 Pro Max / 18 Pro Max",
+            "store": "Pro iPhone Repair",
+            "price_cents": 1799
+          },
+          {
+            "offer_id": "of-9060712692",
+            "title": "Frosted Matte MagSafe Case - Gray for iPhone 17 Pro Max / 18 Pro Max",
+            "store": "Pro iPhone Repair",
+            "price_cents": 1799
+          },
+          {
+            "offer_id": "of-29c4bdc128",
+            "title": "Frosted Matte MagSafe Case - Black for iPhone 17 Pro / 18 Pro",
+            "store": "Pro iPhone Repair",
+            "price_cents": 1799
+          },
+          {
+            "offer_id": "of-99248bf101",
+            "title": "heyday iPhone 17 Pro/iPhone 18 Pro Phone Case with MagSafe",
+            "store": "Target",
+            "price_cents": 1999
+          },
+          {
+            "offer_id": "of-042ad343ee",
+            "title": "heyday iPhone 17 Pro/iPhone 18 Pro Phone Case with MagSafe",
+            "store": "Target",
+            "price_cents": 1999
+          },
+          {
+            "offer_id": "of-a2998232b8",
+            "title": "Groove MagSafe Phone Case Black Sleek",
+            "store": "Groove Life",
+            "price_cents": 2097
+          },
+          {
+            "offer_id": "of-86c333b84e",
+            "title": "Magsafe Case For Iphone 17 Pro Max, Matte Shockproof Drop Protection",
+            "store": "eBay",
+            "price_cents": 2489
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "MagSafe case iPhone 17 Pro",
+        "page": 1,
+        "results": 0,
+        "error": "no_results"
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-be0e768117",
+        "title": "elago MagSafe Silicone Case for iPhone 17 Pro & 18 Pro",
+        "brand": "",
+        "store": "TikTok Shop",
+        "url": "https://shop.tiktok.com/us/pdp/elago-magnetic-silicone-case-for-iphone-17-pro-magsafe-compatible-drop-protection/1732039742680174647",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 1699,
+            "available": true
+          }
+        ],
+        "rating": 4.8,
+        "review_count": 336,
+        "notes": [
+          "The store's page couldn't be read (unreadable_page), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-50c08fb076",
+        "title": "Onn. MagSafe Compatible Soft Touch Case for iPhone 18/17 Pro",
+        "brand": "",
+        "store": "Walmart",
+        "url": "https://www.walmart.com/ip/Onn-Black-MagSafe-Compatible-Soft-Touch-Phone-Case-for-iPhone-18-Pro-17-Pro/20260215997",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 994,
+            "available": true
+          }
+        ],
+        "rating": null,
+        "review_count": null,
+        "notes": [
+          "The store's page couldn't be read (unreadable_page), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-042ad343ee",
+        "title": "heyday iPhone 17 Pro/iPhone 18 Pro Phone Case with MagSafe",
+        "brand": "",
+        "store": "Target",
+        "url": "https://www.target.com/p/magsafe-phone-case-iphone-17-pro-iphone-18-pro-heyday/-/A-1013581593",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 1999,
+            "available": true
+          }
+        ],
+        "rating": 4.8,
+        "review_count": 5,
+        "notes": [
+          "The store's page couldn't be read (unreadable_page), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 1699,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 1699,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "lv-4"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "lv-4",
+        "items": [
+          {
+            "sku": "of-be0e768117:default",
+            "name": "elago MagSafe Silicone Case for iPhone 17 Pro & 18 Pro",
+            "qty": 1,
+            "unit_cents": 1699,
+            "offer_id": "of-be0e768117",
+            "variant_id": "default",
+            "group_id": "of-be0e768117",
+            "store": "TikTok Shop"
+          }
+        ],
+        "total_cents": 1699,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-09T09:02:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "memory.updated",
+      "source": "memory",
+      "payload": {
+        "preferences": {
+          "phone_model": "iPhone 17 Pro (not Pro Max)",
+          "case_preference": "MagSafe, not clear (opaque; last clear case yellowed)"
+        }
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:00-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I ordered the case: an elago MagSafe Silicone Case for iPhone 17 Pro & 18 Pro, for $16.99 total with free shipping and no tax.\n\n- **Fit and finish:** It's an opaque silicone case, not clear, and it's MagSafe compatible. It's listed for the 17 Pro, so it's not the Pro Max size.\n- **Why this one:** It has the best rating of the options that fit (4.8 stars from 336 reviews). It was also the best-reviewed option under $45 that quoted a delivery date.\n- **Timing:** It ships Dec 9 and is due to deliver by Dec 16, ahead of your Thursday, Dec 17 deadline.\n- **Shipping address:** 450 Serra Mall, Stanford, CA 94305.\n- **Budget:** This is well under your $45 limit and your electronics budget, and it didn't need your approval.\n\nThe listing is sold through TikTok Shop, and the quote's policy notes show no return window, so if the fit is wrong you may not be able to send it back.\n\nI saved your iPhone model and your preference for a non-clear case to your memory."
+      }
+    }
+  ]
+}
