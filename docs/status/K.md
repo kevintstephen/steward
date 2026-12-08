@@ -2,6 +2,50 @@
 
 A running digest for Pranav and Alex, newest first.
 
+## Live search: keywords to a real checkout (branch `k/live-search-port`; S2, S3, S6)
+
+The chat can find real products from a few words and get the store's exact total, without a
+pasted link. Built on Pranav's S1 (`shopping/{models,backend,tools}.py`), which this branch
+doesn't change. (An earlier version on `k/live-search` had its own S1; it's superseded.)
+
+**Pranav:** S2 (search provider) is done here with SerpApi, so please don't build it again. It
+was pushed before the claim, but on a branch that didn't reach `main`. Sorry for the overlap.
+
+**What's new, all in `src/steward/shopping/live/`**
+- `search.py` (S2): Google Shopping through SerpApi, plus Google's per-product store offers when a
+  listing has no store link (most don't). Cached per query per day in `runs/shopping-cache/`,
+  `usage.jsonl` counts billed searches, and the key is never saved. Listings without a dollar
+  price are left out, since `Listing.price_cents` is required.
+- `pages.py` (S3): reads the store's page: Shopify product JSON, then schema.org JSON-LD, then the
+  page text read by the chat's model. robots.txt per RFC 9309, one request a second per store,
+  public https only, redirects checked.
+- `models.py`: what live adds to the shared model, kept here so S1 stays as it is:
+  `LiveProduct` (a `Product` whose `policy` may be None and that has `notes`), `LiveVariant`
+  (`available` may be None), and `CheckoutTotal` / `StoreQuestion` for live quotes, since
+  Crossmint gives a total, not a breakdown. A default `StorePolicy` would claim "30-day free
+  returns" for stores nobody checked; this says "not read" instead.
+- `backend.py` (S6): `LiveBackend` implements `ShoppingBackend` with `post_purchase = False`.
+  `live_tools` gives the chat Pranav's `shopping_search` and `shopping_product`, a live
+  `shopping_quote` (it also takes the most to spend and the budget category), and
+  `shopping_page` for pasted links. A live quote starts a Crossmint checkout on the variant's own
+  link; the card and Buy click are unchanged.
+- The chat gets these tools when a real store is set up and `SERPAPI_API_KEY` is set.
+
+**Safety.** No new way to pay: a quote is a Crossmint checkout, bought only through
+`offer_purchase` and your Buy click, with the existing caps, rules, approval and one-payment
+guard. The card's total and link come from Crossmint's run, not from the model. Store text sent
+to Crossmint's agent is cut short and kept on one line. An independent review found no money-path
+problems, and its other findings are fixed and tested.
+
+**Tried live:** `python -m steward.shopping.live.search "merino crew socks" --offers` returned 40
+listings and the store links for the first one. Every listing came without a direct store link,
+so each `shopping_product` costs one extra SerpApi search for Google's offers.
+
+**Not done yet:** the policy reader (S4) and capture command (S5). The page-text fallback uses the
+chat's model, not a cheap one. How many stores Crossmint can check out at is unknown until the
+probe (S13). Tests ran on Python 3.10 with a small shim (692 pass); two existing tests fail there
+and look unrelated (3.10's `fromisoformat`; a date-dependent My rules test).
+
 ## Design: real-shopping benchmark and live checkout (branch `k/shopping-design`)
 
 `docs/shopping-design.md` proposes the next phase: a frozen slice of real shopping (captured search results,

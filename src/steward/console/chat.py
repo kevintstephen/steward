@@ -47,6 +47,8 @@ from steward.sandbox.merchants.apparel import UNIQLO_SANDBOX, ApparelStore
 from steward.sandbox.orders import Address
 from steward.sandbox.services import Memory
 from steward.sandbox.world import ServiceError, World
+from steward.shopping.live.backend import LiveBackend, live_tools
+from steward.shopping.live.pages import PageReader
 from steward.tools.base import Tool, Toolbox
 from steward.tools.sandbox_tools import build_toolbox, describe_environment
 from steward.tracing import Tracer
@@ -99,6 +101,20 @@ step and nothing is charged.
 - Only one real purchase per chat. If a payment was sent, never start another checkout; if \
 its outcome is unknown, tell the user to check their card and the store's email."""
 
+LIVE_SEARCH_PROMPT = """
+
+Finding things at real stores:
+- When the user wants something and gives no link, find it: shopping_search with the words a \
+shopper would type, then shopping_product on the one or two best listings to see variants, \
+prices and stock. A listed price isn't the total. Given a link, read it with shopping_page.
+- Pick the variant in the user's size and color (ask if you don't know the size), then call \
+shopping_quote with it, a max total within their real-purchase limit and budget, and the budget \
+category. It runs the store's checkout, which takes about a minute (say so first), and returns \
+the exact total; then call offer_purchase with its merchant and quote_id.
+- Sponsored listings are ads: judge them like any other. If a store's page couldn't be read, say \
+the details came from the search listing.
+- For anything the user wants to actually buy, use this, not the sandbox clothing store."""
+
 
 class Offer(BaseModel):
     id: str
@@ -148,6 +164,8 @@ class ChatSession:
         user_name: str = "You",
         wallet: Wallet | None = None,
         crossmint_client: Any = None,
+        search_client: Any = None,
+        page_reader: PageReader | None = None,
     ) -> None:
         self.id = chat_id
         self.model = model
@@ -217,8 +235,23 @@ class ChatSession:
             )
             self.world.register(self.real_store)
             tools += [self._with_address(t) for t in self.real_store.tools()]
+        # Real-store search, when there's a search client too: keywords to a Crossmint checkout.
+        # Its quotes are Crossmint checkouts, bought only through offer_purchase and a Buy click.
+        self.shopping: LiveBackend | None = None
+        if self.real_store is not None and search_client is not None:
+            self.shopping = LiveBackend(
+                search_client,
+                page_reader or PageReader(model=model),
+                self.real_store,
+                before_quote=self._refresh_wallet,
+            )
+            tools += live_tools(self.shopping)
         self.toolbox = Toolbox([self._on_the_clock(t) for t in tools])
-        prompt = CHAT_PROMPT + (REAL_STORE_PROMPT if self.real_store else "")
+        prompt = (
+            CHAT_PROMPT
+            + (REAL_STORE_PROMPT if self.real_store else "")
+            + (LIVE_SEARCH_PROMPT if self.shopping else "")
+        )
         # No simulated time per step: the world follows the real clock, synced at each turn
         # and before each checkout.
         self.agent = ReActAgent(
@@ -483,11 +516,14 @@ class ChatSession:
             return tool
 
         def handler(args: Any) -> Any:
-            if self.wallet is not None and self.real_store is not None:
-                self.wallet.refresh(self.real_store.client)
+            self._refresh_wallet()
             return tool.handler(args)
 
         return Tool(tool.name, tool.description, tool.params, handler)
+
+    def _refresh_wallet(self) -> None:
+        if self.wallet is not None and self.real_store is not None:
+            self.wallet.refresh(self.real_store.client)
 
     def _on_the_clock(self, tool: Tool) -> Tool:
         """Each step gets the real time it happened, so the page shows a turn in order."""
@@ -515,6 +551,11 @@ class ChatSession:
             lines.append(
                 f"Real purchases: {state}; limit {dollars(w.per_purchase_cap_cents)} a purchase, "
                 f"shipping and tax included."
+            )
+        if self.shopping is not None:
+            lines.append(
+                "Real-store search: on (shopping_search, shopping_product, shopping_page, "
+                "shopping_quote)."
             )
         return "<context>\n" + "\n".join(lines) + "\n</context>"
 

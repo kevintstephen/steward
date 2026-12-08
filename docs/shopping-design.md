@@ -439,11 +439,11 @@ Every task must meet all of these:
 |---|---|---|---|---|---|
 | S0 | Decisions and accounts (D1–D5) | none | 1 h | | `.env.example`, this doc |
 | S1 | Data model, tool interface, fake backend | none | 0.5 d | Pranav | `shopping/{models,tools,backend}.py`, `testing/fake_shopping.py` |
-| S2 | Search provider and cache | S0 (D1), S1 | 0.5 d | Pranav | `shopping/live/search.py` |
-| S3 | Page reader | S1 | 1 d | | `shopping/live/pages.py`, `tests/fixtures/shopping/` |
+| S2 | Search provider and cache | S0 (D1), S1 | 0.5 d | Kevin (done) | `shopping/live/search.py` |
+| S3 | Page reader | S1 | 1 d | Kevin (done) | `shopping/live/pages.py`, `tests/fixtures/shopping/` |
 | S4 | Policy reader | S3 | 0.5 d | | `shopping/live/policies.py` |
 | S5 | Recorder and capture command | S2, S3, S4, S0 (D2) | 0.5 d | | `shopping/capture.py` |
-| S6 | Live checkout in the chat | S1, S2, S3, S0 (D3) | 1 d | | `shopping/live/backend.py`, `console/chat.py`, `commerce/crossmint.py` |
+| S6 | Live checkout in the chat | S1, S2, S3, S0 (D3) | 1 d | Kevin (done) | `shopping/live/backend.py`, `console/chat.py`, `commerce/crossmint.py` |
 | S7 | Index builder | S1 (fixtures first), S5 (real data) | 1 d | Pranav | `shopping/index.py` |
 | S8 | Catalog store | S1, S7 | 1.5 d | Pranav | `sandbox/merchants/catalog.py`, `sandbox/orders.py`, registry line |
 | S9 | Overlays, task seed, monitor rules | S8 | 0.5 d | Pranav (overlays); seed, `meta` and monitor rules still open | `sandbox/merchants/catalog.py`, `tasks/spec.py`, `monitor/rules/` |
@@ -613,7 +613,7 @@ All changes are additive and follow `docs/plan.md` §8 rule 1.
 
 | # | Decision | Recommendation | Blocks |
 |---|---|---|---|
-| D1 | Search provider | A Google Shopping results service for coverage, if we accept the terms risk at low volume; otherwise Brave | S2, S5, S6 |
+| D1 | Search provider | **Decided: SerpApi** (Google Shopping results) | S2, S5, S6 |
 | D2 | Where raw captures and the index live | A private data repo or shared drive; the manifest and hashes in this repo | S5, S7 with real data |
 | D3 | Crossmint production keys and Stytch Live | Set them up now; keep real money off until the demo | S6, S13 |
 | D4 | Product areas | Apparel, home goods, electronics accessories, coffee and pantry: common errands with many Shopify stores | S11, S5 |
