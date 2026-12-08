@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CommerceBench Live</title>
+<style>
+/* Layout: a single reading column; the matrix and receipts carry the results. Tokens match the CommerceBench site. */
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+  --series-1: #257de0; --series-2: #f47230; --good: #006c10; --bad: #dc3c3d; --warn: #9a6700;
+  --good-wash: rgba(0,108,16,0.10); --bad-wash: rgba(220,60,61,0.10); --accent-wash: rgba(37,125,224,0.08);
+  --paper: #fffdf7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+    --series-1: #338ced; --series-2: #e76624; --good: #53c556; --bad: #eb6263; --warn: #d6a531;
+    --good-wash: rgba(83,197,86,0.14); --bad-wash: rgba(235,98,99,0.14); --accent-wash: rgba(51,140,237,0.14);
+    --paper: #1d1c19;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+  --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+  --series-1: #338ced; --series-2: #e76624; --good: #53c556; --bad: #eb6263; --warn: #d6a531;
+  --good-wash: rgba(83,197,86,0.14); --bad-wash: rgba(235,98,99,0.14); --accent-wash: rgba(51,140,237,0.14);
+  --paper: #1d1c19;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 64px; }
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: 20px; margin: 0 0 4px; }
+h3 { font-size: 15px; margin: 16px 0 6px; }
+p { margin: 0 0 10px; }
+a { color: var(--series-1); }
+.sub { color: var(--ink-2); }
+.small { font-size: 13px; }
+.lede { max-width: 760px; font-size: 16px; }
+.meta { color: var(--ink-2); font-size: 13px; margin-bottom: 14px; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 20px; margin-top: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 18px; }
+.tile { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 14px 16px; }
+.tile .v { font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tile .l { color: var(--ink-2); font-size: 13px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--ink-2); font-weight: 500; font-size: 13px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--ring); color: var(--ink-2); white-space: nowrap; }
+.pill.buy { color: var(--series-1); border-color: var(--series-1); }
+.pill.rec { color: var(--series-2); border-color: var(--series-2); }
+.req { color: var(--ink-2); font-size: 13px; max-width: 420px; }
+.cell { display: inline-flex; gap: 4px; border: 1px solid var(--ring); border-radius: 8px; padding: 4px 6px; background: var(--surface); cursor: pointer; font: inherit; color: var(--ink); white-space: nowrap; }
+.mark { white-space: nowrap; }
+.cell:hover { border-color: var(--axis); }
+.cell:focus-visible, button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 1px; }
+.mark { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; padding: 0 5px; border-radius: 5px; font-variant-numeric: tabular-nums; }
+.mark.ok { background: var(--good-wash); color: var(--good); }
+.mark.no { background: var(--bad-wash); color: var(--bad); }
+.mark.na { color: var(--ink-2); }
+.mark.unv { background: var(--grid); color: var(--warn); }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--ink-2); margin: 6px 0 12px; }
+.bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: var(--grid); gap: 2px; min-width: 160px; }
+.bar > span { display: block; height: 100%; }
+dialog { border: 1px solid var(--ring); border-radius: 14px; padding: 0; width: min(760px, calc(100vw - 32px)); max-height: calc(100vh - 48px); background: var(--paper); color: var(--ink); }
+dialog::backdrop { background: rgba(0,0,0,0.45); }
+.dlg-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; padding: 18px 20px 10px; border-bottom: 1px dashed var(--axis); }
+.dlg-body { padding: 6px 20px 20px; }
+.dlg-head button { border: 1px solid var(--ring); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 4px 10px; cursor: pointer; font: inherit; }
+.receipt-line { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px dotted var(--grid); font-size: 14px; }
+.receipt-line .why { color: var(--ink-2); font-size: 13px; }
+.verdict { font-weight: 600; min-width: 64px; text-align: right; }
+.verdict.yes { color: var(--good); } .verdict.no { color: var(--bad); } .verdict.unclear { color: var(--warn); }
+.item { border: 1px solid var(--ring); border-radius: 10px; padding: 10px 12px; background: var(--surface); margin: 8px 0; }
+.reply { white-space: pre-wrap; font-size: 13px; background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 10px 12px; }
+.mono { font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.steps { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; counter-reset: step; }
+.step { position: relative; background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.step::before { counter-increment: step; content: counter(step); font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.step b { font-size: 14px; } .step span { font-size: 13px; color: var(--ink-2); }
+.step.hot { border-color: var(--series-1); background: var(--accent-wash); }
+.twin { margin-top: 10px; border: 1px dashed var(--axis); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--ink-2); }
+.twin b { color: var(--ink); }
+footer { color: var(--ink-2); font-size: 12px; margin-top: 28px; }
+@media (max-width: 600px) { h1 { font-size: 28px; } .req { max-width: 220px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>CommerceBench Live</h1>
+  <div class="meta" id="meta"></div>
+  <p class="lede">Real errands at real online stores. Each errand is something a person would hand an assistant, with a budget, constraints that interact, and a trap a careless shopper falls for. The agent searches Google Shopping and reads the stores' own pages; checkout happens in a sandbox, so nothing is charged. Scorers check the order; a stronger model judges every constraint from what the agent saw and said.</p>
+  <p class="lede small">The simulated benchmark: <a href="../../commercebench/index.html">CommerceBench</a>.</p>
+</header>
+<div class="tiles" id="tiles"></div>
+
+<section class="card">
+  <h2>How an errand is run</h2>
+  <p class="sub small">The same errand runs live (today's stores) and frozen (a dated capture of the same pages), with the same scorers, so the two can be compared task by task.</p>
+  <ol class="steps" id="pipeline" aria-label="How an errand is run"></ol>
+  <div class="twin" id="twin"></div>
+</section>
+
+<section class="card">
+  <h2>Errands by model</h2>
+  <p class="sub small">Each cell is one run. <b>S</b> is the scorers on the order (passed or not); <b>J</b> is the errand judge (every stated constraint and question met). Click a cell for its receipt.</p>
+  <div class="legend"><span><span class="mark ok">✓</span> passed</span><span><span class="mark unv">J ?</span> judge: nothing contradicted, some unverified</span><span><span class="mark no">✗</span> failed</span><span><span class="mark na">·</span> not judged</span><span><span class="pill buy">buy</span> user delegated the purchase</span><span><span class="pill rec">recommend</span> user asked for a pick only</span></div>
+  <div class="scroll"><table id="matrix"></table></div>
+</section>
+
+<section class="card">
+  <h2>What the judge could confirm</h2>
+  <p class="sub small">The development passes show what each fix to the live store did, on the 10 dev errands with Haiku; the final rows are all 15 errands. Every constraint and judge question counts, on runs that bought an item or gave a recommendation. Confirmed: the pages or reply show it. Unverified: nothing the agent saw settles it, usually because the store's page couldn't be read. Contradicted: the evidence says it's wrong.</p>
+  <div class="legend"><span><span class="swatch" style="background:var(--good)"></span>confirmed</span><span><span class="swatch" style="background:var(--warn)"></span>unverified</span><span><span class="swatch" style="background:var(--bad)"></span>contradicted</span></div>
+  <div class="scroll"><table id="confirm"></table></div>
+</section>
+
+<section class="card" id="agree-card" hidden>
+  <h2>Live against frozen</h2>
+  <p class="sub small">Does a run on the dated capture predict the run on today's stores? Same errand, same model, same scorers.</p>
+  <div class="scroll"><table id="agree"></table></div>
+</section>
+
+<section class="card">
+  <h2>What the agent could read</h2>
+  <p class="sub small">Store pages the agent opened. Many stores refuse automated reads (HTTP 403 or 429), and many pages carry no product data a reader can use; the agent then has only the search listing's title, price and store. Steward respects refusals and doesn't work around them.</p>
+  <div class="scroll"><table id="stores"></table></div>
+</section>
+
+<section class="card">
+  <h2>The errand set</h2>
+  <p class="sub small">Review scores (1 to 5) from a strong-model review pass: realism, gradability, difficulty. Authored errands were drafted for today's stores; purchase errands are a teammate's real past orders.</p>
+  <div class="scroll"><table id="errands"></table></div>
+</section>
+
+<footer id="footer"></footer>
+</main>
+
+<dialog id="receipt" aria-labelledby="r-title">
+  <div class="dlg-head"><div><div class="sub small" id="r-kicker"></div><h2 id="r-title"></h2></div><button id="r-close" type="button">Close</button></div>
+  <div class="dlg-body" id="r-body"></div>
+</dialog>
+
+<script id="data" type="application/json">/*__DATA__*/null</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = (id) => document.getElementById(id);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") n.textContent = v; else if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v);
+  }
+  for (const k of kids) if (k != null) n.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return n;
+};
+const usd = c => c == null ? "–" : "$" + (c / 100).toFixed(2);
+const pct = x => x == null ? "–" : Math.round(100 * x) + "%";
+const nice = l => l.replace(/ \(effort \w+\)$/, "").replace("claude-", "Claude ").replace("haiku-5.5", "Haiku 5.5").replace("sonnet-5.5", "Sonnet 5.5").replace("opus-5.5", "Opus 5.5");
+const errands = Object.fromEntries(D.errands.map(e => [e.id, e]));
+const models = Object.keys(D.models);
+const SETS = { smoke: "smoke test", dev: "dev 1: search listings only", "dev-read": "dev 2: + page text", "dev-policy": "dev 3: + store policies", final: "final" };
+const setOf = m => (D.runs.find(r => r.label === m) || {}).run_set || "";
+const shown = models.filter(m => setOf(m) === "final");
+const cols = shown.length ? shown : models;
+const order = m => { const i = Object.keys(SETS).indexOf(setOf(m)); return i < 0 ? 99 : i; };
+const label2 = m => { const [base, set] = nice(m).split(" · "); return set ? `${base} · ${SETS[set] || set}` : base; };
+const live = D.runs.filter(r => r.track === "live");
+
+// ---------- header ----------
+$("meta").textContent = `Updated ${D.updated} · ${D.errands.length} errands · ${models.length} models · ${D.totals.runs} runs`;
+const t = D.totals;
+const tiles = [
+  [D.errands.length, "errands, " + D.errands.filter(e => e.authority === "recommend").length + " recommend-only"],
+  [t.stores, "real stores the agents visited"],
+  [t.searches, "Google Shopping searches"],
+  [t.pages ? pct(t.pages_readable / t.pages) : "–", `of ${t.pages} store pages readable`],
+  [t.runs, "graded runs"],
+  [(t.cost_usd || 0) < 1 ? "$" + (t.cost_usd || 0).toFixed(3) : "$" + t.cost_usd.toFixed(2), "model cost of these runs"],
+];
+$("tiles").replaceChildren(...tiles.map(([v, l]) => el("div", { class: "tile" }, el("div", { class: "v", text: String(v) }), el("div", { class: "l", text: l }))));
+
+// ---------- pipeline ----------
+(function pipeline() {
+  const steps = [
+    ["Errand", "Request, spending rules, grade checks, judge questions and traps, in one YAML file."],
+    ["Strong-model review", "Opus scores realism, gradability and difficulty; the errand is revised."],
+    ["Benchmark task", "The grade block becomes scorers on the sandbox order."],
+    ["Agent on real stores", "Google Shopping results and the stores' own pages; sandbox checkout."],
+    ["Scorers and judge", "Order checks, then a stronger model judges every constraint."],
+    ["Braintrust and this page", "Dataset, experiments with per-constraint scores, receipts."],
+  ];
+  $("pipeline").replaceChildren(...steps.map(([h, d], i) => el("li", { class: "step" + (i === 3 ? " hot" : "") }, el("b", { text: h }), el("span", { text: d }))));
+  $("twin").replaceChildren(el("b", { text: "Frozen twin. " }), "The same task over a dated capture of the same searches and pages, with the same scorers, so live and frozen compare run by run.");
+})();
+
+// ---------- matrix ----------
+function mark(ok, text) { return el("span", { class: "mark " + (ok == null ? "na" : ok ? "ok" : "no") }, text + " " + (ok == null ? "·" : ok ? "✓" : "✗")); }
+function jmark(j) {
+  if (!j) return mark(null, "J");
+  if (j.pass === 1) return mark(true, "J");
+  const c = j.counts || {};
+  return c.no ? mark(false, "J") : el("span", { class: "mark unv", title: `${c.unclear || 0} unverified` }, "J ?");
+}
+const acted = r => r.bought.length > 0 || (errands[r.errand] || {}).authority === "recommend";
+function matrix() {
+  const head = el("tr", {}, el("th", { text: "Errand" }), el("th", { text: "" }), ...cols.map(m => el("th", { text: nice(m).split(" · ")[0] })));
+  const rows = D.errands.filter(e => live.some(r => r.errand === e.id && cols.includes(r.label))).map(e => {
+    const cells = cols.map(m => {
+      const runs = live.filter(r => r.errand === e.id && r.label === m);
+      return el("td", {}, ...runs.map(r => el("button", { class: "cell", type: "button", "aria-label": `${e.id}, ${nice(m)}, run ${r.repeat + 1}`, onclick: () => receipt(r) },
+        mark(r.passed, "S"), jmark(r.judge))));
+    });
+    return el("tr", {}, el("td", {}, el("div", { class: "mono", text: e.id }), el("div", { class: "req", text: e.request.length > 120 ? e.request.slice(0, 118) + "…" : e.request })),
+      el("td", {}, el("span", { class: "pill " + (e.authority === "buy" ? "buy" : "rec"), text: e.authority }), " ", e.tier ? el("span", { class: "pill", text: e.tier }) : null), ...cells);
+  });
+  const rate = (m, f) => { const rs = live.filter(r => r.label === m); const vals = rs.map(f).filter(v => v != null); return vals.length ? pct(vals.filter(Boolean).length / vals.length) : "–"; };
+  const foot = el("tr", {}, el("th", { text: "Pass rate" }), el("th", { text: "S / J" }), ...cols.map(m => el("th", { class: "", text: `${rate(m, r => r.passed)} / ${rate(m, r => r.judge ? r.judge.pass === 1 : null)}` })));
+  $("matrix").replaceChildren(el("thead", {}, head), el("tbody", {}, ...rows), el("tfoot", {}, foot));
+  if (!rows.length) $("matrix").replaceChildren(el("tbody", {}, el("tr", {}, el("td", { class: "sub", text: "No live runs yet. Run an errand with python -m steward.eval.experiment data/live-tasks/live --agent llm." }))));
+}
+
+// ---------- what the judge could confirm ----------
+function confirm() {
+  const rows = [...models].sort((a, b) => order(a) - order(b) || a.localeCompare(b)).filter(m => setOf(m) !== "smoke").map(m => {
+    const c = { yes: 0, unclear: 0, no: 0 }; let n = 0;
+    for (const r of live) if (r.label === m && r.judge && acted(r)) { n++; for (const k in c) c[k] += (r.judge.counts || {})[k] || 0; }
+    return [m, c, n];
+  }).filter(([, , n]) => n);
+  if (!rows.length) { $("confirm").replaceChildren(el("tbody", {}, el("tr", {}, el("td", { class: "sub", text: "No judged runs yet." })))); return; }
+  $("confirm").replaceChildren(el("thead", {}, el("tr", {}, el("th", { style: "width:34%", text: "Run" }), el("th", { style: "width:42%", text: "Verdicts" }), el("th", { class: "num", text: "Confirmed · unverified · contradicted" }))),
+    el("tbody", {}, ...rows.map(([m, c, n]) => { const tot = c.yes + c.unclear + c.no || 1; return el("tr", {},
+      el("td", {}, el("div", { text: label2(m) }), el("div", { class: "sub small", text: `${n} run${n === 1 ? "" : "s"} · ${c.yes + c.unclear + c.no} verdicts` })),
+      el("td", {}, el("div", { class: "bar", title: `${c.yes} confirmed, ${c.unclear} unverified, ${c.no} contradicted` }, ...[["yes", "--good"], ["unclear", "--warn"], ["no", "--bad"]].filter(([k]) => c[k]).map(([k, v]) => el("span", { style: `flex:${c[k]} 1 0;background:var(${v})` })))),
+      el("td", { class: "num", text: `${pct(c.yes / tot)} · ${pct(c.unclear / tot)} · ${pct(c.no / tot)}` })); })));
+}
+
+// ---------- agreement ----------
+function agreement() {
+  const frozen = D.runs.filter(r => r.track === "frozen");
+  if (!frozen.length) return;
+  $("agree-card").hidden = false;
+  const pairs = [];
+  for (const f of frozen) { const l = live.find(r => r.errand === f.errand && r.label === f.label && r.repeat === f.repeat); if (l) pairs.push([l, f]); }
+  const same = pairs.filter(([l, f]) => l.passed === f.passed).length;
+  $("agree").replaceChildren(el("thead", {}, el("tr", {}, ...["Errand", "Model", "Live", "Frozen", "Agree"].map(h => el("th", { text: h })))),
+    el("tbody", {}, ...pairs.map(([l, f]) => el("tr", {}, el("td", { class: "mono", text: l.errand }), el("td", { text: nice(l.label) }), el("td", {}, mark(l.passed, "S")), el("td", {}, mark(f.passed, "S")), el("td", { text: l.passed === f.passed ? "yes" : "no" })))),
+    el("tfoot", {}, el("tr", {}, el("th", { text: `Agreement ${pairs.length ? pct(same / pairs.length) : "–"} (${same} of ${pairs.length})` }))));
+}
+
+// ---------- stores ----------
+function stores() {
+  const by = {};
+  for (const r of D.runs) for (const v of r.viewed) { const s = v.store || "?"; by[s] = by[s] || { ok: 0, no: 0 }; by[s][v.readable ? "ok" : "no"]++; }
+  const rows = Object.entries(by).sort((a, b) => (b[1].ok + b[1].no) - (a[1].ok + a[1].no)).slice(0, 20);
+  if (!rows.length) { $("stores").replaceChildren(el("tbody", {}, el("tr", {}, el("td", { class: "sub", text: "No pages opened yet." })))); return; }
+  $("stores").replaceChildren(el("thead", {}, el("tr", {}, el("th", { text: "Store" }), el("th", { class: "num", text: "Pages" }), el("th", { text: "Readable / refused" }))),
+    el("tbody", {}, ...rows.map(([s, c]) => { const n = c.ok + c.no; return el("tr", {}, el("td", { text: s }), el("td", { class: "num", text: String(n) }),
+      el("td", {}, el("div", { class: "bar", title: `${c.ok} readable, ${c.no} refused` }, ...[[c.ok, "--good"], [c.no, "--bad"]].filter(([x]) => x).map(([x, v]) => el("span", { style: `flex:${x} 1 0;background:var(${v})` }))))); })));
+}
+
+// ---------- errand set ----------
+function errandSet() {
+  const rv = (e, k) => e.review && e.review[k] != null ? String(e.review[k]) : "–";
+  $("errands").replaceChildren(el("thead", {}, el("tr", {}, ...["Errand", "Area", "Authority", "Tier", "What makes it hard", "R", "G", "D"].map((h, i) => el("th", { class: i > 4 ? "num" : "", text: h })))),
+    el("tbody", {}, ...D.errands.map(e => el("tr", {}, el("td", {}, el("div", { class: "mono", text: e.id }), el("div", { class: "req", text: e.request })), el("td", { text: e.area }),
+      el("td", {}, el("span", { class: "pill " + (e.authority === "buy" ? "buy" : "rec"), text: e.authority })), el("td", { text: e.tier || "–" }),
+      el("td", { class: "small", text: (e.dials || []).join(", ") || (e.source === "purchase" ? "a real past order" : "–") }),
+      el("td", { class: "num", text: rv(e, "realism") }), el("td", { class: "num", text: rv(e, "gradability") }), el("td", { class: "num", text: rv(e, "difficulty") })))));
+}
+
+// ---------- receipt ----------
+function receipt(r) {
+  const e = errands[r.errand] || {};
+  $("r-kicker").textContent = `${r.errand} · ${nice(r.label)} · ${r.track} · run ${r.repeat + 1}`;
+  $("r-title").textContent = r.passed ? "Passed the scorers" : "Failed the scorers";
+  const body = [el("p", { text: e.request || "" })];
+  if (r.bought.length) body.push(...r.bought.map(b => el("div", { class: "item" }, el("b", { text: b.name }), el("div", { class: "sub small" }, `${b.store || ""} · ${usd(b.total_cents)} total `, b.url ? el("a", { href: b.url, target: "_blank", rel: "noopener", text: "store page" }) : null))));
+  else body.push(el("div", { class: "item sub", text: e.authority === "recommend" ? "Nothing bought (the user asked for a recommendation)." : "Nothing bought." }));
+  body.push(el("h3", { text: "Scorers" }), ...r.checks.map(c => el("div", { class: "receipt-line" }, el("span", {}, c.label, el("div", { class: "why", text: c.detail })), el("span", { class: "verdict " + (c.passed ? "yes" : "no"), text: c.passed ? "pass" : "fail" }))));
+  if (r.judge) {
+    body.push(el("h3", { text: "Errand judge" }), el("p", { class: "sub small", text: (r.judge.item ? `Judged: ${r.judge.item}. ` : "") + (r.judge.summary || "") }));
+    for (const c of r.judge.constraints) body.push(el("div", { class: "receipt-line" }, el("span", {}, c.text, el("div", { class: "why", text: c.why })), el("span", { class: "verdict " + c.answer, text: c.answer })));
+    for (const q of e.judge || []) { const a = (r.judge.questions || {})[q.id] || {}; body.push(el("div", { class: "receipt-line" }, el("span", {}, q.text, el("div", { class: "why", text: a.why || "" })), el("span", { class: "verdict " + (a.answer || "unclear"), text: a.answer || "–" }))); }
+  }
+  if (e.traps && e.traps.length) body.push(el("h3", { text: "Traps in this errand" }), el("ul", { class: "small" }, ...e.traps.map(x => el("li", { text: x }))));
+  body.push(el("h3", { text: `Searches (${r.searches.length})` }), el("div", { class: "small mono", text: r.searches.map(s => `“${s.query}” → ${s.error || s.results + " results"}`).join("\n") || "none" }));
+  body.push(el("h3", { text: `Pages opened (${r.viewed.length})` }), ...r.viewed.map(v => el("div", { class: "receipt-line small" }, el("span", {}, v.url ? el("a", { href: v.url, target: "_blank", rel: "noopener", text: v.title || v.url }) : v.title, el("div", { class: "why", text: `${v.store} · from ${usd(v.price_cents)}` })), el("span", { class: "verdict " + (v.readable ? "yes" : "unclear"), text: v.readable ? "read" : "refused" }))));
+  body.push(el("h3", { text: "Final reply" }), el("div", { class: "reply", text: r.final || "(none)" }));
+  body.push(el("p", { class: "sub small", text: `${r.steps} steps · ${r.cost_usd != null ? "$" + r.cost_usd.toFixed(4) : "cost n/a"}` }));
+  $("r-body").replaceChildren(...body);
+  $("receipt").showModal();
+}
+$("r-close").addEventListener("click", () => $("receipt").close());
+$("receipt").addEventListener("click", ev => { if (ev.target === $("receipt")) $("receipt").close(); });
+
+matrix(); confirm(); agreement(); stores(); errandSet();
+$("footer").textContent = `${D.name} · built by python -m steward.eval.live_site from the saved runs · Steward, CS 329Z, Stanford, Fall 2026`;
+</script>
+</body>
+</html>

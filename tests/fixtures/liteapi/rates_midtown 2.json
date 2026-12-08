@@ -1,0 +1,37 @@
+{
+  "data": [
+    {
+      "hotelId": "lp1",
+      "roomTypes": [
+        {
+          "rates": [
+            {
+              "name": "King",
+              "retailRate": {
+                "total": [{"amount": 612.40, "currency": "USD"}],
+                "taxesAndFees": [{"included": false, "amount": 80.10}]
+              },
+              "cancellationPolicies": {
+                "refundableTag": "RFN",
+                "cancelPolicyInfos": [{"cancelTime": "2026-12-12T15:00:00+00:00"}]
+              }
+            },
+            {
+              "name": "Queen",
+              "retailRate": {"total": [{"amount": 550.00, "currency": "USD"}]}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hotelId": "lp2",
+      "roomTypes": [
+        {"rates": [{"retailRate": {"total": [{"amount": 400, "currency": "EUR"}]}}]}
+      ]
+    }
+  ],
+  "hotels": [
+    {"id": "lp1", "name": "Real Midtown Hotel", "rating": 8.8, "address": "1 W 45th St"}
+  ]
+}

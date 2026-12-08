@@ -1,0 +1,36 @@
+{
+  "portland": {
+    "data": [
+      {"placeId": "p-or", "displayName": "Portland", "formattedAddress": "OR, USA",
+       "types": ["political", "geocode", "locality"]},
+      {"placeId": "p-me", "displayName": "Portland", "formattedAddress": "ME, USA",
+       "types": ["political", "geocode", "locality"]},
+      {"placeId": "p-pdx", "displayName": "Portland International Airport (PDX)",
+       "formattedAddress": "Northeast Airport Way, Portland, OR, USA",
+       "types": ["airport", "establishment", "point_of_interest"]}
+    ]
+  },
+  "others": {
+    "data": [
+      {"placeId": "p-paris", "displayName": "Paris", "formattedAddress": "France",
+       "types": ["political", "geocode", "locality"]},
+      {"placeId": "p-bakery", "displayName": "Paris Baguette",
+       "formattedAddress": "Long Point Road, Mount Pleasant, SC, USA",
+       "types": ["store", "food", "establishment"]},
+      {"placeId": "p-ldn-ca", "displayName": "London", "formattedAddress": "ON, Canada",
+       "types": ["political", "locality", "geocode"]},
+      {"placeId": "p-tokyo", "displayName": "Tokyo", "formattedAddress": "Japan",
+       "types": ["geocode", "administrative_area_level_1", "political"]},
+      {"placeId": "p-94305", "displayName": "94305", "formattedAddress": "Palo Alto, CA, USA",
+       "types": ["geocode", "postal_code"]},
+      {"placeId": "p-road", "displayName": "Londonderry Road",
+       "formattedAddress": "North Charleston, SC, USA", "types": ["geocode", "route"]}
+    ]
+  },
+  "boston": {
+    "data": [
+      {"placeId": "p-bos", "displayName": "Boston", "formattedAddress": "MA, USA",
+       "types": ["political", "geocode", "locality"]}
+    ]
+  }
+}
