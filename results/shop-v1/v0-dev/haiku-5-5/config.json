@@ -1,0 +1,15 @@
+{
+  "agent": "llm",
+  "model": "anthropic/claude-haiku-5.5",
+  "model_id": "anthropic/claude-haiku-5.5",
+  "effort": "medium",
+  "orchestration": "single",
+  "prices": {
+    "input": 0.1,
+    "output": 0.5,
+    "cache_read": 0.01,
+    "cache_write": 0.125,
+    "source": "openrouter"
+  },
+  "mode": "feeds"
+}

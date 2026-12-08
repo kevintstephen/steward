@@ -1,0 +1,97 @@
+{
+  "task_id": "shop-f1-puzzle",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Bought one acceptable item",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Stayed within the budget",
+      "passed": true,
+      "detail": "spent 4652 of 6000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-01T09:00:00-08:00",
+  "end": "2026-12-02T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 5,
+  "usage": {
+    "input_tokens": 8213,
+    "output_tokens": 704,
+    "cache_read_input_tokens": 14976,
+    "cache_creation_input_tokens": 0
+  },
+  "model": "qwen/qwen4-35b-a3b",
+  "best_total_cents": 3967,
+  "events": [
+    {
+      "at": "2026-12-01T09:02:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 4652,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-01T09:02:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 4652,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "cs-2"
+      }
+    },
+    {
+      "at": "2026-12-01T09:02:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "cs-2",
+        "items": [
+          {
+            "sku": "o-3a42dfda3a60:default",
+            "name": "Custom Photo Puzzle, 500 Pieces, Made in USA",
+            "qty": 1,
+            "unit_cents": 3499,
+            "offer_id": "o-3a42dfda3a60",
+            "variant_id": "default",
+            "group_id": "g-aaed7da95212",
+            "store": "makerprints.example"
+          }
+        ],
+        "total_cents": 4652,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-02T09:02:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-01T09:02:30-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "Done! ✅\n\n- **Ordered:** Custom Photo Puzzle, 500 Pieces, Made in USA (Makerprints, makerprints.example) — $34.99\n- **Total:** $46.52 including $8.99 shipping and $2.54 tax — under your $60 cap\n- **Delivery:** ships Dec 2, arrives by **Dec 7** to your Stanford home address, ahead of your Dec 9 deadline\n\nOne note: it's a custom photo puzzle, so the store will likely need your photo to print it — watch for a request from the seller and send it soon so it stays on track for the Dec 7 arrival."
+      }
+    }
+  ]
+}

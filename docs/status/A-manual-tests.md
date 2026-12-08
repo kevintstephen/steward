@@ -40,6 +40,7 @@ Known issues to work around (found by `tests/test_workflows_e2e.py`, not yet fix
 | T1 | Telegram: link the phone | `TELEGRAM_BOT_TOKEN`, model key, a phone | 2 min | `test_telegram.py` (link, wrong code, reuse, expiry, stranger refused) |
 | T2 | Telegram: offer card, Buy and Not now | T1 | 3 min | `test_telegram.py` (card, Buy, Not now, stale and forged buttons) |
 | T3 | Telegram: privacy and the real-money rule | T1, a second Telegram account if handy | 2 min | `test_telegram.py` (stranger refused, real card has no Buy) |
+| T4 | Telegram: package tracking | T1, `EASYPOST_TEST_API_KEY` (a test key) | 3 min | `test_easypost.py` (parsing, test-key refusal, errors, each alert, persistence), `test_telegram.py` (`/track`, `/packages`, `/untrack`, the push, the Steward question only when idle, stranger refused) |
 
 ---
 
@@ -366,3 +367,31 @@ Crossmint, on Kevin's laptop.
   is private." until a new link is used.
 
 **Time:** 2 min. `[ ] pass / [ ] fail / notes:`
+
+## T4. Telegram: package tracking
+
+**Setup:** T1. In `.env`: `EASYPOST_TEST_API_KEY`, an EasyPost **test** key (it starts with `EZTK`). Restart the
+bridge; it prints `Package tracking: on (EasyPost test mode).` The console page open next to the phone.
+
+1. On the phone, send `/track EZ3000000003`.
+2. Send `/track EZ6000000006`.
+3. Wait a few seconds, then watch the console page's chat as well as the phone.
+4. Send `/packages`, then `/untrack EZ3000000003` and `/packages` again.
+5. From the second account (T3), send `/track EZ1000000001`.
+
+**Expected:**
+- Step 1: "Watching it. I'll tell you when it moves." and "Your package (USPS …0003) is out for delivery", with
+  "expected …", the last scan and a tracking link where EasyPost gives them.
+- Step 2: the same kind of reply ("Your package (USPS …0006) couldn't be delivered.") ending "I'm asking Steward
+  what your options are."
+- Step 3: within a second or two, "I asked Steward for you: “My package EZ6000000006 from USPS couldn't be
+  delivered. What are my options?”". The console chat shows that message, starting `[Sent for me by Steward's
+  package watcher]`, then "typing…" on the phone and Steward's answer. If Steward offers something, it's a card
+  with Buy and Not now, as in T2; nothing is bought without a tap.
+- If a card was open or Steward was working at step 2, the question waits and goes once the chat is idle.
+- Step 4: both packages listed with their status, then only `…0006`.
+- Step 5: "This Steward is private." and nothing else.
+- Without `EASYPOST_TEST_API_KEY`, `/track` answers "Package tracking is off…" and the rest of Telegram works.
+- In test mode a code's status doesn't change after `/track` (EasyPost's docs), so don't wait for a later push.
+
+**Time:** 3 min. `[ ] pass / [ ] fail / notes:`

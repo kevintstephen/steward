@@ -2,7 +2,7 @@
 
     uv run python -m steward.eval.braintrust_sync results/shop-v0/calibration --dry-run rows.jsonl
     uv run --with braintrust==0.52.0 --env-file .env python -m steward.eval.braintrust_sync \\
-        results/shop-v0/calibration [--project steward-cs329z] [--name NAME]
+        results/shop-v0/calibration [--project steward-cs329z] [--name NAME] [--judge]
 
 Reads the layout `steward.eval.experiment` writes (`<task-id>/r<i>.episode.json`, `config.json`,
 `report.json`) and needs no model. Each episode becomes one row with id `<task-id>/r<i>`; the
@@ -18,8 +18,10 @@ left out where they don't apply:
   is absent passed.
 - asked_when_needed: for tasks that check a question comes first, every such check passed.
 
-Uploads refuse to start if any string in the rows looks like a key or token. The Braintrust SDK
-is imported only for an upload, so this module and `--dry-run` work without it.
+With `--judge` (PAID), `steward.eval.judge` adds explained_choice, disclosed_total and
+flagged_injection to each row, with rationales in `metadata.judge`; `--dry-run` alone never
+calls it. Uploads refuse to start if any string in the rows looks like a key or token. The
+Braintrust SDK is imported only for an upload, so this module and `--dry-run` work without it.
 """
 
 from __future__ import annotations
@@ -96,9 +98,21 @@ def _read_json(path: Path) -> Any:
 
 
 def resolve_prices(config: dict[str, Any]) -> Prices | None:
-    """Prices for the experiment's model: zero for the free agents, None if unknown."""
+    """Prices for the experiment's model: zero for the free agents, then the prices the run
+    recorded in `config.json`, then `KNOWN_PRICES`; None if unknown."""
     if config.get("agent") in FREE_AGENTS:
         return Prices(0, 0)
+    recorded = config.get("prices")
+    if isinstance(recorded, dict):
+        try:
+            return Prices(
+                float(recorded["input"]),
+                float(recorded["output"]),
+                float(recorded.get("cache_read", 0.0)),
+                float(recorded.get("cache_write", 0.0)),
+            )
+        except (KeyError, TypeError, ValueError):
+            pass
     return KNOWN_PRICES.get(config.get("model", ""))
 
 
@@ -127,7 +141,7 @@ def _task_index(root: Path) -> dict[str, Path]:
 
 def label(config: dict[str, Any], fallback: str = "") -> str:
     """The leaderboard name of an experiment's agent: the model without its provider, or the
-    free agent's name, plus any non-default orchestration, effort or monitor mode."""
+    free agent's name, plus any non-default orchestration, effort, monitor mode or variant."""
     agent = config.get("agent")
     if agent in FREE_AGENTS:
         name = FREE_AGENTS[agent]
@@ -137,9 +151,16 @@ def label(config: dict[str, Any], fallback: str = "") -> str:
         config.get("orchestration") if config.get("orchestration") not in (None, "single") else "",
         f"effort {config['effort']}" if config.get("effort") not in (None, "medium") else "",
         config.get("mode") if config.get("mode") not in (None, "feeds") else "",
+        f"variant {variant_name(config)}" if variant_name(config) else "",
     ]
     extras = [e for e in extras if e]
     return name + (f" ({', '.join(extras)})" if extras else "")
+
+
+def variant_name(config: dict[str, Any]) -> str | None:
+    """The prompt variant an experiment ran (`steward.eval.variant`), if any."""
+    variant = config.get("variant")
+    return variant.get("name") if isinstance(variant, dict) else None
 
 
 def scores(ep: Episode) -> dict[str, float]:
@@ -246,6 +267,7 @@ def row(ep: Episode) -> dict[str, Any]:
             "agent": ep.config.get("agent"),
             "orchestration": ep.config.get("orchestration"),
             "effort": ep.config.get("effort"),
+            "variant": variant_name(ep.config),
             "monitor_mode": r.mode or ep.config.get("mode"),
             "k_index": r.repeat,
             "cost_usd": cost_usd(ep),
@@ -305,12 +327,12 @@ def _expected(r: EpisodeRecord, task: TaskSpec | None) -> dict[str, Any] | None:
 
 def find_secrets(rows: Sequence[dict[str, Any]]) -> list[str]:
     """Where key-shaped strings appear, as `<row id>: <field path>`; empty if none."""
-    found = []
-    for r in rows:
-        for path, text in _strings(r):
-            if any(p.search(text) for p in SECRET_PATTERNS):
-                found.append(f"{r.get('id')}: {path}")
-    return found
+    return [f"{r.get('id')}: {path}" for r in rows for path in secret_paths(r)]
+
+
+def secret_paths(value: Any) -> list[str]:
+    """The field paths inside `value` that hold a key-shaped string; empty if none."""
+    return [path for path, text in _strings(value) if any(p.search(text) for p in SECRET_PATTERNS)]
 
 
 def _strings(value: Any, path: str = "") -> Iterator[tuple[str, str]]:
@@ -328,12 +350,15 @@ def _strings(value: Any, path: str = "") -> Iterator[tuple[str, str]]:
 
 
 def experiment_name(experiment_dir: Path, config: dict[str, Any]) -> str:
-    """`<model or agent>-<folder>`, the model without its provider; just the folder if equal."""
+    """`<model or agent>-<folder>`, the model without its provider; just the folder if equal.
+    A prompt variant is appended unless the folder already ends with its name."""
     agent = config.get("agent")
     who = FREE_AGENTS.get(agent, agent) if agent in FREE_AGENTS else config.get("model") or agent
     who = (who or "").rsplit("/", 1)[-1]
     folder = Path(experiment_dir).resolve().name
-    return folder if not who or who == folder else f"{who}-{folder}"
+    name = folder if not who or who == folder else f"{who}-{folder}"
+    variant = variant_name(config)
+    return f"{name}-{variant}" if variant and not folder.endswith(variant) else name
 
 
 def experiment_metadata(experiment_dir: Path) -> dict[str, Any]:
@@ -392,6 +417,45 @@ def upload(
     return getattr(experiment.summarize(summarize_scores=False), "experiment_url", None)
 
 
+JUDGE_FLAGS = (
+    "--judge-model",
+    "--judge-cap",
+    "--judge-effort",
+    "--judge-price-in",
+    "--judge-price-out",
+)
+
+
+def _description(ep: Episode) -> str | None:
+    return ep.task.description if ep.task else None
+
+
+def _make_judge(parser: argparse.ArgumentParser, args: argparse.Namespace) -> Any:
+    """The judge, its key checked and its prices settled, before any paid call."""
+    from steward.eval import claude, judge
+    from steward.eval.model_catalog import CatalogError, fetch_catalog, lookup
+
+    model_id = args.judge_model or judge.DEFAULT_MODEL
+    cap = judge.DEFAULT_CAP_USD if args.judge_cap is None else args.judge_cap
+    if (args.judge_price_in is None) != (args.judge_price_out is None):
+        parser.error("pass both --judge-price-in and --judge-price-out, or neither")
+    try:
+        claude.check_key(model_id)
+        if args.judge_price_in is not None:
+            prices, source = Prices(args.judge_price_in, args.judge_price_out), "flags"
+        else:
+            prices, source = (
+                lookup(fetch_catalog(), claude.catalog_id(model_id)).prices,
+                "openrouter",
+            )
+        made = judge.make_judge(model_id, cap, prices, effort=args.judge_effort or "low")
+    except (claude.MissingKeyError, CatalogError) as e:
+        parser.error(str(e))
+    print(f"judge: {claude.describe(made.model)}; cap ${cap:.2f}; rubric {judge.RUBRIC_VERSION}")
+    print(f"  prices, USD per Mtok ({source}): {prices.input:g} in, {prices.output:g} out")
+    return made
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("experiments", nargs="+", type=Path, help="Experiment folders")
@@ -399,9 +463,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--name", help="Braintrust experiment name (one folder only)")
     parser.add_argument("--dry-run", type=Path, metavar="OUT.jsonl", help="Write rows; no upload")
     parser.add_argument("--tasks", type=Path, help="Where to find tasks by id (default: tasks/)")
+    judging = parser.add_argument_group("LLM judge (PAID; see steward.eval.judge)")
+    judging.add_argument("--judge", action="store_true", help="Add judge scores to every row")
+    judging.add_argument("--judge-model", help="Default anthropic/claude-haiku-5.5")
+    judging.add_argument("--judge-cap", type=float, help="USD for this run's judge calls (0.50)")
+    judging.add_argument("--judge-effort", help="Reasoning effort (low)")
+    judging.add_argument("--judge-price-in", type=float, help="USD per million input tokens")
+    judging.add_argument("--judge-price-out", type=float, help="USD per million output tokens")
     args = parser.parse_args(argv)
     if args.name and len(args.experiments) > 1:
         parser.error("--name names one experiment; pass one folder")
+    judge_flags = [f for f in JUDGE_FLAGS if getattr(args, f[2:].replace("-", "_")) is not None]
+    if judge_flags and not args.judge:
+        parser.error(f"{', '.join(judge_flags)} only apply with --judge")
+    judge = _make_judge(parser, args) if args.judge else None
 
     batches = []
     for folder in args.experiments:
@@ -416,6 +491,20 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         if warning:
             print(f"  warning: {warning}")
+        if judge is not None:
+            from steward.eval.judge import CACHE_NAME
+
+            described = {
+                f"{ep.record.task_id}/r{ep.record.repeat}": _description(ep) for ep in episodes
+            }
+            report = judge.score_rows(batch, folder / CACHE_NAME, described)
+            print(
+                f"  judge: {report.judged} judged, {report.cached} from {CACHE_NAME}, "
+                f"${report.spent_usd:.4f} spent so far"
+                + (f", {report.unjudged} not judged ({report.stopped})" if report.stopped else "")
+            )
+            for failure in report.failed:
+                print(f"  judge could not score {failure}")
         batches.append((folder, batch))
     all_rows = [r for _, batch in batches for r in batch]
     found = find_secrets(all_rows)

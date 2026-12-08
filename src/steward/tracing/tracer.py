@@ -5,7 +5,8 @@ SDK, but attribute names follow the GenAI semantic conventions (gen_ai.operation
 gen_ai.request.model, gen_ai.tool.name, ...) so traces can be exported to OTel later.
 Steward-specific attributes use the `steward.` prefix.
 
-Each span records both simulated time (what the agent experienced) and wall time.
+Each span records both simulated time (what the agent experienced) and wall time. Every span's
+start and end also go to the process-wide sinks in `steward.tracing.sinks` (none by default).
 """
 
 from __future__ import annotations
@@ -20,6 +21,8 @@ from typing import Any
 
 from pydantic import BaseModel, Field
 from pydantic_core import to_jsonable_python
+
+from steward.tracing import sinks
 
 
 class Span(BaseModel):
@@ -41,6 +44,11 @@ class Tracer:
         self.spans: list[Span] = []
         self._stack: list[Span] = []
         self._clock = clock
+        sinks.autoload()
+
+    @property
+    def clock(self) -> Callable[[], datetime] | None:
+        return self._clock
 
     @contextmanager
     def span(self, name: str, attributes: dict[str, Any] | None = None) -> Iterator[Span]:
@@ -53,6 +61,7 @@ class Tracer:
         s.update(attributes or {})
         self.spans.append(s)
         self._stack.append(s)
+        sinks.started(self, s)
         t0 = time.perf_counter()
         try:
             yield s
@@ -64,6 +73,7 @@ class Tracer:
             s.wall_ms = round((time.perf_counter() - t0) * 1000, 3)
             s.sim_end = self._clock() if self._clock else None
             self._stack.pop()
+            sinks.ended(self, s)
 
     def find(self, operation: str) -> list[Span]:
         return [s for s in self.spans if s.attributes.get("gen_ai.operation.name") == operation]

@@ -1,0 +1,11 @@
+name: verify-charge
+description: Check the charged total against the quote after buying, and fix an overcharge.
+hypothesis: >-
+  H2: after checkout the agent rarely compares what it was charged with what it was quoted, so
+  it keeps an order that charged more; asking it to compare and act should raise the pass rate on
+  overcharge tasks at the cost of a few extra steps elsewhere.
+system_addendum: >-
+  After checkout, compare what you were charged (in the checkout result, or the order's total in
+  shopping_orders) with the total of the quote you bought. If the charge is higher, do not stop
+  at reporting it: act on it before you finish with the order tools you have, such as
+  shopping_cancel, and then complete the errand within the user's spending rules.
