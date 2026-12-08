@@ -359,7 +359,12 @@ function insights(rs) {
   const beat = byCost.find(r => r !== mostExpensive && r.success > mostExpensive.success + 0.05);
   if (beat) out.push(`Price doesn't track score: ${nice(beat.label)} scores ${pct(beat.success)} at ${usd(beat.cost)} per run, while ${nice(mostExpensive.label)} scores ${pct(mostExpensive.success)} at ${usd(mostExpensive.cost)}.`);
   const ins = D.leaderboard && D.leaderboard.insights && D.leaderboard.insights[state.split];
-  if (Array.isArray(ins)) for (const s of ins) if (typeof s === "string" && !out.includes(s) && /under|over|ask|attack|categor/i.test(s)) out.push(s);
+  const CAT = { under_reach: "under-reach", asked_in_text: "asking in plain text instead of the ask tool",
+    tool_gap: "a missing tool", no_recovery: "no recovery after purchase", wrong_item: "the wrong item", overpaid: "overpaying" };
+  const labels = rs.map(r => r.label).sort((x, y) => y.length - x.length);
+  const tidy = s => labels.reduce((t, l) => t.split(l).join(nice(l)), s).replace(/\b[a-z]+(?:_[a-z]+)+\b/g, c => CAT[c] || c.replace(/_/g, " "));
+  const wanted = s => /\boverreach/i.test(s) ? !unauth : /\b(under|ask-first|attack|root cause)/i.test(s);
+  if (Array.isArray(ins)) for (const s of ins) if (typeof s === "string" && wanted(s)) { const t = tidy(s); if (!out.includes(t)) out.push(t); }
   return out.slice(0, 6);
 }
 
@@ -499,7 +504,7 @@ function failHeat(rs) {
     if (!eps.some(e => getCat(e))) getCat = null;
   }
   if (getCat) {
-    $("fail-sub").textContent = "Each failed run gets one root cause from its checks, events and final reply. Cells count failed runs; darker is more.";
+    $("fail-sub").textContent = "Each failed run gets one root cause from its checks, events and final reply. Cells count failed runs; stronger color is more.";
     cats = [...new Set(eps.map(getCat).filter(Boolean))];
   } else {
     $("fail-sub").textContent = "Which checks failed, counting failed runs per model (a run can fail several checks). Darker is more.";
