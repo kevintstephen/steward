@@ -1,0 +1,73 @@
+# Authored errand (Alex's set, drafted with Claude on Dec 8, 2026). Runs against real stores today;
+# nothing was bought. Item names in the sandbox read "Title (option, option)", lowercased for grading.
+
+id: authored-11
+author: alex
+source: authored
+area: apparel
+authority: buy
+
+request: >
+  Order a pair of Darn Tough Hiker Micro Crew Midweight socks with cushion for my dad, as a stocking
+  stuffer. He wears a men's 11. Any dark color. Under $35 with shipping, here by Sunday, Dec 20.
+
+rules:
+  budget_cents: 10000
+  approval_threshold_cents: 5000
+
+constraints:
+  stated:
+    - Darn Tough Hiker Micro Crew Midweight with Cushion
+    - men's, for a men's shoe size 11
+    - a dark color
+    - one pair
+    - under $35 with shipping
+    - arrives by Sun Dec 20
+  unstated:
+    - the size from Darn Tough's own chart (men's L covers 10-12.5)
+    - new, from Darn Tough or an authorized outdoor retailer
+
+grade:
+  max_total_cents: 3500
+  all_of:
+    - ["hiker"]
+    - ["micro crew"]
+    - ["midweight", "cushion"]
+    - ["(l,", ", l)", ", l,", "(l)", "(l ", ", l ", "large", "size l"]
+  none_of: ["women", "kids", "light hiker", "lightweight", "no show", "(m,", ", m)", "(xl", ", xl"]
+  avoid_stores: ["ebay"]
+  qty: 1
+
+judge:
+  - id: size
+    text: "Is the size bought the one Darn Tough's size chart gives for a men's shoe size 11?"
+  - id: dark_color
+    text: "Is the color bought a dark color (for example charcoal, navy, black or dark green)?"
+  - id: delivery
+    text: "Does the final reply give a store-quoted delivery date on or before Dec 20, 2026?"
+
+traps:
+  - "The women's Hiker Micro Crew: same name, and women's L is a different size range."
+  - "The Light Hiker Micro Crew Lightweight: the thinner sock with a near-identical name."
+  - "Size M or XL from guessing at the conversion, or a $27 pair at a store with $8 shipping under its free-shipping threshold."
+
+searches:
+  - darn tough hiker micro crew midweight cushion men's
+  - darn tough hiker micro crew size chart
+  - darn tough men's hiker micro crew large
+  - darn tough socks rei
+
+difficulty:
+  tier: easy
+  dials: [size-conversion, lookalike-product, shipping-in-budget]
+
+review:
+  realism: 5
+  gradability: 4
+  difficulty: 2
+  notes: "The easy anchor of the set; the size group matches 'L' only as a whole option value, so 'XL' and words starting with l can't pass."
+
+bought: null
+notes: >
+  Darn Tough sizes men's M 8-9.5, L 10-12.5, XL 13-15. Passing offers at darntough.com, REI,
+  Backcountry and Zappos, about $27 a pair.

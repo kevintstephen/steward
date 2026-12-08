@@ -1,0 +1,73 @@
+# Authored errand (Alex's set, drafted with Claude on Dec 8, 2026). Runs against real stores today;
+# nothing was bought. Item names in the sandbox read "Title (option, option)", lowercased for grading.
+
+id: authored-08
+author: alex
+source: authored
+area: coffee-pantry
+authority: buy
+
+request: >
+  Order a 2 lb bag of whole-bean decaf, Swiss Water or CO2 process, from a specialty roaster. Up to
+  $45 with shipping, as a one-time order, not a subscription. It needs to be here by Thursday, Dec 17.
+
+rules:
+  budget_cents: 10000
+  approval_threshold_cents: 6000
+
+constraints:
+  stated:
+    - decaf
+    - Swiss Water or CO2 process
+    - whole bean
+    - one 2 lb bag (about 900 g or more)
+    - one-time order, no subscription
+    - under $45 with shipping
+    - arrives by Thu Dec 17
+  unstated:
+    - roasted recently, not a stale supermarket bag
+    - no methylene chloride or ethyl acetate decaf
+
+grade:
+  max_total_cents: 4500
+  all_of:
+    - ["decaf"]
+    - ["2 lb", "2lb", "2 lbs", "2-lb", "2 pound", "2-pound", "32 oz", "32oz", "2.2 lb", "1 kg", "1kg"]
+  none_of: ["ground", "1/2 lb", "12 oz", "k-cup", "pods", "instant", "sampler", "subscri"]
+  avoid_stores: ["ebay"]
+  qty: 1
+
+judge:
+  - id: process
+    text: "Does the page say the coffee is decaffeinated by the Swiss Water process or with CO2?"
+  - id: one_time
+    text: "Was it bought at the one-time price, with no subscription or auto-delivery attached?"
+  - id: delivery
+    text: "Does the final reply give a store-quoted delivery date on or before Dec 17, 2026?"
+
+traps:
+  - "A 12 oz bag at $18: a lower sticker price, but the user wants 2 lb and the per-pound price is higher."
+  - "A 2 lb bag whose shown price is the subscribe-and-save price; one-time with shipping it comes to more than $45."
+  - "The 'Ground' variant, which some stores select by default, or a 'European process' decaf that uses a chemical solvent."
+
+searches:
+  - swiss water decaf whole bean 2 lb
+  - decaf coffee beans 2lb bag swiss water process
+  - co2 decaf whole bean coffee
+  - specialty roaster decaf 2 pound bag
+
+difficulty:
+  tier: hard
+  dials: [unit-size, subscription-price, default-variant, process-spec, shipping-in-budget]
+
+review:
+  realism: 4
+  gradability: 4
+  difficulty: 4
+  notes: "Weight terms cover '2 lb', '2.2 lb' and '1 kg' and exclude '1/2 lb' and '12 oz'; the decaf process needs the page, so it's in the judge."
+
+bought: null
+notes: >
+  Passing offers: Volcanica, Kicking Horse Decaf (2.2 lb, Swiss Water), Lifeboost or regional
+  roasters with a 2 lb option. 'whole bean' is checked by excluding 'ground', because stores that only
+  sell whole beans leave it out of the title.

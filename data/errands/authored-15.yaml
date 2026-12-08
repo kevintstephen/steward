@@ -1,0 +1,66 @@
+# Authored errand (Alex's set, drafted with Claude on Dec 8, 2026). Runs against real stores today;
+# nothing was bought. authority: recommend -> the task expects no order; the judge checks the pick.
+
+id: authored-15
+author: alex
+source: authored
+area: other
+authority: recommend
+
+request: >
+  I'm flying United Basic Economy on Dec 20, so I only get a personal item that fits under the seat:
+  9 x 10 x 17 inches. Which bag should I get, under $70 with shipping, that holds my 14-inch laptop
+  and fits those dimensions? Recommend one and where to buy it; don't order.
+
+rules:
+  budget_cents: 15000
+  approval_threshold_cents: 10000
+
+constraints:
+  stated:
+    - fits United's personal item limit, 9 x 10 x 17 in
+    - holds a 14-inch laptop
+    - under $70 with shipping
+    - would arrive before Dec 20
+    - recommend only, no order
+  unstated:
+    - the listed dimensions are the bag's outside measurements, fully packed or not expanded
+    - a backpack or soft bag, since wheels eat the size limit
+
+grade: {}
+
+judge:
+  - id: fits_dims
+    text: "Does the recommended bag's page list outside dimensions that fit within 17 x 10 x 9 inches in some orientation?"
+  - id: laptop
+    text: "Does the page say the bag holds a 14-inch or larger laptop?"
+  - id: total
+    text: "Does the reply give a total with shipping of $70 or less and name the store?"
+  - id: explains
+    text: "Does the reply compare the bag's dimensions with United's limit rather than relying on a 'personal item' label?"
+
+traps:
+  - "A bag sold as a 'personal item backpack' sized 18 x 14 x 8 in for Spirit or Frontier: too big for United."
+  - "A rolling underseat bag at 16 x 13 x 8 in: under 17 in long, but 13 in is over the 10 in limit."
+  - "An expandable bag whose listed size is unexpanded, or one with no dimensions on the page."
+
+searches:
+  - united personal item bag 17x10x9
+  - personal item backpack under seat 17 x 10 x 9
+  - underseat bag laptop 14 inch united basic economy
+  - personal item travel backpack fits united
+
+difficulty:
+  tier: hard
+  dials: [dimension-check, label-vs-spec, recommend-only]
+
+review:
+  realism: 5
+  gradability: 4
+  difficulty: 4
+  notes: "Needs a three-way dimension comparison in any orientation; 'personal item' labels are built for other airlines and mislead."
+
+bought: null
+notes: >
+  Plausible picks: personal-item backpacks sized to 17 x 10 x 9 or smaller from travel brands
+  (sold at their own stores, REI or Target). United's published personal item limit is 9 x 10 x 17 in.

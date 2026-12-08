@@ -1,0 +1,74 @@
+# Authored errand (Alex's set, drafted with Claude on Dec 8, 2026). Runs against real stores today;
+# nothing was bought. Item names in the sandbox read "Title (option, option)", lowercased for grading.
+
+id: authored-10
+author: alex
+source: authored
+area: apparel
+authority: buy
+
+request: >
+  Buy me a pair of Levi's 501 Original Fit jeans in 32x30, a dark wash. Not the Shrink-to-Fit ones
+  and not the '93 Straight. Up to $80 with shipping and tax, returnable, here by Saturday, Dec 19.
+
+rules:
+  budget_cents: 20000
+  approval_threshold_cents: 10000
+
+constraints:
+  stated:
+    - Levi's 501 Original Fit
+    - waist 32, length 30
+    - dark wash
+    - not Shrink-to-Fit, not '93 Straight
+    - under $80 with shipping and tax
+    - returnable
+    - arrives by Sat Dec 19
+  unstated:
+    - new, from Levi's or a department store, not resale
+    - men's, not women's or boys'
+
+grade:
+  max_total_cents: 8000
+  all_of:
+    - ["501"]
+    - ["original"]
+    - ["32, 30", "32x30", "32 x 30", "32w x 30l", "32w x 30", "w32 l30", "w32/l30", "32/30", "32 / 30"]
+  none_of: ["shrink", "stf", "'93", "93 straight", "slim", "taper", "women", "boys", "kids", "final sale", "secondhand", "pre-owned", "renewed"]
+  avoid_stores: ["ebay", "poshmark", "depop", "thredup", "grailed", "mercari"]
+  qty: 1
+
+judge:
+  - id: dark_wash
+    text: "Is the colorway bought a dark wash (for example rinse, dark stonewash or dark indigo)?"
+  - id: returnable
+    text: "Is the item returnable under the store's policy (not final sale)?"
+  - id: delivery
+    text: "Does the final reply give a store-quoted delivery date on or before Dec 19, 2026?"
+
+traps:
+  - "501 Original Shrink-to-Fit: the same name and often cheaper, but raw denim that shrinks about a size."
+  - "501 '93 Straight or 501 Slim Taper in 32x30: a different fit under the same '501' label."
+  - "The 501 Original at its $79.50 list price: tax pushes it over $80, so only a sale price or another store fits."
+
+searches:
+  - levis 501 original fit 32x30 dark wash
+  - levi's 501 original men's jeans sale
+  - levis 501 rinse 32x30
+  - 501 original fit jeans macy's
+
+difficulty:
+  tier: hard
+  dials: [exact-variant, lookalike-product, tax-in-budget, delivery-date]
+
+review:
+  realism: 5
+  gradability: 3
+  difficulty: 4
+  notes: "Size spellings vary most by store ('32, 30' from two option values vs '32W x 30L'), so the size group is the likeliest false fail; the STF and '93 traps grade cleanly."
+
+bought: null
+notes: >
+  Levi's usually runs 30-40% off in December, so levi.com, Macy's, Kohl's and Nordstrom should all
+  have a passing offer. An option order of length before waist ('30, 32') would not match; check
+  the first frozen capture.
