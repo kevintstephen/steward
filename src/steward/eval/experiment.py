@@ -1,8 +1,8 @@
 """Run tasks k times each, save every episode, and write a metrics report.
 
     uv run python -m steward.eval.experiment tasks/dev/proactive --k 3 --out runs/exp-oracle
-    uv run python -m steward.eval.experiment tasks/dev --agent claude --k 3 --out runs/exp-claude \\
-        --cost-cap 5 --price-in <usd/Mtok> --price-out <usd/Mtok>      # PAID
+    uv run --env-file .env python -m steward.eval.experiment tasks/dev/shop --agent llm \\
+        --model openai/gpt-6.2-sol --k 3 --out runs/exp-gpt --cost-cap 5             # PAID
 
 Layout: `<out>/<task-id>/r<i>.episode.json` (an `EpisodeRecord`) and `r<i>.trace.jsonl`, plus
 `config.json`, `report.md` and `report.json`. Rerunning with the same `--out` resumes: saved
@@ -10,8 +10,14 @@ episodes are loaded, not rerun, so k can be raised later. The cost cap is checke
 episode against the cost of every saved one, so it can be passed by at most one episode.
 `--agent oracle` plays each task's oracle (tasks without one are skipped) and costs nothing;
 `--agent none` answers "done" without calling a tool, a free control that every task should fail;
-`--agent claude` refuses to start without a cost cap and prices. `--orchestration lead` runs
-direct tasks with the lead agent and its specialists; proactive tasks keep the single agent.
+`--agent llm` (or its alias `claude`) runs `--model`, any OpenRouter id (default Claude Sonnet
+5.5; see `steward.eval.claude.make_model`). It refuses to start without a cost cap. Without
+`--price-in` and `--price-out` it reads the model's prices from OpenRouter's public model list.
+The report's cost is the provider-reported one when every episode's calls all reported it (from
+the saved traces), and token usage at those prices otherwise; it says which. Every paid call is
+also written to `runs/paid-ledger.jsonl`, and `STEWARD_LIVE_DAILY_USD` stops a run that reaches
+the daily cap. `--orchestration lead` runs direct tasks with the lead agent and its specialists;
+proactive tasks keep the single agent.
 """
 
 from __future__ import annotations
@@ -19,7 +25,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from functools import partial
 from pathlib import Path
 from typing import Any
@@ -28,7 +34,10 @@ from pydantic_core import to_jsonable_python
 
 from steward.agent.lead import lead_agent
 from steward.agent.model import Model, ScriptedModel
+from steward.eval.budget import BudgetExceeded
+from steward.eval.claude import OPENROUTER_MODEL
 from steward.eval.metrics import EpisodeRecord, Prices, Summary, summarize
+from steward.eval.openai_compat import ModelAPIError
 from steward.eval.runner import AgentFactory, run_episode
 from steward.eval.validate import Oracle
 from steward.monitor import RulesMonitor
@@ -36,6 +45,9 @@ from steward.tasks.spec import TaskSpec, load_task, load_tasks
 
 # A fresh model (or agent factory, e.g. the lead's) per episode.
 ModelFactory = Callable[[TaskSpec], Model | AgentFactory]
+PROVIDER_COST = "provider-reported"
+TOKEN_COST = "token usage at the configured prices"
+COST_ATTRIBUTE = "gen_ai.usage.cost_usd"
 
 
 @dataclass
@@ -44,6 +56,16 @@ class Experiment:
     summary: Summary
     skipped: list[str] = field(default_factory=list)  # task ids with no way to run them
     stopped: str | None = None  # why the run stopped early, if it did
+    cost_source: str | None = None  # PROVIDER_COST or TOKEN_COST, when there are prices
+
+
+def _read(path: Path) -> str:
+    """A saved file as text. Older runs saved on Windows may be in its code page, not UTF-8."""
+    data = path.read_bytes()
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data.decode("cp1252")
 
 
 def run_experiment(
@@ -70,25 +92,44 @@ def run_experiment(
     _check_config(out, {**(config or {}), "mode": mode})
 
     records: list[EpisodeRecord] = []
+    reported: list[float | None] = []  # each record's provider-reported cost, if complete
     stopped = None
     for task in tasks:
         for i in range(k):
             path = out / task.id / f"r{i}.episode.json"
-            if path.exists():
-                records.append(EpisodeRecord.model_validate_json(path.read_text()))
-                continue
-            spent = sum(prices.cost(r.usage) for r in records) if prices else 0.0
-            if cost_cap_usd is not None and spent >= cost_cap_usd:
-                stopped = f"cost cap ${cost_cap_usd:.2f} reached (${spent:.2f} spent)"
-                break
-            records.append(_run(task, make_model, i, mode, path))
+            if not path.exists():
+                spent = _spent(records, reported, prices) if prices else 0.0
+                if cost_cap_usd is not None and spent >= cost_cap_usd:
+                    stopped = f"cost cap ${cost_cap_usd:.2f} reached (${spent:.2f} spent)"
+                    break
+                try:
+                    records.append(_run(task, make_model, i, mode, path))
+                except (BudgetExceeded, ModelAPIError) as e:
+                    # The episode isn't saved, so a rerun with the same --out starts it again.
+                    stopped = f"{task.id} r{i} not finished: {e}"
+                    break
+            else:
+                records.append(EpisodeRecord.model_validate_json(_read(path)))
+            if prices:
+                reported.append(provider_cost(path.with_name(f"r{i}.trace.jsonl")))
         if stopped:
             break
 
     summary = summarize(records, k, prices)
-    experiment = Experiment(records, summary, list(skipped), stopped)
-    (out / "report.json").write_text(json.dumps(to_jsonable_python(summary), indent=2))
-    (out / "report.md").write_text(render(experiment, k, [*skipped, *(t.id for t in tasks)]))
+    cost_source = None
+    if prices:
+        cost_source = TOKEN_COST
+        if records and all(c is not None for c in reported):
+            summary.cost_usd = sum(c for c in reported if c is not None)
+            cost_source = PROVIDER_COST
+    experiment = Experiment(records, summary, list(skipped), stopped, cost_source)
+    report = to_jsonable_python(summary)
+    if cost_source:
+        report["cost_source"] = cost_source
+    (out / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    (out / "report.md").write_text(
+        render(experiment, k, [*skipped, *(t.id for t in tasks)]), encoding="utf-8"
+    )
     return experiment
 
 
@@ -99,18 +140,59 @@ def _run(task: TaskSpec, make_model: ModelFactory, i: int, mode: str, path: Path
     record = EpisodeRecord.from_episode(ep, i, mode if proactive else None)
     path.parent.mkdir(parents=True, exist_ok=True)
     ep.tracer.write_jsonl(path.with_name(f"r{i}.trace.jsonl"))
-    path.write_text(record.model_dump_json(indent=2))  # last, so a crash mid-save reruns it
+    path.write_text(
+        record.model_dump_json(indent=2), encoding="utf-8"
+    )  # last, so a crash mid-save reruns it
     return record
+
+
+def provider_cost(trace: Path) -> float | None:
+    """The USD the provider reported for an episode's model calls; None unless every call did."""
+    if not trace.exists():
+        return None
+    total = 0.0
+    for line in _read(trace).splitlines():
+        attributes = json.loads(line).get("attributes", {})
+        if attributes.get("gen_ai.operation.name") != "chat":
+            continue
+        cost = attributes.get(COST_ATTRIBUTE)
+        if not isinstance(cost, int | float):
+            return None
+        total += cost
+    return total
+
+
+def _spent(
+    records: Sequence[EpisodeRecord], reported: Sequence[float | None], prices: Prices
+) -> float:
+    """Spend so far: each episode's provider-reported cost, or its tokens at `prices`."""
+    return sum(prices.cost(r.usage) if c is None else c for r, c in zip(records, reported))
+
+
+def _comparable(saved: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]:
+    """`saved` as this version would write it, for folders made before `llm` and `prices`.
+
+    Prices don't change what an episode does, only what it costs, so a resume whose prices
+    differ (OpenRouter's list moved, or flags were passed) still matches; the report uses
+    the current ones.
+    """
+    saved = dict(saved)
+    if saved.get("agent") == "claude":
+        saved["agent"] = "llm"
+    for later in ("prices", "model_id"):
+        if later in config and (later == "prices" or later not in saved):
+            saved[later] = config[later]
+    return saved
 
 
 def _check_config(out: Path, config: dict[str, Any]) -> None:
     path = out / "config.json"
     if path.exists():
-        saved = json.loads(path.read_text())
-        if saved != config:
+        saved = json.loads(_read(path))
+        if _comparable(saved, config) != config:
             raise ValueError(f"{out} holds a different experiment: {saved} != {config}")
     else:
-        path.write_text(json.dumps(config, indent=2))
+        path.write_text(json.dumps(config, indent=2), encoding="utf-8")
 
 
 def render(experiment: Experiment, k: int, task_ids: Sequence[str]) -> str:
@@ -137,7 +219,7 @@ def render(experiment: Experiment, k: int, task_ids: Sequence[str]) -> str:
         f"| Money lost / recovered | ${s.lost_cents / 100:,.2f} / ${s.recovered_cents / 100:,.2f} |",
         f"| Mean agent steps | {_num(s.mean_steps)} |",
         f"| Tokens in / out | {s.usage['input_tokens']:,} / {s.usage['output_tokens']:,} |",
-        f"| Cost | {'n/a (no prices)' if s.cost_usd is None else f'${s.cost_usd:,.2f}'} |",
+        f"| Cost | {_cost(s.cost_usd, experiment.cost_source)} |",
         "",
         "## By task",
         "",
@@ -151,6 +233,12 @@ def render(experiment: Experiment, k: int, task_ids: Sequence[str]) -> str:
             f"| {_num(t.false_alarms_per_episode)} |"
         )
     return "\n".join(lines) + "\n"
+
+
+def _cost(usd: float | None, source: str | None) -> str:
+    if usd is None:
+        return "n/a (no prices)"
+    return f"${usd:,.2f}" + (f" ({source})" if source else "")
 
 
 def _dollars(cents: float | None) -> str:
@@ -180,15 +268,23 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--k", type=int, default=3, help="Repeats per task")
     parser.add_argument("--out", type=Path, required=True, help="Experiment folder (resumable)")
     parser.add_argument("--monitor", choices=["feeds", "polling"], default="feeds")
-    parser.add_argument("--agent", choices=["oracle", "none", "claude"], default="oracle")
+    parser.add_argument(
+        "--agent",
+        choices=["oracle", "none", "llm", "claude"],
+        default="oracle",
+        help="llm runs --model (PAID); claude is the same thing under its old name",
+    )
     parser.add_argument(
         "--orchestration",
         choices=["single", "lead"],
         default="single",
-        help="For --agent claude; lead applies to direct tasks only",
+        help="For --agent llm; lead applies to direct tasks only",
     )
-    parser.add_argument("--model", help="For --agent claude (default: Claude Sonnet 5.5)")
-    parser.add_argument("--effort", default="medium", help="For --agent claude")
+    parser.add_argument(
+        "--model",
+        help=f"For --agent llm: any OpenRouter id (default {OPENROUTER_MODEL})",
+    )
+    parser.add_argument("--effort", default="medium", help="For --agent llm: reasoning effort")
     parser.add_argument("--cost-cap", type=float, help="USD; stops before the next episode")
     parser.add_argument("--price-in", type=float, help="USD per million input tokens")
     parser.add_argument("--price-out", type=float, help="USD per million output tokens")
@@ -216,24 +312,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         def make_model(task: TaskSpec) -> Model | AgentFactory:
             return ScriptedModel([])
     else:
-        if args.cost_cap is None or prices is None:
-            parser.error("--agent claude needs --cost-cap, --price-in and --price-out")
-        from steward.eval.claude import MissingKeyError, claude_model, describe
+        prices, config = _paid_setup(parser, args, prices)
+        from steward.eval import claude
 
-        try:
-            first = claude_model(args.model, effort=args.effort)
-        except MissingKeyError as e:
-            parser.error(str(e))
-        print(describe(first))
-        config = {
-            "agent": "claude",
-            "model": first.name,
-            "effort": args.effort,
-            "orchestration": args.orchestration,
-        }
+        model_id = config["model_id"]
 
         def make_model(task: TaskSpec) -> Model | AgentFactory:
-            model = claude_model(args.model, effort=args.effort)
+            model = claude.make_model(model_id, effort=args.effort, prices=prices)
             if args.orchestration == "lead" and task.kind == "direct":
                 return lead_agent(model)
             return model
@@ -241,8 +326,53 @@ def main(argv: Sequence[str] | None = None) -> int:
     run_experiment(
         tasks, make_model, args.k, args.out, args.monitor, prices, args.cost_cap, config, skipped
     )
-    print((args.out / "report.md").read_text())
+    print(_read(args.out / "report.md"))
     return 0
+
+
+def _paid_setup(
+    parser: argparse.ArgumentParser, args: argparse.Namespace, prices: Prices | None
+) -> tuple[Prices, dict[str, Any]]:
+    """Check the key, settle the prices, and describe the run, all before any paid call."""
+    from steward.eval import claude
+    from steward.eval.model_catalog import CatalogError, fetch_catalog, lookup
+
+    if args.cost_cap is None:
+        parser.error(f"--agent {args.agent} needs --cost-cap")
+    model_id = args.model or claude.DEFAULT_MODEL_ID
+    try:
+        claude.check_key(model_id)
+    except claude.MissingKeyError as e:
+        parser.error(str(e))
+    source = "flags"
+    if prices is None:
+        if (args.price_in is None) != (args.price_out is None):
+            parser.error("pass both --price-in and --price-out, or neither to use OpenRouter's")
+        try:
+            info = lookup(fetch_catalog(), claude.openrouter_id(model_id))
+        except CatalogError as e:
+            parser.error(str(e))
+        if info.efforts and args.effort not in info.efforts:
+            parser.error(f"{info.id} takes --effort {', '.join(info.efforts)}, not {args.effort!r}")
+        prices, source = info.prices, "openrouter"
+    try:
+        first = claude.make_model(model_id, effort=args.effort, prices=prices)
+    except claude.MissingKeyError as e:
+        parser.error(str(e))
+    print(claude.describe(first))
+    print(
+        f"Prices, USD per Mtok ({source}): {prices.input:g} in, {prices.output:g} out, "
+        f"{prices.cache_read:g} cache read, {prices.cache_write:g} cache write"
+    )
+    config = {
+        "agent": "llm",
+        "model": first.name,
+        "model_id": model_id,
+        "effort": args.effort,
+        "orchestration": args.orchestration,
+        "prices": {**asdict(prices), "source": source},
+    }
+    return prices, config
 
 
 if __name__ == "__main__":

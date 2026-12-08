@@ -5,13 +5,23 @@ Anthropic-compatible endpoint with that key, as OpenRouter's model id, without s
 fallbacks (an Anthropic-only beta). The endpoint is passed explicitly, so an `ANTHROPIC_BASE_URL`
 that a coding tool exports doesn't matter. Otherwise `ClaudeModel` uses `ANTHROPIC_API_KEY`. With
 neither key set, `claude_model` raises `MissingKeyError` before any call, so the CLIs can say what to do.
+
+`make_model` is for the benchmark, which compares models: it takes an explicit model id. Claude
+ids (`anthropic/...` or a bare `claude-...`) take the path above, under the id form that key's
+endpoint uses; any other OpenRouter id (`openai/...`, `google/...`) goes to `OpenAICompatModel`
+with `OPENROUTER_API_KEY`. Either way the model is wrapped in a `BudgetedModel`, so every call is
+written to the paid-run ledger and the `STEWARD_LIVE_DAILY_USD` cap applies.
 """
 
 from __future__ import annotations
 
 import os
+import re
 
 from steward.agent import model as models
+from steward.eval.budget import BudgetedModel, RunLedger, daily_cap, ledger_at
+from steward.eval.metrics import Prices
+from steward.eval.openai_compat import DEFAULT_BASE_URL, OpenAICompatModel
 
 OPENROUTER_BASE = "https://openrouter.ai/api"
 OPENROUTER_MODEL = "anthropic/claude-sonnet-5.5"
@@ -21,8 +31,21 @@ MISSING_KEY = (
 )
 
 
+NO_OPENROUTER_KEY = (
+    "{model} is called through OpenRouter, so it needs OPENROUTER_API_KEY. Put it in .env "
+    "(see .env.example) and run with `uv run --env-file .env ...`."
+)
+DEFAULT_MODEL_ID = OPENROUTER_MODEL
+# A bare Claude id with a dashed version, e.g. claude-sonnet-5-5 (OpenRouter: claude-sonnet-5.5).
+_BARE_CLAUDE = re.compile(r"(claude-[a-z]+)-(\d+)-(\d+)")
+
+
 class MissingKeyError(ValueError):
     pass
+
+
+class ConfigError(MissingKeyError):
+    """A model setting is malformed. The CLIs report it like a missing key."""
 
 
 def claude_model(
@@ -49,9 +72,88 @@ def claude_model(
     )
 
 
-def describe(model: models.ClaudeModel) -> str:
-    """Which endpoint and whose key a run uses: only the key's last 4 characters."""
+def is_claude(model_id: str) -> bool:
+    return model_id.startswith(("anthropic/", "claude-"))
+
+
+def openrouter_id(model_id: str) -> str:
+    """OpenRouter's id for `model_id`: a bare Claude id gets the `anthropic/` form."""
+    m = _BARE_CLAUDE.fullmatch(model_id)
+    return f"anthropic/{m[1]}-{m[2]}.{m[3]}" if m else model_id
+
+
+def anthropic_id(model_id: str) -> str:
+    """The Anthropic API's id for `model_id`: anthropic/claude-sonnet-5.5 is claude-sonnet-5-5."""
+    if not model_id.startswith("anthropic/"):
+        return model_id
+    return model_id.removeprefix("anthropic/").replace(".", "-")
+
+
+def check_key(model_id: str) -> None:
+    """Raise `MissingKeyError` if no key is set for the endpoint `model_id` would use."""
+    if not is_claude(model_id) and "/" not in model_id:
+        raise ConfigError(
+            f"{model_id!r} is not a model id: use an OpenRouter id such as "
+            "openai/gpt-6.2-sol, or a Claude id such as anthropic/claude-sonnet-5.5"
+        )
+    if os.environ.get("OPENROUTER_API_KEY"):
+        return
+    if not is_claude(model_id):
+        raise MissingKeyError(NO_OPENROUTER_KEY.format(model=model_id))
+    if not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
+        raise MissingKeyError(MISSING_KEY)
+
+
+def make_model(
+    model_id: str,
+    effort: str = "medium",
+    max_tokens: int = 16_000,
+    prices: Prices | None = None,
+    ledger: RunLedger | None = None,
+) -> BudgetedModel:
+    """`model_id` on its endpoint, recording every call and enforcing the daily cap.
+
+    The id is never replaced by a setting: only the key decides the endpoint, and a Claude
+    id is only rewritten into the form that endpoint uses. `prices` (USD per Mtok) cost the
+    calls whose endpoint reports no cost. Raises `MissingKeyError` (or `ConfigError`) before
+    any call.
+    """
+    check_key(model_id)
+    try:
+        cap = daily_cap()
+    except ValueError as e:
+        raise ConfigError(str(e)) from None
     key = os.environ.get("OPENROUTER_API_KEY")
-    if key:
-        return f"Claude via OpenRouter, OPENROUTER_API_KEY ending ...{key[-4:]}, model {model.name}"
-    return f"Claude via Anthropic (ANTHROPIC_API_KEY), model {model.name}"
+    inner: models.Model
+    if is_claude(model_id):
+        if cap is not None and prices is None:
+            # Claude's endpoints report tokens but no cost, so the cap would count nothing.
+            raise ConfigError("STEWARD_LIVE_DAILY_USD is set: pass prices for Claude models")
+        name = openrouter_id(model_id) if key else anthropic_id(model_id)
+        inner = claude_model(name, effort=effort, max_tokens=max_tokens)
+    else:
+        inner = OpenAICompatModel(
+            model_id,
+            api_key=key or "",
+            base_url=DEFAULT_BASE_URL,
+            max_tokens=max_tokens,
+            reasoning_effort=effort or None,
+        )
+    return BudgetedModel(inner, ledger or ledger_at(), cap, prices)
+
+
+def describe(model: models.Model) -> str:
+    """Which endpoint and whose key a run uses: only the key's last 4 characters."""
+    inner = model.model if isinstance(model, BudgetedModel) else model
+    key = os.environ.get("OPENROUTER_API_KEY")
+    if isinstance(inner, OpenAICompatModel):
+        tail = (key or "")[-4:]
+        line = f"{inner.host} chat completions, OPENROUTER_API_KEY ending ...{tail}"
+        line += f", model {model.name}"
+    elif key:
+        line = f"Claude via OpenRouter, OPENROUTER_API_KEY ending ...{key[-4:]}, model {model.name}"
+    else:
+        line = f"Claude via Anthropic (ANTHROPIC_API_KEY), model {model.name}"
+    if isinstance(model, BudgetedModel) and model.cap_usd is not None:
+        line += f", daily cap ${model.cap_usd:.2f}"
+    return line
