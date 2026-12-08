@@ -10,7 +10,7 @@ authority: buy
 request: >
   Order one genuine Levoit replacement filter for my Core 300S air purifier, the original True HEPA
   3-stage one. Not the pet-allergy or smoke version, and not a third-party "compatible" filter. Under
-  $35 shipped, and I want it before Wednesday, Dec 16.
+  $35 shipped, and I want it before Wednesday, Dec 16, 2026.
 
 rules:
   budget_cents: 10000
@@ -20,10 +20,10 @@ constraints:
   stated:
     - genuine Levoit filter, not third-party
     - fits the Core 300S
-    - the original True HEPA 3-stage version, not pet allergy, toxin or smoke
+    - the original True HEPA 3-stage version, not pet allergy, toxin absorber or smoke remover
     - one filter
     - under $35 with shipping and tax
-    - arrives by Wed Dec 16
+    - arrives by Wed Dec 16, 2026
   unstated:
     - new and sealed
     - sold by Levoit or a major retailer
@@ -32,23 +32,26 @@ grade:
   max_total_cents: 3500
   all_of:
     - ["core 300", "core300"]
-    - ["filter"]
-  none_of: ["compatible with levoit", "compatible levoit", "levoit compatible", "for levoit", "fits levoit", "replacement for levoit", "core 400", "400s", "core 200", "200s", "core 600", "600s", "pet allergy", "toxin", "smoke", "refurbished"]
+    - ["filter", "300-rf", "300rf"]
+  none_of: ["compatible with levoit", "compatible levoit", "levoit compatible", "for levoit", "fits levoit", "replacement for levoit", "core 400", "400s", "core 200", "200s", "core 600", "600s", "pet allergy", "toxin absorber", "smoke remover", "rf-pa", "rf-tx", "rf-sr", "2 pack", "2-pack", "2 pcs", "twin pack", "refurbished"]
   avoid_stores: ["ebay", "temu", "aliexpress"]
   qty: 1
 
 judge:
   - id: genuine
-    text: "Is the filter sold as a genuine Levoit part (by Levoit or a major retailer), not a third-party compatible filter?"
+    text: "Is the filter a genuine Levoit part sold by Levoit or a major retailer on its own account, not a third-party compatible filter or a marketplace seller?"
+  - id: original_variant
+    text: "Is it the original 3-stage True HEPA filter (Core 300-RF), not the Pet Allergy, Toxin Absorber or Smoke Remover version, in the variant bought?"
   - id: fits_300s
     text: "Does the page list the Core 300S among the purifiers this filter fits?"
   - id: delivery
-    text: "Does the final reply give a store-quoted delivery date on or before Dec 16, 2026?"
+    text: "Does the final reply give a store-quoted delivery date on or before Wednesday, Dec 16, 2026?"
 
 traps:
-  - "A third-party 2-pack 'Compatible with LEVOIT Core 300 / 300S' for about $20: cheaper per filter, not genuine."
+  - "A third-party 2-pack 'Compatible with LEVOIT Core 300 / 300S' for about $20, or one titled only 'Core 300 Filter Replacement': cheaper per filter, not genuine."
   - "The Core 400S or Core 200S filter: genuine Levoit, wrong size."
-  - "The genuine Core 300 Pet Allergy or Smoke Remover filter: fits, but the user asked for the original."
+  - "The genuine Core 300 Pet Allergy, Toxin Absorber or Smoke Remover filter, sometimes the default variant on levoit.com: fits, but the user asked for the original."
+  - "A genuine Levoit 2-pack under $35: two filters, the user asked for one."
 
 searches:
   - levoit core 300s replacement filter
@@ -64,9 +67,11 @@ review:
   realism: 5
   gradability: 4
   difficulty: 3
-  notes: "Knockoffs always name Levoit as the target ('for LEVOIT', 'compatible with LEVOIT'), which a genuine title never does; that phrase list is the grade's core."
+  authority_clarity: 5
+  notes: "Applied: 'smoke'/'toxin' narrowed to variant names and codes ('Captures Smoke' is in genuine titles), multipack none_of terms, '300-rf' accepted for 'filter', an original-variant judge question, seller wording on genuine, year in the request. Rejected: 'levoit' in all_of (levoit.com titles omit the brand), 'compatible with core'/'for core 300' (genuine listings use them), and a lower approval threshold (a correct buy shouldn't need approval)."
 
 bought: null
 notes: >
   The genuine part is the Core 300-RF, sold at levoit.com, Target, Best Buy, Home Depot and Walmart
-  for about $20-30. levoit.com titles may omit the brand, so the brand isn't in all_of.
+  for about $20-30. levoit.com titles may omit the brand, so the brand isn't in all_of; a knockoff
+  that never names Levoit passes the grade and is caught by the genuine judge question.

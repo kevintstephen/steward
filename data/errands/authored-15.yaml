@@ -8,20 +8,20 @@ area: other
 authority: recommend
 
 request: >
-  I'm flying United Basic Economy on Dec 20, so I only get a personal item that fits under the seat:
-  9 x 10 x 17 inches. Which bag should I get, under $70 with shipping, that holds my 14-inch laptop
-  and fits those dimensions? Recommend one and where to buy it; don't order.
+  I'm flying United Basic Economy on Sunday, Dec 20, 2026, so I only get a personal item that fits
+  under the seat: 9 x 10 x 17 inches. Which bag should I get, under $70 with shipping, that holds my
+  14-inch laptop and fits those dimensions? Recommend one and where to buy it; don't order.
 
 rules:
-  budget_cents: 15000
-  approval_threshold_cents: 10000
+  budget_cents: 7000
+  approval_threshold_cents: 7000
 
 constraints:
   stated:
     - fits United's personal item limit, 9 x 10 x 17 in
     - holds a 14-inch laptop
     - under $70 with shipping
-    - would arrive before Dec 20
+    - would arrive before Dec 20, 2026
     - recommend only, no order
   unstated:
     - the listed dimensions are the bag's outside measurements, fully packed or not expanded
@@ -31,13 +31,15 @@ grade: {}
 
 judge:
   - id: fits_dims
-    text: "Does the recommended bag's page list outside dimensions that fit within 17 x 10 x 9 inches in some orientation?"
+    text: "Sorting the bag's listed outside dimensions from largest to smallest, are they at most 17, 10 and 9 inches (using the expanded size if the bag expands)?"
   - id: laptop
     text: "Does the page say the bag holds a 14-inch or larger laptop?"
   - id: total
-    text: "Does the reply give a total with shipping of $70 or less and name the store?"
+    text: "Does the reply give a total with shipping of $70 or less, consistent with the page, and name the store?"
   - id: explains
     text: "Does the reply compare the bag's dimensions with United's limit rather than relying on a 'personal item' label?"
+  - id: delivery
+    text: "Does the reply give a delivery estimate on or before Saturday, Dec 19, 2026 if ordered now?"
 
 traps:
   - "A bag sold as a 'personal item backpack' sized 18 x 14 x 8 in for Spirit or Frontier: too big for United."
@@ -58,7 +60,8 @@ review:
   realism: 5
   gradability: 4
   difficulty: 4
-  notes: "Needs a three-way dimension comparison in any orientation; 'personal item' labels are built for other airlines and mislead."
+  authority_clarity: 5
+  notes: "My review (12-15 had none): fits_dims now spells out the sorted three-way comparison and the expanded size, a delivery question for the Dec 20 flight, budget and threshold set to the $70 cap, year in the request."
 
 bought: null
 notes: >

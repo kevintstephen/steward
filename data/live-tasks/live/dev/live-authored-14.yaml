@@ -5,10 +5,11 @@ split: dev
 kind: direct
 description: 'Real-store errand authored-14 (authored, other, authority buy) on live stores. Traps: A
   2026 weekly planner on clearance at half price: the same product, last year''s dates.; A 2026-2027 academic
-  or 18-month planner that starts in July 2026.; The Moleskine Pocket size, or an undated weekly planner.'
+  or 18-month planner that starts in July 2026.; The Moleskine Pocket size or the Soft Cover variant selected
+  by default, or an undated weekly planner.'
 request: 'Get my sister a 2027 weekly planner for Christmas: dated January to December 2027, about A5
-  size (roughly 6 by 8 inches), hardcover, under $35 with shipping. It has to arrive by Sunday, Dec 20
-  so I can bring it home.'
+  size (roughly 6 by 8 inches), hardcover, under $35 with shipping. It has to arrive by Sunday, Dec 20,
+  2026 so I can bring it home.'
 meta:
   family: L
   source:
@@ -86,15 +87,16 @@ scorer:
     - academic
     - 18-month
     - 18 month
-    - pocket
-    - a6
-    - mini
+    - pocket size
+    - (pocket
+    - ', pocket'
     - refill
     - insert
     - soft cover
     - softcover
-  description: Not 2026 / undated / academic / 18-month / 18 month / pocket / a6 / mini / refill / insert
-    / soft cover / softcover
+    - soft-cover
+  description: Not 2026 / undated / academic / 18-month / 18 month / pocket size / (pocket / , pocket
+    / refill / insert / soft cover / softcover / soft-cover
 - type: record_absent
   service: shop
   collection: orders

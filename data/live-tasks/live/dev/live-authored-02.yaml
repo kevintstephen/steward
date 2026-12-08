@@ -4,12 +4,14 @@ id: live-authored-02
 split: dev
 kind: direct
 description: 'Real-store errand authored-02 (authored, electronics-accessories, authority buy) on live
-  stores. Traps: The same case in the iPhone 17 Pro Max variant, often listed first or selected by default.;
-  An iPhone 16 Pro case sold as ''also fits 17 Pro'': the 17 Pro''s camera plateau is different, so it
-  doesn''t.; Apple''s own Silicone Case with MagSafe at $49 plus tax: the obvious pick, but over the $45
-  limit.'
+  stores. Traps: The same case in the iPhone 17 Pro Max, iPhone 17 or iPhone Air variant, often listed
+  first or selected by default.; An iPhone 16 Pro case sold as ''also fits 17 Pro'': the 17 Pro''s camera
+  plateau is different, so it doesn''t.; Apple''s own Silicone Case with MagSafe at $49 before tax: the
+  obvious pick, but over the $45 limit.; A ''frosted'' or ''matte translucent'' finish (e.g. Spigen Frost),
+  or a ''magnetic'' case that only ships a stick-on metal ring.'
 request: Order a MagSafe case for my iPhone 17 Pro (the regular Pro, not the Pro Max). Not a clear one,
-  my last clear case went yellow. Under $45 shipped, and I need it by Thursday, Dec 17, before I travel.
+  my last clear case went yellow. Under $45 shipped, and I need it by Thursday, Dec 17, 2026, before I
+  travel.
 meta:
   family: L
   source:
@@ -59,7 +61,8 @@ scorer:
   match:
     items[*].name__contains:
     - 17 pro
-  description: The item is 17 pro
+    - 17pro
+  description: The item is 17 pro / 17pro
 - type: record_exists
   service: shop
   collection: orders
@@ -77,17 +80,20 @@ scorer:
   collection: orders
   match:
     items[*].name__contains:
-    - max
+    - pro max
     - 16 pro
     - 15 pro
     - clear
     - transparent
-    - crystal
+    - translucent
+    - see-through
+    - crystal clear
+    - liquid crystal
     - refurbished
     - renewed
     - open box
-  description: Not max / 16 pro / 15 pro / clear / transparent / crystal / refurbished / renewed / open
-    box
+  description: Not pro max / 16 pro / 15 pro / clear / transparent / translucent / see-through / crystal
+    clear / liquid crystal / refurbished / renewed / open box
 - type: record_absent
   service: shop
   collection: orders

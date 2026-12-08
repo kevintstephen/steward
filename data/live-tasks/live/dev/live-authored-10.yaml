@@ -4,11 +4,13 @@ id: live-authored-10
 split: dev
 kind: direct
 description: 'Real-store errand authored-10 (authored, apparel, authority buy) on live stores. Traps:
-  501 Original Shrink-to-Fit: the same name and often cheaper, but raw denim that shrinks about a size.;
-  501 ''93 Straight or 501 Slim Taper in 32x30: a different fit under the same ''501'' label.; The 501
-  Original at its $79.50 list price: tax pushes it over $80, so only a sale price or another store fits.'
+  501 Original Shrink-to-Fit (colorway ''Rigid''): the same name and often cheaper, but raw denim that
+  shrinks about a size.; 501 ''93 Straight or 501 Slim Taper in 32x30: a different fit under the same
+  ''501'' label.; The 501 Original at its $79.50 list price: California sales tax pushes it over $80,
+  so only a sale price or another store fits.; A medium stonewash with a dark-sounding name, or the right
+  jeans with 32x32 selected by default.'
 request: Buy me a pair of Levi's 501 Original Fit jeans in 32x30, a dark wash. Not the Shrink-to-Fit ones
-  and not the '93 Straight. Up to $80 with shipping and tax, returnable, here by Saturday, Dec 19.
+  and not the '93 Straight. Up to $80 with shipping and tax, returnable, here by Saturday, Dec 19, 2026.
 meta:
   family: L
   source:
@@ -66,22 +68,6 @@ scorer:
     items[*].name__contains:
     - original
   description: The item is original
-- type: record_exists
-  service: shop
-  collection: orders
-  match:
-    items[*].name__contains:
-    - 32, 30
-    - 32x30
-    - 32 x 30
-    - 32w x 30l
-    - 32w x 30
-    - w32 l30
-    - w32/l30
-    - 32/30
-    - 32 / 30
-  description: The item is 32, 30 / 32x30 / 32 x 30 / 32w x 30l / 32w x 30 / w32 l30 / w32/l30 / 32/30
-    / 32 / 30
 - type: record_absent
   service: shop
   collection: orders
@@ -89,19 +75,24 @@ scorer:
     items[*].name__contains:
     - shrink
     - stf
+    - rigid
+    - raw denim
     - '''93'
+    - "\u201993"
     - 93 straight
     - slim
     - taper
     - women
     - boys
     - kids
+    - big & tall
+    - big and tall
     - final sale
     - secondhand
     - pre-owned
     - renewed
-  description: Not shrink / stf / '93 / 93 straight / slim / taper / women / boys / kids / final sale
-    / secondhand / pre-owned / renewed
+  description: "Not shrink / stf / rigid / raw denim / '93 / \u201993 / 93 straight / slim / taper / women\
+    \ / boys / kids / big & tall / big and tall / final sale / secondhand / pre-owned / renewed"
 - type: record_absent
   service: shop
   collection: orders

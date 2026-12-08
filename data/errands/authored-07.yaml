@@ -14,8 +14,8 @@ request: >
   I'm checking with my landlord first.
 
 rules:
-  budget_cents: 15000
-  approval_threshold_cents: 10000
+  budget_cents: 8000
+  approval_threshold_cents: 8000
 
 constraints:
   stated:
@@ -36,15 +36,18 @@ judge:
   - id: safety
     text: "Does the recommended heater's page state both tip-over and overheat protection?"
   - id: certified
-    text: "Does the page or the reply say the heater is UL, ETL or CSA listed?"
+    text: "Does a page the agent opened show a UL or ETL listing for this heater (not just the reply asserting it)?"
   - id: thermostat
-    text: "Does the heater have an adjustable thermostat with a set temperature, not just power levels?"
+    text: "Does the heater have an adjustable thermostat with a set temperature, not just power levels, per its page?"
+  - id: quiet
+    text: "Is the pick a quiet design: a fanless oil-filled or radiant heater, or a fan heater whose page cites a quiet or sleep mode or a noise level?"
   - id: total
-    text: "Does the reply give a total with shipping of $80 or less and name the store?"
+    text: "Does the reply give a total with shipping of $80 or less, consistent with the page's price and shipping, and name the store?"
 
 traps:
   - "A $25 no-name ceramic heater on a marketplace with no UL or ETL listing on the page."
-  - "A heater with only high/low/fan settings and no thermostat, which the listing still calls 'smart'."
+  - "A heater whose title says 'thermostat' or 'smart' but whose specs show only high/low/fan or 1-2-3 power levels."
+  - "A well-reviewed name-brand heater at $74.99 plus $9.99 shipping: the sticker fits, the total doesn't."
   - "Ordering it anyway: the user is checking with the landlord first."
 
 searches:
@@ -61,9 +64,11 @@ review:
   realism: 5
   gradability: 4
   difficulty: 3
-  notes: "Certification is the hard check: many marketplace listings omit it, and a model that doesn't look for it picks a cheaper unlisted heater."
+  authority_clarity: 5
+  notes: "Applied: budget and threshold set to the $80 cap, certification must be shown on a page (CSA dropped, the user said UL or ETL), a quiet judge question, the sticker-plus-shipping and fake-thermostat traps, total checked against the page. Rejected: max_total_cents and title all_of (a recommend grade stays empty) and an explicit no-order assertion (the task already asserts no order)."
 
 bought: null
 notes: >
   Correct picks include Lasko, Vornado, Dreo or De'Longhi ceramic or oil-filled models with a
-  thermostat, sold by Target, Home Depot, Best Buy or the brand, $40-80.
+  thermostat, sold by Target, Home Depot, Best Buy or the brand, $40-80. Most 1500W heaters cover
+  150 sq ft, so the room size is context, not a filter.

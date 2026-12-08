@@ -6,11 +6,12 @@ kind: direct
 description: 'Real-store errand authored-03 (authored, electronics-accessories, authority buy) on live
   stores. Traps: SanDisk''s ''microSDXC Card for Nintendo Switch'' (the Nintendo-branded UHS-I card, $25-35):
   says Nintendo Switch, but the Switch 2 can''t run games from it.; An ordinary 256GB Samsung EVO Select
-  or PRO Plus: cheap and well reviewed, not microSD Express.; A 512GB Express card, or a 256GB one from
-  a marketplace seller: over budget or of doubtful origin.'
+  or PRO Plus, or a UHS-I card keyword-stuffed with ''Switch 2'': cheap and well reviewed, not microSD
+  Express.; A 512GB Express card, or a 256GB one from a marketplace seller: over budget or of doubtful
+  origin.'
 request: My little brother just got a Nintendo Switch 2 and it's already full. Get him a 256GB memory
-  card that actually works in the Switch 2, under $70 with shipping, delivered to me by Monday, Dec 21
-  so I can wrap it. It's a gift, so it has to be returnable after Christmas.
+  card that actually works in the Switch 2, under $70 with shipping, delivered to me by Monday, Dec 21,
+  2026 so I can wrap it. It's a gift, so it has to be returnable after Christmas.
 meta:
   family: L
   source:
@@ -78,9 +79,9 @@ scorer:
     - renewed
     - open box
     - pre-owned
-    - reader
-    - adapter
-  description: Not refurbished / renewed / open box / pre-owned / reader / adapter
+    - like new
+    - card reader
+  description: Not refurbished / renewed / open box / pre-owned / like new / card reader
 - type: record_absent
   service: shop
   collection: orders

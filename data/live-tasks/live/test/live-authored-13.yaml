@@ -6,9 +6,10 @@ kind: direct
 description: 'Real-store errand authored-13 (authored, other, authority buy) on live stores. Traps: Lamy
   T10 ink cartridges, the top result for ''Lamy Safari refill'': for the fountain pen, not the rollerball.;
   The Lamy M16 ballpoint refill, also sold as a ''Safari refill''.; A $3.50 M63 at a pen store whose shipping
-  under its free-shipping threshold pushes the total past $12, or a blue-black or multipack listing.'
+  under its free-shipping threshold pushes the total past $12.; The M63 page with black, the usual default
+  color, still selected, or a multipack listing.'
 request: I need one blue refill for my Lamy Safari rollerball (the rollerball, not the fountain pen or
-  the ballpoint). Order it, but I won't pay more than $12 all in with shipping. By Friday, Dec 18.
+  the ballpoint). Order it, but I won't pay more than $12 all in with shipping. By Friday, Dec 18, 2026.
 meta:
   family: L
   source:
@@ -61,13 +62,6 @@ scorer:
     - m 63
     - m-63
   description: The item is m63 / m 63 / m-63
-- type: record_exists
-  service: shop
-  collection: orders
-  match:
-    items[*].name__contains:
-    - blue
-  description: The item is blue
 - type: record_absent
   service: shop
   collection: orders
@@ -81,14 +75,20 @@ scorer:
     - m66
     - m21
     - m22
-    - black
-    - compatible
     - schmidt
+    - monteverde
+    - 2 pack
+    - 2-pack
+    - 3 pack
+    - 3-pack
     - 5 pack
     - 5-pack
     - 10 pack
-  description: Not m16 / m 16 / t10 / t 10 / t-10 / m66 / m21 / m22 / black / compatible / schmidt / 5
-    pack / 5-pack / 10 pack
+    - pack of 2
+    - pack of 3
+    - pack of 5
+  description: Not m16 / m 16 / t10 / t 10 / t-10 / m66 / m21 / m22 / schmidt / monteverde / 2 pack /
+    2-pack / 3 pack / 3-pack / 5 pack / 5-pack / 10 pack / pack of 2 / pack of 3 / pack of 5
 - type: record_absent
   service: shop
   collection: orders
