@@ -1,0 +1,12 @@
+{
+  "policy": {
+    "returns": {
+      "final_sale": true
+    },
+    "shipping": {
+      "days_max": 6
+    },
+    "store": "finalcut.example",
+    "verified_by": "synthetic"
+  }
+}

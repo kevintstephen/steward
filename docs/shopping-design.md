@@ -334,7 +334,7 @@ Each capture is dated, and prices are true as of that date.
 
 ### 8.3 Task families
 
-v1 means build first.
+v1 means build first. S12 v0 (Pranav) builds F1, F3, F4, A1 and A2, the short-on-time set in §10.
 
 | Id | Family | Example | Planted | Scored by | v |
 |---|---|---|---|---|---|
@@ -450,7 +450,7 @@ Every task must meet all of these:
 | S9 | Overlays, task seed, monitor rules | S8 | 0.5 d | Pranav (overlays); seed, `meta` and monitor rules still open | `sandbox/merchants/catalog.py`, `tasks/spec.py`, `monitor/rules/` |
 | S10 | Grader changes, metrics, near-miss runs | none | 0.5 d | | `eval/checks.py`, `eval/metrics.py`, `eval/validate.py` |
 | S11 | Errand seeds, 10 each | S1 (template) | 1–2 h each | | `data/errands/` |
-| S12 | Generators, solvers, calibration | S5, S8, S9, S10, S11 | 2–3 d | | `tasks/gen/`, `tasks/{dev,test}/shop/` |
+| S12 | Generators, solvers, calibration | S5, S8, S9, S10, S11 | 2–3 d | Pranav (F1, F3, F4, A1, A2; calibration open) | `tasks/gen/`, `tasks/{dev,test}/shop/` |
 | S13 | Probe: 5 errands live and frozen (gate) | S5, S6, S8 | 0.5 d | | `results/probe/` |
 | S14 | Live transfer runner and grading | S5, S6 | 1 d | | `shopping/live_eval.py` |
 | S15 | Experiment runs and report sections | S12, S14, S16 | 1 d | | `results/`, report |

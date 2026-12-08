@@ -1,0 +1,15 @@
+{
+  "policy": {
+    "returns": {
+      "window_days": 90
+    },
+    "shipping": {
+      "days_max": 2,
+      "days_min": 1,
+      "flat_cents": 499,
+      "free_over_cents": 3500
+    },
+    "store": "warehouseclub.example",
+    "verified_by": "synthetic"
+  }
+}

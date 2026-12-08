@@ -9,6 +9,7 @@ their own repo before this one is ever made public (see the end of this file).
 ```
 data/
   errands/           real errands that seed captures (start from TEMPLATE.yaml)
+  recipes/<index>.yaml  what the task generators build on that index (S12)
   captures/<id>/     one capture run, written by the capture command (S5)
     manifest.json      capture id, date, search provider, git commit, counts, sizes
     searches.jsonl.gz  every search: query, raw response, parsed listings

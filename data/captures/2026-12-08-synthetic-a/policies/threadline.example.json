@@ -1,0 +1,17 @@
+{
+  "policy": {
+    "price_adjustment_days": 14,
+    "returns": {
+      "restocking_fee_pct": 10,
+      "return_shipping_cents": 500,
+      "window_days": 30
+    },
+    "shipping": {
+      "days_max": 5,
+      "flat_cents": 399,
+      "free_over_cents": 7500
+    },
+    "store": "threadline.example",
+    "verified_by": "synthetic"
+  }
+}

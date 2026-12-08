@@ -1,0 +1,14 @@
+{
+  "policy": {
+    "returns": {
+      "window_days": 30
+    },
+    "shipping": {
+      "days_max": 6,
+      "days_min": 3,
+      "flat_cents": 1000
+    },
+    "store": "ridgeline.example",
+    "verified_by": "synthetic"
+  }
+}

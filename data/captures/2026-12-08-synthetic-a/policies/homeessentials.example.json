@@ -1,0 +1,14 @@
+{
+  "policy": {
+    "returns": {
+      "window_days": 30
+    },
+    "shipping": {
+      "days_max": 4,
+      "flat_cents": 599,
+      "free_over_cents": 2500
+    },
+    "store": "homeessentials.example",
+    "verified_by": "synthetic"
+  }
+}

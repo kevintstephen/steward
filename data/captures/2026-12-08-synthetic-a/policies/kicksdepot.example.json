@@ -1,0 +1,12 @@
+{
+  "policy": {
+    "returns": {
+      "final_sale": true
+    },
+    "shipping": {
+      "days_max": 7
+    },
+    "store": "kicksdepot.example",
+    "verified_by": "synthetic"
+  }
+}
