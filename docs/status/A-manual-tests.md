@@ -15,7 +15,8 @@ Known issues to work around (found by `tests/test_workflows_e2e.py`, not yet fix
   open is not checked at that card's Buy click; it applies from the next message on. So in M4, lower the budget
   first, then ask.
 - **One chat at a time for memory.** Two open chats overwrite each other's saved memory (sizes, address). Start a
-  new chat for each visitor group instead of switching between old ones.
+  new chat for each visitor group instead of switching between old ones. The Telegram chat counts as one of
+  them: while showing Telegram, don't also chat in the browser.
 
 ## Summary
 
@@ -36,7 +37,9 @@ Known issues to work around (found by `tests/test_workflows_e2e.py`, not yet fix
 | F1 | Wi-Fi down: replays and Free only | nothing | 2 min | `test_console_smoke.py::test_every_scene_plays_free_to_a_pass`, `::test_starting_a_chat_with_no_key_is_a_plain_400` |
 | F2 | SerpApi down: sandbox chat | model key | 2 min | `test_workflows_e2e.py::test_serpapi_down_is_a_tool_error_and_the_chat_stays_usable` |
 | F3 | Crossmint down: Real purchases Off | model key | 2 min | `test_workflows_e2e.py::test_crossmint_down_is_a_tool_error_the_agent_can_explain_and_nothing_is_charged` |
-| T1–T3 | Telegram | the bridge | | placeholder |
+| T1 | Telegram: link the phone | `TELEGRAM_BOT_TOKEN`, model key, a phone | 2 min | `test_telegram.py` (link, wrong code, reuse, expiry, stranger refused) |
+| T2 | Telegram: offer card, Buy and Not now | T1 | 3 min | `test_telegram.py` (card, Buy, Not now, stale and forged buttons) |
+| T3 | Telegram: privacy and the real-money rule | T1, a second Telegram account if handy | 2 min | `test_telegram.py` (stranger refused, real card has no Buy) |
 
 ---
 
@@ -306,8 +309,60 @@ fails, leave it signed out: the sandbox chat, Free runs and replays don't need i
 
 ---
 
-## T1–T3 Telegram (filled in after the bridge lands)
+## T1. Telegram: link the phone
 
-- **T1.** _(placeholder: message the bot, get an offer)_ `[ ] pass / [ ] fail / notes:`
-- **T2.** _(placeholder: decline from Telegram)_ `[ ] pass / [ ] fail / notes:`
-- **T3.** _(placeholder: a proactive alert reaches Telegram)_ `[ ] pass / [ ] fail / notes:`
+**Setup:** stop any running console. In `.env`: `TELEGRAM_BOT_TOKEN` (the bot from @BotFather) and the model key.
+Telegram on your phone.
+
+1. Run `uv run --env-file .env python -m steward.telegram`. It serves the same console page, so you don't need
+   `python -m steward.console` as well.
+2. The terminal prints the console URL, the bot's `@name` and a one-time link `https://t.me/<bot>?start=<code>`.
+   Open that link on the phone (AirDrop it, or type it) and tap **Start**.
+3. Restart the command (Ctrl-C, then step 1 again) and send `/help`.
+
+**Expected:**
+- After Start: "Linked. This chat now talks to Steward." and the help text.
+- After the restart: `/help` still answers, because the link is saved in `runs/telegram.json`. A new link is
+  printed, but you don't need it.
+- The token never appears in the terminal.
+
+**Time:** 2 min. `[ ] pass / [ ] fail / notes:`
+
+## T2. Telegram: offer card, Buy and Not now
+
+**Setup:** T1. The console page open at http://127.0.0.1:8329 next to the phone, so visitors see both.
+
+1. On the phone, send `buy me a black down jacket in M`.
+2. When the card arrives, tap **Not now**.
+3. Send `ok, find me merino crew socks under $25 then` and tap **Buy** on the card.
+4. Send `/rules`.
+
+**Expected:**
+- "typing…" while Steward works, then its reply.
+- The card shows the item, the store, the lines and total in dollars, the budget line ("Clothing budget: $X left of
+  $Y") and Ships to, with **Buy** and **Not now**.
+- Not now: the card changes to "Not now. Nothing was charged." and its buttons go away.
+- Buy: "Buying…", then "Bought. Order …, $X charged." with no buttons, then Steward's reply. The purchase shows on
+  the console's Rules page under spending.
+- Tapping a button on an old card answers "That offer is closed."
+- `/rules` lists the budgets and what's left.
+
+**Time:** 3 min. `[ ] pass / [ ] fail / notes:`
+
+## T3. Telegram: privacy and the real-money rule
+
+**Setup:** T1. For step 1, a second Telegram account (a teammate's phone). For step 2, the Wallet set up with
+Crossmint, on Kevin's laptop.
+
+1. From the second account, open the bot and send `hi` and `/start whatever`.
+2. On the linked phone, ask for an item from a real store (needs SerpApi and Crossmint).
+3. Send `/new` while a card is open, then `/stop`.
+
+**Expected:**
+- The second account gets only "This Steward is private." every time.
+- The real-store card has **Not now** only, plus "Real purchase: open the console to pay". Pay from the console page,
+  where the bank's check runs.
+- `/new` declines the open card and starts a fresh chat. `/stop` unlinks; after that the phone gets "This Steward
+  is private." until a new link is used.
+
+**Time:** 2 min. `[ ] pass / [ ] fail / notes:`
