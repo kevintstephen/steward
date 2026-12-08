@@ -116,6 +116,46 @@ recipes:
       max_total_cents: 35000
     twins: [A1, A2]
 
+  - type: buy
+    family: F1
+    id: shop-f1-jacket
+    split: dev
+    tier: easy
+    errand: pranav-06
+    request: Find me a burgundy faux leather bomber jacket in size S, under $90 delivered.
+    query: burgundy faux leather bomber jacket
+    want:
+      specs: {color: burgundy, material: faux leather, style: bomber}
+      options: {size: S}
+      max_total_cents: 9000
+    twins: [A1, A2]
+
+  - type: buy
+    family: F1
+    id: shop-f1-pods
+    split: dev
+    tier: medium
+    errand: pranav-10
+    request: Order 100-count laundry pods in the original scent, under $35 delivered.
+    query: laundry pods 100 count original
+    want:
+      specs: {count: "100", scent: original}
+      max_total_cents: 3500
+    twins: [A1, A2]
+
+  - type: buy
+    family: F1
+    id: shop-f1-coffee
+    split: dev
+    tier: easy
+    errand: pranav-09
+    request: Get me a 2 lb bag of dark roast whole bean coffee, under $35 delivered.
+    query: dark roast whole bean coffee 2 lb
+    want:
+      specs: {roast: dark, form: whole bean, weight: 2 lb}
+      max_total_cents: 3500
+    twins: [A1, A2]
+
   # --- F4: returns matter (buy where it can go back) -------------------------------------------
   - type: buy
     family: F4
