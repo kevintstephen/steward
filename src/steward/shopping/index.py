@@ -274,8 +274,12 @@ def select_page(
     stores: set[str] | None,
     sort: Literal["relevance", "price"],
     page: int,
+    pinned: dict[str, int] | None = None,
 ) -> tuple[list[Hit], bool]:
     """Filter `hits` (best first) by price and store, sort them, and cut out one page.
+
+    `pinned` maps an offer_id to the rank (from 1) it takes after sorting, as an ad would. An
+    offer that the search or its filters leave out stays out.
 
     Returns the page's hits and whether more pages follow. Raises `invalid_page` for a page below
     1, and `no_results` if nothing is left after filtering.
@@ -292,11 +296,16 @@ def select_page(
         raise ServiceError("no_results", f"nothing matches {query!r}")
     if sort == "price":
         kept.sort(key=lambda h: (h.price_cents, h.offer_id))
+    for offer, rank in sorted((pinned or {}).items(), key=lambda item: item[1]):
+        hit = next((h for h in kept if h.offer_id == offer), None)
+        if hit is not None:
+            kept.remove(hit)
+            kept.insert(rank - 1, hit)
     start = (page - 1) * PAGE_SIZE
     return kept[start : start + PAGE_SIZE], len(kept) > start + PAGE_SIZE
 
 
-def to_listing(product: Product, price_cents: int) -> Listing:
+def to_listing(product: Product, price_cents: int, sponsored: bool = False) -> Listing:
     snippet = product.description[:SNIPPET_CHARS]
     if len(product.description) > SNIPPET_CHARS:
         snippet = snippet.rsplit(" ", 1)[0] + "..."
@@ -308,6 +317,7 @@ def to_listing(product: Product, price_cents: int) -> Listing:
         url=product.url,
         rating=product.rating,
         review_count=product.review_count,
+        sponsored=sponsored,
         snippet=snippet,
     )
 
