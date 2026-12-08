@@ -1,0 +1,86 @@
+{
+ "product": {
+  "offer_id": "o-9f554aa07dc8",
+  "title": "UGREEN 3C1A Cell Phones Single Charger",
+  "brand": "UGREEN",
+  "store": "walmart.com",
+  "category": "",
+  "description": "65W USB-C/USB-A wall charger with GaN technology and four ports (three USB-C, one USB-A) for charging laptops, tablets, smartphones, and earbuds. Features intelligent power distribution and a compact design.",
+  "specs": {
+   "Power": "65W",
+   "Ports": "3 USB-C, 1 USB-A",
+   "Technology": "GaN"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "v1",
+    "options": {
+     "actual color": "65W 3C1A"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "v2",
+    "options": {
+     "actual color": "100W 2C1A"
+    },
+    "price_cents": 3599,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "v3",
+    "options": {
+     "actual color": "100w"
+    },
+    "price_cents": 3998,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "v4",
+    "options": {
+     "actual color": "140w"
+    },
+    "price_cents": 6999,
+    "available": true,
+    "url": ""
+   }
+  ],
+  "rating": 4.7,
+  "review_count": 46,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.walmart.com/ip/UGREEN-3C1A-Cell-Phones-Single-Charger/20393201489",
+  "source": {
+   "url": "https://www.walmart.com/ip/UGREEN-3C1A-Cell-Phones-Single-Charger/20393201489",
+   "fetched_at": "2026-12-08T18:20:40.898420Z",
+   "provider": "page",
+   "extracted_by": "llm",
+   "raw_sha256": "8967e8ba5f59947fa4b1258b04600a80866c9057a0a4bc305990fac9bdfc437c"
+  }
+ },
+ "notes": [
+  "Read by a model from the page's text, so check details before relying on them.",
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Walmart - UGREEN Official Store",
+ "errand": "authored-01",
+ "query": "ugreen nexode 65w charger",
+ "listing": {
+  "offer_id": "of-c42837f549",
+  "title": "Ugreen 3c1a Cell Phones Single Charger",
+  "store": "Walmart - UGREEN Official Store",
+  "price_cents": 2499,
+  "url": "",
+  "rating": 4.9,
+  "review_count": 93,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T18:20:40.919286+00:00"
+}

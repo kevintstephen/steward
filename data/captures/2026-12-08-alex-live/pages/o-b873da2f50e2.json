@@ -1,0 +1,62 @@
+{
+ "product": {
+  "offer_id": "o-b873da2f50e2",
+  "title": "Onn MagSafe Compatible Soft Touch Case for iPhone 18 Pro / 17 Pro - Black",
+  "brand": "onn",
+  "store": "walmart.com",
+  "category": "",
+  "description": "Slim, lightweight MagSafe compatible case for iPhone 18 Pro and iPhone 17 Pro with a rigid protective back panel, covered camera plateau guard, shock absorbing grips, and an anti-smudge soft-touch finish. Rigorously drop tested to 10 feet, 2.5x the military drop test height.",
+  "specs": {
+   "Device Compatibility": "iPhone 18 Pro and iPhone 17 Pro",
+   "Drop Protection": "Rigorously drop tested to 10 feet, 2.5x the military drop test height",
+   "MagSafe": "Compatible with MagSafe charger and accessories",
+   "Construction": "Rigid protective back panel, covered camera plateau guard and shock absorbing grips",
+   "Finish": "Anti-smudge soft-touch finish, non-slip grip",
+   "Color": "Black"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "v1",
+    "options": {
+     "color": "Black"
+    },
+    "price_cents": 994,
+    "available": true,
+    "url": ""
+   }
+  ],
+  "rating": 4.8,
+  "review_count": 36,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.walmart.com/ip/Onn-Black-MagSafe-Compatible-Soft-Touch-Phone-Case-for-iPhone-18-Pro-17-Pro/20260215997",
+  "source": {
+   "url": "https://www.walmart.com/ip/Onn-Black-MagSafe-Compatible-Soft-Touch-Phone-Case-for-iPhone-18-Pro-17-Pro/20260215997",
+   "fetched_at": "2026-12-08T18:21:38.586918Z",
+   "provider": "page",
+   "extracted_by": "llm",
+   "raw_sha256": "132d877a0d1479082daa54c3e55d303e47ebbb23731dfc5b2f8d7709a10c579c"
+  }
+ },
+ "notes": [
+  "Read by a model from the page's text, so check details before relying on them.",
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Walmart",
+ "errand": "authored-02",
+ "query": "iphone 17 pro magsafe case",
+ "listing": {
+  "offer_id": "of-50c08fb076",
+  "title": "Onn. MagSafe Compatible Soft Touch Case for iPhone 18/17 Pro",
+  "store": "Walmart",
+  "price_cents": 994,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T18:21:38.628518+00:00"
+}

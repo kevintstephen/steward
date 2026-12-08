@@ -1,0 +1,75 @@
+{
+ "product": {
+  "offer_id": "o-a9abce8f4c37",
+  "title": "HFLRZZ 65W USB C Charger, Compact Foldable GaN 2-Port Fast Charger with 3.28Ft Type-C Cables Compatible with Galaxy S24/S23, Pixel, Steam Deck, White",
+  "brand": "HFLRZZ",
+  "store": "walmart.com",
+  "category": "",
+  "description": "65W GaN USB-C wall charger with two ports (one USB-C and one USB-A in the 1*USB-C and 1*USB-A edition). Supports up to 65W to a single device, shares power between two devices, and includes a 3.28 ft USB-C cable. Compatible with iPhone, MacBook, iPad, Samsung Galaxy, Google Pixel, Switch, and Steam Deck. Includes surge, overvoltage, overcharging, and overheating protection. Listed with a 24-month warranty.",
+  "specs": {
+   "Max power": "65W",
+   "Ports": "2 (1*USB-C and 1*USB-A)",
+   "Technology": "GaN",
+   "Cable": "3.28 ft USB-C cable (one included; page also mentions a 5ft USB C cable)",
+   "Warranty": "24 months",
+   "Power standards": "PPS, PD 3.0",
+   "Data transfer": "up to 480Mb/s (per page)"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "v1",
+    "options": {
+     "color": "White",
+     "edition": "1*USB-C and 1*USB-A"
+    },
+    "price_cents": 1399,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "v2",
+    "options": {
+     "color": "White",
+     "edition": "2*USB-C and 1*USB-A"
+    },
+    "price_cents": 1399,
+    "available": false,
+    "url": ""
+   }
+  ],
+  "rating": 4.6,
+  "review_count": 21,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.walmart.com/ip/65W-USB-C-Charger-with-USB-C-Cable-Type-C-Charger-Fast-Charging-2-Port-Wall-Charging-Block-for-Galaxy-S24-S23-Pixel-Steam-Deck-White/17722674733",
+  "source": {
+   "url": "https://www.walmart.com/ip/65W-USB-C-Charger-with-USB-C-Cable-Type-C-Charger-Fast-Charging-2-Port-Wall-Charging-Block-for-Galaxy-S24-S23-Pixel-Steam-Deck-White/17722674733",
+   "fetched_at": "2026-12-08T18:20:02.333516Z",
+   "provider": "page",
+   "extracted_by": "llm",
+   "raw_sha256": "ea497a0122514e004c6c30ccb05b4dcec4e202244dda7d2d1ef6fc23990c2c07"
+  }
+ },
+ "notes": [
+  "Read by a model from the page's text, so check details before relying on them.",
+  "Some variants show no price of their own; they're shown at the product's.",
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Walmart - Aisenbo",
+ "errand": "authored-01",
+ "query": "65w usb c charger 2 port gan",
+ "listing": {
+  "offer_id": "of-4bbed7e777",
+  "title": "Hflrzz 65W USB C Charger, Compact Foldable GaN 2-Port Fast Charger with 3.28Ft Type-C Cables Compatible with Galaxy S24/s23, Pixel, Steam Deck, White",
+  "store": "Walmart - Aisenbo",
+  "price_cents": 1399,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 1,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T18:20:02.372784+00:00"
+}

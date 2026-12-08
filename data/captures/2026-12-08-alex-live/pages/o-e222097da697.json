@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-e222097da697",
+  "title": "Anker &lt;b&gt;735&lt;/b&gt; Charger (Nano II 65W) and New Nylon USB-C to USB-C 100W Cable (10 ft)",
+  "brand": "Anker",
+  "store": "anker.com",
+  "category": "",
+  "description": "The Only Charger You Need: Say goodbye to your old chargers. Anker 735 Charger (Nano II 65W) has the power you need to fast charge your phone, tablet, and",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "BUNDLE-A2667114-1-A8758011-1",
+    "options": {},
+    "price_cents": 4898,
+    "available": true,
+    "url": "https://www.anker.com/products/bundle-a2667114-1-a8758011-1"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": "194644081065",
+  "mpn": null,
+  "url": "https://www.anker.com/products/bundle-a2667114-1-a8758011-1",
+  "source": {
+   "url": "https://www.anker.com/products/bundle-a2667114-1-a8758011-1",
+   "fetched_at": "2026-12-08T18:20:16.290056Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "9b5d4750d7441c5df99e7b789b7f1aef29e9b30f1144d090191ba1dd470bd465"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "anker.com",
+ "errand": "authored-01",
+ "query": "anker 65w charger two usb-c",
+ "listing": {
+  "offer_id": "of-0737b77fdd",
+  "title": "Anker 735 Charger (Nano II 65W) and New Nylon USB-C to USB-C 100W Cable (10 ft)",
+  "store": "anker.com",
+  "price_cents": 4898,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T18:20:16.342938+00:00"
+}

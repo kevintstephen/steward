@@ -1,0 +1,107 @@
+{
+ "product": {
+  "offer_id": "o-0f62f09f86f2",
+  "title": "ATC Micro Crew Midweight Hiking Socks",
+  "brand": "Darn Tough Vermont",
+  "store": "darntough.com",
+  "category": "Socks",
+  "description": "Commemorating 100 years of the Appalachian Trail Conservancy (ATC), this Midweight Micro Crew pays homage to the evolution of long-distance backpacking and trail conservation. Emblazoned with their new centennial logo, 5% of sales from this hiking sock go directly to support the ATC\u2019s trail maintenance and outdoor education programs.",
+  "specs": {},
+  "tags": [
+   "1956",
+   "activity:hiking sock",
+   "color:green",
+   "cushioning:cushion",
+   "gender:men",
+   "gender:unisex",
+   "gender:women",
+   "height:micro crew",
+   "material:merino wool",
+   "pattern:americana",
+   "pattern:nature",
+   "socks-that-give",
+   "type:socks",
+   "weight:midweight",
+   "YGroup_1956"
+  ],
+  "variants": [
+   {
+    "variant_id": "45484390023354",
+    "options": {
+     "cushioning": "Cushion",
+     "color": "Pine",
+     "size": "S"
+    },
+    "price_cents": 2600,
+    "available": true,
+    "url": "https://darntough.com/products/unisex-merino-wool-atc-micro-crew-cushioned-midweight-hiking-socks?variant=45484390023354"
+   },
+   {
+    "variant_id": "45484389990586",
+    "options": {
+     "cushioning": "Cushion",
+     "color": "Pine",
+     "size": "M"
+    },
+    "price_cents": 2600,
+    "available": true,
+    "url": "https://darntough.com/products/unisex-merino-wool-atc-micro-crew-cushioned-midweight-hiking-socks?variant=45484389990586"
+   },
+   {
+    "variant_id": "45484389957818",
+    "options": {
+     "cushioning": "Cushion",
+     "color": "Pine",
+     "size": "L"
+    },
+    "price_cents": 2600,
+    "available": true,
+    "url": "https://darntough.com/products/unisex-merino-wool-atc-micro-crew-cushioned-midweight-hiking-socks?variant=45484389957818"
+   },
+   {
+    "variant_id": "45484390056122",
+    "options": {
+     "cushioning": "Cushion",
+     "color": "Pine",
+     "size": "XL"
+    },
+    "price_cents": 2600,
+    "available": true,
+    "url": "https://darntough.com/products/unisex-merino-wool-atc-micro-crew-cushioned-midweight-hiking-socks?variant=45484390056122"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://darntough.com/products/unisex-merino-wool-atc-micro-crew-cushioned-midweight-hiking-socks",
+  "source": {
+   "url": "https://darntough.com/products/unisex-merino-wool-atc-micro-crew-cushioned-midweight-hiking-socks.json",
+   "fetched_at": "2026-12-08T18:33:15.008518Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "089d4f90f925ecf170ff7e352c95ac3fc6d7f2a753e83bef85e4d5a39506232f"
+  }
+ },
+ "notes": [
+  "The page doesn't show stock; the checkout will.",
+  "The store's return and shipping policy hasn't been read: assume none.",
+  "Stock wasn't shown on the page; marked available in the capture."
+ ],
+ "store_name": "Darn Tough",
+ "errand": "authored-11",
+ "query": "darn tough hiker micro crew midweight cushion men's",
+ "listing": {
+  "offer_id": "of-953ecb662f",
+  "title": "Men's Darn Tough ATC Micro Crew Cushion",
+  "store": "Darn Tough",
+  "price_cents": 2600,
+  "url": "",
+  "rating": 4.9,
+  "review_count": 1400,
+  "sponsored": false,
+  "snippet": "Free delivery on $50+"
+ },
+ "read_at": "2026-12-08T18:33:15.016521+00:00"
+}

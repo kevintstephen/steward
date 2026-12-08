@@ -1,0 +1,63 @@
+{
+ "product": {
+  "offer_id": "o-b62c3ace102f",
+  "title": "DREO 1500W Space Heater for Indoor Use, Portable Heaters with Thermal Sensor for Home,34dB, Digital Display, 12H Timer, 3 Modes for Bedroom, Christmas Gift, Black",
+  "brand": "DREO",
+  "store": "walmart.com",
+  "category": "",
+  "description": "Portable 1500W indoor space heater with thermal sensor, digital display, 12-hour timer, and 3 modes for bedroom or home use. Shown as a sponsored listing on a Walmart Mainstays Heaters category page, marked as was $59.99.",
+  "specs": {
+   "Watts": "1500W",
+   "Noise level": "34dB",
+   "Timer": "12H",
+   "Modes": "3",
+   "Features": "Thermal sensor, digital display",
+   "Color": "Black",
+   "Use": "Indoor, bedroom, home"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "default",
+    "options": {},
+    "price_cents": 2999,
+    "available": true,
+    "url": ""
+   }
+  ],
+  "rating": 4.5,
+  "review_count": 3235,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.walmart.com/browse/home-improvement/mainstays-heaters/1072864_133032_1161932_1085403_5652005",
+  "source": {
+   "url": "https://www.walmart.com/browse/home-improvement/mainstays-heaters/1072864_133032_1161932_1085403_5652005",
+   "fetched_at": "2026-12-08T18:24:12.806703Z",
+   "provider": "page",
+   "extracted_by": "llm",
+   "raw_sha256": "f4f3177741d41015cf5ce934557d56736b384a52759d89508996e7231331ac36"
+  }
+ },
+ "notes": [
+  "Read by a model from the page's text, so check details before relying on them.",
+  "The page doesn't show stock; the checkout will.",
+  "The store's return and shipping policy hasn't been read: assume none.",
+  "Stock wasn't shown on the page; marked available in the capture."
+ ],
+ "store_name": "Walmart",
+ "errand": "authored-07",
+ "query": "best space heater for bedroom under 80",
+ "listing": {
+  "offer_id": "of-505d2b737c",
+  "title": "Mainstays Mini Personal Heater",
+  "store": "Walmart",
+  "price_cents": 1142,
+  "url": "",
+  "rating": 4.1,
+  "review_count": 662,
+  "sponsored": false,
+  "snippet": "Free delivery on $35+"
+ },
+ "read_at": "2026-12-08T18:24:12.844160+00:00"
+}

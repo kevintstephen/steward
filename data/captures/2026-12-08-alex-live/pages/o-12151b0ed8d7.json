@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-12151b0ed8d7",
+  "title": "Charging Station",
+  "brand": "Peak Design",
+  "store": "support.peakdesign.com",
+  "category": "",
+  "description": "The Peak Design Wireless Charging Station 2-in-1 delivers industry-leading dual-device wireless charging power and speed, and that's just the beginning....",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "M-CS-2MC-BK-1",
+    "options": {},
+    "price_cents": 9995,
+    "available": true,
+    "url": "https://support.peakdesign.com/products/charging-station?Color=Black&Title=Default+Title"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://support.peakdesign.com/products/charging-station?Color=Black",
+  "source": {
+   "url": "https://support.peakdesign.com/products/charging-station?Color=Black",
+   "fetched_at": "2026-12-08T18:21:09.700858Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "42e3d5833f4f7c0f207757997385d026206a8064a647eb26817104754f273984"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Peak Design - Global",
+ "errand": "authored-01",
+ "query": "macbook air m3 charger 65w dual usb c",
+ "listing": {
+  "offer_id": "of-ad4ec2c409",
+  "title": "Peak Design Dual Slim Charger",
+  "store": "Peak Design - Global",
+  "price_cents": 6495,
+  "url": "",
+  "rating": 4.9,
+  "review_count": 14,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T18:21:09.713007+00:00"
+}

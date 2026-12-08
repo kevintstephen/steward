@@ -1,0 +1,48 @@
+{
+ "policy": {
+  "store": "relymedia.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": null,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": [
+    "custom items"
+   ]
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://www.relymedia.com/return-refund-policy",
+   "fetched_at": "2026-12-08T18:36:12.106148Z",
+   "raw_sha256": "ae9fd56828e44ad00d0cb49161b38e819eb94d5cd211bfaf55215a7eb5413195"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.free_over_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.window_days",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.final_sale": "Customized items are made to order and cannot be returned unless defective or damaged.",
+  "returns.final_sale_tags": "Since custom items cannot be resold or reused, there are no returns or exchanges for reasons such as needs changed, ordered the wrong quantity or item, or any errors in proof approved.",
+  "returns.return_shipping_cents": "Return of defective, damaged, or non-conforming items is free and there are no restocking fees.",
+  "returns.restocking_fee_pct": "Return of defective, damaged, or non-conforming items is free and there are no restocking fees."
+ },
+ "notes": [],
+ "verified_at": null
+}
