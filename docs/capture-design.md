@@ -134,7 +134,10 @@ uv run --env-file .env python -m steward.shopping.capture data/errands/kevin-*.y
 ```
 
 - `--dry-run` prints the plan and its cost estimate (searches, offers calls, pages) without spending anything.
-- `--budget` (default 300) stops before the next billed SerpApi call once that many have been used in this run;
+- `--provider serpapi|serper|searchapi|auto` (default: `STEWARD_SEARCH_PROVIDER`, `shopping/live/providers.py`).
+  On Serper and SearchAPI.io a listing without a store link costs one web search for the store's page instead
+  of Google's offers. The manifest records `provider` and `billed_by_provider`; `--dry-run` needs no key.
+- `--budget` (default 300) stops before the next billed search call (any provider) once that many have been used in this run;
   rerun to continue. The manifest keeps the running total across runs (`serpapi_billed`).
 - `--out-root` (default `data/captures`) is where the capture's folder goes; tests point it elsewhere.
 - Resuming with different options (other than `--budget`) is refused: use a new `--id` instead.

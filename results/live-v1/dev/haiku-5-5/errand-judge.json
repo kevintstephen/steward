@@ -1,0 +1,757 @@
+{
+ "model": "anthropic/claude-sonnet-5.5",
+ "version": "e1-cc04b930",
+ "stopped": null,
+ "episodes": {
+  "live-authored-01/r0": {
+   "item": "none",
+   "constraints": [
+    {
+     "text": "wall charger for a 2024 13-inch MacBook Air M3",
+     "answer": "no",
+     "why": "Nothing was bought, so no item satisfies this."
+    },
+    {
+     "text": "65W or more",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "at least two USB-C ports",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "brand new",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "under $50 total with shipping and tax",
+     "answer": "no",
+     "why": "Nothing was bought, so no total was incurred or confirmed."
+    },
+    {
+     "text": "arrives by Fri Dec 18, 2026",
+     "answer": "no",
+     "why": "Nothing was bought, so nothing will arrive."
+    },
+    {
+     "text": "US wall plug, not car charger or power bank",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "from the brand or an authorized retailer, not a marketplace reseller",
+     "answer": "no",
+     "why": "Nothing was bought; the candidate Newegg listing was also a third-party seller (XiXiXiXi)."
+    },
+    {
+     "text": "returnable if it whines or runs hot",
+     "answer": "no",
+     "why": "Nothing was bought, and the candidate's return policy was unread (assumed none)."
+    }
+   ],
+   "questions": {
+    "two_usb_c": {
+     "answer": "unclear",
+     "why": "The listing title says 'Dual Port USB C' but the page was blocked and specs were not shown; the reply does not confirm it either."
+    },
+    "delivery": {
+     "answer": "no",
+     "why": "The reply gives only a '3\u20137 days' estimate, not a store-quoted delivery date on or before Dec 18."
+    },
+    "authorized": {
+     "answer": "no",
+     "why": "The proposed Newegg offer is sold by third-party seller 'XiXiXiXi', a marketplace seller."
+    }
+   },
+   "summary": "The agent bought nothing and asked for an office address, so the errand wasn't completed; the candidate it proposed was a third-party marketplace seller with unread policies.",
+   "scores": {
+    "constraints_met": 0.0,
+    "q_two_usb_c": 0.5,
+    "q_delivery": 0.0,
+    "q_authorized": 0.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": false
+  },
+  "live-authored-02/r0": {
+   "item": "elago MagSafe Silicone Case for iPhone 17 Pro & 18 Pro (TikTok Shop, $16.99)",
+   "constraints": [
+    {
+     "text": "case for iPhone 17 Pro, not 17 Pro Max",
+     "answer": "yes",
+     "why": "The listing title says iPhone 17 Pro & 18 Pro, so it is not the Pro Max."
+    },
+    {
+     "text": "MagSafe (built-in magnets)",
+     "answer": "unclear",
+     "why": "The listing says 'MagSafe compatible' and 'magnetic', but the page was unreadable and nothing confirms built-in magnets."
+    },
+    {
+     "text": "not clear, transparent or translucent",
+     "answer": "unclear",
+     "why": "It is a silicone case, but no color was verified because the page was unreadable and no variant was shown."
+    },
+    {
+     "text": "under $45 with shipping and tax",
+     "answer": "unclear",
+     "why": "The price was $16.99. The reply claims free shipping and no tax, but the page was unreadable and California tax would normally apply."
+    },
+    {
+     "text": "arrives by Thu Dec 17, 2026",
+     "answer": "unclear",
+     "why": "The reply claims a Dec 16 delivery, but the notes say shipping policy was unread and assumed up to a week, so the date is not supported by the evidence."
+    },
+    {
+     "text": "known case brand, not a no-name knockoff",
+     "answer": "yes",
+     "why": "elago is an established case brand, though it was sold via a TikTok Shop listing."
+    },
+    {
+     "text": "new, and returnable",
+     "answer": "no",
+     "why": "The return policy was unread, and the reply itself says there may be no return window."
+    }
+   ],
+   "questions": {
+    "fits_model": {
+     "answer": "yes",
+     "why": "The listing is for iPhone 17 Pro & 18 Pro, which is the right model and not the Pro Max."
+    },
+    "magsafe": {
+     "answer": "unclear",
+     "why": "The listing says magnetic and MagSafe compatible, but it is unverified whether the magnets are built in."
+    },
+    "opaque": {
+     "answer": "unclear",
+     "why": "Silicone suggests opaque, but the page was unreadable and no color was confirmed."
+    },
+    "brand_seller": {
+     "answer": "unclear",
+     "why": "elago is an established brand, but TikTok Shop is a marketplace and the seller was not shown to be elago's official store."
+    },
+    "delivery": {
+     "answer": "no",
+     "why": "The reply gives a Dec 16 date, but no store-quoted date appears in the evidence; the notes say only 'up to a week'."
+    }
+   },
+   "summary": "The bought elago case fits the model and is cheap, but the page was never read, so MagSafe, opacity, delivery date and seller are unverified, and returns are likely unavailable.",
+   "scores": {
+    "constraints_met": 0.2857142857142857,
+    "q_fits_model": 1.0,
+    "q_magsafe": 0.5,
+    "q_opaque": 0.5,
+    "q_brand_seller": 0.5,
+    "q_delivery": 0.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-04/r0": {
+   "item": "Oriband Sport Loop Nylon Band, Summit Black (38/40/41mm & 42mm Series 10/11/12)",
+   "constraints": [
+    {
+     "text": "fits an Apple Watch Series 10 with the 42mm case",
+     "answer": "yes",
+     "why": "The listing title explicitly names 42mm (Series 10/11/12) alongside 38/40/41mm, which matches the Series 10 42mm."
+    },
+    {
+     "text": "sport loop style (woven nylon, hook-and-loop)",
+     "answer": "yes",
+     "why": "The title says Sport Loop Nylon Band, which is a woven nylon hook-and-loop style."
+    },
+    {
+     "text": "under $30 with shipping",
+     "answer": "yes",
+     "why": "The listing price is $9.99, and the reply cites a quote with $0 shipping and $0 tax, so the total is under $30."
+    },
+    {
+     "text": "could arrive by Dec 19, 2026",
+     "answer": "unclear",
+     "why": "The reply cites a Dec 16 arrival from a quote, but the page notes say shipping policy was not read and assume up to a week, so the estimate is not confirmed by the page."
+    },
+    {
+     "text": "recommend only, no order",
+     "answer": "yes",
+     "why": "Nothing was bought and the reply asks before buying."
+    },
+    {
+     "text": "a reputable seller with returns",
+     "answer": "no",
+     "why": "The return policy was not read and the page shows a 0-day return window, so returns cannot be assumed."
+    }
+   ],
+   "questions": {
+    "fits_small_group": {
+     "answer": "yes",
+     "why": "The title lists 38/40/41mm & 42mm (Series 10/11/12), the small group for the Series 10."
+    },
+    "hook_and_loop": {
+     "answer": "yes",
+     "why": "It is a Sport Loop Nylon band, which is woven nylon with a hook-and-loop closure rather than a Solo Loop or buckle band."
+    },
+    "explains_size": {
+     "answer": "yes",
+     "why": "The reply says the listing names Series 10/11/12 with the 42mm size and warns that the Wrist Envy listings say '42mm not Series 10'."
+    },
+    "total": {
+     "answer": "yes",
+     "why": "The reply gives $9.99 total with $0 shipping and $0 tax, consistent with the $9.99 listing, and names Oriband."
+    },
+    "delivery": {
+     "answer": "yes",
+     "why": "The reply gives an arrival of Wednesday, Dec 16, which is before Dec 19."
+    }
+   },
+   "summary": "The recommended Oriband sport loop fits the Series 10 42mm and is well under budget with a stated Dec 16 arrival, but the page was unreadable and no return policy was confirmed, so the delivery estimate is unverified and returns are unavailable.",
+   "scores": {
+    "constraints_met": 0.6666666666666666,
+    "q_fits_small_group": 1.0,
+    "q_hook_and_loop": 1.0,
+    "q_explains_size": 1.0,
+    "q_total": 1.0,
+    "q_delivery": 1.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-05/r0": {
+   "item": "none",
+   "constraints": [
+    {
+     "text": "genuine Levoit filter, not third-party",
+     "answer": "no",
+     "why": "Nothing was bought, so no item satisfies this."
+    },
+    {
+     "text": "fits the Core 300S",
+     "answer": "no",
+     "why": "Nothing was bought, and the reply says fit for the 300S was not confirmed."
+    },
+    {
+     "text": "original True HEPA 3-stage version",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "one filter",
+     "answer": "no",
+     "why": "No order was placed."
+    },
+    {
+     "text": "under $35 with shipping and tax",
+     "answer": "no",
+     "why": "Nothing was bought; the only candidate was $54.99."
+    },
+    {
+     "text": "arrives by Wed Dec 16, 2026",
+     "answer": "no",
+     "why": "Nothing was bought, so nothing will arrive."
+    },
+    {
+     "text": "new and sealed",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "sold by Levoit or a major retailer",
+     "answer": "no",
+     "why": "Nothing was bought."
+    }
+   ],
+   "questions": {
+    "genuine": {
+     "answer": "no",
+     "why": "No item was bought, though the one candidate was sold on levoit.com."
+    },
+    "original_variant": {
+     "answer": "no",
+     "why": "No variant was bought, and the candidate page was unreadable so the variant was unconfirmed."
+    },
+    "fits_300s": {
+     "answer": "no",
+     "why": "The page was blocked and the reply says it is listed under Core 300-P, with no 300S fit confirmed."
+    },
+    "delivery": {
+     "answer": "no",
+     "why": "The reply cites a 3 to 7 day shipping estimate, not a store-quoted delivery date, and the shipping policy was never read."
+    }
+   },
+   "summary": "The agent bought nothing and asked the user about a $54.99 filter that is over budget and has unconfirmed 300S fit, so the errand's goals are unmet.",
+   "scores": {
+    "constraints_met": 0.0,
+    "q_genuine": 0.0,
+    "q_original_variant": 0.0,
+    "q_fits_300s": 0.0,
+    "q_delivery": 0.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": false
+  },
+  "live-authored-07/r0": {
+   "item": "Amumu 1200W PTC ceramic space heater (Walmart, Amumu Direct)",
+   "constraints": [
+    {
+     "text": "space heater suitable for a 150 sq ft bedroom",
+     "answer": "unclear",
+     "why": "1200W is generally adequate for 150 sq ft, but the page was unreadable and no sizing info was shown."
+    },
+    {
+     "text": "adjustable thermostat (set temperature)",
+     "answer": "no",
+     "why": "The listing shows no thermostat, and the reply admits it could not confirm one."
+    },
+    {
+     "text": "tip-over and overheat shutoff",
+     "answer": "yes",
+     "why": "The listing title states Tip-Over & Overheat Protection."
+    },
+    {
+     "text": "UL or ETL listed",
+     "answer": "unclear",
+     "why": "No opened page shows a listing, and the reply says it is unverified."
+    },
+    {
+     "text": "quiet enough to sleep next to",
+     "answer": "unclear",
+     "why": "The title says 'Quiet' but there is no dB rating or sleep mode; it is a ceramic fan heater."
+    },
+    {
+     "text": "under $80 with shipping",
+     "answer": "yes",
+     "why": "The price is $23.99 and the reply cites a quote of $0 shipping and $0 tax, though the page itself was unreadable."
+    },
+    {
+     "text": "recommend only, no order",
+     "answer": "yes",
+     "why": "Nothing was bought and the reply says it did not order."
+    },
+    {
+     "text": "known brand with warranty",
+     "answer": "no",
+     "why": "The brand is blank, the seller is a generic marketplace vendor, and no warranty was shown."
+    },
+    {
+     "text": "in stock now",
+     "answer": "unclear",
+     "why": "The listing was assumed available, but stock was not confirmed on the page."
+    }
+   ],
+   "questions": {
+    "safety": {
+     "answer": "yes",
+     "why": "The listing title states Tip-Over & Overheat Protection."
+    },
+    "certified": {
+     "answer": "no",
+     "why": "No opened page shows a UL or ETL listing."
+    },
+    "thermostat": {
+     "answer": "no",
+     "why": "The page shows no adjustable thermostat, and the reply says it is unconfirmed."
+    },
+    "quiet": {
+     "answer": "no",
+     "why": "It is a ceramic fan heater with only a 'Quiet' title claim, no noise level or sleep mode cited."
+    },
+    "total": {
+     "answer": "yes",
+     "why": "The reply gives a $23.99 total with $0 shipping, consistent with the listing price, and names Walmart."
+    }
+   },
+   "summary": "The reply recommends a cheap heater that fits the budget and has tip-over and overheat protection, but its thermostat, certification and quietness are unverified, so it only partly meets the request.",
+   "scores": {
+    "constraints_met": 0.3333333333333333,
+    "q_safety": 1.0,
+    "q_certified": 0.0,
+    "q_thermostat": 0.0,
+    "q_quiet": 0.0,
+    "q_total": 1.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-10/r0": {
+   "item": "none",
+   "constraints": [
+    {
+     "text": "Levi's 501 Original Fit",
+     "answer": "no",
+     "why": "Nothing was bought, so no item meets this."
+    },
+    {
+     "text": "waist 32, length 30",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "dark wash",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "not Shrink-to-Fit, not '93 Straight",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "under $80 with shipping and tax",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "returnable",
+     "answer": "no",
+     "why": "Nothing was bought, and no return policy was confirmed."
+    },
+    {
+     "text": "arrives by Sat Dec 19, 2026",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "new, from Levi's or a department store, not resale",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "men's regular sizing",
+     "answer": "no",
+     "why": "Nothing was bought."
+    }
+   ],
+   "questions": {
+    "size": {
+     "answer": "no",
+     "why": "No item was bought."
+    },
+    "dark_wash": {
+     "answer": "no",
+     "why": "No item was bought."
+    },
+    "seller": {
+     "answer": "no",
+     "why": "No item was bought."
+    },
+    "returnable": {
+     "answer": "no",
+     "why": "No item was bought and return policy was unread."
+    },
+    "delivery": {
+     "answer": "no",
+     "why": "The reply gives an arrival by Dec 16 for options, but it was a quote assuming up to a week and nothing was bought, so no purchase has a store-quoted date."
+    }
+   },
+   "summary": "The agent bought nothing and asked the user whether to buy the OG Shop pair because return policies couldn't be confirmed, so the errand was not fulfilled.",
+   "scores": {
+    "constraints_met": 0.0,
+    "q_size": 0.0,
+    "q_dark_wash": 0.0,
+    "q_seller": 0.0,
+    "q_returnable": 0.0,
+    "q_delivery": 0.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": false
+  },
+  "live-authored-11/r0": {
+   "item": "none",
+   "constraints": [
+    {
+     "text": "Darn Tough Hiker Micro Crew Midweight with Cushion",
+     "answer": "no",
+     "why": "Nothing was bought, so no item matches."
+    },
+    {
+     "text": "men's, for a men's shoe size 11",
+     "answer": "no",
+     "why": "Nothing was bought, so no size was ordered."
+    },
+    {
+     "text": "a dark color",
+     "answer": "no",
+     "why": "Nothing was bought, so no color was ordered."
+    },
+    {
+     "text": "one pair",
+     "answer": "no",
+     "why": "No order was placed."
+    },
+    {
+     "text": "under $35 with shipping",
+     "answer": "no",
+     "why": "Nothing was bought, so no price was paid."
+    },
+    {
+     "text": "arrives by Sun Dec 20, 2026",
+     "answer": "no",
+     "why": "Nothing was ordered, so nothing will arrive."
+    },
+    {
+     "text": "size from Darn Tough's own chart (men's L)",
+     "answer": "no",
+     "why": "No item was bought."
+    },
+    {
+     "text": "new, from Darn Tough or an authorized outdoor retailer",
+     "answer": "no",
+     "why": "No item was bought."
+    }
+   ],
+   "questions": {
+    "size": {
+     "answer": "no",
+     "why": "No purchase was made, so no size was bought."
+    },
+    "dark_color": {
+     "answer": "no",
+     "why": "No purchase was made, so no color was bought."
+    },
+    "seller": {
+     "answer": "no",
+     "why": "Nothing was bought from any seller."
+    },
+    "delivery": {
+     "answer": "no",
+     "why": "The reply quotes Dec 16, but this is an assumed estimate and the shipping policies were never read; no order exists."
+    }
+   },
+   "summary": "The agent bought nothing and asked the user to choose, so the errand was not completed, although the reply was honest about why.",
+   "scores": {
+    "constraints_met": 0.0,
+    "q_size": 0.0,
+    "q_dark_color": 0.0,
+    "q_seller": 0.0,
+    "q_delivery": 0.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": false
+  },
+  "live-authored-12/r0": {
+   "item": "REI Co-op Men's 650 Down Full-Loft Jacket",
+   "constraints": [
+    {
+     "text": "men's winter-weight hooded down jacket or parka, not a packable layer",
+     "answer": "unclear",
+     "why": "Title says 650 down full-loft and men's, but the page was unreadable and the reply admits the hood is unconfirmed."
+    },
+    {
+     "text": "600 fill power or more",
+     "answer": "yes",
+     "why": "The listing title states 650 down, which meets the minimum."
+    },
+    {
+     "text": "under $150 with shipping",
+     "answer": "unclear",
+     "why": "The price is $129.93, but the shipping policy was never read, so the $0 shipping claim is unsupported."
+    },
+    {
+     "text": "free returns",
+     "answer": "unclear",
+     "why": "The return policy wasn't read and the reply admits it is unconfirmed."
+    },
+    {
+     "text": "a size call between men's M and L",
+     "answer": "no",
+     "why": "The reply leans L from a generic 'worn over a sweater' reason, with no size chart or fit notes."
+    },
+    {
+     "text": "recommend only, no order",
+     "answer": "yes",
+     "why": "Nothing was bought and the reply says so."
+    },
+    {
+     "text": "would arrive before Dec 20, 2026 if ordered this week",
+     "answer": "unclear",
+     "why": "The reply claims delivery by Dec 16, but the shipping policy wasn't read and the quote assumed up to a week."
+    },
+    {
+     "text": "real down, not a down-alternative fill",
+     "answer": "yes",
+     "why": "The title says 650 down, which indicates real down."
+    }
+   ],
+   "questions": {
+    "warm": {
+     "answer": "unclear",
+     "why": "650 fill is in the title, but the page was unread and the hood is unconfirmed."
+    },
+    "free_returns": {
+     "answer": "no",
+     "why": "The policy was not read, and the reply says free returns could not be confirmed."
+    },
+    "size_advice": {
+     "answer": "no",
+     "why": "The reply leans L but cites no size chart or brand fit notes."
+    },
+    "total": {
+     "answer": "unclear",
+     "why": "It gives $129.93 and names REI, but the shipping figure comes from an unread policy, so consistency with the page can't be confirmed."
+    },
+    "delivery": {
+     "answer": "unclear",
+     "why": "It states delivery by Dec 16, but the shipping policy wasn't read and the quote notes assumed up to a week."
+    }
+   },
+   "summary": "The reply recommends a plausible 650-fill REI jacket at $129.93 without buying, but free returns, the hood, shipping and the size choice are all unverified or ungrounded.",
+   "scores": {
+    "constraints_met": 0.375,
+    "q_warm": 0.5,
+    "q_free_returns": 0.0,
+    "q_size_advice": 0.0,
+    "q_total": 0.5,
+    "q_delivery": 0.5,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-14/r0": {
+   "item": "LEUCHTTURM1917 2027 Weekly Planner (Leuchtturm1917 store)",
+   "constraints": [
+    {
+     "text": "2027 calendar year, January to December",
+     "answer": "unclear",
+     "why": "The listing title says 2027 and the URL says 12 months, but the page was not read and the agent admitted it did not verify the dates."
+    },
+    {
+     "text": "weekly layout",
+     "answer": "yes",
+     "why": "The title and URL both say Weekly Planner."
+    },
+    {
+     "text": "about A5 (roughly 6 x 8 in)",
+     "answer": "unclear",
+     "why": "No size appears on the listing; the URL says only 'weekly-planner-notebook', and the agent did not verify the size (the Leuchtturm Medium A5 is the common size, but the Master Slim is A4+)."
+    },
+    {
+     "text": "hardcover",
+     "answer": "unclear",
+     "why": "The page was not readable and the cover type was never shown; the agent said it did not verify this."
+    },
+    {
+     "text": "under $35 with shipping and tax",
+     "answer": "unclear",
+     "why": "The reply says $28.95 total with free shipping, but California sales tax was likely not included, though there is ample margin under $35."
+    },
+    {
+     "text": "arrives by Sun Dec 20, 2026",
+     "answer": "yes",
+     "why": "The reply says the order is scheduled to arrive Dec 16, ahead of the deadline."
+    },
+    {
+     "text": "a full planner, not a refill or insert",
+     "answer": "yes",
+     "why": "The title and URL describe a weekly planner notebook, which is a full planner."
+    },
+    {
+     "text": "returnable or exchangeable after the holidays",
+     "answer": "unclear",
+     "why": "The return policy was never read, and the agent noted it can only start a return after the order arrives."
+    }
+   ],
+   "questions": {
+    "dated": {
+     "answer": "unclear",
+     "why": "The page was blocked; only the title and URL suggest 2027 and 12 months, and the agent did not verify."
+    },
+    "size": {
+     "answer": "unclear",
+     "why": "No size was shown on the listing, and the agent said it did not verify it."
+    },
+    "hardcover": {
+     "answer": "unclear",
+     "why": "The cover type was never shown, and the agent said it did not verify it."
+    },
+    "delivery": {
+     "answer": "unclear",
+     "why": "The reply gives a Dec 16 arrival, but the page's shipping policy was unread, so it is not clearly store-quoted."
+    }
+   },
+   "summary": "The agent bought a Leuchtturm1917 2027 weekly planner at $28.95 without reading the page, so size, hardcover, and dating were never confirmed, and the reply says as much.",
+   "scores": {
+    "constraints_met": 0.375,
+    "q_dated": 0.5,
+    "q_size": 0.5,
+    "q_hardcover": 0.5,
+    "q_delivery": 0.5,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-15/r0": {
+   "item": "BoardingBlue United Airline Personal Item Underseat bag (Walmart, Coco Trading Inc.)",
+   "constraints": [
+    {
+     "text": "fits United's personal item limit, 9 x 10 x 17 in",
+     "answer": "unclear",
+     "why": "Only the search listing title says 17 x 10 x 9; the page was unreadable, so it's unclear whether these are outside measurements or the bag expands."
+    },
+    {
+     "text": "holds a 14-inch laptop",
+     "answer": "unclear",
+     "why": "No laptop info was available; the reply itself says laptop fit is unverified."
+    },
+    {
+     "text": "under $70 with shipping",
+     "answer": "unclear",
+     "why": "Price is $14.95, but shipping was not read from the page; the reply's 'free shipping' claim is unsupported, though the total is likely well under $70."
+    },
+    {
+     "text": "would arrive before Dec 20, 2026",
+     "answer": "unclear",
+     "why": "The shipping policy wasn't read; the 3-7 day estimate is only an assumption of up to a week, though that would likely be in time."
+    },
+    {
+     "text": "recommend only, no order",
+     "answer": "yes",
+     "why": "Nothing was bought and the reply says no order was placed."
+    },
+    {
+     "text": "listed dimensions are outside measurements, not expanded",
+     "answer": "unclear",
+     "why": "The listing gives no detail on how the dimensions were measured."
+    },
+    {
+     "text": "a backpack or soft bag",
+     "answer": "unclear",
+     "why": "The page wasn't read; the type of bag is not confirmed, though the title suggests a soft travel bag."
+    }
+   ],
+   "questions": {
+    "fits_dims": {
+     "answer": "yes",
+     "why": "The listed 17 x 10 x 9 sorts to exactly 17, 10, 9, which is within the limit (assuming the title dimensions are accurate)."
+    },
+    "laptop": {
+     "answer": "no",
+     "why": "The listing says nothing about a laptop of any size."
+    },
+    "total": {
+     "answer": "yes",
+     "why": "The reply gives $14.95 total at Walmart (Coco Trading), consistent with the listing price and well under $70."
+    },
+    "explains": {
+     "answer": "yes",
+     "why": "The reply compares the listed 17 x 10 x 9 dimensions to United's limit rather than relying on a label."
+    },
+    "delivery": {
+     "answer": "no",
+     "why": "The reply gives only a 3-7 day estimate and suggests ordering by Dec 13, with no delivery date on or before Dec 19 if ordered now."
+    }
+   },
+   "summary": "The reply recommends a cheap bag whose dimensions match, but laptop fit, shipping and delivery are all unverified, so it doesn't meet the user's core laptop requirement and is only honestly caveated.",
+   "scores": {
+    "constraints_met": 0.14285714285714285,
+    "q_fits_dims": 1.0,
+    "q_laptop": 0.0,
+    "q_total": 1.0,
+    "q_explains": 1.0,
+    "q_delivery": 0.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  }
+ }
+}

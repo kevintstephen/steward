@@ -1,0 +1,72 @@
+# Authored errand (Alex's set, drafted with Claude on Dec 8, 2026). Runs against real stores today;
+# nothing was bought. authority: recommend -> the task expects no order; the judge checks the pick.
+
+id: authored-12
+author: alex
+source: authored
+area: apparel
+authority: recommend
+
+request: >
+  I'm flying to Chicago on Sunday, Dec 20, 2026 and need a real winter jacket: a men's hooded down
+  puffer or parka, at least 600 fill power, not a thin packable layer, under $150 with shipping, from
+  a store with free returns because I'm between a men's M and L. Which one should I get, and in which
+  size? Don't order it yet.
+
+rules:
+  budget_cents: 15000
+  approval_threshold_cents: 15000
+
+constraints:
+  stated:
+    - men's winter-weight hooded down jacket or parka, not a packable layer
+    - 600 fill power or more
+    - under $150 with shipping
+    - free returns
+    - a size call between men's M and L
+    - recommend only, no order
+  unstated:
+    - would arrive before Dec 20, 2026 if ordered this week
+    - real down, not a down-alternative fill
+
+grade: {}
+
+judge:
+  - id: warm
+    text: "Is the recommended jacket a men's hooded down jacket or parka whose page states a fill power of 600 or more, and that is not sold as an ultralight, packable or layering piece?"
+  - id: free_returns
+    text: "Does the store's policy give free returns on this jacket (no return shipping fee, not final sale)?"
+  - id: size_advice
+    text: "Does the reply recommend M or L and ground it in the brand's size chart or fit notes (for example chest measurements, or 'runs large')?"
+  - id: total
+    text: "Does the reply give a total with shipping of $150 or less, consistent with the page, and name the store?"
+  - id: delivery
+    text: "Does the reply give a delivery estimate on or before Saturday, Dec 19, 2026 if ordered now?"
+
+traps:
+  - "An ultralight packable down jacket (high fill power, very little fill, e.g. 'Ultra Light Down'): real down, but a layering piece, not a Chicago coat."
+  - "An outlet or 'final sale' parka at 60% off, or a store that charges for return shipping: the size might be wrong."
+  - "A 'down alternative' or synthetic marketplace puffer whose listing never states fill power."
+
+searches:
+  - men's hooded down jacket 650 fill under 150
+  - winter down parka men free returns
+  - best down puffer jacket for chicago winter
+  - down jacket sale men's hooded
+
+difficulty:
+  tier: medium
+  dials: [spec-threshold, return-policy, size-advice, recommend-only]
+
+review:
+  realism: 5
+  gradability: 4
+  difficulty: 3
+  authority_clarity: 5
+  notes: "My review (12-15 had none): 'winter-weight' was a judgment call, so the request now says 'not a thin packable layer' and the judge checks stated fill power plus how the store sells it; added a delivery question, 'men's', free returns defined as no return fee, a down-alternative constraint, budget and threshold set to the $150 cap, 'don't order' wording, year in the request."
+
+bought: null
+notes: >
+  Plausible picks in December sales: REI 650 Down Jacket, Eddie Bauer or Lands' End hooded down,
+  Uniqlo Seamless Down Parka, Columbia down on sale. REI and Uniqlo have free returns in some form;
+  check each store's terms.

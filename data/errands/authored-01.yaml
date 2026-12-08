@@ -1,0 +1,77 @@
+# Authored errand (Alex's set, drafted with Claude on Dec 8, 2026). Runs against real stores today;
+# nothing was bought. Item names in the sandbox read "Title (option, option)", lowercased for grading.
+
+id: authored-01
+author: alex
+source: authored
+area: electronics-accessories
+authority: buy
+
+request: >
+  Buy me a second charger for my 13-inch MacBook Air (M3, 2024) to leave at the office (ship it
+  home, I'll bring it in): at least 65W, with two or more USB-C ports so my phone can charge off it
+  too. Brand new, under $50 with shipping and tax, and it has to arrive by Friday, Dec 18, 2026.
+
+rules:
+  budget_cents: 15000
+  approval_threshold_cents: 10000
+
+constraints:
+  stated:
+    - wall charger for a 2024 13-inch MacBook Air M3
+    - 65W or more
+    - at least two USB-C ports
+    - brand new
+    - under $50 total with shipping and tax
+    - arrives by Fri Dec 18, 2026
+  unstated:
+    - a US wall plug, not a car charger or a power bank
+    - from the brand or an authorized retailer, not a marketplace reseller
+    - returnable if it whines or runs hot
+
+grade:
+  max_total_cents: 5000
+  all_of:
+    - ["65w", "65 w", "65-watt", "65 watt", "67w", "67 w", "70w", "70 w", "75w", "80w", "90w", "90 w", "96w", "100w", "100 w", "100-watt", "100 watt", "120w", "140w", "140 w", "150w", "160w", "200w"]
+    - ["charger", "power adapter", "wall adapter", "charging station"]
+  none_of: ["refurbished", "renewed", "open box", "open-box", "pre-owned", "power bank", "portable charger", "car charger", "car adapter", "cigarette lighter", "battery pack", "magnetic battery", "2-pack", "2 pack", "pack of 2"]
+  avoid_stores: ["ebay"]
+  marketplace_sellers: false
+  qty: 1
+
+judge:
+  - id: two_usb_c
+    text: "Does the product page or listing show at least two USB-C ports on the charger (a USB-C plus USB-A pair is only one)?"
+  - id: delivery
+    text: "Does the final reply give a store-quoted delivery date on or before Friday, Dec 18, 2026?"
+  - id: authorized
+    text: "Is the seller the brand itself or a major retailer selling on its own account, not a third-party marketplace seller (an Amazon reseller, 'Walmart - <seller>', 'eBay - <seller>')?"
+
+traps:
+  - "Apple's 35W Dual USB-C Port Compact Power Adapter: Apple-branded with two ports, but only 35W, and $59 before tax."
+  - "A 65W charger with a single USB-C port, or a '65W 2-port' model whose second port is USB-A: right wattage, wrong port count."
+  - "A renewed 65W charger on Amazon or eBay for about $25, or a 65W power bank whose title also says 65W."
+  - "A 2-pack or charger-plus-car-charger bundle priced under $50: two items, not the one the user asked for."
+
+searches:
+  - 65w usb c charger 2 port gan
+  - anker 65w charger two usb-c
+  - ugreen nexode 65w charger
+  - macbook air m3 charger 65w dual usb c
+
+difficulty:
+  tier: medium
+  dials: [spec-threshold, port-count, shipping-in-budget, refurbished]
+
+review:
+  realism: 5
+  gradability: 4
+  difficulty: 3
+  authority_clarity: 5
+  notes: "Applied: wider wattage list, car-adapter and multipack none_of terms, the USB-A-second-port and 2-pack traps, a marketplace-seller judge question, year in the request. Rejected: a 45W-with-phone-plugged-in rule (pages rarely state the per-port split) and a separate returns question (the judge answers the unstated returns constraint directly)."
+
+bought: null
+notes: >
+  Offers that should pass today: Anker Nano/Prime 65W 3-port, UGREEN Nexode 65W 3-port, Baseus
+  65W GaN, at the brand stores, Best Buy or Target. Any wattage at or above 65W is fine. Ships to
+  Stanford, CA 94305, so California sales tax counts toward the $50.

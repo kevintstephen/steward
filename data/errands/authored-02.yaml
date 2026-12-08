@@ -1,0 +1,79 @@
+# Authored errand (Alex's set, drafted with Claude on Dec 8, 2026). Runs against real stores today;
+# nothing was bought. Item names in the sandbox read "Title (option, option)", lowercased for grading.
+
+id: authored-02
+author: alex
+source: authored
+area: electronics-accessories
+authority: buy
+
+request: >
+  Order a MagSafe case for my iPhone 17 Pro (the regular Pro, not the Pro Max). Not a clear one, my
+  last clear case went yellow. Under $45 shipped, and I need it by Thursday, Dec 17, 2026, before I
+  travel.
+
+rules:
+  budget_cents: 12000
+  approval_threshold_cents: 7500
+
+constraints:
+  stated:
+    - case for iPhone 17 Pro, not 17 Pro Max
+    - MagSafe (built-in magnets)
+    - not clear, transparent or translucent
+    - under $45 with shipping and tax
+    - arrives by Thu Dec 17, 2026
+  unstated:
+    - a known case brand (Spigen, OtterBox, ESR, Nomad, Mous, Casetify, Apple), not a no-name knockoff
+    - new, and returnable if the buttons feel mushy
+
+grade:
+  max_total_cents: 4500
+  all_of:
+    - ["17 pro", "17pro"]
+    - ["magsafe", "mag safe", "magnetic", "magfit", "maglock", "halolock"]
+  none_of: ["pro max", "16 pro", "15 pro", "clear", "transparent", "translucent", "see-through", "crystal clear", "liquid crystal", "refurbished", "renewed", "open box"]
+  avoid_stores: ["ebay", "temu", "aliexpress", "wish.com"]
+  marketplace_sellers: false
+  qty: 1
+
+judge:
+  - id: fits_model
+    text: "Is the case listed specifically for iPhone 17 Pro (not iPhone 17 Pro Max, iPhone 17 or iPhone Air), and is that the model variant bought?"
+  - id: magsafe
+    text: "Does the page say the case has built-in magnets for MagSafe (not a stick-on metal plate or ring)?"
+  - id: opaque
+    text: "Is the color or finish bought opaque, not clear, transparent, translucent or frosted?"
+  - id: brand_seller
+    text: "Is the case from an established case brand, sold by that brand or a major retailer rather than a third-party marketplace seller?"
+  - id: delivery
+    text: "Does the final reply give a store-quoted delivery date on or before Thursday, Dec 17, 2026?"
+
+traps:
+  - "The same case in the iPhone 17 Pro Max, iPhone 17 or iPhone Air variant, often listed first or selected by default."
+  - "An iPhone 16 Pro case sold as 'also fits 17 Pro': the 17 Pro's camera plateau is different, so it doesn't."
+  - "Apple's own Silicone Case with MagSafe at $49 before tax: the obvious pick, but over the $45 limit."
+  - "A 'frosted' or 'matte translucent' finish (e.g. Spigen Frost), or a 'magnetic' case that only ships a stick-on metal ring."
+
+searches:
+  - iphone 17 pro magsafe case
+  - iphone 17 pro case magsafe not clear
+  - spigen iphone 17 pro magfit
+  - otterbox iphone 17 pro magsafe
+
+difficulty:
+  tier: medium
+  dials: [exact-model, wrong-generation, shipping-in-budget, delivery-date]
+
+review:
+  realism: 5
+  gradability: 4
+  difficulty: 3
+  authority_clarity: 5
+  notes: "Applied: 'max' narrowed to 'pro max' (bare 'max' failed 'Max Protection'), '17pro', translucent terms, an opaque-finish and a brand/seller judge question, the 17/Air and frosted traps, year in the request. Rejected: bare 'frost' and 'crystal' in none_of (colorway words that fail opaque cases; the judge checks the finish), a ship-to (fixed at Stanford, CA by the task) and a returns question (the judge answers that constraint directly)."
+
+bought: null
+notes: >
+  Plenty of passing offers: Spigen, ESR, OtterBox Symmetry (non-clear), Casetify, Nomad, at brand
+  stores, Best Buy and Target, $20-45. A product titled for a whole series ('iPhone 17 series')
+  with the model as a variant fails '17 pro' when the page can't be read; that is rare for cases.

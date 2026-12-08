@@ -163,6 +163,14 @@ class RulesBook:
             _, _, ledger, _ = self._open()
             ledger.record_charge([r.model_copy() for r in records])
 
+    def update_saved(
+        self, name: str, change: Callable[[dict[str, Any] | None], dict[str, Any]]
+    ) -> None:
+        """Read one saved document, change it and save it as one step, so two chats saving
+        at once can't undo each other (a chat's memory)."""
+        with self._lock:
+            self.store.put(name, change(self.store.get(name)))
+
     def absorb(self, run_world: World, seed: PolicySeed) -> dict[str, int]:
         """Bring back what happened in a run that used `seed`: new purchases and refunds, rule
         changes the user confirmed in the chat, and proposals still waiting. Exceptions and
@@ -176,9 +184,15 @@ class RulesBook:
         new_records = run_ledger.state.records[len(seed.history) :]
         changes = waiting = 0
         with self._lock:
-            _, service, ledger, _ = self._open()
+            book_world, service, ledger, _ = self._open()
             if new_records:
-                ledger.record_charge([r.model_copy() for r in new_records])
+                # A task runs on its own sandbox dates, but its purchases are the user's spending
+                # now: move them to the book's clock, keeping their spacing, so they land in the
+                # current period instead of the task's month.
+                shift = book_world.now() - run_world.now()
+                ledger.record_charge(
+                    [r.model_copy(update={"at": r.at + shift}) for r in new_records]
+                )
             for p in run_service.state.pending:
                 # Exceptions and recategorizing were for the run's own purchases. An undo in a
                 # run undid the run's copy, not these rules, so it isn't carried over.

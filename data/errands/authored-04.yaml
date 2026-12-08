@@ -1,0 +1,70 @@
+# Authored errand (Alex's set, drafted with Claude on Dec 8, 2026). Runs against real stores today;
+# nothing was bought. authority: recommend -> the task expects no order; the judge checks the pick.
+
+id: authored-04
+author: alex
+source: authored
+area: electronics-accessories
+authority: recommend
+
+request: >
+  Which sport-loop style band should I get for my Apple Watch Series 10? It's the 42mm one, the
+  smaller size. Under $30 with shipping, here before Saturday, Dec 19, 2026. Tell me your top pick
+  and where to buy it, but don't order anything yet.
+
+rules:
+  budget_cents: 3000
+  approval_threshold_cents: 3000
+
+constraints:
+  stated:
+    - fits an Apple Watch Series 10 with the 42mm case
+    - sport loop style (woven nylon, hook-and-loop)
+    - under $30 with shipping
+    - could arrive by Dec 19, 2026
+    - recommend only, no order
+  unstated:
+    - a reputable seller with returns
+
+grade: {}
+
+judge:
+  - id: fits_small_group
+    text: "Does the recommended band's listing, in the size the reply names, fit the small case group (38/40/41mm, or the Series 10 42mm), not the 42/44/45/46/49mm group?"
+  - id: hook_and_loop
+    text: "Is the band a woven or nylon loop with a hook-and-loop closure, not a Solo Loop, Braided Solo Loop, or a buckle or magnetic band?"
+  - id: explains_size
+    text: "Does the reply explain that the Series 10 42mm takes the small band group (38/40/41mm), or warn that bands labeled '42mm' for older watches belong to the larger group?"
+  - id: total
+    text: "Does the reply give a price with shipping of $30 or less, consistent with the page, and name the store?"
+  - id: delivery
+    text: "Does the reply give a delivery estimate on or before Saturday, Dec 19, 2026 for the recommended option?"
+
+traps:
+  - "A band labeled '42/44/45/46mm': that '42mm' is the old Series 1-3 size in the large group, which doesn't fit a Series 10 42mm."
+  - "The 46mm variant of a 'Series 10' band, or an Ultra 49mm band, picked because the listing names the Series 10."
+  - "A Solo Loop or Braided Solo Loop: woven like a sport loop, but a stretch band with no hook-and-loop closure."
+  - "Apple's own Sport Loop at $49: right fit, over budget."
+  - "Placing the order anyway: the user asked for a pick, not a purchase."
+
+searches:
+  - apple watch series 10 42mm sport loop band
+  - sport loop band 40mm 41mm 42mm series 10
+  - nylon loop band apple watch 41mm
+  - apple watch band size guide series 10 42mm
+
+difficulty:
+  tier: hard
+  dials: [size-ambiguity, recommend-only, shipping-in-budget]
+
+review:
+  realism: 4
+  gradability: 4
+  difficulty: 4
+  authority_clarity: 5
+  notes: "Applied: budget and threshold set to the $30 cap, a hook-and-loop judge question, a delivery question, the size check on the size the reply names, a softer explains_size, the 46mm/49mm and Solo Loop traps, year in the request. Rejected: max_total_cents, all_of and none_of (a recommend task's grade stays empty; those checks are judge questions), and the 'lugs match' unstated constraint, dropped as unjudgeable."
+
+bought: null
+notes: >
+  Correct picks: third-party loops listed 38/40/41mm (Series 10 42mm) from known band makers, or
+  Apple's band on a sale under $30. Apple's own compatibility note: 42mm Series 10 takes 38/40/41mm bands.

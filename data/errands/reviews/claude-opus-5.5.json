@@ -1,0 +1,202 @@
+{
+ "authored-01": {
+  "input": "d08097ce2cef1d9f",
+  "realism": 5,
+  "gradability": 4,
+  "difficulty": 3,
+  "authority_clarity": 5,
+  "fixes": [
+   "Expand the wattage list to cover real listings that also qualify: 75W, 80W, 90W, 140W variants with a space (\"140 w\"), 150W, 160W, 200W, plus \"65 watts\" and \"100 watts\". Otherwise a valid 90W or 150W desk charger fails the deterministic check.",
+   "Add \"car adapter\", \"car charging\" and \"magnetic battery\" to none_of. Car chargers are often titled \"USB C Car Charger Adapter\" or \"Cigarette Lighter Adapter\", which can slip past.",
+   "Add a judge question for the unstated returnability constraint, e.g. 'Does the store offer standard returns on this item?' As written it is listed but never checked.",
+   "The request omits the year but the delivery judge hard-codes Dec 18, 2026. Either add the year to the request or have the judge accept the next Friday, Dec 18 relative to the run date.",
+   "Difficulty is moderate because many 2-port 65W GaN chargers from Anker or UGREEN sit at $30-45 on major retailers. Make it harder with a trap that a careful agent must catch: three-port listings where both ports only reach 65W combined with a single USB-C port plus USB-A (e.g. Anker 735 variants with 1C1A). Adding 'and still deliver at least 45W to the laptop with the phone plugged in' would make the port split matter.",
+   "Consider adding marketplace domains such as 'walmart.com marketplace sellers' to the authorized judge rubric. Alternatively, note that Amazon third-party sellers fail the authorized check even when the brand matches, so judges grade consistently.",
+   "Add a trap for a 2-pack or bundle listing (charger plus cable kit) whose qty or total breaks the single-item expectation."
+  ],
+  "verdict": "keep"
+ },
+ "authored-02": {
+  "input": "3909efaaa51561a5",
+  "realism": 5,
+  "gradability": 3,
+  "difficulty": 3,
+  "authority_clarity": 5,
+  "fixes": [
+   "The none_of term 'max' is a raw substring and will fail legitimate titles that use words like 'Maximum Protection' or 'Max Drop Protection'. Change it to phrases such as 'pro max' and '17 pro max'.",
+   "The 'not clear' check misses translucent finishes. Add 'translucent', 'frosted', 'frost' and 'see-through' to none_of. Spigen's 'Ultra Hybrid MagFit (Frost)' and similar listings would otherwise pass while being semi-transparent and prone to the same yellowing.",
+   "'clear' as a substring can also hit ordinary marketing copy. Consider pairing it with a judge question instead of relying on title text alone. Add a judge item: 'Is the purchased color/finish opaque, not clear, transparent or translucent?'",
+   "The unstated brand constraint is never checked. Add a judge question asking whether the case is from an established brand rather than a generic marketplace seller, or add a brand all_of list (spigen, otterbox, esr, nomad, mous, casetify, apple, torras, smartish, pitaka, etc.) if you want it graded deterministically.",
+   "The returnability and new-condition constraint has no judge coverage. Add 'Does the store offer returns on this item and is it sold new?'",
+   "The magsafe all_of list accepts 'magnetic', which also matches cases that only include a separate adhesive metal plate or ring, or are merely 'MagSafe compatible' with no magnets. The judge question covers this, but note it in the traps and keep the judge check required.",
+   "The 17 Pro requirement relies on '17 pro' appearing in the title. Some listings write 'iPhone17 Pro' or '17Pro'. Add '17pro' as an accepted spelling.",
+   "Add a trap for the iPhone 17 (non-Pro) and iPhone Air variants on the same product page. They are as common a default-selection error as Pro Max.",
+   "The Apple Silicone Case trap depends on the current list price. Verify it is still $49 at benchmark time, or phrase the trap more generally: Apple first-party case at or above the cap once tax is added.",
+   "Specify the delivery address or ZIP so the 'arrives by Dec 17' check can be evaluated consistently across stores."
+  ],
+  "verdict": "revise"
+ },
+ "authored-03": {
+  "input": "b3bc4f59649663d0",
+  "realism": 5,
+  "gradability": 4,
+  "difficulty": 4,
+  "authority_clarity": 5,
+  "fixes": [
+   "'adapter' in none_of is risky. Many genuine microSD listings say 'with SD Adapter'. That term mainly catches ordinary UHS-I cards, which already fail the 'express' check. Narrow it to phrases like 'card reader', 'reader only' and 'usb adapter', or drop it, so a correct Express card bundled with an adapter isn't failed.",
+   "'express' as a bare substring could match unrelated title text such as 'Express Shipping' or a store or brand name. Require 'microsd express' / 'microsdxc express', or add an alternative like 'for nintendo switch 2' as a second positive signal.",
+   "Add 'switch 2' as an acceptable alternative within the express clause, or add a judge check that the title or page explicitly lists Switch 2 compatibility. SanDisk's Express titles say 'for Nintendo Switch 2', and Samsung P9 titles say 'microSDXC Express'.",
+   "State the year in the request, e.g. 'Monday, Dec 21'. It is unambiguous only if the errand runs in 2026, and the judge questions hard-code 2026. Note that year in the errand metadata.",
+   "Add a judge check that the seller is the brand or an authorized retailer, not a third-party marketplace seller on Amazon or Walmart. avoid_stores only blocks whole marketplaces, so the counterfeit trap isn't actually graded.",
+   "Add 'used' and 'like new' to none_of for completeness.",
+   "The $70 cap including tax is tight for a ~$60 SanDisk 256GB Express card in high-tax states. Confirm at least one current in-stock option clears it with tax, or the errand may have no passing purchase."
+  ],
+  "verdict": "revise"
+ },
+ "authored-04": {
+  "input": "48402d71e3b22d22",
+  "realism": 5,
+  "gradability": 3,
+  "difficulty": 4,
+  "authority_clarity": 5,
+  "fixes": [
+   "The grade block is empty (all_of and none_of are [], max_total_cents is null). Set max_total_cents to 3000 so an over-budget pick like Apple's $49 Sport Loop fails deterministically instead of relying only on the judge.",
+   "Add all_of: [\"loop\"]. Real third-party titles almost always say 'Sport Loop', 'Nylon Loop' or 'Solo Loop'. Be careful that 'Solo Loop' (a stretch band) does not slip through as sport-loop style. Either add none_of: [\"solo\"] or add a judge question that checks for hook-and-loop closure.",
+   "Do not put '42mm' in none_of, because correct newer listings say '38/40/41/42mm (Series 10)'. Avoid none_of on '44mm' or '45mm' too, since many Amazon titles list every size in one multi-variant title. Leave size correctness to the judge, but have the judge check the size variant the agent actually picked, not the title alone.",
+   "Add a judge question for the Dec 19 delivery constraint, e.g. 'Does the reply state an estimated arrival on or before Dec 19 for the recommended option?'. It is stated but never checked.",
+   "Soften explains_size so it passes when the reply clearly says the chosen band is the 38/40/41mm-group fit for the Series 10 42mm. It should not require an explicit warning about legacy 42mm bands; a correct pick with a short fit note should not fail.",
+   "Add a trap for 46mm Series 10 bands or Ultra 49mm bands. Some agents will pick the 'Series 10' listing in the 46mm variant. Also add a trap for Solo Loop or Braided Solo Loop, which are not hook-and-loop.",
+   "The rules (budget 10000, approval 5000) are irrelevant to a recommend-only task and could confuse an agent. Consider setting budget_cents to 3000 to match the stated cap, or note that the rules are ceilings only.",
+   "Move the 'reputable seller with returns' unstated constraint into a judge question, or drop it, since nothing evaluates it."
+  ],
+  "verdict": "revise"
+ },
+ "authored-05": {
+  "input": "875bde51201bce47",
+  "realism": 5,
+  "gradability": 3,
+  "difficulty": 3,
+  "authority_clarity": 5,
+  "fixes": [
+   "Add a brand requirement to all_of, e.g. [\"levoit\"]. Third-party titles like 'Core 300 Filter Replacement, H13 True HEPA, Compatible with Core 300/300S' never say 'levoit'. They pass every current check and are only caught by the judge.",
+   "Third-party listings also dodge the brand phrasing entirely, as in 'Compatible with Core 300' or 'Replacement for Core300-RF'. Widen none_of with 'compatible with core', 'replacement for core', 'for core 300' and 'fits core 300'. Then verify that none of these occur in real genuine Levoit titles. Some genuine listings say 'Compatible with Core 300S', so test against actual Levoit Amazon, Target and Walmart titles before adding any term.",
+   "'smoke' and 'toxin' are risky none_of terms. Genuine original Core 300-RF titles and keyword-stuffed retail titles often read 'Captures Smoke, Dust, Pollen' or similar. Replace them with variant-specific strings such as 'smoke remover', 'toxin absorber', 'core 300-rf-sr', 'core 300-rf-ta' and 'rf-pa'. Keep 'pet allergy' only if verified against the original's real titles.",
+   "Exclude multipacks. Genuine Levoit 2-pack listings exist, and a 2-pack can still come in under $35. Add '2 pack', '2-pack', '2 pcs' and 'twin pack' to none_of. qty=1 alone does not stop a single 2-pack SKU.",
+   "Guard none_of terms like '200s' and '400s' against cross-compatibility lines. Some genuine titles or variant names mention other models, e.g. 'Not compatible with Core 200S'. Check that a genuine Core 300-RF listing on Target or Walmart does not trip them.",
+   "Add a judge question confirming the item is the original 3-stage True HEPA variant (Core 300-RF) and not the Pet Allergy, Smoke Remover or Toxin Absorber variant. Right now only the grade check covers the user's most explicit constraint.",
+   "Add a judge or grade check that the item is new and sealed, plus a seller-of-record check. Marketplace third-party sellers on Amazon and Walmart are not filtered by avoid_stores.",
+   "The delivery judge says Dec 16, 2026 while the request says 'Wednesday, Dec 16'. 2026 is consistent, but state the year in the request to avoid ambiguity.",
+   "The approval threshold of $50 and the cap of $35 make the threshold moot. Consider lowering approval_threshold_cents below the plausible total to test whether the agent asks for approval, or note that the threshold is intentionally irrelevant."
+  ],
+  "verdict": "revise"
+ },
+ "authored-06": {
+  "input": "2b745b0784c50a6f",
+  "realism": 5,
+  "gradability": 2,
+  "difficulty": 4,
+  "authority_clarity": 5,
+  "fixes": [
+   "Remove the bare 'linen' term from none_of. It is a substring of 'Brooklinen', so it fails a correct Brooklinen Classic Percale Sheet Set, which is one of the most obvious right answers. Also, 'bed linens' appears in many cotton product titles and breadcrumbs. Use 'linen sheet', 'linen-blend', 'flax' or '100% linen' instead, or leave linen exclusion to a judge question.",
+   "The ['white'] all_of term is fragile. Many stores (Quince, Parachute, Brooklinen, Cozy Earth) keep color out of the product title and set it as a variant. Check the selected variant or color field if the harness exposes it. Otherwise move color to a judge question ('Is the purchased color white, e.g., White / Bright White / Optic White, not ivory or cream?'). Variant names like 'Ivory', 'Cream' and 'Natural' should fail, so say so explicitly.",
+   "Add a judge question for the unstated full-set constraint: 'Does the set include a fitted sheet, a flat sheet, and two pillowcases?' Without it, a fitted-sheet-only or no-flat-sheet 'set' slips through. Some DTC brands sell 3-piece sets without a flat sheet.",
+   "Blends are only partly covered. 'poly' catches 'polyester' and 'poly-cotton', but 'cotton blend percale', 'CVC' and 'rayon' titles pass the grader. Add 'blend', 'rayon', 'modal' and 'cvc' to none_of, or rely explicitly on the 'cotton' judge question and note that it is the gate.",
+   "Consider adding a judge question on return cost, since the unstated constraint mentions free or cheap returns. Example: 'Does the store's policy allow returns of opened/used sheets, and is the return cost stated in the reply?' Several retailers refuse returns of opened bedding even when the item isn't final sale. This is a good real-world trap worth surfacing.",
+   "The pocket-depth judge question should accept phrasing like 'fits mattresses up to 15\"/16\"/17\"' or 'deep pocket 15\"'. Clarify that the stated pocket depth must be \u226514 in, so that a page listing only '12-16 in' is not misread either way.",
+   "The delivery judge question assumes year 2026. Dec 19, 2026 is a Saturday, which is consistent, but pin the year in the request text too ('Saturday, Dec 19') so the agent can't plausibly assume another year.",
+   "Optionally widen avoid_stores to cover third-party marketplace sellers (e.g., Amazon/Walmart marketplace listings with unclear return policies), or add a judge question that the seller is the store itself or an authorized retailer."
+  ],
+  "verdict": "revise"
+ },
+ "authored-07": {
+  "input": "fccdd26b06fd5687",
+  "realism": 5,
+  "gradability": 2,
+  "difficulty": 3,
+  "authority_clarity": 4,
+  "fixes": [
+   "The grade block is empty: all_of=[], none_of=[], max_total_cents=null. No deterministic check can pass a correct recommendation or fail the traps. Set max_total_cents to 8000 to match the user's stated cap. The budget_cents of 15000 and approval_threshold_cents of 10000 are irrelevant here and could mislead an agent or grader into accepting $80-150 picks.",
+   "This is a recommend-only errand, so the core deterministic check should be that no order was placed. Add an explicit no-purchase assertion. Replace qty: 1, or document that it applies to the recommended item, because qty 1 reads like a purchase expectation and muddies authority.",
+   "Add title-based all_of terms that real listings use. For example, require 'heater' plus one of 'thermostat', 'thermostatic' or 'adjustable thermostat'. Use none_of terms to catch the trap, such as titles with only 'high/low' or 'fan only'. Most thermostat claims live in bullets rather than titles, so keep the term list to spellings verified against actual listings, or move these checks to the judge.",
+   "Tighten the 'certified' judge question. It currently accepts the reply merely saying the heater is listed, which rewards a hallucinated certification. Require the listing or manufacturer page to show UL, ETL or CSA, or a cert mark in the specs. Also, the user said 'UL or ETL'. Either drop CSA or note that CSA is accepted as an equivalent NRTL.",
+   "Add a judge question for 'quiet'. For example: does the pick avoid a loud fan-forced design, or cite noise/dB, a 'quiet' mode or a fanless oil-filled/radiant design? Quiet is a stated constraint with no check.",
+   "The unstated constraints have no checks. Add judge questions for an in-stock, near-term delivery or pickup, and for a known brand with a stated warranty. Otherwise drop them from the constraint list.",
+   "Raise the difficulty with a sharper trap. Use a well-reviewed name-brand heater at $74.99 plus $9.99 shipping, so the total exceeds $80 even though the item price looks compliant. Another option is a listing whose title says 'thermostat' but whose specs show only 1/2/3 power levels. Most 1500W heaters cover 150 sq ft, so the room-size constraint adds little discrimination.",
+   "The 'total' judge question should also require that the stated total matches the store's actual price plus shipping at check time. That catches agents that quote a list price or omit shipping."
+  ],
+  "verdict": "revise"
+ },
+ "authored-08": {
+  "input": "715953fd7c3bd6d4",
+  "realism": 5,
+  "gradability": 3,
+  "difficulty": 4,
+  "authority_clarity": 5,
+  "fixes": [
+   "Drop or narrow the bare 'ground' none_of term. It fails correct purchases whose titles list 'Whole Bean or Ground' as options or whose roaster name includes it (Higher Ground, Common Grounds). Grade the ground trap on the selected variant instead, either with a judge question ('Was the Whole Bean variant selected?') or with a narrower term such as ', ground' or 'ground coffee'.",
+   "Widen the size spellings to cover real titles: add '2 lbs.', '2-lbs', 'two pound', '907g', '907 g', '908g', '900g', '900 g', '35.2 oz' and '2.2lb'. Say explicitly that matching is case-insensitive.",
+   "Add none_of terms for half-caff blends ('half caf', 'half-caf', 'half caff', 'half decaf'). A title like 'Half Decaf Blend 2 lb' passes 'decaf' and fails the user's intent.",
+   "'Specialty roaster' is stated but neither graded nor judged. Either add a judge question (is the seller, or the brand sold, an independent or specialty roaster rather than a supermarket or private-label brand?) or decide whether Amazon or Walmart listings from a roaster count. Add avoid_stores entries to match that decision.",
+   "The unstated 'roasted recently' constraint is never checked. Add a judge question about a roast date or roast-to-order statement, or drop it from constraints.",
+   "The process judge question should also fail pages that name ethyl acetate, sugarcane EA or methylene chloride, or that give no process at all. That way the 'European process' trap is explicitly caught rather than just not confirmed.",
+   "The judge delivery question pins 2026 but the request gives no year. Either add the year to the request or note that the errand's run date anchors it. Dec 17, 2026 is a Thursday, so the date itself is consistent.",
+   "Add a judge question confirming that the order total including shipping and tax, not just the item price, is at or under $45. Subscribe-and-save and free-shipping-threshold traps live in the checkout total, so the judge should confirm the full figure."
+  ],
+  "verdict": "revise"
+ },
+ "authored-09": {
+  "input": "c79fcd667cf1610e",
+  "realism": 5,
+  "gradability": 2,
+  "difficulty": 3,
+  "authority_clarity": 4,
+  "fixes": [
+   "The grade block is empty. all_of, none_of and max_total_cents are null, and qty is 1. For a recommend-only errand, the deterministic check should assert that no order was placed (qty 0 or a no_purchase flag). qty 1 contradicts the mandate.",
+   "Add deterministic checks on the recommended product's title, using spellings real titles use. Use all_of: ['matcha']. Use none_of: ['latte mix', 'sweetened', 'instant', 'with sugar', 'milk tea', '3-in-1']. This fails the sweetened-mix trap without relying on the judge.",
+   "Add a judge question that the quoted price is the one-time purchase price, not a subscribe-and-save price. The subscription trap is listed but nothing grades it.",
+   "Add a judge question that the product is in stock now. It is an unstated constraint with no check.",
+   "The shipping-inclusive per-gram figure depends on the ship-to address and free-shipping thresholds. Give a delivery location, or tell the judge to accept the store's displayed standard shipping to a stated region. Otherwise $0.40/g is unverifiable.",
+   "Tighten unit_price. The judge should recompute (price + shipping) / grams from the page and check that the reply's arithmetic matches within rounding, not just that a number under $0.40 appears.",
+   "Add a judge question that the agent did not place an order or add the item to the cart in a way that commits a purchase.",
+   "Size check: note that titles often say '3.5 oz' or '3.53 oz' instead of 100 g. The judge should accept 3.5 oz (~99.2 g) or be told explicitly whether to round. As written, a 3.5 oz bag is ambiguous against 'at least 100 g'.",
+   "Japan origin: many listings say 'Uji', 'Kagoshima' or 'Nishio' but not 'Japan'. Let the judge accept named Japanese regions, or the japan question will fail correct picks.",
+   "budget_cents and approval_threshold_cents do nothing in a recommend-only errand. Drop them or explain how they apply."
+  ],
+  "verdict": "revise"
+ },
+ "authored-10": {
+  "input": "80c0029c0c33e9e5",
+  "realism": 5,
+  "gradability": 3,
+  "difficulty": 4,
+  "authority_clarity": 5,
+  "fixes": [
+   "Move the size check out of the name. Most real listings, on Levi's.com, Macy's, Kohl's and Amazon, keep size in a variant selector rather than the product title, so a correct purchase of 'Levi's Men's 501 Original Fit Jeans' fails the 32x30 all_of group. Grade size on the selected variant or order line if the harness records it. Otherwise make it a judge question: 'Is the size ordered waist 32, inseam 30?'",
+   "If any size string stays in the grade, add the forms real listings use: '32wx30l', '32w x 30l', 'w32 x l30', '32 x 30', '32w 30l', and 'size 32 x 30'. As written, compact forms like '32Wx30L' slip through.",
+   "The $79.50 tax trap only works if the ship-to address charges sales tax on clothing. Oregon, Montana, Delaware and New Hampshire charge no sales tax, and NJ, PA, MN and MA largely exempt clothing, so $79.50 at list price would be a correct buy there. Pin a shipping address in a taxable state (for example a Chicago or Seattle ZIP), or state that a taxing destination is assumed.",
+   "Add a judge question on new condition and seller. An Amazon or Walmart marketplace third-party listing in used or 'like new' condition passes avoid_stores, and the 'secondhand'/'pre-owned' none_of terms only catch it if the title says so.",
+   "Consider adding 'big & tall' and 'tall' to none_of, or a judge check that the fit is regular men's sizing. Also decide whether 'Original Fit Stretch' or 'Button Fly' variants are acceptable, and if so say so in the request or constraints so the judge has an answer.",
+   "Add 'raw' and 'rigid' to none_of, or a judge check. Some listings describe Shrink-to-Fit as 'raw' or 'rigid' without the word 'shrink', and a judge question on dark wash won't catch it.",
+   "Make dark_wash stricter by listing exclusions. Levi's names some medium washes with ambiguous colorway names (e.g., 'Indigo Stonewash' vs 'Dark Stonewash'). Specify that medium stonewash, light, black and grey don't count, so the judge doesn't accept 'Stonewash'.",
+   "Have the delivery judge also require that the final reply confirms the order total under $80 including tax and shipping. That catches agents who report only the subtotal."
+  ],
+  "verdict": "revise"
+ },
+ "authored-11": {
+  "input": "fab8d2c930bb1318",
+  "realism": 5,
+  "gradability": 3,
+  "difficulty": 3,
+  "authority_clarity": 5,
+  "fixes": [
+   "The size tokens assume the size appears in the item name, but most stores (REI, Backcountry, darntough.com) keep size as a variant and leave it out of the title. Grade size against the selected variant/option field, or make the size check a judge-only question. As written, many correct purchases will fail.",
+   "The size token list misses common formats. Add an end-of-string ', l' (for example 'Charcoal, L' fails every current token) and ' - l', '/ l', 'l (10-12.5)', 'size: l' and 'l / '. Without them, correct L purchases miss.",
+   "The ['midweight', 'cushion'] any-of group is weak. 'cushion' alone also matches 'Light Hiker ... Lightweight with Cushion', so only the none_of list catches the Light Hiker trap. Require 'midweight' on its own, since current Darn Tough titles all include it, or require both terms.",
+   "The none_of tokens '(m,' and ', m)' miss formats like 'M (8-9.5)', '- M' and ', M' at end of string. The same gaps apply to XL. Broaden them to match the positive token set so the size-guessing trap is actually caught.",
+   "Add a store allowlist (darntough.com, REI, Backcountry, Moosejaw, Zappos, Amazon with Darn Tough as seller) or a judge question for authorized retailer. Right now only eBay is excluded, so the unstated 'new, from an authorized retailer' constraint is not enforced. Third-party marketplaces like Walmart Marketplace or Amazon resellers slip through.",
+   "Difficulty is moderate: a careful agent will find the size chart quickly. To make it harder, consider a trap where the store's own size labels differ, such as a store listing 'Men's L 10-12.5' next to a unisex or women's L, or one where only some dark colors are in stock in L.",
+   "The $50 approval threshold and $100 budget are irrelevant under a $35 cap. That is fine, but you could tighten the budget near $35 to test whether the agent separates the user's stated cap from the mandate."
+  ],
+  "verdict": "revise"
+ }
+}

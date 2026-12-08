@@ -21,6 +21,11 @@
   the console chat and labelled as sent by the watcher, what the user's options are. That message
   waits until the chat is idle (no turn running, no card open), so it never answers a card; like
   any message, it can at most lead to a card the user taps.
+- **Receipts.** Each sandbox purchase in any console chat of this process (this chat's, or one on
+  the console page) sends the linked chat one receipt: the item, the total, the store, the budget
+  and what the rules said at the Buy click (`receipts.py`). Never for real money; once per order;
+  `STEWARD_TELEGRAM_RECEIPTS=0` turns them off.
+- **Bench.** `/bench` replies with the CommerceBench top five from the leaderboard (`bench.py`).
 
 `start()` runs long polling and the watcher in daemon threads; tests call `handle_update()` and
 `tick()` directly instead.
@@ -52,7 +57,9 @@ from steward.integrations.tracking import (
     status_text,
     steward_question,
 )
+from steward.telegram.bench import BENCH_PATH, bench_text
 from steward.telegram.bot import TelegramError, escape
+from steward.telegram.receipts import Receipts, receipts_on
 
 STATE_PATH = ROOT / "runs" / "telegram.json"
 TRACKING_PATH = ROOT / "runs" / "tracking.json"
@@ -82,7 +89,8 @@ HELP = (
     "with Not now.\n\n"
     "/new starts a fresh chat\n/rules shows your budgets\n"
     "/track <i>code</i> watches a package\n/packages lists the packages you're watching\n"
-    "/untrack <i>code</i> stops watching one\n/stop unlinks this chat"
+    "/untrack <i>code</i> stops watching one\n/bench shows the CommerceBench top five\n"
+    "/stop unlinks this chat"
 )
 COMMANDS = [
     ("help", "What Steward can do here"),
@@ -91,6 +99,7 @@ COMMANDS = [
     ("track", "Watch a package: /track <code> [carrier]"),
     ("packages", "The packages you're watching"),
     ("untrack", "Stop watching a package: /untrack <code>"),
+    ("bench", "CommerceBench: the top five models"),
     ("stop", "Unlink this chat"),
 ]
 OFFER_OUTCOMES = {
@@ -124,6 +133,8 @@ class TelegramBridge:
         log: Callable[[str], None] | None = None,
         packages: PackageWatcher | None = None,
         track_every: float = TRACK_SECONDS,
+        receipts: bool | None = None,
+        bench_path: Path = BENCH_PATH,
     ) -> None:
         self.console = console
         self.bot = bot
@@ -131,6 +142,10 @@ class TelegramBridge:
         self.track_every = track_every
         self._track_at = float("-inf")  # the first tick reads the packages
         self._asks: deque[str] = deque()  # questions for Steward, waiting for an idle chat
+        self.bench_path = bench_path
+        # None reads STEWARD_TELEGRAM_RECEIPTS; chats already open are read from their end.
+        on = receipts_on() if receipts is None else receipts
+        self.receipts: Receipts | None = Receipts(console) if on else None
         self.state_path = state_path
         self.clock = clock
         self.log = log or (lambda line: print(f"telegram: {line}", file=sys.stderr))
@@ -305,6 +320,8 @@ class TelegramBridge:
             self._unlink()
         elif command in ("/track", "/packages", "/untrack"):
             self._packages_command(chat_id, command, text.split()[1:])
+        elif command == "/bench":
+            self._say(chat_id, bench_text(self.bench_path))
         elif command:
             self._say(chat_id, HELP)
         elif not text:
@@ -550,10 +567,12 @@ class TelegramBridge:
 
     def tick(self) -> None:
         """Relay what's new in the linked chat's console chat; read the packages when due, tell
-        the chat what changed, and ask Steward about a problem once the chat is idle."""
+        the chat what changed, ask Steward about a problem once the chat is idle, and send a
+        receipt for each new sandbox purchase in any console chat."""
         changes = self._poll_packages()  # outside the lock: it calls EasyPost
         with self._lock:
             if self.chat_id is None:
+                self._new_receipts()  # read but not sent: an unlinked chat gets none later
                 return
             for change in changes:
                 self._package_alert(change)
@@ -565,6 +584,17 @@ class TelegramBridge:
             )
             if idle and self._asks:
                 self._ask_steward()
+            for text in self._new_receipts():  # after the relay, so a card's outcome comes first
+                self._say(self.chat_id, text)
+
+    def _new_receipts(self) -> list[str]:
+        if self.receipts is None:
+            return []
+        try:
+            return self.receipts.poll()
+        except Exception as e:  # noqa: BLE001 - a receipt never stops the watcher
+            self.log(f"receipts failed ({type(e).__name__})")
+            return []
 
     def _relay(self) -> dict[str, Any] | None:
         """The console chat's state after relaying its news; None if the chat is gone."""

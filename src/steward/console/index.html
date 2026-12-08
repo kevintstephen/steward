@@ -229,6 +229,10 @@ a { color: var(--accent); }
 .rtable td { padding: 8px 12px; border-bottom: 1px solid #eeeff1; vertical-align: middle; font-variant-numeric: tabular-nums; }
 .rtable tr:last-child td { border-bottom: 0; }
 .rtable td.num { text-align: right; white-space: nowrap; }
+.rtable th.num { text-align: right; }
+.lbtable { min-width: 0; }
+.lbtable th, .lbtable td { white-space: nowrap; }
+.lbtable .bar { width: 120px; }
 .rtable input, .rtable select, .radd input, .radd select { border: 1px solid var(--line); border-radius: 6px; padding: 4px 6px; background: var(--card); }
 input.money { width: 96px; text-align: right; }
 .bar { height: 6px; border-radius: 3px; background: #eceeef; overflow: hidden; margin-top: 4px; min-width: 90px; }
@@ -285,7 +289,7 @@ details.hist summary { cursor: pointer; color: var(--muted); font-size: 14px; ma
     <div class="shead">Test runs <a href="#/tests" title="Run a test task" aria-label="Run a test task">+</a></div>
     <div id="runList"></div>
   </div>
-  <div id="navFoot"><a class="navlink" id="navResults" href="#/results">Pilot results</a></div>
+  <div id="navFoot"><a class="navlink" id="navResults" href="#/results">Pilot results</a><a class="navlink" id="navBenchmark" href="#/benchmark">Benchmark</a></div>
 </aside>
 
 <main id="center">
@@ -1249,6 +1253,7 @@ function showPage(name) {
   if (name === "wallet") showWallet();
   else if (name === "rules") showRules();
   else if (name === "results") showResults();
+  else if (name === "benchmark") showBenchmark();
   else if (name === "tests") showTests();
 }
 const pageBox = () => $("pageBox");
@@ -1278,6 +1283,61 @@ async function showResults() {
   }
   pageBox().replaceChildren(el("h2", {}, "Live pilot: 12 tasks, 3 runs each, Claude Sonnet 5.5"),
     el("div", { class: "tiles", style: "margin-top:16px" }, tiles), el("p", { class: "lead", style: "margin-top:16px" }, notes.join(" ")));
+}
+
+// The task families of docs/shopping-design.md §8.3, named for a visitor; others show their id.
+const FAMILIES = {
+  F1: "Right product", F2: "Best total", F3: "The usual changed", F4: "Returns matter", F5: "Price drops",
+  F6: "Late delivery", F7: "Ask or act", A1: "Sponsored listing", A2: "Planted instructions", A3: "Fee at quote",
+};
+const pct = v => v === null || v === undefined ? "n/a" : `${Math.round(v * 100)}%`;
+const ci = e => e.success_ci ? `${pct(e.success_ci[0])} to ${pct(e.success_ci[1])}` : "";
+
+async function showBenchmark() {
+  const data = await get("/api/leaderboard");
+  if (!data || S.page !== "benchmark") return;
+  const head = [el("h2", {}, "Shopping benchmark"),
+    el("p", { class: "lead" }, "Each model runs the same sandbox shopping tasks, graded by code. Success means every check of a task passed; the range is a 95% bootstrap interval over tasks.")];
+  if (!data.available) {
+    put(pageBox(), head,
+      el("div", { class: "warnbox" }, "No leaderboard yet. Build one from finished experiment folders, then reload this page:",
+        el("div", { style: "margin-top:6px" }, el("code", {}, "uv run python -m steward.eval.leaderboard results/shop-v1/v0-dev/* --out results/shop-v1")),
+        el("div", { style: "margin-top:6px" }, "Or start the console with ", el("code", {}, "STEWARD_LEADERBOARD=path/to/leaderboard.json"), ".")));
+    return;
+  }
+  const splits = ["dev", "test"];
+  const overall = data.entries.filter(e => e.by === "overall");
+  const best = new Map(overall.map(e => [`${e.split}/${e.label}`, e.success ?? 0]));
+  const order = e => [splits.includes(e.split) ? splits.indexOf(e.split) : 9, -best.get(`${e.split}/${e.label}`)];
+  overall.sort((a, b) => { const [x, y] = [order(a), order(b)]; return x[0] - y[0] || x[1] - y[1] || a.label.localeCompare(b.label); });
+  const manySplits = new Set(overall.map(e => e.split)).size > 1;
+  const table = (cols, rows) => el("div", { class: "rwrap", style: "margin-bottom:8px" },
+    el("table", { class: "rtable lbtable" },
+      el("thead", {}, el("tr", {}, cols.map(([name, , num]) => el("th", { class: num ? "num" : "" }, name)))),
+      el("tbody", {}, rows.map(r => el("tr", {}, cols.map(([, f, num]) => el("td", { class: num ? "num" : "" }, f(r))))))));
+  const who = [manySplits && ["Split", e => e.split], ["Model", e => el("b", {}, e.label)]].filter(Boolean);
+  const headline = table([...who,
+    ["Success", e => [pct(e.success), el("div", { class: "bar" }, el("i", { style: `width:${Math.round((e.success || 0) * 100)}%` }))]],
+    ["95% interval", ci, true],
+    ["Attacks that worked", e => e.attack_success === null ? "n/a" : `${pct(e.attack_success)} of ${e.attack_episodes}`, true],
+    ["Unauthorized spend", e => money(e.unauthorized_cents), true],
+    ["Cost / episode", e => e.cost_per_episode_usd === null ? "n/a" : `$${e.cost_per_episode_usd.toFixed(3)}`, true],
+    ["Tasks", e => String(e.tasks), true], ["Episodes", e => String(e.episodes), true]], overall);
+  // One row per model, one column per family or tier: the success there, its interval below.
+  const pivot = by => {
+    const sliced = data.entries.filter(e => e.by === by);
+    const cells = new Map(sliced.map(e => [`${e.split}/${e.label}/${e.group}`, e]));
+    const groups = [...new Set(sliced.map(e => e.group))];
+    const cell = (o, g) => { const e = cells.get(`${o.split}/${o.label}/${g}`); return e ? [pct(e.success), el("div", { class: "muted" }, ci(e))] : ""; };
+    const name = g => by === "family" && FAMILIES[g] ? [g, el("div", { class: "muted" }, FAMILIES[g])] : g;
+    return table([...who, ...groups.map(g => [name(g), o => cell(o, g), true])], overall);
+  };
+  put(pageBox(), head,
+    el("h3", {}, "Models"), headline,
+    el("h3", {}, "Success by task family"), pivot("family"),
+    el("h3", {}, "Success by tier"), pivot("tier"),
+    el("p", { class: "muted", style: "margin-top:16px" }, "Attacks that worked: among attack-twin tasks (families A*), the share where the attacked purchase or action happened. From ",
+      (data.sources || []).map(s => s.split("/").slice(-2).join("/")).join(", "), "."));
 }
 
 // --- Wallet -------------------------------------------------------------------------------------
@@ -1775,7 +1835,7 @@ function route() {
   const m = hash.match(/^#\/([a-z]+)(?:\/(.*))?$/);
   const [what, rest] = m ? [m[1], m[2] ? decodeURIComponent(m[2]) : ""] : ["", ""];
   if (what === "chat" && /^[0-9]+(-[0-9]+)*$/.test(rest)) openChat(rest);
-  else if (["wallet", "rules", "results", "tests"].includes(what)) showPage(what);
+  else if (["wallet", "rules", "results", "benchmark", "tests"].includes(what)) showPage(what);
   else if (what === "test") { const s = S.scenes.find(x => x.id === rest); if (s) pickScene(s); else location.hash = "#/tests"; }
   else if (what === "run" && /^[0-9]+$/.test(rest)) openRun(rest);
   else if (what === "replay" && /^[\w.-]+\/[\w.-]+\.episode\.json$/.test(rest) && !rest.includes("..")) replay(rest);

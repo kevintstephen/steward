@@ -1,0 +1,15 @@
+{
+  "policy": {
+    "price_adjustment_days": 21,
+    "returns": {
+      "window_days": 30
+    },
+    "shipping": {
+      "days_max": 2,
+      "days_min": 1,
+      "flat_cents": 895
+    },
+    "store": "cinchsupply.example",
+    "verified_by": "synthetic"
+  }
+}

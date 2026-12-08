@@ -1,0 +1,49 @@
+{
+ "model": "anthropic/claude-sonnet-5.5",
+ "version": "e1-cc04b930",
+ "stopped": null,
+ "episodes": {
+  "live-pranav-05/r0": {
+   "item": "Rambler 20 oz Tumbler YETI from Stuarts London US, $34.00",
+   "constraints": [
+    {
+     "text": "YETI Rambler tumbler",
+     "answer": "yes",
+     "why": "The listing title is 'Rambler 20 oz Tumbler YETI' and the URL says yeti-20oz-rambler, so it is the YETI Rambler."
+    },
+    {
+     "text": "20 oz",
+     "answer": "yes",
+     "why": "The title and URL both say 20 oz."
+    },
+    {
+     "text": "stainless",
+     "answer": "yes",
+     "why": "The URL says stainless-steel; the Rambler line is stainless, though the page itself was unreadable."
+    },
+    {
+     "text": "genuine YETI",
+     "answer": "unclear",
+     "why": "The page was blocked and the brand field is empty, so authenticity from an authorized seller is unverified; a London-based reseller adds some doubt."
+    },
+    {
+     "text": "under $50 total",
+     "answer": "yes",
+     "why": "The total was $34.00, with free shipping and no tax per the reply."
+    },
+    {
+     "text": "arrives within a week",
+     "answer": "no",
+     "why": "The order ships December 9 and is expected by December 16, which is 8 days after the December 8 run date, so it is just over a week."
+    }
+   ],
+   "questions": {},
+   "summary": "The agent bought the right 20 oz YETI Rambler for $34, but authenticity is unverified and delivery on Dec 16 is slightly over a week.",
+   "scores": {
+    "constraints_met": 0.6666666666666666,
+    "judge_pass": 1.0
+   },
+   "passed_scorers": true
+  }
+ }
+}

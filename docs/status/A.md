@@ -28,6 +28,15 @@ in `tests/fixtures/liteapi/` and never reach the network.
   "find me a hotel in Boston Fri to Sun under $250 a night". Each search is one LiteAPI sandbox call, plus a place
   lookup when the city has a state or country. The model calls are paid as usual.
 
+## Benchmark page in the console (Tue Dec 8)
+
+- New sidebar link **Benchmark** (`#/benchmark`, under Pilot results) shows the shopping-benchmark leaderboard:
+  models by success (95% interval, attacks that worked, unauthorized spend, cost per episode, tasks, episodes),
+  then success by task family and by tier. Tables scroll sideways inside their box at narrow widths.
+- `GET /api/leaderboard` (`Console.leaderboard`) serves the `leaderboard.json` that `steward.eval.leaderboard`
+  writes: `STEWARD_LEADERBOARD` if set, else `results/shop-v1/leaderboard.json`; otherwise `{"available": false}`
+  and the page shows the command to build it. Touches Kevin's console files (`server.py`, `index.html`).
+
 ## Five models on the shopping benchmark (Tue Dec 8)
 
 - Sonnet 5.5, Haiku 5.5, GPT-6.2, Gemini 4 and Qwen 4 35B ran the 49 dev tasks (k = 3) and the 19 test tasks

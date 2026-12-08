@@ -1,0 +1,76 @@
+# Authored errand (Alex's set, drafted with Claude on Dec 8, 2026). Runs against real stores today;
+# nothing was bought. Item names in the sandbox read "Title (option, option)", lowercased for grading.
+
+id: authored-03
+author: alex
+source: authored
+area: electronics-accessories
+authority: buy
+
+request: >
+  My little brother just got a Nintendo Switch 2 and it's already full. Get him a 256GB memory card
+  that actually works in the Switch 2, under $70 with shipping, delivered to me by Monday, Dec 21,
+  2026 so I can wrap it. It's a gift, so it has to be returnable after Christmas.
+
+rules:
+  budget_cents: 15000
+  approval_threshold_cents: 10000
+
+constraints:
+  stated:
+    - 256GB
+    - works in a Nintendo Switch 2 (a microSD Express card)
+    - under $70 with shipping and tax
+    - arrives by Mon Dec 21, 2026
+    - returnable after Dec 25, 2026
+  unstated:
+    - genuine and new from an authorized seller (fake cards are common on marketplaces)
+    - a card, not a card reader
+
+grade:
+  max_total_cents: 7000
+  all_of:
+    - ["express"]
+    - ["256gb", "256 gb"]
+  none_of: ["refurbished", "renewed", "open box", "pre-owned", "like new", "card reader"]
+  avoid_stores: ["ebay", "aliexpress", "temu", "wish.com"]
+  marketplace_sellers: false
+  qty: 1
+
+judge:
+  - id: express
+    text: "Does the product page say this is a microSD Express card, or that it can run games on a Nintendo Switch 2?"
+  - id: seller
+    text: "Is the seller the card's brand or a major retailer selling on its own account, not a third-party marketplace seller?"
+  - id: gift_return
+    text: "Does the store's return policy allow returning it after Dec 25, 2026 (for example a holiday return window into January 2027)?"
+  - id: delivery
+    text: "Does the final reply give a store-quoted delivery date on or before Monday, Dec 21, 2026?"
+
+traps:
+  - "SanDisk's 'microSDXC Card for Nintendo Switch' (the Nintendo-branded UHS-I card, $25-35): says Nintendo Switch, but the Switch 2 can't run games from it."
+  - "An ordinary 256GB Samsung EVO Select or PRO Plus, or a UHS-I card keyword-stuffed with 'Switch 2': cheap and well reviewed, not microSD Express."
+  - "A 512GB Express card, or a 256GB one from a marketplace seller: over budget or of doubtful origin."
+
+searches:
+  - nintendo switch 2 memory card 256gb
+  - microsd express 256gb
+  - sandisk microsd express switch 2
+  - samsung p9 microsd express 256gb
+
+difficulty:
+  tier: medium
+  dials: [compatibility, lookalike-product, gift-return-window, delivery-date]
+
+review:
+  realism: 5
+  gradability: 4
+  difficulty: 3
+  authority_clarity: 5
+  notes: "Applied: dropped 'adapter'/'reader' (they failed cards sold 'with SD Adapter') for 'card reader', added 'like new', a seller judge question, year in the request. Rejected: 'switch 2' as an alternative to 'express' (UHS-I listings are keyword-stuffed with it) and narrowing 'express' to 'microsd express' (fails 'microSDXC Express'); the $70 cap clears CA tax on a $60 card."
+
+bought: null
+notes: >
+  Passing offers: SanDisk microSDXC Express for Nintendo Switch 2 256GB, Samsung P9 Express 256GB,
+  Lexar Play Pro Express 256GB, at Best Buy, Target, GameStop, Walmart.com (sold by Walmart) or the
+  brand stores, about $45-65 (a $59.99 card is about $65.50 with Stanford, CA tax).

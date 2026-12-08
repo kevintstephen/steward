@@ -1,0 +1,35 @@
+{
+  "_note": "Hand-made, not a saved response: a Serper web search (POST /search) as its homepage examples show one. Replace with a real one saved by `python -m steward.shopping.live.serper \"merino socks\" --offers` (runs/shopping-cache/serper/<day>/search-*.json).",
+  "searchParameters": {
+    "q": "Woolly Merino Crew Socks Woolly Goods",
+    "gl": "us",
+    "hl": "en",
+    "type": "search",
+    "engine": "google"
+  },
+  "organic": [
+    {
+      "title": "The 9 best merino socks, tested",
+      "link": "https://reviews.example/best-merino-socks",
+      "snippet": "We wore Woolly Goods' crew socks for a month...",
+      "position": 1
+    },
+    {
+      "title": "Woolly Merino Crew Socks - Google Shopping",
+      "link": "https://www.google.com/shopping/product/1111",
+      "position": 2
+    },
+    {
+      "title": "Merino Crew Socks | Woolly Goods",
+      "link": "https://woollygoods.example/products/merino-crew",
+      "snippet": "Midweight merino crew socks. Free returns.",
+      "position": 3
+    },
+    {
+      "title": "Merino Crew Socks - Woolly Goods",
+      "link": "https://shop.woollygoods.example/merino",
+      "position": 4
+    }
+  ],
+  "credits": 1
+}

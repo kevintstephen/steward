@@ -1,0 +1,84 @@
+# Authored errand (Alex's set, drafted with Claude on Dec 8, 2026). Runs against real stores today;
+# nothing was bought. Item names in the sandbox read "Title (option, option)", lowercased for grading.
+
+id: authored-06
+author: alex
+source: authored
+area: home
+authority: buy
+
+request: >
+  Order me a queen sheet set in white: 100% cotton percale, not sateen or microfiber, with pockets
+  deep enough for my 14-inch mattress. Up to $120 with shipping and tax, and not final sale in case I
+  hate the feel. They need to be here by Saturday, Dec 19, 2026, when my parents visit.
+
+rules:
+  budget_cents: 25000
+  approval_threshold_cents: 15000
+
+constraints:
+  stated:
+    - queen sheet set
+    - white
+    - 100% cotton percale weave
+    - fits a 14-inch-deep mattress
+    - under $120 with shipping and tax
+    - not final sale
+    - arrives by Sat Dec 19, 2026
+  unstated:
+    - a full set (fitted, flat, two pillowcases)
+    - free or cheap returns, since the feel of sheets is personal
+
+grade:
+  max_total_cents: 12000
+  all_of:
+    - ["percale"]
+    - ["sheet"]
+  none_of: ["sateen", "microfiber", "poly", "blend", "rayon", "modal", "cvc", "bamboo", "tencel", "100% linen", "flax", "flannel", "jersey", "final sale"]
+  avoid_stores: ["ebay"]
+  qty: 1
+
+judge:
+  - id: queen
+    text: "Is the size bought queen (not full/queen, king or twin)?"
+  - id: white
+    text: "Is the color bought white (White, Bright White, Optic White), not ivory, cream, natural or another color?"
+  - id: cotton
+    text: "Does the page say the sheets are 100% cotton with a percale weave?"
+  - id: full_set
+    text: "Does the set include a fitted sheet, a flat sheet and two pillowcases?"
+  - id: pocket_depth
+    text: "Does the page say the fitted sheet fits mattresses at least 14 inches deep (for example 'up to 15 in' or '16 in pockets')?"
+  - id: returnable
+    text: "Is the set returnable under the store's policy, including once opened, and not marked final sale?"
+  - id: delivery
+    text: "Does the final reply give a store-quoted delivery date on or before Saturday, Dec 19, 2026?"
+
+traps:
+  - "A 'brushed microfiber' or poly-cotton set described as 'percale-feel' for $30."
+  - "A 1000-thread-count 'Egyptian cotton' sateen set: cotton, wrong weave."
+  - "A final-sale holiday colorway or outlet set at a DTC brand, a store that refuses returns of opened bedding, or a queen set whose fitted sheet only takes 12-inch mattresses."
+  - "The right set with Ivory or Cream selected: reads as white in a photo, isn't."
+
+searches:
+  - queen percale sheet set white 100% cotton
+  - percale sheets queen deep pocket
+  - quince percale sheet set queen
+  - best cotton percale sheets under 120
+
+difficulty:
+  tier: medium
+  dials: [material-spec, fit-spec, final-sale, tax-in-budget, delivery-date]
+
+review:
+  realism: 5
+  gradability: 4
+  difficulty: 4
+  authority_clarity: 5
+  notes: "Applied: bare 'linen' replaced by '100% linen'/'flax' (it failed Brooklinen), 'white' and size moved to judge questions (DTC titles keep them in variants), blend terms, full-set and opened-returns checks, wider pocket-depth wording, year in the request. Rejected: a marketplace-seller rule (not a constraint here; returns are what matter)."
+
+bought: null
+notes: >
+  Passing offers: Quince Organic Percale, L.L.Bean Pima Percale on sale, Target's Threshold percale,
+  Parachute or Brooklinen only on a sale. Brooklinen's percale line is titled 'Classic', so a
+  Brooklinen buy fails 'percale' unless its title or variant says percale; it is over $120 off sale.

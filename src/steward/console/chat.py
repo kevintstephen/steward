@@ -16,7 +16,9 @@ the bank's check if it asks for one. The purchase then pays with that approval o
 The world follows the real clock (synced at each turn and before each checkout) and holds a
 sandbox clothing store and memory. A purchase is recorded against your saved spending the
 moment it's made, so two chats can't both spend the same budget. Memory (your
-sizes, your address) is saved with your rules, so the next chat knows it.
+sizes, your address) is saved with your rules, so the next chat knows it. Each turn starts
+from the saved memory and saves back only what it changed, so two open chats keep each
+other's saves.
 """
 
 from __future__ import annotations
@@ -37,7 +39,7 @@ from steward.commerce.crossmint import UniversalCheckout, next_step, to_cents
 from steward.commerce.gateway import ApprovalRequest, CommerceGateway
 from steward.commerce.ledger import Ledger, SpendRecord
 from steward.commerce.mandate import Checkout, Decision
-from steward.commerce.policy import dollars, resolve_category
+from steward.commerce.policy import apply_change, compare, dollars, resolve_category
 from steward.commerce.policy_engine import PolicyEngine
 from steward.commerce.policy_service import PolicyService
 from steward.commerce.rules_book import RulesBook, local_now
@@ -47,6 +49,7 @@ from steward.integrations.hotels import LiveHotelMerchant, chat_prompt, live_hot
 from steward.sandbox.merchants.apparel import UNIQLO_SANDBOX, ApparelStore
 from steward.sandbox.orders import Address
 from steward.sandbox.services import Memory
+from steward.sandbox.services.memory import MemoryState
 from steward.sandbox.world import ServiceError, World
 from steward.shopping.live.backend import LiveBackend, live_tools
 from steward.shopping.live.pages import PageReader
@@ -396,10 +399,28 @@ class ChatSession:
             lines=merchant.quote_lines(offer.quote_id),
         )
         with self.book.purchase_lock:
-            self.ledger.set_records(self.book.seed().history)
+            self._reload_saved()
             result = self.engine.check(proposed)
         if result.decision == Decision.BLOCK:
             raise ServiceError("blocked_by_mandate", f"{result.reason}. Nothing was charged.")
+
+    def _reload_saved(self) -> list[SpendRecord]:
+        """Your saved rules and spending as they are now, plus the rule changes you confirmed
+        in this chat, which reach the book only when the turn ends. Exceptions confirmed here
+        stay on the chat's policy service. Returns the spending."""
+        seed = self.book.seed()
+        rules, now = seed.rules, self.world.now()
+        for p in self.policy.state.pending:
+            # The same changes `RulesBook.absorb` will carry over, re-checked the same way.
+            if p.kind in ("exception", "recategorize", "undo"):
+                continue
+            if p.status == "applied" and p.channel == "user":
+                after = apply_change(rules, p.change, now)
+                if not compare(rules, after, now).large:
+                    rules = after
+        self.policy.state.policy = rules
+        self.ledger.set_records(seed.history)
+        return seed.history
 
     def _approval_spent(self, offer: Offer) -> None:
         """A payment was (or may have been) sent with this card's approval."""
@@ -486,6 +507,11 @@ class ChatSession:
 
     def _turn(self, text: str, announce: bool) -> bool:
         """One turn. What was bought or confirmed is written back even if the turn fails."""
+        # Another chat may have saved to memory since; this turn saves only what it changes.
+        saved = self.book.store.get(MEMORY_KEY)
+        if saved is not None:
+            self.memory.load_state(saved)
+        memory_before = self.memory.dump_state()
         self._sync_clock()
         if self.real_store is not None and self.wallet is not None:
             # The wallet may have changed on the page since the last turn.
@@ -510,7 +536,10 @@ class ChatSession:
             return False
         finally:
             self.book.absorb(self.world, self._seed)
-            self.book.store.put(MEMORY_KEY, self.memory.dump_state())
+            memory_after = self.memory.dump_state()
+            self.book.update_saved(
+                MEMORY_KEY, lambda saved: _merged_memory(saved, memory_before, memory_after)
+            )
             self._save()
 
     def _sync_clock(self) -> None:
@@ -661,10 +690,9 @@ class ChatSession:
         )
         with self.book.purchase_lock:
             self._sync_clock()
-            # Another chat may have bought something since this turn started.
+            # Another chat may have bought something, or My rules changed, since the turn began.
             assert self._seed is not None
-            fresh = self.book.seed().history
-            self.ledger.set_records(fresh)
+            fresh = self._reload_saved()
             try:
                 if store is not None:
                     self._arm_real_store(store, offer)
@@ -838,6 +866,32 @@ _NEEDS_CATEGORY = (
     "A real purchase needs a budget category, so your budgets apply. Start the checkout again "
     "with one. Nothing was charged."
 )
+
+
+def _merged_memory(
+    saved: dict[str, Any] | None, before: dict[str, Any], after: dict[str, Any]
+) -> dict[str, Any]:
+    """`saved` with one turn's changes to memory (`before` to `after`) applied: preferences,
+    addresses and past orders this turn set, changed or removed. The rest is left as saved."""
+    out = MemoryState.model_validate(saved or {}).model_dump(mode="json")
+    for section in ("preferences", "addresses"):
+        _apply_changes(out[section], before[section], after[section])
+    orders = _orders_by_id(out)
+    _apply_changes(orders, _orders_by_id(before), _orders_by_id(after))
+    out["orders"] = list(orders.values())
+    return out
+
+
+def _orders_by_id(memory: dict[str, Any]) -> dict[tuple[str, str], Any]:
+    return {(o["merchant"], o["id"]): o for o in memory["orders"]}
+
+
+def _apply_changes(target: dict[Any, Any], before: dict[Any, Any], after: dict[Any, Any]) -> None:
+    for key in before.keys() - after.keys():
+        target.pop(key, None)
+    for key, value in after.items():
+        if key not in before or before[key] != value:
+            target[key] = value
 
 
 def _approval_view(intent: dict[str, Any]) -> dict[str, Any]:

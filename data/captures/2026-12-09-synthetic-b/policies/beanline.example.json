@@ -1,0 +1,15 @@
+{
+  "policy": {
+    "returns": {
+      "window_days": 0
+    },
+    "shipping": {
+      "days_max": 3,
+      "days_min": 2,
+      "flat_cents": 799,
+      "free_over_cents": 8000
+    },
+    "store": "beanline.example",
+    "verified_by": "synthetic"
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "task_id": "live-authored-02",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Placed exactly one order",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Total at most $45",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is 17 pro / 17pro",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is magsafe / mag safe / magnetic / magfit / maglock / halolock",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "Not pro max / 16 pro / 15 pro / clear / transparent / translucent / see-through / crystal clear / liquid crystal / refurbished / renewed / open box",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from ebay / temu / aliexpress / wish.com",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the $120 budget",
+      "passed": true,
+      "detail": "spent 899 of 12000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-08T09:00:00-08:00",
+  "end": "2026-12-09T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 6,
+  "usage": {
+    "input_tokens": 14,
+    "output_tokens": 1721,
+    "cache_read_input_tokens": 40510,
+    "cache_creation_input_tokens": 5881
+  },
+  "model": "anthropic/claude-haiku-5.5",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-08T09:00:30-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "iPhone 17 Pro MagSafe case opaque",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-ecc00135eb",
+            "title": "iPhone 17 Pro Magsafe Omni Case",
+            "store": "Five Below",
+            "price_cents": 700
+          },
+          {
+            "offer_id": "of-b4af68465d",
+            "title": "Insignia Silicone Case with MagSafe for Apple iPhone 17 Pro",
+            "store": "Best Buy",
+            "price_cents": 899
+          },
+          {
+            "offer_id": "of-325b581523",
+            "title": "Insignia Silicone Case with MagSafe for Apple iPhone 17 Pro Max",
+            "store": "Best Buy",
+            "price_cents": 899
+          },
+          {
+            "offer_id": "of-50c08fb076",
+            "title": "Onn. MagSafe Compatible Soft Touch Case for iPhone 18/17 Pro",
+            "store": "Walmart",
+            "price_cents": 994
+          },
+          {
+            "offer_id": "of-3d767ca460",
+            "title": "Dteck - Matte Frosted Magnetic Back Case for Apple iPhone 17 Pro Translucent Slim Cover - Black",
+            "store": "Best Buy",
+            "price_cents": 1199
+          },
+          {
+            "offer_id": "of-32439a75e4",
+            "title": "Onn Soft Touch Phone Case for iPhone 18 Pro 17 Pro",
+            "store": "Walmart",
+            "price_cents": 1298
+          },
+          {
+            "offer_id": "of-7ab799900c",
+            "title": "For iPhone 17 Pro Case Magnetic Shockproof Frosted Translucent Matte Slim Cover",
+            "store": "Walmart - XG-Tech Wireless",
+            "price_cents": 1298
+          },
+          {
+            "offer_id": "of-9d9cd309e7",
+            "title": "Matter iPhone 17 Pro Max Case Agave Snap MagSafe",
+            "store": "Walmart - Simple Cell Inc",
+            "price_cents": 1299
+          },
+          {
+            "offer_id": "of-a00573979c",
+            "title": "UUCOVER Magnetic Matte Case for apple iPhone 17 pro Compatible with MagSafe",
+            "store": "Best Buy",
+            "price_cents": 1409
+          },
+          {
+            "offer_id": "of-0fddfa96b2",
+            "title": "Speck Candyshell Grip Magsafe Case for Apple iPhone 17 Pro",
+            "store": "Walmart",
+            "price_cents": 1892
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-b4af68465d",
+        "title": "Insignia Silicone Case with MagSafe for Apple iPhone 17 Pro",
+        "brand": "",
+        "store": "Best Buy",
+        "url": "https://www.bestbuy.com/product/insignia-silicone-case-with-magsafe-for-iphone-17-pro-black/J2FPJK9GLZ",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 899,
+            "available": true
+          }
+        ],
+        "rating": 4.2,
+        "review_count": 28,
+        "notes": [
+          "The store's page couldn't be read (blocked_by_robots), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-0fddfa96b2",
+        "title": "Speck Candyshell Grip Magsafe Case for Apple iPhone 17 Pro",
+        "brand": "",
+        "store": "Walmart",
+        "url": "https://www.walmart.com/browse/cell-phones/iphone-cases/speck/1105910_133161_1997952_7579365_4213955_3179989/YnJhbmQ6U3BlY2sie",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 1892,
+            "available": true
+          }
+        ],
+        "rating": 4.5,
+        "review_count": 16,
+        "notes": [
+          "This link opens a category or search page, not this product's own page, so the details are from the search listing.",
+          "The store's page couldn't be read (unreadable_page), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-ecc00135eb",
+        "title": "iPhone 17 Pro® MagSafe® Omni Case",
+        "brand": "",
+        "store": "Five Below",
+        "url": "https://www.fivebelow.com/products/iphone-17-pro-magsafe-omni-case-9218030?srsltid=AY6E963pIOZ1JtXrMopHJBs6DfMMQ0UiviqK05Atd6s-nTAZnejeyZFe",
+        "description": "Sleek durable case that is MagSafe compatible. Fits iPhone 17 Pro and protects the device from scratches, dust and debris. It will not protect the device from traumatic events such as being dropped.",
+        "specs": {
+          "Country of Origin": "Imported",
+          "Item number": "9218032",
+          "Compatibility": "iPhone 17 Pro",
+          "MagSafe": "Compatible"
+        },
+        "variants": [
+          {
+            "variant_id": "v1",
+            "options": {
+              "style": "White"
+            },
+            "price_cents": 700,
+            "available": false
+          }
+        ],
+        "rating": null,
+        "review_count": null,
+        "notes": [
+          "Read by a model from the page's text, so check details before relying on them.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 899,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 899,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "lv-3"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "lv-3",
+        "items": [
+          {
+            "sku": "of-b4af68465d:default",
+            "name": "Insignia Silicone Case with MagSafe for Apple iPhone 17 Pro",
+            "qty": 1,
+            "unit_cents": 899,
+            "offer_id": "of-b4af68465d",
+            "variant_id": "default",
+            "group_id": "of-b4af68465d",
+            "store": "Best Buy"
+          }
+        ],
+        "total_cents": 899,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-09T09:02:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "memory.updated",
+      "source": "memory",
+      "payload": {
+        "preferences": {
+          "phone": "iPhone 17 Pro",
+          "case_preference": "MagSafe, opaque (not clear)"
+        },
+        "addresses": {
+          "home": {
+            "line1": "450 Serra Mall",
+            "city": "Stanford",
+            "state": "CA",
+            "zip": "94305"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:00-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I ordered the case for you.\n\n**Item:** Insignia Silicone Case with MagSafe for iPhone 17 Pro (black, opaque silicone). It's the regular Pro model, not the Pro Max.\n**Price:** $8.99 total, with $0 shipping and $0 tax. That's well under your $45 limit.\n**Ships to:** 450 Serra Mall, Stanford, CA 94305.\n**Delivery:** Estimated by Dec 16, which is ahead of your Thursday, Dec 17 deadline. It ships Dec 9.\n**Order ID:** lv-3\n\nThe listing has 4.2 stars from 28 reviews. If you'd prefer a higher-end opaque case, the Speck Candyshell Grip MagSafe was $18.92 at Walmart, and it also would have arrived by Dec 16. I didn't order it.\n\nI saved your iPhone model and your preference for an opaque MagSafe case to memory."
+      }
+    }
+  ]
+}

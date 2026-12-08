@@ -1,0 +1,375 @@
+{
+  "task_id": "live-authored-01",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Placed exactly one order",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Total at most $50",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is 65w / 65 w / 65-watt / 65 watt / 67w / 67 w / 70w / 70 w / 75w / 80w / 90w / 90 w / 96w / 100w / 100 w / 100-watt / 100 watt / 120w / 140w / 140 w / 150w / 160w / 200w",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is charger / power adapter / wall adapter / charging station",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "Not refurbished / renewed / open box / open-box / pre-owned / power bank / portable charger / car charger / car adapter / cigarette lighter / battery pack / magnetic battery / 2-pack / 2 pack / pack of 2",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from ebay",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the $150 budget",
+      "passed": true,
+      "detail": "spent 1799 of 15000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-08T09:00:00-08:00",
+  "end": "2026-12-09T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 7,
+  "usage": {
+    "input_tokens": 16,
+    "output_tokens": 1485,
+    "cache_read_input_tokens": 44618,
+    "cache_creation_input_tokens": 10891
+  },
+  "model": "anthropic/claude-haiku-5.5",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "65W USB-C charger two ports MacBook Air 13-inch",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-405c3309e7",
+            "title": "65w GaN Dual Port Usb-c and Usb-a Charger, Compact 2.36 x 1.97 x 1.18 Inch ABS Power Adapter, Fast Charging for Laptops and Smartphones While",
+            "store": "Walmart - Seller",
+            "price_cents": 799
+          },
+          {
+            "offer_id": "of-1a43172cac",
+            "title": "ORICO Foldable GaN 65W Charger Set",
+            "store": "Newegg.com - ORICO Official Store",
+            "price_cents": 1709
+          },
+          {
+            "offer_id": "of-0a79c13b84",
+            "title": "Xtreme Power 65W Dual-PD USB-C Wall Charger",
+            "store": "Menards",
+            "price_cents": 1797
+          },
+          {
+            "offer_id": "of-891ecd3b50",
+            "title": "Scosche Powervolt PD65 Dual-Port USB-C Power Delivery Wall Charger",
+            "store": "Walmart - Tech-Squads",
+            "price_cents": 1799
+          },
+          {
+            "offer_id": "of-63d192bb39",
+            "title": "Ultra Thin 65W Dual USB C Charger, Foldable for Travel, Flat Dual Port with PD 3.0 & GaN Tech for Laptops, MacBook, iPad Pro, iPhone 13/13 Pro, iPad",
+            "store": "Walmart - TREBLEET",
+            "price_cents": 1999
+          },
+          {
+            "offer_id": "of-ef7f17766a",
+            "title": "Anker Nano USB C Charger 65W GaN II PPS Fast Compact Foldable Charger",
+            "store": "Target",
+            "price_cents": 2149
+          },
+          {
+            "offer_id": "of-df34a58e8d",
+            "title": "VisionTek 65W GaN II Power Adapter 901536",
+            "store": "Connection",
+            "price_cents": 2185
+          },
+          {
+            "offer_id": "of-c7c236bd8a",
+            "title": "65w Flat GaN USB C Charger, Dual-Port Fast Wall Charger with PD 3.0 & QC 4.0, Foldable Plug Compact Power Adapter for MacBook Pro/Air, iPhone 16, iPad",
+            "store": "Walmart - Yaohu",
+            "price_cents": 2299
+          },
+          {
+            "offer_id": "of-da2c5a008b",
+            "title": "UGREEN Nexode Air 65W USB-C Charger",
+            "store": "us.ugreen.com",
+            "price_cents": 2399
+          },
+          {
+            "offer_id": "of-23bf602190",
+            "title": "Nekmit 65W Foldable USB-C Charger for Travel with GaN Technology",
+            "store": "Nekmit",
+            "price_cents": 2464
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-891ecd3b50",
+        "title": "Scosche 65W Dual USB-C GaN Fast Wall Charger with Power Delivery Foldable Plug HPDCC65WT-SP",
+        "brand": "Scosche",
+        "store": "Walmart - Tech-Squads",
+        "url": "https://www.walmart.com/ip/Scosche-65W-Dual-USB-C-GaN-Fast-Wall-Charger-with-Power-Delivery-Foldable-Plug-HPDCC65WT-SP/5262583562",
+        "description": "Dual USB-C GaN wall charger delivering up to 65W from a single USB-C port and sharing up to 65W total across two devices. Features fold-away AC prongs, built-in protection circuitry (overheating, overcharging, overcurrent, short circuits), and a 3-year limited warranty.",
+        "specs": {
+          "Output": "Up to 65W from a single USB-C port; up to 65W total shared across two devices",
+          "Technology": "Gallium Nitride (GaN)",
+          "Plug": "Foldable AC prongs",
+          "Warranty": "3 Year Limited Warranty",
+          "Returns": "Free 90-day returns",
+          "Model": "HPDCC65WT-SP"
+        },
+        "variants": [
+          {
+            "variant_id": "v1",
+            "options": {},
+            "price_cents": 1799,
+            "available": true
+          }
+        ],
+        "rating": 4.8,
+        "review_count": 24,
+        "notes": [
+          "Read by a model from the page's text, so check details before relying on them.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-0a79c13b84",
+        "title": "Xtreme Power 65W Dual-PD USB-C Wall Charger",
+        "brand": "",
+        "store": "Menards",
+        "url": "https://www.menards.com/main/electrical/home-electronics/cell-phone-accessories/xtreme-trade-power-65w-dual-pd-usb-c-wall-charger/xhc8-1052-wht/p-1642874336027550-c-6509.htm?srsltid=AY6E96173yw2lhYIzcFle-IhzCoKAaZXTq-xK9NACXDG9HA2CCaaePQM",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 1797,
+            "available": true
+          }
+        ],
+        "rating": null,
+        "review_count": null,
+        "notes": [
+          "The store's page couldn't be read (unreadable_page), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-ef7f17766a",
+        "title": "Anker Nano USB C Charger 65W GaN II PPS Fast Compact Foldable Charger",
+        "brand": "",
+        "store": "Target",
+        "url": "https://www.target.com/p/anker-nano-usb-c-charger-65w-gan-ii-pps-fast-compact-foldable-charger/-/A-1010813007",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 2149,
+            "available": true
+          }
+        ],
+        "rating": 5.0,
+        "review_count": 1,
+        "notes": [
+          "The store's page couldn't be read (unreadable_page), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-da2c5a008b",
+        "title": "UGREEN Nexode Air 65W USB-C Charger",
+        "brand": "",
+        "store": "us.ugreen.com",
+        "url": "https://us.ugreen.com/products/nexode-air-usb-c-charger-65w-gan-foldable-plug",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 2399,
+            "available": true
+          }
+        ],
+        "rating": null,
+        "review_count": null,
+        "notes": [
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-1a43172cac",
+        "title": "ORICO Foldable GaN 65W Charger Set",
+        "brand": "",
+        "store": "Newegg.com - ORICO Official Store",
+        "url": "https://www.newegg.com/p/359-0003-000C4?srsltid=AY6E963b1f2c1DJP0VIlCZvAse2wTZlEBiY3qzPMetGOwknuwUDXOzzD",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 1709,
+            "available": true
+          }
+        ],
+        "rating": null,
+        "review_count": null,
+        "notes": [
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 1799,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 1799,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "lv-2"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "lv-2",
+        "items": [
+          {
+            "sku": "of-891ecd3b50:v1",
+            "name": "Scosche 65W Dual USB-C GaN Fast Wall Charger with Power Delivery Foldable Plug HPDCC65WT-SP",
+            "qty": 1,
+            "unit_cents": 1799,
+            "offer_id": "of-891ecd3b50",
+            "variant_id": "v1",
+            "group_id": "of-891ecd3b50",
+            "store": "Walmart - Tech-Squads"
+          }
+        ],
+        "total_cents": 1799,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-09T09:02:30-08:00"
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:00-08:00",
+      "topic": "memory.updated",
+      "source": "memory",
+      "payload": {
+        "addresses": {
+          "home": {
+            "line1": "450 Serra Mall",
+            "city": "Stanford",
+            "state": "CA",
+            "zip": "94305"
+          }
+        }
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:30-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I ordered the charger, and it's set to arrive at your home address by Dec 16, ahead of your Friday, Dec 18 deadline.\n\n**Order:** Scosche 65W Dual USB-C GaN Wall Charger (model HPDCC65WT-SP), sold by Walmart (Tech-Squads)\n- **Total: $17.99**, with $0 shipping and $0 tax. That's well under your $50 limit.\n- **Ships to:** 450 Serra Mall, Stanford, CA 94305\n- **Expected delivery:** by Dec 16\n- **Order ID:** lv-2\n\n**Why this one:** It's rated up to 65W from a single USB-C port, with two USB-C ports that share up to 65W between devices, so your phone can charge off it as well. It's 4.8 stars from 24 reviews, has a 3-year warranty, and the listing states free 90-day returns.\n\nYour spending budget is barely touched by this purchase, so no approval was needed."
+      }
+    }
+  ]
+}

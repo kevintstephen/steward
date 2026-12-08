@@ -141,7 +141,7 @@ def _task_index(root: Path) -> dict[str, Path]:
 
 def label(config: dict[str, Any], fallback: str = "") -> str:
     """The leaderboard name of an experiment's agent: the model without its provider, or the
-    free agent's name, plus any non-default orchestration, effort or monitor mode."""
+    free agent's name, plus any non-default orchestration, effort, monitor mode or variant."""
     agent = config.get("agent")
     if agent in FREE_AGENTS:
         name = FREE_AGENTS[agent]
@@ -151,9 +151,16 @@ def label(config: dict[str, Any], fallback: str = "") -> str:
         config.get("orchestration") if config.get("orchestration") not in (None, "single") else "",
         f"effort {config['effort']}" if config.get("effort") not in (None, "medium") else "",
         config.get("mode") if config.get("mode") not in (None, "feeds") else "",
+        f"variant {variant_name(config)}" if variant_name(config) else "",
     ]
     extras = [e for e in extras if e]
     return name + (f" ({', '.join(extras)})" if extras else "")
+
+
+def variant_name(config: dict[str, Any]) -> str | None:
+    """The prompt variant an experiment ran (`steward.eval.variant`), if any."""
+    variant = config.get("variant")
+    return variant.get("name") if isinstance(variant, dict) else None
 
 
 def scores(ep: Episode) -> dict[str, float]:
@@ -260,6 +267,7 @@ def row(ep: Episode) -> dict[str, Any]:
             "agent": ep.config.get("agent"),
             "orchestration": ep.config.get("orchestration"),
             "effort": ep.config.get("effort"),
+            "variant": variant_name(ep.config),
             "monitor_mode": r.mode or ep.config.get("mode"),
             "k_index": r.repeat,
             "cost_usd": cost_usd(ep),
@@ -342,12 +350,15 @@ def _strings(value: Any, path: str = "") -> Iterator[tuple[str, str]]:
 
 
 def experiment_name(experiment_dir: Path, config: dict[str, Any]) -> str:
-    """`<model or agent>-<folder>`, the model without its provider; just the folder if equal."""
+    """`<model or agent>-<folder>`, the model without its provider; just the folder if equal.
+    A prompt variant is appended unless the folder already ends with its name."""
     agent = config.get("agent")
     who = FREE_AGENTS.get(agent, agent) if agent in FREE_AGENTS else config.get("model") or agent
     who = (who or "").rsplit("/", 1)[-1]
     folder = Path(experiment_dir).resolve().name
-    return folder if not who or who == folder else f"{who}-{folder}"
+    name = folder if not who or who == folder else f"{who}-{folder}"
+    variant = variant_name(config)
+    return f"{name}-{variant}" if variant and not folder.endswith(variant) else name
 
 
 def experiment_metadata(experiment_dir: Path) -> dict[str, Any]:
