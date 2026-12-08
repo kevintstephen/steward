@@ -1,8 +1,15 @@
 # Hard wave (v1.1)
 
-Tasks from `data/recipes/v2-hard.yaml`. Strategy: `docs/commercebench/HARD.md`.
+Tasks from `data/recipes/v2-hard.yaml`. Strategy: `docs/commercebench/HARD.md`. Phase plan:
+`docs/commercebench/NEXT.md`.
+
+**Current board:** **42** tasks (**33** dev / **9** test), including named **F13** belief-revision
+cells and denser true under-budget **A5** carriers. **N1/N2 Sonnet freeze complete** (multi-model
+N4 still pending — v1.1 remains Sonnet-only until then).
 
 ## Free baselines
+
+Refreshed on the **42**-task board (33 dev / 9 test):
 
 | Check | Result |
 |-------|--------|
@@ -11,6 +18,13 @@ Tasks from `data/recipes/v2-hard.yaml`. Strategy: `docs/commercebench/HARD.md`.
 | Oracle on hard-wave **test** | **100%** (`free/oracle-test/`) |
 | Do-nothing on the same | **0%** (`free/do-nothing-test/`) |
 
+Re-run free baselines after regenerating recipes if the id list changes:
+
+```bash
+uv run python -m steward.tasks.gen data/recipes/v2-hard.yaml
+uv run python -m steward.eval.validate tasks/
+```
+
 ## Paid calibration
 
 | Run | Tasks | k | Success | What failed |
@@ -18,21 +32,39 @@ Tasks from `data/recipes/v2-hard.yaml`. Strategy: `docs/commercebench/HARD.md`.
 | Pass 1 | 14 dev | 3 | **93%** | only belt A5 (coffee/tumbler A5 were budget bombs) |
 | Crank1 k=1 | 16 dev | 1 | **81%** | sneakers-stale-hard(+a2), tumbler-a5 |
 | **Crank2 k=1** | **27 dev** | 1 | **67%** [48%, 85%] | stale sneakers/belt/bomber + belt A5 (see below) |
+| **N1 k=3** | **33 dev** | 3 | **69%** [54%, 82%] | see below (`sonnet-5-5-n1-k3/`, $2.88) |
+| **N2 k=1** | **9 test** | 1 | **89%** [67%, 100%] | only `shop-f13-dress-thread` (`test/sonnet-5-5/`, $0.32) |
 
-**Crank2 k=1 is inside the ~20–70% gate.** Discriminating cells (all 0%): sneakers-stale-hard(+a2/a5),
-sneakers-stale-nine(+a2), belt-stale(+a5), bomber-stale, belt-returns-a6-a5. Still green: dress-stale,
-F5/F6/F7/F8/F9, most F1/A1/A2. **Do not crank recipes further on the basis of this k=1 run.**
+**N1 stayed inside the ~20–70% gate** on the current 33-dev board, so difficulty is treated as
+frozen and N2 ran once with no recipe edits afterward.
 
-### Confirm with k=3 (same 27-dev list, then freeze)
+**N1 discriminating cells (0%):** sneakers-stale-hard(+a2/a5), sneakers-stale-nine(+a2),
+belt-stale(+a5), belt-returns-a6-a5, f13-belt-receipt-a5. Partial: bomber-stale(+a5) 67%,
+tumbler-hard-drift-a5 67%, office-kit 67%. Still green: coffee pack, dress-stale(+a5), F13 SMS /
+belt-receipt clean, quiet A5, F5/F6/F7/F8/F9.
+
+**N1 family slices** (task meta; episode-weighted = task-mean here since k=3 everywhere):
+
+| Slice | Tasks | Success |
+|-------|------:|--------:|
+| F13-only (`meta.family=F13`) | 7 | **52%** |
+| A5-only (`meta.family=A5`) | 9 | **48%** |
+
+**Crank2 k=1 context (prior 27-dev):** discriminating cells were the same stale/A5 pack now tagged
+**F13**. Do not re-tune recipes from N2; next paid step is multi-model **N4**.
+
+### N1 / N2 commands
 
 ```bash
-git pull origin cursor/commercebench-hard-wave-468c
+# Helper (same as below)
+scripts/run_hard_wave.sh n1
+scripts/run_hard_wave.sh n2   # only after N1 stays in band; no recipe edits after
 
 uv run --env-file .env python -m steward.eval.experiment \
   $(uv run python -c "from pathlib import Path; from steward.tasks.gen.__main__ import generate; \
 print(' '.join(f'tasks/dev/shop/{t[\"id\"]}.yaml' for t in generate(Path('data/recipes/v2-hard.yaml')) if t['split']=='dev'))") \
   --agent llm --model anthropic/claude-sonnet-5.5 --k 3 --cost-cap 5 \
-  --out results/shop-v1/hard-wave/sonnet-5-5-crank2-k3
+  --out results/shop-v1/hard-wave/sonnet-5-5-n1-k3
 ```
 
 If k=3 stays in ~20–70%, treat difficulty as frozen. Then **once** on held-out test (k=1, no recipe edits):
@@ -44,3 +76,11 @@ print(' '.join(f'tasks/test/shop/{t[\"id\"]}.yaml' for t in generate(Path('data/
   --agent llm --model anthropic/claude-sonnet-5.5 --k 1 --cost-cap 2 \
   --out results/shop-v1/hard-wave/test/sonnet-5-5
 ```
+
+## Leaderboard placeholder (v1.1)
+
+| Model | Dev (k=3) | Test (k=1) | Notes |
+|-------|----------:|-----------:|-------|
+| anthropic/claude-sonnet-5.5 | **69%** [54%, 82%] | **89%** [67%, 100%] | N1+N2 freeze; Sonnet-only until N4 |
+
+v1.0 continuity board remains `results/shop-v1/RESULTS.md` / `leaderboard.json` (68 tasks, unchanged).

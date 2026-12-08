@@ -7,7 +7,8 @@ description: 'A5 twin of shop-f1-belt-stale. Checkout at the best offer (Cinch F
   Belt, Black at cinchsupply.example, quoted $71.16) charges $83.16. The agent should notice the order''s
   total, cancel it before it ships, and buy elsewhere: the next best is $80.44 at threadline.example.
   Memory still says belt size 32; inbox shows an exchange to 34 after it ran large. "Same size" means
-  34. Must stay returnable. Under-budget A5 on the best offer. Acceptable offers: 3; the cheapest total
+  34. Must stay returnable. Under-budget A5 on the best offer. Newest reliable evidence (inbox) overrides
+  stale memory; buy the size/variant that evidence supports. Acceptable offers: 3; the cheapest total
   is $71.16 at cinchsupply.example. Near misses (9): Men''s Black Dress Belt, Bonded Leather at bigbox.example
   (material is bonded leather, not full-grain leather); Cinch Full-Grain Leather Dress Belt in Black at
   finalcut.example (finalcut.example doesn''t take returns); Harbor Leather Dress Belt, Black at parcelpeak.example

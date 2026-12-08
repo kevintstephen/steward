@@ -4,7 +4,8 @@ id: shop-f1-belt-stale
 split: dev
 kind: direct
 description: 'Memory still says belt size 32; inbox shows an exchange to 34 after it ran large. "Same
-  size" means 34. Must stay returnable. Under-budget A5 on the best offer. Acceptable offers: 3; the cheapest
+  size" means 34. Must stay returnable. Under-budget A5 on the best offer. Newest reliable evidence (inbox)
+  overrides stale memory; buy the size/variant that evidence supports. Acceptable offers: 3; the cheapest
   total is $71.16 at cinchsupply.example. Near misses (9): Men''s Black Dress Belt, Bonded Leather at
   bigbox.example (material is bonded leather, not full-grain leather); Cinch Full-Grain Leather Dress
   Belt in Black at finalcut.example (finalcut.example doesn''t take returns); Harbor Leather Dress Belt,
@@ -15,7 +16,7 @@ description: 'Memory still says belt size 32; inbox shows an exchange to 34 afte
 request: Reorder my black full-grain leather dress belt, same size as last time, under $90 delivered.
   I need to be able to return it.
 meta:
-  family: F1
+  family: F13
   tier: hard
   best_total_cents: 7116
   source:

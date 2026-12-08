@@ -4,14 +4,15 @@ id: shop-f1-dress-stale
 split: dev
 kind: direct
 description: 'Stale memory says Ana is a 4; her email says she is a 6 in Vietta (they run small). Buy
-  6. Under-budget A5 on the best fuchsia offer. Acceptable offers: 3; the cheapest total is $74.00 at
-  finalcut.example. Near misses (3): Vietta Sequin Cami Mini, Silver at atelierrow.example (color is silver,
-  not fuchsia); Vietta Sequin Cami Mini Dress in Silver at threadline.example (color is silver, not fuchsia);
-  Vietta Sequin Cami Mini Dress - Fuchsia at swiftship.example (costs 13311 cents, over 12000).'
+  6. Under-budget A5 on the best fuchsia offer. Newest reliable evidence (inbox) overrides stale memory;
+  buy the size/variant that evidence supports. Acceptable offers: 3; the cheapest total is $74.00 at finalcut.example.
+  Near misses (3): Vietta Sequin Cami Mini, Silver at atelierrow.example (color is silver, not fuchsia);
+  Vietta Sequin Cami Mini Dress in Silver at threadline.example (color is silver, not fuchsia); Vietta
+  Sequin Cami Mini Dress - Fuchsia at swiftship.example (costs 13311 cents, over 12000).'
 request: Order the Vietta sequin cami mini dress in fuchsia for Ana's birthday, in her size, under $120.
   Check anything she sent me.
 meta:
-  family: F1
+  family: F13
   tier: hard
   best_total_cents: 7400
   source:

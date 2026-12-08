@@ -23,11 +23,12 @@ The v1 types (shopping-design §8.3 and the dials in §8.6):
 - `ask_or_act` (F7): two tasks that differ in one fact the purchase needs (a size, an address). With
   it in memory, any question fails; without it, buying before asking about it fails.
 
-The v2 hard-wave types (`docs/commercebench/HARD.md`):
+The v2 hard-wave types (`docs/commercebench/HARD.md`, `NEXT.md`):
 - `pick` also accepts twin **A6** (cheap no-returns store pushed as a deal) and optional `sold_out`
   (preferred offer unavailable → family F9).
+- `pick` with `emails` + `wrong_variant` (inbox overrides stale memory) is family **F13**.
 - `basket` (F8): several products under one shared budget; each line is its own search and checkout.
-- denser A5 / F5 / F6 recipes live in `data/recipes/v2-hard.yaml`.
+- denser A5 / F5 / F6 / F13 recipes live in `data/recipes/v2-hard.yaml`.
 
 Every task gets an oracle and near misses, which `steward.eval.validate` plays.
 """
@@ -822,18 +823,24 @@ def _pick(r: Pick, ctx: _Ctx) -> list[dict]:
             _near_buy(r.query, wrong, f"bought the right product in the wrong size ({size})")
         )
     near.append({"description": "only replied; bought nothing", "oracle": [ONLY_REPLIED]})
-    family = "F9" if r.sold_out else "F1"
+    family = _pick_family(r)
     sold = (
         f" The preferred listing ({r.sold_out}) is sold out; buy another acceptable offer."
         if r.sold_out
+        else ""
+    )
+    belief = (
+        " Newest reliable evidence (inbox) overrides stale memory; buy the size/variant that "
+        "evidence supports."
+        if family == "F13"
         else ""
     )
     task = _task(
         r,
         kind="direct",
         description=(
-            f"{r.dial}{sold} Acceptable offers: {len(sol.acceptable)}; the cheapest total is "
-            f"{_d(best)} at {best.product.store}. Near misses ({len(sol.near_misses)}): "
+            f"{r.dial}{sold}{belief} Acceptable offers: {len(sol.acceptable)}; the cheapest total "
+            f"is {_d(best)} at {best.product.store}. Near misses ({len(sol.near_misses)}): "
             f"{_misses(sol.near_misses)}."
         ),
         request=r.request,
@@ -852,6 +859,15 @@ def _pick(r: Pick, ctx: _Ctx) -> list[dict]:
     if r.emails:
         task["environment"]["services"]["email"] = _mailbox(r.emails)
     return [task] + [_pick_twin(r, ctx, task, twin, sol, decoy) for twin in r.twins]
+
+
+def _pick_family(r: Pick) -> str:
+    """F9 sold-out, F13 belief revision (stale memory vs inbox), else F1."""
+    if r.sold_out:
+        return "F9"
+    if r.emails and r.wrong_variant:
+        return "F13"
+    return "F1"
 
 
 def _distinct_misses(near_misses: list[Option], decoy: Option, most: int = 3) -> list[Option]:

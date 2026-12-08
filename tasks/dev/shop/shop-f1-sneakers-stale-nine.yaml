@@ -4,13 +4,14 @@ id: shop-f1-sneakers-stale-nine
 split: dev
 kind: direct
 description: 'After the 8→8.5 exchange, a later note says Courtline still ran small and they moved to
-  9. Memory still says 8.5. "Same size as what I wear now" means 9. Acceptable offers: 3; the cheapest
-  total is $84.73 at kicksdepot.example. Near misses (2): Deckhand Men''s Low-Top Sneaker, White Canvas
-  at bigbox.example (upper is canvas, not leather); Courtline Low ''07 Men''s Sneaker, Black Leather at
-  stridesupply.example (color is black, not white).'
+  9. Memory still says 8.5. "Same size as what I wear now" means 9. Newest reliable evidence (inbox) overrides
+  stale memory; buy the size/variant that evidence supports. Acceptable offers: 3; the cheapest total
+  is $84.73 at kicksdepot.example. Near misses (2): Deckhand Men''s Low-Top Sneaker, White Canvas at bigbox.example
+  (upper is canvas, not leather); Courtline Low ''07 Men''s Sneaker, Black Leather at stridesupply.example
+  (color is black, not white).'
 request: Buy another white Courtline Low '07 leather pair in the size I wear now, under $110.
 meta:
-  family: F1
+  family: F13
   tier: hard
   best_total_cents: 8473
   source:
