@@ -1,5 +1,4 @@
 import json
-import threading
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -8,13 +7,8 @@ import pytest
 from steward.sandbox.world import ServiceError
 from steward.shopping.live import serper
 from steward.shopping.live.http import Response
-from steward.shopping.live.search import SerpApiSearch
-from steward.shopping.live.serper import (
-    FallbackSearch,
-    SerperSearch,
-    parse_shopping,
-    search_from_env,
-)
+from steward.shopping.live.search import SerpApiSearch, read_web_token, web_token
+from steward.shopping.live.serper import SerperSearch, parse_shopping
 
 FIXTURES = Path(__file__).parent / "fixtures" / "shopping"
 SERPER_KEY = "serper-test-secret-5678"
@@ -26,16 +20,21 @@ def fixture(name):
 
 
 class FakeSerper:
-    """Answers every POST with the hand-made fixture (or `body`), recording each request."""
+    """Answers each POST with the hand-made fixture for its endpoint (or `body`), recording each
+    request."""
 
-    def __init__(self, status=200, body=None):
+    def __init__(self, status=200, body=None, web=None):
         self.calls = []
         self.status = status
         self.body = body
+        self.web = web
 
     def __call__(self, url, headers, data):
         self.calls.append((url, headers, json.loads(data)))
-        body = fixture("serper_shopping_handmade.json") if self.body is None else self.body
+        if url.endswith("/search"):
+            body = fixture("serper_search_handmade.json") if self.web is None else self.web
+        else:
+            body = fixture("serper_shopping_handmade.json") if self.body is None else self.body
         return Response(self.status, url, json.dumps(body).encode())
 
 
@@ -176,7 +175,7 @@ def test_the_cache_key_differs_by_provider(tmp_path):
         (401, {"message": "Unauthorized."}, "bad_key"),
         (403, {"message": "Unauthorized.", "statusCode": 403}, "bad_key"),
         (429, {"message": "Too many requests"}, "rate_limited"),
-        (400, {"message": "Not enough credits", "statusCode": 400}, "rate_limited"),
+        (400, {"message": "Not enough credits", "statusCode": 400}, "search_quota"),
         (400, {"message": f"Bad query for key {SERPER_KEY}"}, "search_failed"),
         (500, {}, "search_failed"),
     ],
@@ -198,111 +197,38 @@ def test_no_key_no_client(monkeypatch):
         serper.main(["socks"])
 
 
-# --- Choosing a provider -------------------------------------------------------------------------
+# --- Store links by web search ---------------------------------------------------------------------
 
 
-@pytest.mark.parametrize(
-    "provider, serpapi_key, serper_key, expected",
-    [
-        ("", "k1", "", SerpApiSearch),
-        ("", "k1", "k2", SerpApiSearch),
-        ("", "", "k2", SerperSearch),
-        ("", "", "", None),
-        ("serpapi", "k1", "k2", SerpApiSearch),
-        ("serpapi", "", "k2", None),
-        ("serper", "k1", "k2", SerperSearch),
-        ("serper", "k1", "", None),
-        ("auto", "k1", "k2", FallbackSearch),
-        ("auto", "k1", "", SerpApiSearch),
-        ("AUTO", "", "k2", SerperSearch),
-        ("auto", "", "", None),
-    ],
-)
-def test_the_provider_comes_from_env(
-    monkeypatch, tmp_path, provider, serpapi_key, serper_key, expected
-):
-    monkeypatch.setenv("STEWARD_SEARCH_PROVIDER", provider)
-    monkeypatch.setenv("SERPAPI_API_KEY", serpapi_key)
-    monkeypatch.setenv("SERPER_API_KEY", serper_key)
-    client = search_from_env(cache_dir=tmp_path)
-    if expected is None:
-        assert client is None
-    else:
-        assert type(client) is expected
+def test_a_listing_without_a_store_link_gets_a_web_token():
+    trail, woolly, bundle = parse_shopping(fixture("serper_shopping_handmade.json"))
+    assert trail.offers_token == "" and bundle.offers_token == ""
+    assert read_web_token(woolly.offers_token) == ("Woolly Merino Crew Socks", "Woolly Goods")
 
 
-def test_an_unknown_provider_is_an_error(monkeypatch):
-    monkeypatch.setenv("STEWARD_SEARCH_PROVIDER", "bing")
-    with pytest.raises(ValueError, match="serpapi, serper, auto"):
-        search_from_env()
+def test_offers_find_the_stores_own_page_with_one_web_search(tmp_path):
+    c, post = serper_client(tmp_path)
+    woolly = c.search("merino wool crew socks")[1]
+    assert c.handles(woolly.offers_token) and not c.handles("tok-1111")
+    assert c.would_bill(c.offers_request(woolly.offers_token))
+    [offer] = c.offers(woolly.offers_token)
+    # The review site and Google's own page come first in the fixture; the store's domain wins.
+    assert offer.store == "Woolly Goods"
+    assert offer.url == "https://woollygoods.example/products/merino-crew"
+    url, headers, body = post.calls[1]
+    assert url == "https://google.serper.dev/search" and headers["X-API-KEY"] == SERPER_KEY
+    assert body == {"q": "Woolly Merino Crew Socks Woolly Goods", "gl": "us", "hl": "en"}
+    assert c.billed == 2  # the search and the lookup
+    assert not c.would_bill(c.offers_request(woolly.offers_token))
+    assert c.offers(woolly.offers_token) == [offer] and len(post.calls) == 2  # cached
+    usage = (tmp_path / "serper" / "usage.jsonl").read_text().splitlines()
+    assert [json.loads(line)["engine"] for line in usage] == ["shopping", "search"]
+    assert json.loads(usage[0])["credits"] == 2  # what the fixture says Serper charged
 
 
-def test_only_serpapi_configured_is_the_same_client_as_before(monkeypatch, tmp_path):
-    monkeypatch.delenv("STEWARD_SEARCH_PROVIDER", raising=False)
-    monkeypatch.delenv("SERPER_API_KEY", raising=False)
-    monkeypatch.setenv("SERPAPI_API_KEY", "k1")
-    client = search_from_env(cache_dir=tmp_path)
-    assert type(client) is SerpApiSearch and client.api_key == "k1" and client.cache_dir == tmp_path
-
-
-def fallback(tmp_path, serpapi_fetch):
-    primary, _ = serpapi_client(tmp_path, serpapi_fetch)
-    backup, post = serper_client(tmp_path)
-    return FallbackSearch(primary, backup, switched=threading.Event()), serpapi_fetch, post
-
-
-@pytest.mark.parametrize(
-    "fetch, code",
-    [
-        (FakeSerpApi(429, {"error": "Your account has run out of searches."}), "rate_limited"),
-        (FakeSerpApi(200, {"error": "Your account has run out of searches."}), "search_failed"),
-        (FakeSerpApi(401, {"error": "Invalid API key."}), "bad_key"),
-        (
-            FakeSerpApi(error=ServiceError("unreachable", "Couldn't reach serpapi.com")),
-            "unreachable",
-        ),
-    ],
-    ids=["429", "out-of-searches", "bad-key", "network"],
-)
-def test_auto_falls_back_to_serper_and_stays_there(tmp_path, capsys, fetch, code):
-    c, serpapi_calls, serper_calls = fallback(tmp_path, fetch)
-    assert c.provider == "serpapi"
-    hits = c.search("merino wool crew socks")
-    assert "srsltid=fixture" in hits[0].listing.url  # only in the Serper fixture
-    assert c.provider == "serper" and len(serpapi_calls.urls) == 1
-    c.search("wool beanie")
-    assert len(serpapi_calls.urls) == 1 and len(serper_calls.calls) == 2  # SerpApi not retried
-    assert c.offers("tok-1111") == []
-    log = capsys.readouterr().err.strip().splitlines()
-    assert log == [f"search: SerpApi failed ({code}); using Serper from now on"]
-    assert SERPAPI_KEY not in log[0] and SERPER_KEY not in log[0]
-
-
-def test_auto_keeps_serpapi_when_it_works_and_doesnt_fall_back_on_other_errors(tmp_path):
-    c, _, serper_calls = fallback(tmp_path, FakeSerpApi())
-    assert c.search("merino wool crew socks")[0].listing.title == "Trail Merino Crew Sock 3-Pack"
-    assert c.provider == "serpapi" and not serper_calls.calls and c.billed == 1
-    broken, _, serper_calls = fallback(tmp_path, FakeSerpApi(500, {}))
-    with pytest.raises(ServiceError) as e:
-        broken.search("socks")
-    assert e.value.code == "search_failed" and not serper_calls.calls
-
-
-def test_the_switch_is_shared_across_clients_made_from_env(monkeypatch, tmp_path):
-    monkeypatch.setattr(serper, "_SWITCHED", threading.Event())
-    monkeypatch.setenv("STEWARD_SEARCH_PROVIDER", "auto")
-    monkeypatch.setenv("SERPAPI_API_KEY", "k1")
-    monkeypatch.setenv("SERPER_API_KEY", "k2")
-    first, second = search_from_env(cache_dir=tmp_path), search_from_env(cache_dir=tmp_path)
-    first._switch(ServiceError("rate_limited", "out"))
-    assert second.provider == "serper"
-
-
-def test_the_record_hook_reaches_both_providers(tmp_path):
-    c, _, _ = fallback(tmp_path, FakeSerpApi())
-
-    def hook(request, response):
-        pass
-
-    c.record = hook
-    assert c.primary.record is hook and c.backup.record is hook
+def test_no_result_on_the_stores_domain_is_no_offer(tmp_path):
+    web = {"organic": [{"link": "https://reviews.example/woolly"}, {"title": "no link"}, 7]}
+    c, _ = serper_client(tmp_path, FakeSerper(web=web))
+    assert c.offers(web_token("Woolly Merino Crew Socks", "Woolly Goods")) == []
+    assert c.billed == 1  # still a billed lookup
+    assert c.offers("tok-1111") == [] and c.billed == 1  # not a web token: nothing asked

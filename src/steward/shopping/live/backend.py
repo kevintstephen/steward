@@ -1,10 +1,10 @@
 """The live backend: Google Shopping for search, the store's own page for details, Crossmint for
 the total. It implements `ShoppingBackend` with `post_purchase = False`.
 
-- `search`: one SerpApi search per query per day (cached on disk, and remembered for the
-  session); filters, sorting and pages of `PAGE_SIZE` are applied here.
-- `product`: the listing's store link, or the same store's link from Google's offers for the
-  product (one more SerpApi search), read by `PageReader`. If the store's page can't be read, the
+- `search`: one provider search per query per day (SerpApi, Serper or SearchAPI.io; cached on
+  disk, and remembered for the session); filters, sorting and pages of `PAGE_SIZE` are applied here.
+- `product`: the listing's store link, or the same store's link from the provider's `offers` (one
+  more billed call: Google's offers on SerpApi, a web search on the others), read by `PageReader`. If the store's page can't be read, the
   listing itself becomes the product, marked as such, so a checkout can still start from the link.
 - `quote`: `UniversalCheckout.start` on the variant's own link with plain instructions. It returns
   the store's exact total once Crossmint reaches the payment step. Nothing is charged here: paying
@@ -38,7 +38,7 @@ from steward.shopping.live.models import (
     pick_variant,
 )
 from steward.shopping.live.pages import PageReader
-from steward.shopping.live.search import SearchHit, SerpApiSearch
+from steward.shopping.live.search import SearchHit, SearchProvider
 from steward.shopping.models import Listing, PriceAdjustment, ReturnReceipt, SearchPage, Variant
 from steward.shopping.tools import shopping_tools
 from steward.tools.base import Tool
@@ -52,7 +52,7 @@ class LiveBackend:
 
     def __init__(
         self,
-        search: SerpApiSearch,
+        search: SearchProvider,
         pages: PageReader,
         checkout: UniversalCheckout,
         before_quote: Callable[[], None] | None = None,

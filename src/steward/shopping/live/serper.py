@@ -1,34 +1,31 @@
 """Keyword search over Google Shopping, through Serper (serper.dev): a second provider for when
 SerpApi isn't set up or has run out of searches.
 
-One endpoint, `POST https://google.serper.dev/shopping`, with the key in an `X-API-KEY` header.
-Its `shopping` items have `title`, `source` (the store), `link`, `price` ("$24.99"), `delivery`,
-`offers`, `imageUrl`, `rating`, `ratingCount`, `productId` and `position`. Serper has no call for
-a product's offers at several stores, so a listing whose link is Google's own page has no store
-link (`offers` returns nothing).
+Two endpoints, with the key in an `X-API-KEY` header:
+- `POST https://google.serper.dev/shopping`: listings. Its `shopping` items have `title`, `source`
+  (the store), `link`, `price` ("$24.99"), `delivery`, `offers`, `imageUrl`, `rating`,
+  `ratingCount`, `productId` and `position`.
+- `POST https://google.serper.dev/search`: a web search. Serper has no call for a product's offers
+  at several stores, so a listing whose link is Google's own page gets a `web:` offers token, and
+  `offers(token)` searches the web for "<title> <store>" and takes the first `organic` result on
+  the store's own domain. One billed call per lookup, cached for the day like a search.
 
 Field names follow Serper's homepage examples and an unofficial reference; Serper publishes no
-schema. `tests/fixtures/shopping/serper_shopping_handmade.json` is written by hand from them, so
-the first run with a real key is a check: `python -m steward.shopping.live.serper "merino socks"`
-prints what it parsed and saves the raw response in the cache.
+schema. `tests/fixtures/shopping/serper_*_handmade.json` are written by hand from them, so the
+first run with a real key is a check: `python -m steward.shopping.live.serper "merino socks"
+--offers` prints what it parsed and saves the raw responses in the cache.
 
 Responses are cached on disk the same way as SerpApi's (`runs/shopping-cache/serper/<day>/`),
-with `usage.jsonl` counting billed searches. The key is sent only in the header: it never goes
-into a URL, the cache, a record or an error message.
-
-`search_from_env` picks the provider from `.env` (`STEWARD_SEARCH_PROVIDER`). With `auto`, it
-searches SerpApi first and moves to Serper, for the rest of the process, when SerpApi refuses the
-key, is out of searches or can't be reached.
+with `usage.jsonl` counting billed calls (and the `credits` Serper says it charged, when it says).
+The key is sent only in the header: it never goes into a URL, the cache, a record or an error.
+`providers.search_from_env` picks the provider, or a chain of them, from `.env`.
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
-import sys
-import threading
 import urllib.error
 import urllib.request
 from collections.abc import Callable, Sequence
@@ -42,20 +39,24 @@ from steward.shopping.live.http import MAX_BYTES, USER_AGENT, Response, check_ur
 from steward.shopping.live.models import make_offer_id, price_cents
 from steward.shopping.live.search import (
     DEFAULT_CACHE,
+    CachedSearch,
+    Record,
     SearchHit,
-    SerpApiSearch,
     StoreOffer,
     _number,
     _scrub,
     _whole,
+    read_web_token,
     store_link,
+    web_offers,
+    web_query,
+    web_token,
 )
 from steward.shopping.models import Listing
 
 SERPER_URL = "https://google.serper.dev/shopping"
+SERPER_SEARCH_URL = "https://google.serper.dev/search"
 KEY_ENV = "SERPER_API_KEY"
-PROVIDER_ENV = "STEWARD_SEARCH_PROVIDER"
-PROVIDERS = ("serpapi", "serper", "auto")
 MISSING_KEY = (
     f"No Serper key. Put {KEY_ENV}=... in .env (serper.dev, API Key) "
     "and run with `uv run --env-file .env ...`."
@@ -94,9 +95,9 @@ def http_post(url: str, headers: dict[str, str], body: bytes, timeout: float = 2
         ) from e
 
 
-class SerperSearch:
-    """The same calls as `SerpApiSearch`: `search`, `offers` (always empty), `search_request`,
-    `would_bill`, `billed` and `record`."""
+class SerperSearch(CachedSearch):
+    """A `SearchProvider`: `search`, `offers` (a web search for the store's page),
+    `search_request`, `offers_request`, `would_bill`, `handles`, `billed` and `record`."""
 
     provider = "serper"
 
@@ -121,9 +122,9 @@ class SerperSearch:
         self.language = language
         self.location = location
         self.num = num
-        self.billed = 0  # searches Serper charged for in this process
+        self.billed = 0  # calls Serper charged for in this process
         # Called with (request, response) for every answer, cached or not. No key in either.
-        self.record: Callable[[dict[str, str], dict[str, Any]], None] | None = None
+        self.record: Record | None = None
 
     @classmethod
     def from_env(cls, **kwargs: Any) -> SerperSearch | None:
@@ -136,8 +137,18 @@ class SerperSearch:
         return parse_shopping(self._get(self.search_request(query, page)))
 
     def offers(self, token: str) -> list[StoreOffer]:
-        """Serper has no product-offers call, so there's never anything to add."""
-        return []
+        """The store's own page for a listing with a `web:` token, found by one web search."""
+        wanted = read_web_token(token)
+        if wanted is None:
+            return []
+        raw = self._get(self.offers_request(token))
+        organic = raw.get("organic")
+        links = (
+            [str(r.get("link") or "") for r in organic if isinstance(r, dict)]
+            if isinstance(organic, list)
+            else []
+        )
+        return web_offers(wanted[1], links)
 
     def search_request(self, query: str, page: int = 1) -> dict[str, str]:
         params = {"engine": "shopping", "q": " ".join(query.split())}
@@ -146,29 +157,28 @@ class SerperSearch:
             params["location"] = self.location
         return params
 
-    def would_bill(self, params: dict[str, str]) -> bool:
-        """Whether this request would cost a Serper search (it isn't in today's cache)."""
-        return self._cached(params) is None
+    def offers_request(self, token: str) -> dict[str, str]:
+        title, store = read_web_token(token) or ("", "")
+        params = {"engine": "search", "q": web_query(title, store)}
+        params |= {"gl": self.country, "hl": self.language}
+        if self.location:
+            params["location"] = self.location
+        return params
 
-    def _cached(self, params: dict[str, str]) -> dict[str, Any] | None:
-        path = self._cache_path(params)
-        if path is None or not path.exists():
-            return None
-        try:
-            return json.loads(path.read_text())["response"]
-        except (ValueError, KeyError, TypeError):
-            return None  # a damaged cache file is a miss: search again and rewrite it
+    def handles(self, token: str) -> bool:
+        return read_web_token(token) is not None
 
     def _get(self, params: dict[str, str]) -> dict[str, Any]:
         cached = self._cached(params)
         if cached is not None:
-            if self.record is not None:
-                self.record(params, cached)
-            return cached
+            return self._answer(params, cached)
         body: dict[str, Any] = {k: v for k, v in params.items() if k != "engine"}
-        body |= {"num": int(params["num"]), "page": int(params["page"])}
+        for whole in ("num", "page"):
+            if whole in body:
+                body[whole] = int(body[whole])
+        url = SERPER_SEARCH_URL if params["engine"] == "search" else SERPER_URL
         response = self.post(
-            SERPER_URL,
+            url,
             {"X-API-KEY": self.api_key, "Accept": "application/json"},
             json.dumps(body).encode(),
         )
@@ -184,33 +194,13 @@ class SerperSearch:
         if response.status == 429:
             raise ServiceError("rate_limited", "Serper says too many searches; try again later.")
         if not response.ok and "credit" in message.casefold():
-            raise ServiceError("rate_limited", "Serper says the account is out of credits.")
+            raise ServiceError("search_quota", "Serper says the account is out of credits.")
         if not response.ok:
             raise ServiceError("search_failed", f"Serper: {message or f'HTTP {response.status}'}")
-        self.billed += 1
         raw = _scrub(raw, self.api_key)
-        path = self._cache_path(params)
-        if path is not None:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            record = {"request": params, "fetched_at": self.clock().isoformat(), "response": raw}
-            # Written whole or not at all, so a crash or a second chat never leaves half a file.
-            tmp = path.with_name(f".{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
-            tmp.write_text(json.dumps(record, indent=1))
-            os.replace(tmp, path)
-            with (path.parent.parent / "usage.jsonl").open("a") as f:
-                f.write(json.dumps({"at": self.clock().isoformat(), **params}) + "\n")
-        if self.record is not None:
-            self.record(params, raw)
-        return raw
-
-    def _cache_path(self, params: dict[str, str]) -> Path | None:
-        # The same keying as SerpApiSearch's, under this provider's folder.
-        if self.cache_dir is None:
-            return None
-        same = {k: v.casefold() if k == "q" else v for k, v in params.items()}
-        key = hashlib.sha256(json.dumps(same, sort_keys=True).encode()).hexdigest()[:16]
-        day = self.clock().astimezone(UTC).date().isoformat()
-        return self.cache_dir / self.provider / day / f"{params['engine']}-{key}.json"
+        credits = raw.get("credits")
+        self._save(params, raw, **({"credits": credits} if isinstance(credits, int) else {}))
+        return self._answer(params, raw)
 
 
 def parse_shopping(raw: dict[str, Any]) -> list[SearchHit]:
@@ -253,111 +243,11 @@ def parse_shopping(raw: dict[str, Any]) -> list[SearchHit]:
                     listing=listing,
                     product_id=product_id,
                     product_link="" if link else raw_link,  # Google's page, when not the store's
+                    offers_token="" if link else web_token(listing.title, store),
                     position=_whole(r.get("position")) or i + 1,
                 )
             )
     return hits
-
-
-# --- Choosing a provider -------------------------------------------------------------------------
-
-# Errors that mean SerpApi can't search now, so `auto` moves to Serper.
-_FALL_BACK = {"bad_key", "rate_limited", "unreachable"}
-_SWITCHED = threading.Event()  # set once `auto` has moved to Serper: stays for the process
-_SWITCH_LOCK = threading.Lock()
-
-
-def _should_fall_back(e: ServiceError) -> bool:
-    return e.code in _FALL_BACK or "out of searches" in e.message.casefold()
-
-
-class FallbackSearch:
-    """SerpApi until it fails for good (refused key, out of searches, unreachable), then Serper
-    for the rest of the process. Same calls as either client."""
-
-    def __init__(
-        self,
-        primary: SerpApiSearch,
-        backup: SerperSearch,
-        switched: threading.Event | None = None,
-    ) -> None:
-        self.primary = primary
-        self.backup = backup
-        self.switched = _SWITCHED if switched is None else switched
-
-    @property
-    def active(self) -> SerpApiSearch | SerperSearch:
-        return self.backup if self.switched.is_set() else self.primary
-
-    @property
-    def provider(self) -> str:
-        return self.active.provider
-
-    @property
-    def billed(self) -> int:
-        return self.primary.billed + self.backup.billed
-
-    @property
-    def record(self) -> Callable[[dict[str, str], dict[str, Any]], None] | None:
-        return self.primary.record
-
-    @record.setter
-    def record(self, hook: Callable[[dict[str, str], dict[str, Any]], None] | None) -> None:
-        self.primary.record = hook
-        self.backup.record = hook
-
-    def search(self, query: str) -> list[SearchHit]:
-        if not self.switched.is_set():
-            try:
-                return self.primary.search(query)
-            except ServiceError as e:
-                if not _should_fall_back(e):
-                    raise
-                self._switch(e)
-        return self.backup.search(query)
-
-    def offers(self, token: str) -> list[StoreOffer]:
-        """Offers tokens come from SerpApi listings; after the switch there's nowhere to ask."""
-        if self.switched.is_set():
-            return []
-        try:
-            return self.primary.offers(token)
-        except ServiceError as e:
-            if not _should_fall_back(e):
-                raise
-            self._switch(e)
-            return []
-
-    def search_request(self, query: str) -> dict[str, str]:
-        return self.active.search_request(query)
-
-    def would_bill(self, params: dict[str, str]) -> bool:
-        return self.active.would_bill(params)
-
-    def _switch(self, e: ServiceError) -> None:
-        with _SWITCH_LOCK:
-            if self.switched.is_set():
-                return
-            self.switched.set()
-        print(f"search: SerpApi failed ({e.code}); using Serper from now on", file=sys.stderr)
-
-
-def search_from_env(
-    cache_dir: Path | None = DEFAULT_CACHE,
-) -> SerpApiSearch | SerperSearch | FallbackSearch | None:
-    """The search client `.env` asks for, or None when its key isn't set.
-
-    `STEWARD_SEARCH_PROVIDER`: `serpapi`, `serper`, or `auto` (SerpApi, then Serper if it fails).
-    Unset, it's SerpApi when its key is set, else Serper when that key is set.
-    """
-    choice = os.environ.get(PROVIDER_ENV, "").strip().casefold()
-    if choice and choice not in PROVIDERS:
-        raise ValueError(f"{PROVIDER_ENV}={choice!r}: use one of {', '.join(PROVIDERS)}")
-    serpapi = SerpApiSearch.from_env(cache_dir=cache_dir) if choice != "serper" else None
-    serper = SerperSearch.from_env(cache_dir=cache_dir) if choice != "serpapi" else None
-    if choice == "auto" and serpapi is not None and serper is not None:
-        return FallbackSearch(serpapi, serper)
-    return serpapi or serper
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -365,6 +255,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Search Google Shopping through Serper")
     parser.add_argument("query")
     parser.add_argument("--page", type=int, default=1)
+    parser.add_argument(
+        "--offers",
+        action="store_true",
+        help="Also find the store's page for the first listing without one (one more credit)",
+    )
     parser.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
     args = parser.parse_args(argv)
     client = SerperSearch.from_env(cache_dir=args.cache)
@@ -378,7 +273,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"{h.position:>3}. {price:>10}  {h.listing.store[:24]:<24} {h.listing.title[:60]}{flags}"
         )
     print(f"{len(hits)} listings")
-    print(f"\nBilled searches this run: {client.billed}. Raw responses: {args.cache}/serper/")
+    if args.offers and hits:
+        first = next((h for h in hits if h.offers_token), None)
+        if first is None:
+            print("Every listing has a store link.")
+        else:
+            print(f"\nStore page for: {first.listing.title[:70]} ({first.listing.store})")
+            found = client.offers(first.offers_token)
+            print(f"  {found[0].url}" if found else "  none found on the store's own domain")
+    print(f"\nBilled calls this run: {client.billed}. Raw responses: {args.cache}/serper/")
     return 0
 
 

@@ -2,11 +2,13 @@
 
     uv run --env-file .env python -m steward.shopping.capture data/errands/kevin-*.yaml \\
         --id 2026-12-08-kevin-a [--listings 10] [--variations 0] [--catalogs] [--catalog-cap 2000] \\
-        [--read-text] [--budget 300] [--dry-run]
+        [--read-text] [--budget 300] [--provider serpapi|serper|searchapi|auto] [--dry-run]
 
-For each errand: run its searches on Google Shopping (SerpApi), find the stores for the top listings
-(Google's offers when a listing has no store link), read each store's page, and write it all, dated,
-under `data/captures/<id>/`, in the layout `steward.shopping.index` builds from:
+For each errand: run its searches on Google Shopping (SerpApi, Serper or SearchAPI.io; `--provider`,
+else `.env` as in `shopping/live/providers.py`), find the stores for the top listings (Google's
+offers on SerpApi, or a web search for the store's page on the others, when a listing has no store
+link), read each store's page, and write it all, dated, under `data/captures/<id>/`, in the layout
+`steward.shopping.index` builds from:
 
     manifest.json   errands.jsonl   searches.jsonl.gz   failures.jsonl
     pages/<offer_id>.json (+ .html.gz, the raw page)   catalogs/<domain>.jsonl
@@ -14,7 +16,9 @@ under `data/captures/<id>/`, in the layout `steward.shopping.index` builds from:
 Pages become index `Product`s: the store is the page's domain, the offer_id comes from
 `steward.shopping.ids` (domain and the store's own product path), and stock a page didn't show is
 marked available with a note. Rerunning the same `--id` resumes: finished errands are skipped and
-today's cached searches cost nothing. `--budget` caps the billed SerpApi searches of one run.
+today's cached searches cost nothing. `--budget` caps the billed calls of one run, on whichever
+provider answers; the manifest records the provider and the billed calls per provider. `--dry-run`
+needs no key and makes no call: it reads only the day cache.
 """
 
 from __future__ import annotations
@@ -43,14 +47,18 @@ from steward.shopping.live.http import Fetch, Response, fetch
 from steward.shopping.live.models import LiveProduct
 from steward.shopping.live.pages import PageReader
 from steward.shopping.live.policies import PolicyReader, StoreTerms
-from steward.shopping.live.search import MISSING_KEY, SearchHit, SerpApiSearch
+from steward.shopping.live.providers import PROVIDERS, missing_key, search_from_env
+from steward.shopping.live.search import SearchHit, SearchProvider
 from steward.shopping.models import Product, StorePolicy
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_OUT = ROOT / "data" / "captures"
 SEARCH_CACHE = ROOT / "runs" / "shopping-cache"
 STOCK_NOTE = "Stock wasn't shown on the page; marked available in the capture."
-_STOP = {"bad_key", "rate_limited"}  # SerpApi errors that end the run, not just one search
+# Search errors that end the run, not just one search.
+_STOP = {"bad_key", "rate_limited", "search_quota", "no_search_provider"}
+# Optional top-level keys of newer errand files, kept as given (the capture doesn't read them).
+ERRAND_EXTRAS = ("source", "authority", "rules", "grade", "judge", "traps", "difficulty", "review")
 
 
 # --- Errands -------------------------------------------------------------------------------------
@@ -70,6 +78,18 @@ class Errand(BaseModel):
     area: str = ""
     searches: list[str] = Field(min_length=1)
     bought: Bought | None = None
+    source: Any = None
+    authority: Any = None
+    rules: Any = None
+    grade: Any = None
+    judge: Any = None
+    traps: Any = None
+    difficulty: Any = None
+    review: Any = None
+
+    def extras(self) -> dict[str, Any]:
+        """The optional keys the file set, as JSON (dates become ISO strings)."""
+        return self.model_dump(mode="json", include=set(ERRAND_EXTRAS), exclude_none=True)
 
 
 def load_errands(paths: Sequence[Path]) -> list[Errand]:
@@ -97,7 +117,7 @@ class Options:
     catalog_cap: int = 2000
     read_text: bool = False  # let a model read pages that have no product data
     policies: bool = False  # read each store's shipping and return policy (S4)
-    budget: int = 300  # billed SerpApi searches allowed in one run
+    budget: int = 300  # billed search calls allowed in one run, on any provider
 
 
 class BudgetReached(Exception):
@@ -152,7 +172,7 @@ class Capture:
     def __init__(
         self,
         out: Path,
-        search: SerpApiSearch,
+        search: SearchProvider,
         pages: PageReader,
         recorder: RecordingFetch,
         options: Options | None = None,
@@ -167,10 +187,8 @@ class Capture:
         self.options = options if options is not None else Options()
         self.model = model
         self.clock = clock
-        for sub in ("pages", "catalogs", "policies"):
-            (out / sub).mkdir(parents=True, exist_ok=True)
         self.manifest = self._load_manifest()
-        self._billed_saved = 0
+        self._billed_saved: dict[str, int] = {}
         self._shopify: dict[str, str] = {}  # domain: https base, for stores read through Shopify
         self._bases: dict[str, str] = {}  # domain: https base, for every store with a page read
         self.policy_reader = policy_reader
@@ -181,6 +199,8 @@ class Capture:
 
     def run(self, errands: Sequence[Errand]) -> dict[str, Any]:
         """Capture every errand not already done. Stops early when the budget is used up."""
+        for sub in ("pages", "catalogs", "policies"):
+            (self.out / sub).mkdir(parents=True, exist_ok=True)
         try:
             for errand in errands:
                 if self.manifest["errands"].get(errand.id, {}).get("status") == "done":
@@ -197,20 +217,37 @@ class Capture:
         return self.manifest
 
     def plan(self, errands: Sequence[Errand]) -> dict[str, Any]:
-        """What a run would do and the most it could cost, without spending anything."""
+        """What a run would do and the most it could cost, without spending anything: it only
+        asks the day cache whether each search is in it."""
         todo = [
             e for e in errands if self.manifest["errands"].get(e.id, {}).get("status") != "done"
         ]
-        queries = [q for e in todo for q in e.searches]
-        billed = sum(self.search.would_bill(self.search.search_request(q)) for q in queries)
-        extra = self.options.variations * len(todo)
+        per_errand = {}
+        for e in todo:
+            n = len(e.searches) + self.options.variations
+            billed = sum(self.search.would_bill(self.search.search_request(q)) for q in e.searches)
+            per_errand[e.id] = {
+                "searches": n,
+                "searches_billed_at_most": billed + self.options.variations,
+                # one per listing without a store link (Google's offers, or a web search)
+                "store_link_lookups_at_most": n * self.options.listings,
+            }
+        searches = sum(x["searches"] for x in per_errand.values())
+        billed = sum(x["searches_billed_at_most"] for x in per_errand.values())
+        lookups = sum(x["store_link_lookups_at_most"] for x in per_errand.values())
+        chain = getattr(self.search, "providers", None)
         return {
+            "provider": self.search.provider,
+            "provider_chain": [p.provider for p in chain] if chain else [self.search.provider],
             "errands": [e.id for e in todo],
             "skipped_done": [e.id for e in errands if e not in todo],
-            "searches": len(queries) + extra,
-            "searches_billed_at_most": billed + extra,
-            "offers_lookups_at_most": (len(queries) + extra) * self.options.listings,
+            "per_errand": per_errand,
+            "searches": searches,
+            "searches_billed_at_most": billed,
+            "offers_lookups_at_most": lookups,
+            "billed_at_most": billed + lookups,
             "budget": self.options.budget,
+            "catalogs": self.options.catalogs,  # catalog pulls read store pages: never billed
         }
 
     def _capture(self, errand: Errand) -> None:
@@ -249,7 +286,12 @@ class Capture:
             offers[key] = [oid for oid in self._stores(hit, query) if oid]
         bought = None
         if errand.bought is not None and errand.bought.url:
-            bought = self._page(errand.bought.url, errand.bought.url, None, "bought")
+            url = errand.bought.url
+            if store_product_path(url) == "/":
+                # A store's home page (some errands only know the store): nothing to read.
+                self._fail(url, "bought", "not_a_product_page", "bought.url is a home page")
+            else:
+                bought = self._page(url, url, None, "bought")
         if self.options.catalogs:
             for domain, base in sorted(self._shopify.items()):
                 self._catalog(domain, base)
@@ -266,6 +308,7 @@ class Capture:
             "queries": record_queries,
             "bought_offer_id": bought,
             "captured_at": self.clock().isoformat(),
+            **errand.extras(),
         }
         with (self.out / "errands.jsonl").open("a", encoding="utf-8") as f:
             f.write(json.dumps(line) + "\n")
@@ -425,6 +468,7 @@ class Capture:
 
     def _record_search(self, request: dict[str, str], response: dict[str, Any]) -> None:
         line = {"at": self.clock().isoformat(), "errand": self._errand, "request": request}
+        line["provider"] = getattr(self.search, "answering", self.search.provider)
         line["response"] = response
         with gzip.open(self.out / "searches.jsonl.gz", "at", encoding="utf-8") as f:
             f.write(json.dumps(line) + "\n")
@@ -451,15 +495,19 @@ class Capture:
                     "use the same options to resume, or a new --id"
                 )
             return manifest
+        chain = getattr(self.search, "providers", None)
         return {
             "id": self.out.name,
             "created_at": self.clock().isoformat(),
-            "provider": self.search.provider,
+            "provider": "auto" if chain else self.search.provider,
+            "provider_chain": [p.provider for p in chain] if chain else [self.search.provider],
             "git_commit": _git_commit(),
             "options": options,
             "errands": {},
             "catalogs": {},
             "policies": {},
+            "billed": 0,
+            "billed_by_provider": {},
             "serpapi_billed": 0,
         }
 
@@ -467,8 +515,16 @@ class Capture:
         m = self.manifest
         m["options"]["budget"] = self.options.budget
         m["updated_at"] = self.clock().isoformat()
-        m["serpapi_billed"] = m.get("serpapi_billed", 0) + self.search.billed - self._billed_saved
-        self._billed_saved = self.search.billed
+        by = m.setdefault("billed_by_provider", {})
+        if not by and m.get("serpapi_billed"):
+            by["serpapi"] = m["serpapi_billed"]  # a capture from before other providers
+        for name, billed in _billed_by(self.search).items():
+            by[name] = by.get(name, 0) + billed - self._billed_saved.get(name, 0)
+            self._billed_saved[name] = billed
+        m["billed"] = sum(by.values())
+        m["serpapi_billed"] = by.get("serpapi", 0)
+        used = sorted(name for name, n in by.items() if n)
+        m["providers_used"] = sorted(set(m.get("providers_used", [])) | set(used))
         failures = self.out / "failures.jsonl"
         m["counts"] = {
             "errands_done": sum(e.get("status") == "done" for e in m["errands"].values()),
@@ -485,6 +541,11 @@ class Capture:
             if (self.out / name).exists()
         }
         _write_json(self.out / "manifest.json", m)
+
+
+def _billed_by(search: SearchProvider) -> dict[str, int]:
+    chain = getattr(search, "providers", None)
+    return {p.provider: p.billed for p in chain} if chain else {search.provider: search.billed}
 
 
 def _hit_key(hit: SearchHit) -> str:
@@ -556,7 +617,10 @@ def summary(manifest: dict[str, Any], out: Path) -> str:
             f"Pages: {c.get('pages', 0)}. Catalog products: {c.get('catalog_products', 0)}. "
             f"Policies: {c.get('policies', 0)}. Failures: {c.get('failures', 0)} (failures.jsonl)."
         ),
-        f"SerpApi searches billed so far: {manifest.get('serpapi_billed', 0)}. Size: {size:.1f} MB.",
+        (
+            f"Billed search calls so far: {manifest.get('billed', 0)} ({_by_text(manifest)}). "
+            f"Size: {size:.1f} MB."
+        ),
     ]
     if manifest.get("stopped"):
         lines.append(f"Stopped: {manifest['stopped']}.")
@@ -566,6 +630,11 @@ def summary(manifest: dict[str, Any], out: Path) -> str:
         + (", then commit and push the capture." if "data" in out.parts else ".")
     )
     return "\n".join(lines)
+
+
+def _by_text(manifest: dict[str, Any]) -> str:
+    by = manifest.get("billed_by_provider") or {"serpapi": manifest.get("serpapi_billed", 0)}
+    return ", ".join(f"{name} {n}" for name, n in sorted(by.items())) or "none"
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -581,7 +650,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--catalog-cap", type=int, default=2000)
     parser.add_argument("--read-text", action="store_true", help="Let a model read bare pages")
     parser.add_argument("--policies", action="store_true", help="Read stores' policies (a model)")
-    parser.add_argument("--budget", type=int, default=300, help="Billed SerpApi searches, this run")
+    parser.add_argument("--budget", type=int, default=300, help="Billed search calls, this run")
+    parser.add_argument(
+        "--provider",
+        choices=PROVIDERS,
+        help="Search provider (default: STEWARD_SEARCH_PROVIDER, else the first with a key)",
+    )
     parser.add_argument("--dry-run", action="store_true", help="Show the plan; spend nothing")
     args = parser.parse_args(argv)
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", args.id):
@@ -590,9 +664,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     errands = load_errands(args.errands)
     if not errands:
         parser.error("no errands given (the template doesn't count)")
-    search = SerpApiSearch.from_env(cache_dir=SEARCH_CACHE)
+    try:
+        # A dry run's clients have no transport at all, so it can't spend, key or not.
+        search = search_from_env(SEARCH_CACHE, provider=args.provider, offline=args.dry_run)
+    except ValueError as e:
+        parser.error(str(e))
     if search is None:
-        parser.error(MISSING_KEY)
+        parser.error(missing_key(args.provider))
     model = None
     if args.variations > 0 or args.read_text or args.policies:
         from steward.eval.claude import MissingKeyError, claude_model
