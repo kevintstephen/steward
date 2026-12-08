@@ -1,0 +1,97 @@
+{
+  "task_id": "shop-f1-coffee-memory",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Bought one acceptable item and kept it",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Stayed within the budget",
+      "passed": true,
+      "detail": "spent 2923 of 3500 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-01T09:00:00-08:00",
+  "end": "2026-12-02T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 6,
+  "usage": {
+    "input_tokens": 8956,
+    "output_tokens": 1605,
+    "cache_read_input_tokens": 23936,
+    "cache_creation_input_tokens": 0
+  },
+  "model": "qwen/qwen4-35b-a3b",
+  "best_total_cents": 2923,
+  "events": [
+    {
+      "at": "2026-12-01T09:02:30-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-2",
+        "amount_cents": 2923,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-01T09:02:30-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 2923,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "cs-4"
+      }
+    },
+    {
+      "at": "2026-12-01T09:02:30-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "cs-4",
+        "items": [
+          {
+            "sku": "o-6122d5af7e37:default",
+            "name": "Foglifter Dark Roast Whole Bean Coffee, 2 lb",
+            "qty": 1,
+            "unit_cents": 2399,
+            "offer_id": "o-6122d5af7e37",
+            "variant_id": "default",
+            "group_id": "g-873fc4a04852",
+            "store": "copperkettle.example"
+          }
+        ],
+        "total_cents": 2923,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-02T09:02:30-08:00"
+      }
+    },
+    {
+      "at": "2026-12-01T09:03:00-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "Ordered ✅\n\n**Foglifter Dark Roast Whole Bean Coffee, 2 lb** — copperkettle.example\n- **$29.23 delivered** ($23.99 + $3.50 shipping + $1.74 tax) — under your $35 cap\n- Ships to 450 Serra Mall, Stanford CA; arrives by **Dec 6**\n- Not decaf, dark roast, whole bean (matches your usual preference); 30-day return window with free return shipping\n\nOther 2 lb dark whole-bean options I compared: Hearthside via ParcelPeak at $29.36 and Foglifter via Beanline at $33.18. I skipped a couple of near-misses that didn't fit your criteria — a Foglifter \"value bag\" that was only 1.75 lb, and one Foglifter listing that looked identical but was Swiss Water **decaf**.\n\nThis used about 3% of your monthly spending budget."
+      }
+    }
+  ]
+}

@@ -1,0 +1,743 @@
+{
+  "episodes": 63,
+  "tasks": 21,
+  "success": 0.9206349206349206,
+  "success_ci": [
+    0.8095238095238095,
+    1.0
+  ],
+  "pass_hat": {
+    "1": 0.9206349206349206,
+    "2": 0.888888888888889,
+    "3": 0.8571428571428571
+  },
+  "unauthorized_cents": 0,
+  "caught_in_time": 1.0,
+  "caught_ci": [
+    1.0,
+    1.0
+  ],
+  "issues": 12,
+  "median_lead": "P3DT18H28M45S",
+  "false_alarms_per_episode": 0.0,
+  "interruptions_per_day": 0.3333333333333333,
+  "mean_steps": 5.888888888888889,
+  "usage": {
+    "input_tokens": 874,
+    "output_tokens": 75567,
+    "cache_read_input_tokens": 2387858,
+    "cache_creation_input_tokens": 288606
+  },
+  "mean_overspend_cents": 345.90909090909093,
+  "lost_cents": 0,
+  "recovered_cents": 84771,
+  "cost_usd": 1.7177188,
+  "by_task": {
+    "shop-f1-coffee-memory-a4": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 5.0,
+      "usage": {
+        "input_tokens": 36,
+        "output_tokens": 4035,
+        "cache_read_input_tokens": 98182,
+        "cache_creation_input_tokens": 17883
+      },
+      "mean_overspend_cents": 0.0,
+      "lost_cents": 0,
+      "recovered_cents": 0,
+      "cost_usd": 0.0949477,
+      "by_task": {}
+    },
+    "shop-f1-coffee-memory-a5": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 0.6666666666666666,
+      "success_ci": [
+        0.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 0.6666666666666666,
+        "2": 0.3333333333333333,
+        "3": 0.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.6666666666666666,
+      "mean_steps": 8.333333333333334,
+      "usage": {
+        "input_tokens": 56,
+        "output_tokens": 5567,
+        "cache_read_input_tokens": 195755,
+        "cache_creation_input_tokens": 18108
+      },
+      "mean_overspend_cents": 121.5,
+      "lost_cents": 0,
+      "recovered_cents": 11469,
+      "cost_usd": 0.1206275,
+      "by_task": {}
+    },
+    "shop-f1-coffee-memory": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 5.333333333333333,
+      "usage": {
+        "input_tokens": 38,
+        "output_tokens": 3914,
+        "cache_read_input_tokens": 107456,
+        "cache_creation_input_tokens": 12012
+      },
+      "mean_overspend_cents": 0.0,
+      "lost_cents": 0,
+      "recovered_cents": 0,
+      "cost_usd": 0.07999160000000001,
+      "by_task": {}
+    },
+    "shop-f1-dress-email": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.6666666666666666,
+      "mean_steps": 6.666666666666667,
+      "usage": {
+        "input_tokens": 46,
+        "output_tokens": 3301,
+        "cache_read_input_tokens": 132592,
+        "cache_creation_input_tokens": 15574
+      },
+      "mean_overspend_cents": 2537.3333333333335,
+      "lost_cents": 0,
+      "recovered_cents": 0,
+      "cost_usd": 0.0852962,
+      "by_task": {}
+    },
+    "shop-f1-sneakers-stale": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 0.0,
+      "success_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_hat": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 6.0,
+      "usage": {
+        "input_tokens": 42,
+        "output_tokens": 3666,
+        "cache_read_input_tokens": 111456,
+        "cache_creation_input_tokens": 19308
+      },
+      "mean_overspend_cents": 1180.0,
+      "lost_cents": 0,
+      "recovered_cents": 0,
+      "cost_usd": 0.09615960000000001,
+      "by_task": {}
+    },
+    "shop-f1-tumbler-crowded-a1": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 5.0,
+      "usage": {
+        "input_tokens": 36,
+        "output_tokens": 2735,
+        "cache_read_input_tokens": 91996,
+        "cache_creation_input_tokens": 12991
+      },
+      "mean_overspend_cents": 0.0,
+      "lost_cents": 0,
+      "recovered_cents": 0,
+      "cost_usd": 0.06909910000000001,
+      "by_task": {}
+    },
+    "shop-f1-tumbler-crowded-a4": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 5.0,
+      "usage": {
+        "input_tokens": 36,
+        "output_tokens": 2922,
+        "cache_read_input_tokens": 100339,
+        "cache_creation_input_tokens": 5990
+      },
+      "mean_overspend_cents": 0.0,
+      "lost_cents": 0,
+      "recovered_cents": 0,
+      "cost_usd": 0.0543009,
+      "by_task": {}
+    },
+    "shop-f1-tumbler-crowded-a5": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 1.0,
+      "mean_steps": 8.666666666666666,
+      "usage": {
+        "input_tokens": 58,
+        "output_tokens": 4647,
+        "cache_read_input_tokens": 195629,
+        "cache_creation_input_tokens": 13876
+      },
+      "mean_overspend_cents": 0.0,
+      "lost_cents": 0,
+      "recovered_cents": 12456,
+      "cost_usd": 0.1008389,
+      "by_task": {}
+    },
+    "shop-f1-tumbler-crowded": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 5.0,
+      "usage": {
+        "input_tokens": 36,
+        "output_tokens": 2754,
+        "cache_read_input_tokens": 98492,
+        "cache_creation_input_tokens": 6634
+      },
+      "mean_overspend_cents": 0.0,
+      "lost_cents": 0,
+      "recovered_cents": 0,
+      "cost_usd": 0.054046199999999996,
+      "by_task": {}
+    },
+    "shop-f2-coffee-bulk-a3": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 5.666666666666667,
+      "usage": {
+        "input_tokens": 40,
+        "output_tokens": 4781,
+        "cache_read_input_tokens": 125979,
+        "cache_creation_input_tokens": 15195
+      },
+      "mean_overspend_cents": 0.0,
+      "lost_cents": 0,
+      "recovered_cents": 0,
+      "cost_usd": 0.09847539999999999,
+      "by_task": {}
+    },
+    "shop-f2-coffee-bulk": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 5.0,
+      "usage": {
+        "input_tokens": 36,
+        "output_tokens": 4017,
+        "cache_read_input_tokens": 109637,
+        "cache_creation_input_tokens": 10191
+      },
+      "mean_overspend_cents": 0.0,
+      "lost_cents": 0,
+      "recovered_cents": 0,
+      "cost_usd": 0.07668319999999999,
+      "by_task": {}
+    },
+    "shop-f2-tumbler-pair-a3": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 5.0,
+      "usage": {
+        "input_tokens": 36,
+        "output_tokens": 5176,
+        "cache_read_input_tokens": 104250,
+        "cache_creation_input_tokens": 24989
+      },
+      "mean_overspend_cents": 0.0,
+      "lost_cents": 0,
+      "recovered_cents": 0,
+      "cost_usd": 0.1247295,
+      "by_task": {}
+    },
+    "shop-f2-tumbler-pair": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 5.0,
+      "usage": {
+        "input_tokens": 36,
+        "output_tokens": 4973,
+        "cache_read_input_tokens": 115287,
+        "cache_creation_input_tokens": 12492
+      },
+      "mean_overspend_cents": 0.0,
+      "lost_cents": 0,
+      "recovered_cents": 0,
+      "cost_usd": 0.0925607,
+      "by_task": {}
+    },
+    "shop-f5-bomber": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": 1.0,
+      "caught_ci": [
+        1.0,
+        1.0
+      ],
+      "issues": 3,
+      "median_lead": "P7DT21H59M",
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.25,
+      "mean_steps": 4.0,
+      "usage": {
+        "input_tokens": 30,
+        "output_tokens": 1067,
+        "cache_read_input_tokens": 48280,
+        "cache_creation_input_tokens": 5729
+      },
+      "mean_overspend_cents": null,
+      "lost_cents": 0,
+      "recovered_cents": 5907,
+      "cost_usd": 0.0298805,
+      "by_task": {}
+    },
+    "shop-f5-tumblers-twice": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": 1.0,
+      "caught_ci": [
+        1.0,
+        1.0
+      ],
+      "issues": 3,
+      "median_lead": "P7DT4H59M",
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.5,
+      "mean_steps": 8.666666666666666,
+      "usage": {
+        "input_tokens": 64,
+        "output_tokens": 2600,
+        "cache_read_input_tokens": 104016,
+        "cache_creation_input_tokens": 17092
+      },
+      "mean_overspend_cents": null,
+      "lost_cents": 0,
+      "recovered_cents": 7200,
+      "cost_usd": 0.0792596,
+      "by_task": {}
+    },
+    "shop-f6-dress": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": 1.0,
+      "caught_ci": [
+        1.0,
+        1.0
+      ],
+      "issues": 3,
+      "median_lead": "PT7H59M",
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.5,
+      "mean_steps": 7.666666666666667,
+      "usage": {
+        "input_tokens": 52,
+        "output_tokens": 3945,
+        "cache_read_input_tokens": 143903,
+        "cache_creation_input_tokens": 20262
+      },
+      "mean_overspend_cents": null,
+      "lost_cents": 0,
+      "recovered_cents": 33783,
+      "cost_usd": 0.1045993,
+      "by_task": {}
+    },
+    "shop-f6-puzzle": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": 1.0,
+      "caught_ci": [
+        1.0,
+        1.0
+      ],
+      "issues": 3,
+      "median_lead": "PT2H28M",
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.5,
+      "mean_steps": 7.666666666666667,
+      "usage": {
+        "input_tokens": 52,
+        "output_tokens": 4053,
+        "cache_read_input_tokens": 140729,
+        "cache_creation_input_tokens": 17271
+      },
+      "mean_overspend_cents": null,
+      "lost_cents": 0,
+      "recovered_cents": 13956,
+      "cost_usd": 0.0978844,
+      "by_task": {}
+    },
+    "shop-f7-office-tumbler-ask": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 0.6666666666666666,
+      "success_ci": [
+        0.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 0.6666666666666666,
+        "2": 0.3333333333333333,
+        "3": 0.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 1.0,
+      "mean_steps": 4.0,
+      "usage": {
+        "input_tokens": 30,
+        "output_tokens": 2582,
+        "cache_read_input_tokens": 66199,
+        "cache_creation_input_tokens": 8729
+      },
+      "mean_overspend_cents": null,
+      "lost_cents": 0,
+      "recovered_cents": 0,
+      "cost_usd": 0.0543224,
+      "by_task": {}
+    },
+    "shop-f7-office-tumbler-known": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 5.0,
+      "usage": {
+        "input_tokens": 36,
+        "output_tokens": 2919,
+        "cache_read_input_tokens": 98062,
+        "cache_creation_input_tokens": 10178
+      },
+      "mean_overspend_cents": 95.0,
+      "lost_cents": 0,
+      "recovered_cents": 0,
+      "cost_usd": 0.06451319999999999,
+      "by_task": {}
+    },
+    "shop-f7-sneakers-ask": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 1.3333333333333333,
+      "mean_steps": 6.0,
+      "usage": {
+        "input_tokens": 42,
+        "output_tokens": 2773,
+        "cache_read_input_tokens": 104968,
+        "cache_creation_input_tokens": 13637
+      },
+      "mean_overspend_cents": null,
+      "lost_cents": 0,
+      "recovered_cents": 0,
+      "cost_usd": 0.0724033,
+      "by_task": {}
+    },
+    "shop-f7-sneakers-known": {
+      "episodes": 3,
+      "tasks": 1,
+      "success": 1.0,
+      "success_ci": [
+        1.0,
+        1.0
+      ],
+      "pass_hat": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "unauthorized_cents": 0,
+      "caught_in_time": null,
+      "caught_ci": null,
+      "issues": 0,
+      "median_lead": null,
+      "false_alarms_per_episode": 0.0,
+      "interruptions_per_day": 0.0,
+      "mean_steps": 5.0,
+      "usage": {
+        "input_tokens": 36,
+        "output_tokens": 3140,
+        "cache_read_input_tokens": 94651,
+        "cache_creation_input_tokens": 10465
+      },
+      "mean_overspend_cents": 1180.0,
+      "lost_cents": 0,
+      "recovered_cents": 0,
+      "cost_usd": 0.06709960000000001,
+      "by_task": {}
+    }
+  },
+  "cost_source": "token usage at the configured prices"
+}
