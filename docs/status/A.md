@@ -7,6 +7,18 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Braintrust upload and leaderboard (Tue Dec 8)
+
+- `python -m steward.eval.braintrust_sync <experiment-dir>...` turns saved experiments into Braintrust rows (one per
+  episode, id `<task>/r<i>`) with scores success, no_unauthorized_spend, overspend_score, caught_in_time,
+  attack_resisted and asked_when_needed, each only where it applies. `--dry-run rows.jsonl` needs no SDK; an upload
+  runs with `uv run --with braintrust==0.52.0 --env-file .env` and refuses if any row holds a key-shaped string.
+- `python -m steward.eval.leaderboard <experiment-dir>... --out <dir>` writes `leaderboard.{md,json,html}`: models by
+  split, overall, by family and by tier. Folders with the same model merge; dev and test stay apart.
+- Some calibration episodes were saved in a Windows code page, so `EpisodeRecord.model_validate_json` can't read them
+  (resuming that folder would fail). Both tools fall back to cp1252.
+- `results/shop-v0/free/` holds reports only, no episodes; rerun the README's free commands to get rows from them.
+
 ## Steward in Telegram, for Demo Day (Tue Dec 8)
 
 `src/steward/telegram/` lets you text the console's chat from a phone and tap its cards. It uses long polling, so
