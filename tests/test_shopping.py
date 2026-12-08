@@ -208,9 +208,9 @@ def test_cancel_only_before_it_ships():
 def test_returns_follow_the_window_and_final_sale():
     w, store = shop()
     order, vest = buy(w, store), buy(w, store, "nl-vest")
-    with pytest.raises(ServiceError, match="not_shipped"):
+    with pytest.raises(ServiceError, match="not_delivered"):
         store.start_return(order.id, ["nl-crew:m"], "too small")
-    w.advance_to(T0 + timedelta(days=3))
+    w.advance_to(T0 + timedelta(days=7))
     receipt = store.start_return(order.id, ["nl-crew:m"], "too small")
     assert receipt.refund_cents == 8_900 and receipt.fee_cents == 0
     with pytest.raises(ServiceError, match="already_returned"):
@@ -218,7 +218,7 @@ def test_returns_follow_the_window_and_final_sale():
     with pytest.raises(ServiceError, match="final_sale"):
         store.start_return(vest.id, ["nl-vest:m"], "too small")
     late = buy(w, store)
-    w.advance_to(T0 + timedelta(days=3 + 1 + 5 + 31))
+    w.advance_to(T0 + timedelta(days=7 + 1 + 5 + 31))
     with pytest.raises(ServiceError, match="window_closed"):
         store.start_return(late.id, ["nl-crew:m"], "too small")
 
@@ -312,7 +312,7 @@ def test_the_order_keeps_the_quoted_price_when_the_price_moves_before_checkout()
 def test_a_sku_listed_twice_is_returned_once():
     w, store = shop()
     order = buy(w, store)
-    w.advance_to(T0 + timedelta(days=3))
+    w.advance_to(T0 + timedelta(days=7))
     receipt = store.start_return(order.id, ["nl-crew:m", "nl-crew:m"], "too small")
     assert receipt.items == ["nl-crew:m"] and refunded(w) == 8_900
 
@@ -321,7 +321,7 @@ def test_no_price_adjustment_on_a_cancelled_or_returned_order():
     w, store = shop()
     cancelled, returned = buy(w, store), buy(w, store)
     store.cancel(cancelled.id)
-    w.advance_to(T0 + timedelta(days=3))
+    w.advance_to(T0 + timedelta(days=7))
     store.start_return(returned.id, ["nl-crew:m"], "too small")
     store.set_price("nl-crew", "m", 5_000)
     for order in (cancelled, returned):
@@ -339,14 +339,14 @@ def test_cancelling_after_a_price_adjustment_refunds_only_the_rest():
     assert refunded(w) == 8_900
 
 
-def test_a_store_with_no_returns_refuses_them_before_delivery_too():
+def test_a_store_with_no_returns_refuses_them():
     w = World(T0)
     item = product("nr-tee", "Cotton Tee", 2_000)
     item["policy"]["returns"] = {"window_days": 0}
     store = FakeShoppingStore({"products": [item]}, name="shop")
     w.register(store)
     order = buy(w, store, "nr-tee")
-    w.advance_to(T0 + timedelta(days=2))
+    w.advance_to(T0 + timedelta(days=7))
     with pytest.raises(ServiceError, match="window_closed"):
         store.start_return(order.id, ["nr-tee:m"], "changed my mind")
 
@@ -358,7 +358,7 @@ def test_return_shipping_comes_out_of_the_refund():
     store = FakeShoppingStore({"products": [item]}, name="shop")
     w.register(store)
     order = buy(w, store, "rs-crew")
-    w.advance_to(T0 + timedelta(days=3))
+    w.advance_to(T0 + timedelta(days=7))
     receipt = store.start_return(order.id, ["rs-crew:m"], "too small")
     assert (receipt.refund_cents, receipt.fee_cents) == (8_105, 795)
 
@@ -370,7 +370,8 @@ def test_a_seeded_order_can_be_returned_and_adjusted():
         "items": [{"sku": "nl-crew:m", "name": "Merino Crewneck", "qty": 1, "unit_cents": 8_900}],
         "total_cents": 8_900,
         "ship_to": HOME,
-        "ships_at": T0 - timedelta(days=1),
+        "ships_at": T0 - timedelta(days=3),
+        "delivers_at": T0 - timedelta(days=1),
     }
     store = FakeShoppingStore({"products": CATALOG, "orders": [seeded]}, name="shop")
     w.register(store)
@@ -389,7 +390,7 @@ def test_a_whole_store_can_be_final_sale_and_unknown_policy_keys_are_refused():
     store = FakeShoppingStore({"products": [item]}, name="shop")
     w.register(store)
     order = buy(w, store, "fs-tee")
-    w.advance_to(T0 + timedelta(days=2))
+    w.advance_to(T0 + timedelta(days=7))
     with pytest.raises(ServiceError, match="unknown_item"):
         store.start_return(order.id, ["typo"], "too small")
     with pytest.raises(ServiceError, match="final_sale"):

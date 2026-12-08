@@ -9,9 +9,15 @@ whose state has an `orders` list; `steward.testing.contracts.check_order_store` 
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Any, Literal, Protocol
+from typing import TYPE_CHECKING, Any, ClassVar, Literal, Protocol
 
-from pydantic import AwareDatetime, BaseModel, Field
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    Field,
+    SerializerFunctionWrapHandler,
+    model_serializer,
+)
 
 from steward.sandbox.events import Event
 from steward.sandbox.world import ServiceError
@@ -25,6 +31,19 @@ ORDER_SHIPPED = "order.shipped"
 _SHIP_DUE = "order.ship_due"  # internal: when it fires, the store ships to the current address
 
 
+class _OmitsUnsetExtras(BaseModel):
+    """Leaves the fields in `_EXTRAS` out of a dump while they're None, so orders from stores
+    that don't set them dump as they did before the fields existed, and graders that match a
+    whole item list still match."""
+
+    _EXTRAS: ClassVar[tuple[str, ...]] = ()
+
+    @model_serializer(mode="wrap")
+    def _omit_unset_extras(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        data = handler(self)
+        return {k: v for k, v in data.items() if not (k in self._EXTRAS and v is None)}
+
+
 class Address(BaseModel):
     """Same shape as an address in task memory (`memory.addresses.<label>`)."""
 
@@ -34,20 +53,32 @@ class Address(BaseModel):
     zip: str
 
 
-class OrderItem(BaseModel):
+class OrderItem(_OmitsUnsetExtras):
+    _EXTRAS = ("offer_id", "variant_id", "group_id", "store")
     sku: str
     name: str
     qty: int = Field(ge=1)
     unit_cents: int = Field(ge=0)
+    # Set by the shopping stores (steward.shopping), so graders can match the same product
+    # across stores by group.
+    offer_id: str | None = None
+    variant_id: str | None = None
+    group_id: str | None = None
+    store: str | None = None
 
 
-class Order(BaseModel):
+class Order(_OmitsUnsetExtras):
+    _EXTRAS = ("placed_at", "delivers_at")
     id: str
     items: list[OrderItem]
     total_cents: int = Field(ge=0)
     ship_to: Address
     ships_at: AwareDatetime = Field(description="After this the address can't change")
-    status: Literal["placed", "shipped", "cancelled"] = "placed"
+    status: Literal["placed", "shipped", "delivered", "cancelled", "returned"] = "placed"
+    placed_at: AwareDatetime | None = None
+    delivers_at: AwareDatetime | None = Field(
+        default=None, description="Set by stores that track delivery (steward.shopping)"
+    )
 
 
 class OrderStore(Protocol):
