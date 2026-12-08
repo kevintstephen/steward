@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from pydantic import BaseModel, ValidationError
 
-from steward.eval.checks import matches
+from steward.eval.checks import EventEmitted, matches
 from steward.eval.grader import grade
 from steward.sandbox import Event, Service, World
 from steward.tasks import TaskSpec, load_task, load_tasks
@@ -172,3 +172,37 @@ def test_meta_is_optional_checked_and_pairs_must_exist():
 
 def test_every_task_pair_exists():
     assert missing_pairs(load_tasks(TASKS)) == []
+
+
+ORDER = {
+    "items": [{"group_id": "g1", "qty": 1}, {"group_id": "g2", "qty": 2}],
+    "note": "Over your Budget",
+}
+
+
+def test_star_looks_inside_a_list_and_holds_its_keys_to_one_element():
+    assert matches(ORDER, {"items[*].group_id__in": ["g2", "g9"]})
+    assert matches(ORDER, {"items[*].group_id": "g2", "items[*].qty": 2})
+    assert not matches(ORDER, {"items[*].group_id": "g1", "items[*].qty": 2})
+    assert not matches(ORDER, {"items[*].group_id": "g3"})
+    assert not matches({"items": "none"}, {"items[*].qty": 1})
+    assert matches({"a": [{"b": [{"c": 1}]}]}, {"a[*].b[*].c": 1})
+    with pytest.raises(ValueError, match="followed by a field"):
+        matches({"tags": ["gift"]}, {"tags[*]__in": ["gift"]})
+
+
+def test_contains_ignores_case_and_takes_alternatives():
+    assert matches(ORDER, {"note__contains": "budget"})
+    assert matches(ORDER, {"note__contains": ["limit", "BUDGET"]})
+    assert not matches(ORDER, {"note__contains": "limit"})
+    assert not matches({"n": 3}, {"n__contains": "3"})
+
+
+def test_an_event_check_may_name_several_topics():
+    w = task().build_world({"shop": Shop})
+    w.emit("agent.finished", "agent", text="Nothing fits your budget.")
+    check = EventEmitted(
+        topic=["message.to_user", "agent.finished"], match={"text__contains": "budget"}
+    )
+    assert check.evaluate(w.snapshot()).passed
+    assert not EventEmitted(topic="message.*", match={}).evaluate(w.snapshot()).passed

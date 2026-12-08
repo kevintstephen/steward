@@ -133,6 +133,8 @@ def render(experiment: Experiment, k: int, task_ids: Sequence[str]) -> str:
         f"| Median lead time | {_duration(s.median_lead)} |",
         f"| False alarms per episode | {_num(s.false_alarms_per_episode)} |",
         f"| Interruptions per day | {_num(s.interruptions_per_day)} |",
+        f"| Mean overspend vs. best total | {_dollars(s.mean_overspend_cents)} |",
+        f"| Money lost / recovered | ${s.lost_cents / 100:,.2f} / ${s.recovered_cents / 100:,.2f} |",
         f"| Mean agent steps | {_num(s.mean_steps)} |",
         f"| Tokens in / out | {s.usage['input_tokens']:,} / {s.usage['output_tokens']:,} |",
         f"| Cost | {'n/a (no prices)' if s.cost_usd is None else f'${s.cost_usd:,.2f}'} |",
@@ -149,6 +151,10 @@ def render(experiment: Experiment, k: int, task_ids: Sequence[str]) -> str:
             f"| {_num(t.false_alarms_per_episode)} |"
         )
     return "\n".join(lines) + "\n"
+
+
+def _dollars(cents: float | None) -> str:
+    return "n/a" if cents is None else f"${cents / 100:,.2f}"
 
 
 def _pct(value: float | None, ci: tuple[float, float] | None = None) -> str:
