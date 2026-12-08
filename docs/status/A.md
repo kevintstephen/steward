@@ -7,6 +7,27 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Real hotel rates in the chat (Tue Dec 8)
+
+The console chat can quote real hotels at real prices from LiteAPI's sandbox, while booking stays simulated.
+The code is in `src/steward/integrations/` (`hotels.py`, `places.py`, `base.py`); tests answer from saved replies
+in `tests/fixtures/liteapi/` and never reach the network.
+
+- Turn it on with two variables in `.env`: `STEWARD_LIVE_HOTELS=liteapi` and `LITEAPI_KEY=<sandbox key>` from
+  dashboard.liteapi.travel. Only a sandbox key (`sand_...`) is accepted; a production key is refused with an error
+  that names the variable, not the key. With either variable unset the chat is exactly as before.
+- Real: the hotels, their prices, taxes the rate leaves out, ratings, addresses and cancellation deadlines. A search
+  for a city with its state ("Portland, ME") asks LiteAPI for that exact place. Rates that can't be cancelled for free
+  are kept and marked, not dropped.
+- Simulated: the booking. Buy charges the sandbox gateway and books in Steward's sandbox hotel store. Nothing is
+  reserved with the hotel, no real card is charged, and checkout never calls LiteAPI. Cancelling follows the
+  rate's terms in the sandbox.
+- The agent gets prices in dollars and cancellation terms in words. It can only buy through `offer_purchase` and
+  your Buy click, and the card shows the hotel, dates, nights, cancellation terms and the room and tax lines.
+- Try it: `STEWARD_LIVE_HOTELS=liteapi uv run --env-file .env python -m steward.console`, open the chat, and ask
+  "find me a hotel in Boston Fri to Sun under $250 a night". Each search is one LiteAPI sandbox call, plus a place
+  lookup when the city has a state or country. The model calls are paid as usual.
+
 ## Package tracking (Telegram) (Tue Dec 8)
 
 Steward watches packages through EasyPost's test mode and tells the linked Telegram chat when one moves. Tests use a
