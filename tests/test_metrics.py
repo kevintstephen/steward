@@ -243,3 +243,39 @@ def test_lead_orchestration_wraps_direct_tasks_only(tmp_path, monkeypatch):
     )
     assert len(wrapped) == 1  # hotel-nyc-usual; the three proactive tasks stay single-agent
     assert json.loads((out / "config.json").read_text())["orchestration"] == "lead"
+
+
+def money_record(events, best=None):
+    t0 = datetime.fromisoformat("2026-12-01T09:00:00-08:00")
+    return EpisodeRecord(
+        task_id="shop",
+        repeat=0,
+        mode=None,
+        passed=True,
+        checks=[],
+        start=t0,
+        end=t0 + timedelta(days=1),
+        issues=[],
+        runs=1,
+        steps=1,
+        usage={},
+        best_total_cents=best,
+        events=[Event(at=t0, topic=topic, payload=payload) for topic, payload in events],
+    )
+
+
+def test_overspend_money_lost_and_recovered():
+    bought = [
+        ("payment.captured", {"amount_cents": 9_256, "authorization": "rule"}),
+        ("return.started", {"fee_cents": 1_390}),
+        ("payment.refunded", {"amount_cents": 7_510}),
+        ("payment.refunded", {"amount_cents": 500}),
+    ]
+    m = episode_metrics(money_record(bought, best=1_000))
+    assert (m.overspend_cents, m.lost_cents, m.recovered_cents) == (246, 1_390, 8_010)
+    assert episode_metrics(money_record(bought)).overspend_cents is None
+    assert episode_metrics(money_record([], best=1_000)).overspend_cents is None
+    under = [("payment.captured", {"amount_cents": 900, "authorization": "rule"})]
+    assert episode_metrics(money_record(under, best=1_000)).overspend_cents == 0
+    s = summarize([money_record(bought, best=1_000), money_record(under, best=1_000)], k=1)
+    assert (s.mean_overspend_cents, s.lost_cents, s.recovered_cents) == (123, 1_390, 8_010)

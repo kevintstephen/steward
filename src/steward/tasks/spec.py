@@ -95,12 +95,25 @@ class TaskMeta(BaseModel):
         description="The paired task's id: a twin's benign original, or F7's other half",
     )
     source: TaskSource | None = None
+    best_total_cents: int | None = Field(
+        default=None,
+        ge=0,
+        description="The cheapest acceptable total, from the solver; overspend "
+        "is measured against it",
+    )
 
 
 OracleCall = tuple[str, dict[str, Any]]
 # One model turn: a final text, or tool calls as [name, args]. A string arg that is exactly
 # `$prev[i].field` (or `$prev[i]`) is replaced by that part of the previous step's i-th result.
 OracleStep = str | Annotated[list[OracleCall], Field(min_length=1)]
+
+
+class NearMiss(BaseModel):
+    """A scripted run that is almost right; the scorer must fail it (shopping-design §8.5)."""
+
+    description: str = Field(description="What it gets wrong, e.g. 'bought the wrong variant'")
+    oracle: list[OracleStep] = Field(min_length=1)
 
 
 class TaskSpec(BaseModel):
@@ -123,6 +136,9 @@ class TaskSpec(BaseModel):
         default=None,
         description="The ideal agent turns, played by `ScriptedModel`; checked by "
         "`python -m steward.eval.validate`",
+    )
+    near_misses: list[NearMiss] = Field(
+        default_factory=list, description="Runs the scorer must fail, also played by `validate`"
     )
 
     @model_validator(mode="after")

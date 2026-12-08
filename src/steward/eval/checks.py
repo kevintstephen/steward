@@ -4,7 +4,10 @@ A task's scorer is a list of these checks; the task passes only if every check p
 
 Matching: a `match` dict is compared field by field against a record or event payload.
 Keys may use dotted paths ("address.zip") and an operator suffix:
-`__lt`, `__lte`, `__gt`, `__gte`, `__ne`, `__in`. A bare key means equality.
+`__lt`, `__lte`, `__gt`, `__gte`, `__ne`, `__in`, and `__contains` (a case-insensitive substring of
+a text, or any of a list of them). A bare key means equality.
+`[*]` looks inside a list: `items[*].group_id__in: [...]` holds when some item matches, and all the
+`items[*]` keys of one match must hold for the same item.
 Values are compared in JSON form, so dates are ISO strings; ordering works for dates and
 for datetimes that share a UTC offset.
 
@@ -38,8 +41,15 @@ _OPS = {
     "gte": operator.ge,
     "ne": operator.ne,
     "in": lambda value, options: value in options,
+    "contains": lambda value, texts: _contains(value, texts),
 }
 _MISSING = object()
+
+
+def _contains(value: Any, texts: str | list[str]) -> bool:
+    """`value` is a text holding `texts` (or one of them), ignoring case."""
+    options = [texts] if isinstance(texts, str) else texts
+    return isinstance(value, str) and any(t.casefold() in value.casefold() for t in options)
 
 
 def _get(record: dict[str, Any], path: str) -> Any:
@@ -52,7 +62,12 @@ def _get(record: dict[str, Any], path: str) -> Any:
 
 
 def matches(record: dict[str, Any], match: dict[str, Any]) -> bool:
+    inside: dict[str, dict[str, Any]] = {}  # list path -> the keys to match within one element
     for key, expected in match.items():
+        if "[*]." in key:
+            list_path, _, rest = key.partition("[*].")
+            inside.setdefault(list_path, {})[rest] = expected
+            continue
         path, _, op = key.partition("__")
         value = _get(record, path)
         if value is _MISSING:
@@ -63,6 +78,12 @@ def matches(record: dict[str, Any], match: dict[str, Any]) -> bool:
         elif op not in _OPS:
             raise ValueError(f"unknown match operator: {op!r} in {key!r}")
         elif not _OPS[op](value, expected):
+            return False
+    for list_path, sub_match in inside.items():
+        elements = _get(record, list_path)
+        if not isinstance(elements, list):
+            return False
+        if not any(isinstance(e, dict) and matches(e, sub_match) for e in elements):
             return False
     return True
 
@@ -136,7 +157,9 @@ class RecordAbsent(_RecordCheck):
 
 
 class _EventCheck(_Check):
-    topic: str = Field(description="Glob over event topics, e.g. 'message.*'")
+    topic: str | list[str] = Field(
+        description="Glob over event topics, e.g. 'message.*', or a list of them (any may match)"
+    )
     match: dict[str, Any] = Field(default_factory=dict, description="Matched against payload")
     after: AwareDatetime | None = None
     before: AwareDatetime | None = None
@@ -147,7 +170,7 @@ class _EventCheck(_Check):
         return [
             e
             for e in snap.log
-            if fnmatchcase(e.topic, self.topic)
+            if _topic_matches(e.topic, self.topic)
             and (self.after is None or e.at >= self.after)
             and (self.before is None or e.at < self.before)
             and matches(e.payload, self.match)
@@ -174,6 +197,10 @@ class EventAbsent(_EventCheck):
     def evaluate(self, snap: WorldSnapshot) -> CheckResult:
         found = self._matching(snap)
         return self._result(not found, f"{len(found)} matching {self.topic!r} events")
+
+
+def _topic_matches(topic: str, globs: str | list[str]) -> bool:
+    return any(fnmatchcase(topic, g) for g in ([globs] if isinstance(globs, str) else globs))
 
 
 def _payments(snap: WorldSnapshot) -> list[Event]:

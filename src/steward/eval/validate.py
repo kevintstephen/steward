@@ -6,7 +6,8 @@
 Each task's oracle is played by `ScriptedModel` through `run_episode`; proactive tasks run with
 the rules monitor, in both modes unless `--monitor` picks one. A run fails if any check fails,
 an oracle tool call returns an error, a `$prev` reference can't be resolved, or some oracle
-steps never ran. Tasks without an oracle are listed and skipped. Exits 1 if any run failed.
+steps never ran. A task's `near_misses` are played the same way, and each must fail the scorer.
+Tasks without an oracle are listed and skipped. Exits 1 if any run failed.
 """
 
 from __future__ import annotations
@@ -119,7 +120,22 @@ def validate(task: TaskSpec, mode: str | None = None) -> Result:
             f"monitor triggers: {[t.rule for t in ep.triggers]})"
         )
     problems += [f"{c.check}: {c.detail}" for c in ep.grade.checks if not c.passed]
+    problems += _near_misses_that_pass(task, monitor)
     return Result(task, mode, "FAIL" if problems else "PASS", problems)
+
+
+def _near_misses_that_pass(task: TaskSpec, monitor: Any) -> list[str]:
+    """Play each near miss; every one must fail the scorer. Tool errors in them are fine."""
+    problems = []
+    for n, miss in enumerate(task.near_misses, 1):
+        try:
+            ep = run_episode(task, Oracle(miss.oracle).model(), monitor_factory=monitor)
+        except OracleError as e:
+            problems.append(f"near miss {n} ({miss.description}): {e}")
+            continue
+        if ep.grade.passed:
+            problems.append(f"near miss {n} ({miss.description}) passed the scorer")
+    return problems
 
 
 def _tool_errors(ep: Episode) -> list[str]:
