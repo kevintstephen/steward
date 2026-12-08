@@ -20,7 +20,8 @@ they see, and those captures become the index.
 The work is split into 17 packages (§10). **S1, the data model and tool interface, lands first** so everyone can
 build against a fake backend the same day. Every package is open to anyone, first come, first served (§10).
 
-Five decisions are open (§13). Two of them (the search provider and where captures live) block parts of the work.
+Two of the five decisions are made (§13): the search provider is SerpApi, and captures live in this private repo
+under `data/` for now. Three are still open.
 
 ## 1. Why
 
@@ -120,7 +121,7 @@ elsewhere in the repo.
 **Capture layout** (written by the recorder, read by the index builder), under `data/captures/<capture-id>/`:
 - `searches.jsonl`: one line per search: provider, query, page, time, the raw response and the normalized `Listing`s.
 - `pages/<raw_sha256>.json`: the normalized `Product` with extraction notes. The raw HTML is saved gzipped beside
-  it and kept out of git (§12).
+  it (§12).
 - `policies/<domain>.json`: the `StorePolicy` and its source pages.
 - `catalogs/<domain>.jsonl`: optional full catalog of a Shopify store (§6.2), for realistic near-duplicates.
 - `manifest.json`: capture id, dates, provider, git commit, counts.
@@ -595,9 +596,10 @@ All changes are additive and follow `docs/plan.md` §8 rule 1.
 
 ## 12. Data, terms and safety
 
-- **Raw captures stay out of git** (D2). Product text, reviews and raw HTML belong to the stores. The repo gets the
-  code, the task YAML, and the index manifest with its hashes. The captures and `catalog.db` go somewhere private (a
-  private data repo or a shared drive), with a script to fetch them. Decide this before S5.
+- **Captures and indexes live in this private repo for now** (D2), under `data/captures/` and `data/index/`, with
+  the rules in `data/README.md`: never change an index a task pins, commit `catalog.db` itself, gzip raw files, and
+  keep every file under GitHub's 100 MB limit. Product text, reviews and raw HTML belong to the stores, so this data
+  moves to its own private repo, with this repo's history rewritten, before this repo is ever made public.
 - **Search provider terms** (D1). Keep volume low (hundreds of searches), cache everything, and use the results for
   research only.
 - **Crawling:** respect `robots.txt`, one request a second per domain, no logins, and no checkout pages except
@@ -614,7 +616,7 @@ All changes are additive and follow `docs/plan.md` §8 rule 1.
 | # | Decision | Recommendation | Blocks |
 |---|---|---|---|
 | D1 | Search provider | **Decided: SerpApi** (Google Shopping results) | S2, S5, S6 |
-| D2 | Where raw captures and the index live | A private data repo or shared drive; the manifest and hashes in this repo | S5, S7 with real data |
+| D2 | Where raw captures and the index live | **Decided: this private repo for now,** under `data/captures/` and `data/index/` (rules in `data/README.md`); moved to its own repo, with history rewritten, before this one is ever made public | S5, S7 with real data |
 | D3 | Crossmint production keys and Stytch Live | Set them up now; keep real money off until the demo | S6, S13 |
 | D4 | Product areas | Apparel, home goods, electronics accessories, coffee and pantry: common errands with many Shopify stores | S11, S5 |
 | D5 | Deadline and fallback scope | Confirm the report's due date; use the reduced scope in §10 if fewer than 6 working days remain | S12 scope |

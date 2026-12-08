@@ -1,0 +1,6 @@
+# Shopping data (data/README.md): never merge or diff binary files line by line, and fold
+# capture and index files in pull request diffs on GitHub so code reviews stay readable.
+*.gz binary
+data/index/**/*.db binary
+data/captures/** linguist-generated=true
+data/index/** linguist-generated=true

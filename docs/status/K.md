@@ -2,6 +2,19 @@
 
 A running digest for Pranav and Alex, newest first.
 
+## D2 decided: shopping data lives in this repo, under `data/`, for now
+
+Captures go in `data/captures/<id>/` and built indexes in `data/index/<name>/`, committed like code (the repo is
+private). `data/README.md` has the layout and rules:
+- never change an index a task pins;
+- commit `catalog.db` itself;
+- gzip raw files, and keep every file under 100 MB;
+- push each capture as you make it.
+
+`.gitattributes` keeps those files out of line-by-line diffs and merges, and folds them in PR views. Before the
+repo is ever made public, the data moves to its own repo and this repo's history gets rewritten. Next for me: S5,
+the capture command, writing to that layout.
+
 ## Live search: keywords to a real checkout (branch `k/live-search-port`; S2, S3, S6)
 
 The chat can find real products from a few words and get the store's exact total, without a
