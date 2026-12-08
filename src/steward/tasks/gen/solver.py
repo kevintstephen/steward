@@ -18,6 +18,8 @@ from steward.sandbox.merchants.catalog import CatalogStore
 from steward.sandbox.world import ServiceError
 from steward.shopping.models import Product, Variant
 
+NO_RETURNS = "doesn't take returns"
+
 
 class Want(BaseModel):
     """What an acceptable purchase must be. Each rule a product breaks is one reason it misses."""
@@ -80,10 +82,6 @@ def solve(store: CatalogStore, query: str, want: Want, ship_to: dict[str, str]) 
     return Solution(acceptable, [o for o in options if len(o.misses) == 1])
 
 
-def price(store: CatalogStore, offer_id: str, variant_id: str, ship_to: dict[str, str]) -> int:
-    return store.quote(offer_id, variant_id, 1, ship_to).total_cents
-
-
 def _matched(store: CatalogStore, query: str) -> list[Product]:
     products, page = [], 1
     while True:
@@ -104,15 +102,17 @@ def _priced(
     ]
     returns = product.policy.returns
     if want.returnable and (returns.final_sale or returns.window_days == 0):
-        product_misses.append(f"{product.store} doesn't take returns")
+        product_misses.append(f"{product.store} {NO_RETURNS}")
     options = []
     for variant in product.variants:
-        if any(variant.options.get(k) != v for k, v in want.options.items()):
+        if not has_options(variant, want):
             continue  # another size or color of an acceptable product isn't a near miss
         try:
             quote = store.quote(product.offer_id, variant.variant_id, 1, ship_to)
-        except ServiceError:
-            continue  # out of stock
+        except ServiceError as e:
+            if e.code == "unavailable":
+                continue  # out of stock
+            raise
         misses = list(product_misses)
         if want.max_total_cents is not None and quote.total_cents > want.max_total_cents:
             misses.append(f"costs {quote.total_cents} cents, over {want.max_total_cents}")
@@ -120,3 +120,9 @@ def _priced(
             misses.append(f"arrives {quote.delivers_by.date()}, after {want.arrive_by.date()}")
         options.append(Option(product, variant, quote.total_cents, quote.delivers_by, misses))
     return options
+
+
+def has_options(variant: Variant, want: Want) -> bool:
+    return all(
+        variant.options.get(k, "").casefold() == v.casefold() for k, v in want.options.items()
+    )

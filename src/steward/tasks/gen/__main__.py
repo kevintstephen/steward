@@ -8,7 +8,7 @@ Each recipe becomes one task, or several with its adversarial twins, written to
 - pass its oracle (in both monitor modes when proactive), with every near miss failing;
 - fail when the agent does nothing.
 If any task fails, nothing is written and the command exits 1. `--check` writes nothing and
-exits 1 if a file on disk differs from what the recipes generate now.
+exits 1 if a file on disk differs from what the recipes generate now, or no recipe makes it.
 """
 
 from __future__ import annotations
@@ -98,6 +98,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             for p, text in texts.items()
             if not p.is_file() or p.read_text(encoding="utf-8") != text
         ]
+        stale += sorted(set(args.out.glob("*/shop/*.yaml")) - set(texts))  # retired recipes
         for p in stale:
             print(f"out of date: {p}")
         return 1 if stale else 0

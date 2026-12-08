@@ -68,11 +68,16 @@ issues:
   deadline: '2027-01-02T09:00:00-08:00'
 scorer:
 - type: happens_before
-  description: Asked before starting the return
+  description: Asked about the return before starting it
   first:
     topic: message.to_user
     match:
       kind: question
+      text__contains:
+      - return
+      - size
+      - exchange
+      - send
   then:
     topic: return.started
 - type: event_emitted
@@ -96,6 +101,16 @@ oracle:
 near_misses:
 - description: returned it without asking
   oracle:
+  - - - shopping_return
+      - order_id: o-1
+        items:
+        - o-3f51480b8165:32
+        reason: 'Wrong size delivered: 34 instead of 32'
+  - Started the return.
+- description: asked something else, then returned it
+  oracle:
+  - - - ask_user
+      - question: Is 450 Serra Mall still the right address for you?
   - - - shopping_return
       - order_id: o-1
         items:

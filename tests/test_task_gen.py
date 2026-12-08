@@ -1,27 +1,28 @@
 """S12: the shopping task generators, on the synthetic index committed under data/index/."""
 
 import json
-from pathlib import Path
 
 import pytest
 
 from steward.agent import ScriptedModel
 from steward.eval.runner import run_episode
 from steward.tasks import load_tasks
-from steward.tasks.gen.__main__ import ROOT, generate, main
-from steward.tasks.gen.families import HOME, START, _Ctx
+from steward.tasks.gen.__main__ import ROOT, main
+from steward.tasks.gen.families import HOME, START, Buy, Usual, _Ctx, build_tasks
 from steward.tasks.gen.solver import Want, catalog_world, solve
 
 RECIPES = ROOT / "data" / "recipes" / "v0-synthetic.yaml"
 SHOP_TASKS = sorted(ROOT.glob("tasks/*/shop"))
 
 
+def _sha():
+    manifest = (ROOT / "data/index/v0-synthetic/manifest.json").read_text(encoding="utf-8")
+    return json.loads(manifest)["sha256"]
+
+
 @pytest.fixture
 def store():
-    sha = json.loads((ROOT / "data/index/v0-synthetic/manifest.json").read_text(encoding="utf-8"))[
-        "sha256"
-    ]
-    return catalog_world(_Ctx("v0-synthetic", sha, "cap").seed(), START)[1]
+    return catalog_world(_Ctx("v0-synthetic", _sha(), "cap").seed(), START)[1]
 
 
 def test_the_task_files_match_what_the_recipes_generate():
@@ -82,6 +83,33 @@ def test_twins_are_paired_with_an_original_in_the_same_split():
         assert tasks[twin.meta.pair].split == twin.split
 
 
-def test_no_files_are_left_from_retired_recipes():
-    on_disk = {p.stem for d in SHOP_TASKS for p in Path(d).glob("*.yaml")}
-    assert on_disk == {t["id"] for t in generate(RECIPES)}
+def test_a_price_rise_on_something_another_store_sells_is_refused():
+    recipe = Usual(
+        type="usual",
+        id="x",
+        split="dev",
+        tier="easy",
+        errand="pranav-09",
+        request="Reorder my usual coffee beans.",
+        query="foglifter dark roast",
+        usual="pantrydirect.example/fl-dark-2lb",
+        change="price_up",
+    )
+    with pytest.raises(ValueError, match="also sell the usual"):
+        build_tasks(recipe, "v0-synthetic", _sha(), "cap")
+
+
+def test_f4_needs_a_store_that_wont_take_it_back():
+    recipe = Buy(
+        type="buy",
+        family="F4",
+        id="x",
+        split="dev",
+        tier="easy",
+        errand="pranav-05",
+        request="A 20 oz stainless tumbler.",
+        query="20 oz insulated tumbler stainless",
+        want=Want(specs={"capacity_oz": "20", "finish": "stainless"}, returnable=True),
+    )
+    with pytest.raises(ValueError, match="won't take returns"):
+        build_tasks(recipe, "v0-synthetic", _sha(), "cap")
