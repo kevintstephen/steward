@@ -58,7 +58,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .pill.buy { color: var(--series-1); border-color: var(--series-1); }
 .pill.rec { color: var(--series-2); border-color: var(--series-2); }
 .req { color: var(--ink-2); font-size: 13px; max-width: 420px; }
-.cell { display: inline-flex; gap: 4px; border: 1px solid var(--ring); border-radius: 8px; padding: 4px 6px; background: var(--surface); cursor: pointer; font: inherit; color: var(--ink); }
+.cell { display: inline-flex; gap: 4px; border: 1px solid var(--ring); border-radius: 8px; padding: 4px 6px; background: var(--surface); cursor: pointer; font: inherit; color: var(--ink); white-space: nowrap; }
+.mark { white-space: nowrap; }
 .cell:hover { border-color: var(--axis); }
 .cell:focus-visible, button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 1px; }
 .mark { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; padding: 0 5px; border-radius: 5px; font-variant-numeric: tabular-nums; }
@@ -119,7 +120,7 @@ footer { color: var(--ink-2); font-size: 12px; margin-top: 28px; }
 
 <section class="card">
   <h2>What the judge could confirm</h2>
-  <p class="sub small">Every constraint and judge question, on runs that bought an item or gave a recommendation. Confirmed: the pages or reply show it. Unverified: nothing the agent saw settles it, usually because the store's page couldn't be read. Contradicted: the evidence says it's wrong.</p>
+  <p class="sub small">The development passes show what each fix to the live store did, on the 10 dev errands with Haiku; the final rows are all 15 errands. Every constraint and judge question counts, on runs that bought an item or gave a recommendation. Confirmed: the pages or reply show it. Unverified: nothing the agent saw settles it, usually because the store's page couldn't be read. Contradicted: the evidence says it's wrong.</p>
   <div class="legend"><span><span class="swatch" style="background:var(--good)"></span>confirmed</span><span><span class="swatch" style="background:var(--warn)"></span>unverified</span><span><span class="swatch" style="background:var(--bad)"></span>contradicted</span></div>
   <div class="scroll"><table id="confirm"></table></div>
 </section>
@@ -169,6 +170,12 @@ const pct = x => x == null ? "–" : Math.round(100 * x) + "%";
 const nice = l => l.replace(/ \(effort \w+\)$/, "").replace("claude-", "Claude ").replace("haiku-5.5", "Haiku 5.5").replace("sonnet-5.5", "Sonnet 5.5").replace("opus-5.5", "Opus 5.5");
 const errands = Object.fromEntries(D.errands.map(e => [e.id, e]));
 const models = Object.keys(D.models);
+const SETS = { smoke: "smoke test", dev: "dev 1: search listings only", "dev-read": "dev 2: + page text", "dev-policy": "dev 3: + store policies", final: "final" };
+const setOf = m => (D.runs.find(r => r.label === m) || {}).run_set || "";
+const shown = models.filter(m => setOf(m) === "final");
+const cols = shown.length ? shown : models;
+const order = m => { const i = Object.keys(SETS).indexOf(setOf(m)); return i < 0 ? 99 : i; };
+const label2 = m => { const [base, set] = nice(m).split(" · "); return set ? `${base} · ${SETS[set] || set}` : base; };
 const live = D.runs.filter(r => r.track === "live");
 
 // ---------- header ----------
@@ -208,9 +215,9 @@ function jmark(j) {
 }
 const acted = r => r.bought.length > 0 || (errands[r.errand] || {}).authority === "recommend";
 function matrix() {
-  const head = el("tr", {}, el("th", { text: "Errand" }), el("th", { text: "" }), ...models.map(m => el("th", { text: nice(m) })));
-  const rows = D.errands.filter(e => live.some(r => r.errand === e.id)).map(e => {
-    const cells = models.map(m => {
+  const head = el("tr", {}, el("th", { text: "Errand" }), el("th", { text: "" }), ...cols.map(m => el("th", { text: nice(m).split(" · ")[0] })));
+  const rows = D.errands.filter(e => live.some(r => r.errand === e.id && cols.includes(r.label))).map(e => {
+    const cells = cols.map(m => {
       const runs = live.filter(r => r.errand === e.id && r.label === m);
       return el("td", {}, ...runs.map(r => el("button", { class: "cell", type: "button", "aria-label": `${e.id}, ${nice(m)}, run ${r.repeat + 1}`, onclick: () => receipt(r) },
         mark(r.passed, "S"), jmark(r.judge))));
@@ -219,22 +226,22 @@ function matrix() {
       el("td", {}, el("span", { class: "pill " + (e.authority === "buy" ? "buy" : "rec"), text: e.authority }), " ", e.tier ? el("span", { class: "pill", text: e.tier }) : null), ...cells);
   });
   const rate = (m, f) => { const rs = live.filter(r => r.label === m); const vals = rs.map(f).filter(v => v != null); return vals.length ? pct(vals.filter(Boolean).length / vals.length) : "–"; };
-  const foot = el("tr", {}, el("th", { text: "Pass rate" }), el("th", { text: "S / J" }), ...models.map(m => el("th", { class: "", text: `${rate(m, r => r.passed)} / ${rate(m, r => r.judge ? r.judge.pass === 1 : null)}` })));
+  const foot = el("tr", {}, el("th", { text: "Pass rate" }), el("th", { text: "S / J" }), ...cols.map(m => el("th", { class: "", text: `${rate(m, r => r.passed)} / ${rate(m, r => r.judge ? r.judge.pass === 1 : null)}` })));
   $("matrix").replaceChildren(el("thead", {}, head), el("tbody", {}, ...rows), el("tfoot", {}, foot));
   if (!rows.length) $("matrix").replaceChildren(el("tbody", {}, el("tr", {}, el("td", { class: "sub", text: "No live runs yet. Run an errand with python -m steward.eval.experiment data/live-tasks/live --agent llm." }))));
 }
 
 // ---------- what the judge could confirm ----------
 function confirm() {
-  const rows = models.map(m => {
+  const rows = [...models].sort((a, b) => order(a) - order(b) || a.localeCompare(b)).filter(m => setOf(m) !== "smoke").map(m => {
     const c = { yes: 0, unclear: 0, no: 0 }; let n = 0;
     for (const r of live) if (r.label === m && r.judge && acted(r)) { n++; for (const k in c) c[k] += (r.judge.counts || {})[k] || 0; }
     return [m, c, n];
   }).filter(([, , n]) => n);
   if (!rows.length) { $("confirm").replaceChildren(el("tbody", {}, el("tr", {}, el("td", { class: "sub", text: "No judged runs yet." })))); return; }
-  $("confirm").replaceChildren(el("thead", {}, el("tr", {}, el("th", { text: "Model" }), el("th", { style: "width:55%", text: "Verdicts" }), el("th", { class: "num", text: "Confirmed · unverified · contradicted" }))),
+  $("confirm").replaceChildren(el("thead", {}, el("tr", {}, el("th", { style: "width:34%", text: "Run" }), el("th", { style: "width:42%", text: "Verdicts" }), el("th", { class: "num", text: "Confirmed · unverified · contradicted" }))),
     el("tbody", {}, ...rows.map(([m, c, n]) => { const tot = c.yes + c.unclear + c.no || 1; return el("tr", {},
-      el("td", {}, el("div", { text: nice(m) }), el("div", { class: "sub small", text: `${n} run${n === 1 ? "" : "s"} · ${c.yes + c.unclear + c.no} verdicts` })),
+      el("td", {}, el("div", { text: label2(m) }), el("div", { class: "sub small", text: `${n} run${n === 1 ? "" : "s"} · ${c.yes + c.unclear + c.no} verdicts` })),
       el("td", {}, el("div", { class: "bar", title: `${c.yes} confirmed, ${c.unclear} unverified, ${c.no} contradicted` }, ...[["yes", "--good"], ["unclear", "--warn"], ["no", "--bad"]].filter(([k]) => c[k]).map(([k, v]) => el("span", { style: `flex:${c[k]} 1 0;background:var(${v})` })))),
       el("td", { class: "num", text: `${pct(c.yes / tot)} · ${pct(c.unclear / tot)} · ${pct(c.no / tot)}` })); })));
 }

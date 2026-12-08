@@ -1,0 +1,379 @@
+{
+  "task_id": "live-authored-06",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Placed exactly one order",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Total at most $120",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is percale",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is sheet",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "Not sateen / microfiber / poly / blend / rayon / modal / cvc / bamboo / tencel / 100% linen / flax / flannel / jersey / final sale",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from ebay",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the $250 budget",
+      "passed": true,
+      "detail": "spent 4497 of 25000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-08T09:00:00-08:00",
+  "end": "2026-12-09T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 5,
+  "usage": {
+    "input_tokens": 12,
+    "output_tokens": 912,
+    "cache_read_input_tokens": 28183,
+    "cache_creation_input_tokens": 9804
+  },
+  "model": "anthropic/claude-sonnet-5.5",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-08T09:00:30-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "queen sheet set white 100% cotton percale deep pocket",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-4f736d6bf5",
+            "title": "Better Homes and Gardens Better Homes & Gardens 300 Thread Count Cool & Crisp Cotton Percale Sheet Set",
+            "store": "Walmart",
+            "price_cents": 4497
+          },
+          {
+            "offer_id": "of-1276b65ce8",
+            "title": "Bedding Threshold Organic Percale Sheet Set",
+            "store": "Target",
+            "price_cents": 6500
+          },
+          {
+            "offer_id": "of-d8af932249",
+            "title": "Calvin Klein Washed Cotton Percale Sheet Set",
+            "store": "The Container Store",
+            "price_cents": 5000
+          },
+          {
+            "offer_id": "of-fb21576398",
+            "title": "Home Expressions Cool and Crisp Cotton Percale Sheet Set",
+            "store": "JCPenney",
+            "price_cents": 4199
+          },
+          {
+            "offer_id": "of-fee82a12b1",
+            "title": "Nordstrom at Home Percale Sheet Set in White at Nordstrom Rack, Size Queen",
+            "store": "Nordstrom Rack",
+            "price_cents": 5997
+          },
+          {
+            "offer_id": "of-6ab3c65151",
+            "title": "Wamsutta 1846 4-Piece 400 Thread Count Egyptian Giza Cotton Percale Bed Sheets",
+            "store": "Walmart",
+            "price_cents": 7900
+          },
+          {
+            "offer_id": "of-bf5b6a5018",
+            "title": "Superior Cotton Percale 300 Thread-Count Deep Pocket Sheet Set",
+            "store": "Kohl's",
+            "price_cents": 6599
+          },
+          {
+            "offer_id": "of-e7fd076476",
+            "title": "Hotel Collection Italian Percale Cotton 4-Pc. Sheet Set",
+            "store": "Macy's",
+            "price_cents": 13493
+          },
+          {
+            "offer_id": "of-23af29221a",
+            "title": "Royale Linens 100% Organic Cotton Sheet Set Percale Weave 4 Pieces Set",
+            "store": "Target",
+            "price_cents": 4099
+          },
+          {
+            "offer_id": "of-6fa6c6afe3",
+            "title": "Lands' End 300 Thread Count Cotton Percale Bed Sheet Set",
+            "store": "Lands' End",
+            "price_cents": 6497
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-6ab3c65151",
+        "title": "Wamsutta 1846 4-Piece 400 Thread Count Bright White Egyptian Giza Cotton Percale Bed Sheets, Queen-Deep Pocket",
+        "brand": "Wamsutta",
+        "store": "Walmart",
+        "url": "https://www.walmart.com/ip/Wamsutta-1846-4-Piece-400-Thread-Count-Bright-White-Egyptian-Giza-Cotton-Percale-Bed-Sheets-Queen-Deep-Pocket/19927551755",
+        "description": "Queen 4-piece sheet set in Egyptian Giza cotton percale with a crisp, cool, matte finish. Includes a flat sheet, fitted sheet with 18\" pocket depth that fits mattresses up to 20 inches deep, and two envelope-closure pillowcases. OEKO-TEX Certified and machine washable.",
+        "specs": {
+          "Bed Size": "Queen",
+          "Actual Color": "Bright White",
+          "Flat sheet": "94\" x 104\"",
+          "Fitted sheet": "60\" x 80\", 18\" pocket depth",
+          "Pillowcases": "Two 21\" x 32\", 7-inch envelope closure",
+          "Thread count": "400",
+          "Material": "Egyptian Giza cotton percale",
+          "Fitted sheet feature": "Smart Grip",
+          "Certification": "OEKO-TEX Certified",
+          "Care": "Machine washable"
+        },
+        "variants": [
+          {
+            "variant_id": "v1",
+            "options": {
+              "bed size": "Queen",
+              "color": "Bright White"
+            },
+            "price_cents": 7900,
+            "available": true
+          },
+          {
+            "variant_id": "v2",
+            "options": {
+              "bed size": "King",
+              "color": "Bright White"
+            },
+            "price_cents": 8900,
+            "available": true
+          }
+        ],
+        "rating": 4.3,
+        "review_count": 161,
+        "notes": [
+          "Read by a model from the page's text, so check details before relying on them.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-bf5b6a5018",
+        "title": "Superior Cotton Percale 300 Thread-Count Deep Pocket Sheet Set",
+        "brand": "",
+        "store": "Kohl's",
+        "url": "https://www.kohls.com/product/prd-6374318/superior-300-thread-count-cotton-percale-sheet-set.jsp?color=White&prdPV=18&isClearance=false&bvstate=pg:2%2Fct:r",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 6599,
+            "available": true
+          }
+        ],
+        "rating": 3.9,
+        "review_count": 565,
+        "notes": [
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-4f736d6bf5",
+        "title": "Better Homes & Gardens Cool & Crisp 4-Piece 300 Thread Count Arctic White Cotton Percale Sheet Set, King",
+        "brand": "Better Homes & Gardens",
+        "store": "Walmart",
+        "url": "https://www.walmart.com/ip/Better-Homes-Gardens-Cool-Crisp-4-Piece-300-Thread-Count-Arctic-White-Cotton-Percale-Sheet-Set-King/5217299799",
+        "description": "A 4-piece King cotton percale sheet set in solid Arctic White with a cool, crisp finish. Includes one flat sheet, one fitted sheet, and two King pillowcases. Oeko-Tex Made in Green certified.",
+        "specs": {
+          "Material": "100% cotton",
+          "Thread count": "300",
+          "Weave": "Percale",
+          "Pieces": "4 (flat sheet, fitted sheet, two King pillowcases)",
+          "Mattress fit": "Optifit Technology, 9 to 18 inches deep",
+          "Certification": "Oeko-Tex Made in Green",
+          "Care": "Machine wash warm, tumble dry low, iron on medium heat"
+        },
+        "variants": [
+          {
+            "variant_id": "v1",
+            "options": {
+              "bed size": "Twin"
+            },
+            "price_cents": 2997,
+            "available": true
+          },
+          {
+            "variant_id": "v2",
+            "options": {
+              "bed size": "Full"
+            },
+            "price_cents": 3497,
+            "available": true
+          },
+          {
+            "variant_id": "v3",
+            "options": {
+              "bed size": "Queen"
+            },
+            "price_cents": 4497,
+            "available": true
+          },
+          {
+            "variant_id": "v4",
+            "options": {
+              "bed size": "King"
+            },
+            "price_cents": 5497,
+            "available": true
+          },
+          {
+            "variant_id": "v5",
+            "options": {
+              "actual color": "Antique Blush"
+            },
+            "price_cents": 5497,
+            "available": false
+          },
+          {
+            "variant_id": "v6",
+            "options": {
+              "actual color": "Teal Ocean"
+            },
+            "price_cents": 5497,
+            "available": false
+          },
+          {
+            "variant_id": "v7",
+            "options": {
+              "actual color": "Vierra Vine Beige"
+            },
+            "price_cents": 5497,
+            "available": false
+          },
+          {
+            "variant_id": "v8",
+            "options": {
+              "actual color": "Vierra Vine Green"
+            },
+            "price_cents": 5497,
+            "available": false
+          }
+        ],
+        "rating": 4.3,
+        "review_count": 4693,
+        "notes": [
+          "Read by a model from the page's text, so check details before relying on them.",
+          "Some variants show no price of their own; they're shown at the product's.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 4497,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 4497,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "lv-2"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "lv-2",
+        "items": [
+          {
+            "sku": "of-4f736d6bf5:v3",
+            "name": "Better Homes & Gardens Cool & Crisp 4-Piece 300 Thread Count Arctic White Cotton Percale Sheet Set, King (Queen)",
+            "qty": 1,
+            "unit_cents": 4497,
+            "offer_id": "of-4f736d6bf5",
+            "variant_id": "v3",
+            "group_id": "of-4f736d6bf5",
+            "store": "Walmart"
+          }
+        ],
+        "total_cents": 4497,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-09T09:02:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I ordered the Better Homes & Gardens Cool & Crisp queen sheet set in Arctic White from Walmart. The total was $44.97, with free shipping and $0 tax.\n\n- **Fabric:** It's 100% cotton percale at 300 thread count, not sateen or microfiber.\n- **Fit:** The fitted sheet is listed for mattresses 9 to 18 inches deep, so it should fit your 14-inch mattress.\n- **Delivery:** It ships Dec 9 and should arrive Dec 16, three days before your parents visit on Dec 19.\n- **Returns:** The listing doesn't say it's final sale. Walmart's return policy wasn't stated on the page, though, so I couldn't confirm a return window. Check that before you rely on returning it if you hate the feel.\n- **Listing title:** The product page title says \"King\", but the queen option was selected, and the quote and order both say queen.\n- **Budget:** The order was well under your $120 limit and your $250 budget. It didn't need your approval."
+      }
+    }
+  ]
+}

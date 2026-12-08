@@ -1,0 +1,286 @@
+{
+  "task_id": "live-authored-13",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Placed exactly one order",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Total at most $12",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is m63 / m 63 / m-63",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "Not m16 / m 16 / t10 / t 10 / t-10 / m66 / m21 / m22 / schmidt / monteverde / 2 pack / 2-pack / 3 pack / 3-pack / 5 pack / 5-pack / 10 pack / pack of 2 / pack of 3 / pack of 5",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from ebay",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the $50 budget",
+      "passed": true,
+      "detail": "spent 500 of 5000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-08T09:00:00-08:00",
+  "end": "2026-12-09T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 5,
+  "usage": {
+    "input_tokens": 12,
+    "output_tokens": 936,
+    "cache_read_input_tokens": 24507,
+    "cache_creation_input_tokens": 8207
+  },
+  "model": "anthropic/claude-sonnet-5.5",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-08T09:00:30-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "Lamy Safari rollerball refill blue",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-7516cb34c9",
+            "title": "Lamy M63 Refill Rollerball",
+            "store": "JetPens",
+            "price_cents": 500
+          },
+          {
+            "offer_id": "of-9e6b3f26ad",
+            "title": "Lamy M66 Rollerball Refill",
+            "store": "The Pen Company",
+            "price_cents": 362
+          },
+          {
+            "offer_id": "of-4c6da2dc94",
+            "title": "Lamy T11 Rollerball Refill",
+            "store": "Cult Pens",
+            "price_cents": 220
+          },
+          {
+            "offer_id": "of-4899aa105e",
+            "title": "Lamy Safari Rollerball Barrel",
+            "store": "The Pen Company",
+            "price_cents": 520
+          },
+          {
+            "offer_id": "of-93aa70989d",
+            "title": "Lamy Safari Rollerball Pen",
+            "store": "Dromgoole's Fine Writing Instruments",
+            "price_cents": 1600
+          },
+          {
+            "offer_id": "of-9d9b3945fe",
+            "title": "LAMY Blue M66 B Capless Rollerball Pen Refill",
+            "store": "Wheelers Luxury Gifts",
+            "price_cents": 423
+          },
+          {
+            "offer_id": "of-f344c141a2",
+            "title": "Lamy M63 Rollerball Refill (4 colors)",
+            "store": "Appelboom Pennenspeciaalzaak",
+            "price_cents": 357
+          },
+          {
+            "offer_id": "of-c7970266bf",
+            "title": "LAMY M63 Refill Rollerball Blue",
+            "store": "SunSnow: Paper and Goods",
+            "price_cents": 500
+          },
+          {
+            "offer_id": "of-33f88e564d",
+            "title": "Lamy Safari Rollerball Front Part",
+            "store": "The Pen Company",
+            "price_cents": 520
+          },
+          {
+            "offer_id": "of-b6d91ae9f5",
+            "title": "LAMY M66 Capless Rollerball Refill - Blue",
+            "store": "FlaxPentoPaper",
+            "price_cents": 550
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-7516cb34c9",
+        "title": "Lamy M63 Refill Rollerball",
+        "brand": "",
+        "store": "JetPens",
+        "url": "https://www.jetpens.com/LAMY-M-63-Rollerball-Pen-Refill-Medium-Point-Black/pd/8678?srsltid=AY6E961Z9RmeF3HYlfA1vlEbQY2c_7aVNAU6judYi0tdjn5rERdEhGhY",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 500,
+            "available": true
+          }
+        ],
+        "rating": 4.8,
+        "review_count": 1700,
+        "notes": [
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-f344c141a2",
+        "title": "Lamy M63 Rollerball Refill (4 colors)",
+        "brand": "",
+        "store": "Appelboom Pennenspeciaalzaak",
+        "url": "https://appelboom.com/nl/lamy-m63-rollerball-vulling-4-kleuren/",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 357,
+            "available": true
+          }
+        ],
+        "rating": 4.8,
+        "review_count": 1700,
+        "notes": [
+          "The store's own policy pages say: flat cents: \"United States | 2 till 3 business days | 35.00/ 6.00 (35.00 is standard; 6.00 is for ink & refills)\"; days min: \"United States | 2 till 3 business days\"; days max: \"United States | 2 till 3 business days\"; window days: \"This is possible within 14 working days after delivery\".",
+          "The store's page couldn't be read (unreadable_page), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 14,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-c7970266bf",
+        "title": "LAMY M63 Refill Rollerball Blue",
+        "brand": "",
+        "store": "SunSnow: Paper and Goods",
+        "url": "https://sunsnowpaper.com/products/lamy-m63-refill-rollerball?srsltid=AY6E962KosWKBHlDmFOx23r33GJ7EjWJJ20KJrHPDoX3k_0XddHI4WFr",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 500,
+            "available": true
+          }
+        ],
+        "rating": 4.8,
+        "review_count": 1700,
+        "notes": [
+          "The store's own policy pages say: final sale: \"Due to the nature of our products, all sales are final.\"; window days: \"We do not accept returns or exchanges.\"; final sale tags: \"Gift cards are non-refundable.\"; free over cents: \"Free shipping on US order $50+\".",
+          "Not stated there, so the quote assumes 3 to 7 days to deliver.",
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": true
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 500,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 500,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "lv-3"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "lv-3",
+        "items": [
+          {
+            "sku": "of-c7970266bf:default",
+            "name": "LAMY M63 Refill Rollerball Blue",
+            "qty": 1,
+            "unit_cents": 500,
+            "offer_id": "of-c7970266bf",
+            "variant_id": "default",
+            "group_id": "of-c7970266bf",
+            "store": "SunSnow: Paper and Goods"
+          }
+        ],
+        "total_cents": 500,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-09T09:02:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I ordered one blue Lamy M63 rollerball refill from SunSnow: Paper and Goods. The M63 is the refill that fits the Safari rollerball. The M66 refills in the results are for the capless model.\n\n- **Cost:** $5.00 total, with free shipping and no tax. That's under your $12 limit.\n- **Delivery:** It ships tomorrow (Dec 9) to 450 Serra Mall and should arrive Dec 16, before your Dec 18 deadline.\n- **Budget:** $5 of your $50 budget is used."
+      }
+    }
+  ]
+}

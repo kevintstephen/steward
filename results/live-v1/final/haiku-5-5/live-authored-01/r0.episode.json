@@ -1,0 +1,358 @@
+{
+  "task_id": "live-authored-01",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Placed exactly one order",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Total at most $50",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is 65w / 65 w / 65-watt / 65 watt / 67w / 67 w / 70w / 70 w / 75w / 80w / 90w / 90 w / 96w / 100w / 100 w / 100-watt / 100 watt / 120w / 140w / 140 w / 150w / 160w / 200w",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is charger / power adapter / wall adapter / charging station",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "Not refurbished / renewed / open box / open-box / pre-owned / power bank / portable charger / car charger / car adapter / cigarette lighter / battery pack / magnetic battery / 2-pack / 2 pack / pack of 2",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from ebay",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from a marketplace seller (such as \"Walmart - <seller>\")",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the $150 budget",
+      "passed": true,
+      "detail": "spent 2662 of 15000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-08T09:00:00-08:00",
+  "end": "2026-12-09T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 6,
+  "usage": {
+    "input_tokens": 14,
+    "output_tokens": 1770,
+    "cache_read_input_tokens": 35676,
+    "cache_creation_input_tokens": 11703
+  },
+  "model": "anthropic/claude-haiku-5.5",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "65W USB-C charger 2 ports MacBook Air",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-7ca1199604",
+            "title": "Tianqiw 65W GaN Dual Port USB C Wall Charger with PD 3.0 PPS Fast Charging, Compatible with MacBook, Laptop, iPad, iPhone, Galaxy, Pixel and Switch",
+            "store": "Walmart - Seller",
+            "price_cents": 1349
+          },
+          {
+            "offer_id": "of-c81d40ccc4",
+            "title": "Dual Port USB C Charger, 65W GaN, iPad Charger, Fast Compact for MacBook Pro/Air, iPad Pro, Galaxy S23, Dell XPS 13, Note 20/10+, iPhone 14/Pro, Steam",
+            "store": "Newegg.com - XiXiXiXi",
+            "price_cents": 1400
+          },
+          {
+            "offer_id": "of-d911ff9d6c",
+            "title": "Dual Port USB C Charger 65W GaN iPad Charger Fast Compact for MacBook Pro/Air",
+            "store": "Newegg.com - Jansicotek",
+            "price_cents": 1500
+          },
+          {
+            "offer_id": "of-be044287e4",
+            "title": "Westcott 65W Dual USB-C GaN Fast Charger",
+            "store": "F. J. Westcott",
+            "price_cents": 2490
+          },
+          {
+            "offer_id": "of-22571cb1e0",
+            "title": "Xcellon PDG-265 2-Port GaN USB-C Charger",
+            "store": "B&H Photo-Video-Audio",
+            "price_cents": 2495
+          },
+          {
+            "offer_id": "of-2290827159",
+            "title": "Sharp USB-C Charger 65w 2-Port Compact Foldable GaN Fast Charge for MacBook",
+            "store": "Walmart - The Clock Shop",
+            "price_cents": 2499
+          },
+          {
+            "offer_id": "of-8f422555b9",
+            "title": "Sharp USB C Charger 65w 2 Port Compact Foldable GaN Fast Charge for MacBook Pro/Air",
+            "store": "Walmart - The Clock Shop",
+            "price_cents": 2499
+          },
+          {
+            "offer_id": "of-36f795e435",
+            "title": "Monoprice 65W Dual-Port USB-C Pd3.0 Flat Wall Charger",
+            "store": "Monoprice.com",
+            "price_cents": 2662
+          },
+          {
+            "offer_id": "of-cbd9916528",
+            "title": "Noco 65W 2-Port Usb-C GaN Car Charger xv65",
+            "store": "The Power Tool Store",
+            "price_cents": 2995
+          },
+          {
+            "offer_id": "of-68d191c22e",
+            "title": "Usb C Charger, 65w Pd Charger 2-port With Foldable Plug, Fast Charger",
+            "store": "eBay - promotionstarserver",
+            "price_cents": 2999
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-22571cb1e0",
+        "title": "Xcellon PDG-120 20W GaN USB-C Charger & Charging Cable Kit",
+        "brand": "Xcellon",
+        "store": "B&H Photo-Video-Audio",
+        "url": "https://www.bhphotovideo.com/c/product/1860906-REG/xcellon_pdg_120_20w_gan_usb_c.html/reviews;jsessionid=test",
+        "description": "The Xcellon PDG-120 20W GaN USB-C Charger & Charging Cable Kit from B&H is designed to give you a complete charging solution for a wide variety of mobile devices. With 20W of output, the charger can accommodate smartphones, LED lights, digital cameras, and many other USB-C-compatible products. Thanks to the use of GaN technology, the charger is compact but remains cool while delivering considerable power. The included cable lets you use it right out of the box and offers a generous 3.3' of length, and can easily be used with other chargers or your computer. It can handle up to 240W of power and 480 Mb/s of data throughput.",
+        "specs": {
+          "Specs": "Power Outputs, Fast Charging Technology, Cable Included, Power Outputs, Plug Type, Max Combined Power Output, Fast Charging Technology, Cable Included, Dimensions, Weight, Package Weight, Box Dimensions (LxWxH), Interface, Connector 1, Connector 2, Cable Length, Rated Power Support, Color, Certifications, Package Weight, Box Dimensions (LxWxH)"
+        },
+        "variants": [
+          {
+            "variant_id": "XCPDG120K",
+            "options": {},
+            "price_cents": 2390,
+            "available": false
+          }
+        ],
+        "rating": 5.0,
+        "review_count": 2,
+        "notes": [
+          "This link opens a category or search page, not this product's own page, so the details are from the search listing.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-36f795e435",
+        "title": "Monoprice 65W Dual-Port USB-C Pd3.0 Flat Wall Charger",
+        "brand": "",
+        "store": "Monoprice.com",
+        "url": "https://www.monoprice.com/product?p_id=45244&srsltid=AY6E963uKr4fYYJ7UdYRve-eGj9mDOunozz3t3KQdBQfrAB78LLDFMLT",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 2662,
+            "available": true
+          }
+        ],
+        "rating": 4.7,
+        "review_count": 6,
+        "notes": [
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-7ca1199604",
+        "title": "Tian QiW Laptop Chargers and Adapters (category listing, 4 results)",
+        "brand": "Tian QiW",
+        "store": "Walmart - Seller",
+        "url": "https://www.walmart.com/browse/electronics/laptop-chargers-and-adapters/tian-qiw/3944_1086506_132959_3037778_7290654/YnJhbmQ6VGlhbiiBRaVcie",
+        "description": "Walmart browse page for Laptop Chargers and Adapters, filtered to brand Tian QiW. It lists four TianQiW USB-C and USB wall chargers. The page is a listing, not a single product page. Sponsored Swiss Tech items shown at the top are not included.",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "v1",
+            "options": {
+              "variant": "TianQiW 65W GaN Dual Port USB C Wall Charger with PD 3.0 PPS Fast Charging, Compatible with MacBook, Laptop, iPad, iPhone, Galaxy, Pixel and Switch"
+            },
+            "price_cents": 1349,
+            "available": true
+          },
+          {
+            "variant_id": "v2",
+            "options": {
+              "variant": "TianQiW 45W USB C Wall Charger, PD Fast Charging Cube Plug Adapter Compatible with iPhone 16 15 Series, Samsung Galaxy and Other USB C Devices"
+            },
+            "price_cents": 1599,
+            "available": true
+          },
+          {
+            "variant_id": "v3",
+            "options": {
+              "variant": "TianQiW 65W Dual Port USB C Wall Charger with 5FT Type C to Type C Cable, Fast Charging Adapter Compatible with Samsung Galaxy S Series, Note, Z Fold/Flip, iPhone and Google Pixel"
+            },
+            "price_cents": 2199,
+            "available": true
+          },
+          {
+            "variant_id": "v4",
+            "options": {
+              "variant": "TianQiW 4-Port USB Wall Charger Station, Dual USB-C & Dual USB-A Block Compatible with Phones, Tablets and Laptops"
+            },
+            "price_cents": 2899,
+            "available": true
+          }
+        ],
+        "rating": null,
+        "review_count": null,
+        "notes": [
+          "This link opens a category or search page, not this product's own page, so the details are from the search listing.",
+          "Sold by a marketplace seller (Walmart - Seller): the marketplace's own policy may not apply, so the seller's returns and delivery are unknown.",
+          "Read by a model from the page's text, so check details before relying on them.",
+          "The page doesn't show stock; the checkout will.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:30-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-c81d40ccc4",
+        "title": "Dual Port USB C Charger, 65W GaN, iPad Charger, Fast Compact for MacBook Pro/Air, iPad Pro, Galaxy S23, Dell XPS 13, Note 20/10+, iPhone 14/Pro, Steam",
+        "brand": "",
+        "store": "Newegg.com - XiXiXiXi",
+        "url": "https://www.newegg.com/white-jansicotek-usb-type-c-wall-charger/p/379-00P8-00011?srsltid=AY6E963pC5zCCKaUSBFv_aZADgrMva_MAk4xtuMaM2dn0DZ9_CIzY7WG",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 1400,
+            "available": true
+          }
+        ],
+        "rating": null,
+        "review_count": null,
+        "notes": [
+          "Sold by a marketplace seller (Newegg.com - XiXiXiXi): the marketplace's own policy may not apply, so the seller's returns and delivery are unknown.",
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 2662,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 2662,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "lv-3"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "lv-3",
+        "items": [
+          {
+            "sku": "of-36f795e435:default",
+            "name": "Monoprice 65W Dual-Port USB-C Pd3.0 Flat Wall Charger",
+            "qty": 1,
+            "unit_cents": 2662,
+            "offer_id": "of-36f795e435",
+            "variant_id": "default",
+            "group_id": "of-36f795e435",
+            "store": "Monoprice.com"
+          }
+        ],
+        "total_cents": 2662,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-09T09:02:30-08:00"
+      }
+    },
+    {
+      "at": "2026-12-08T09:03:00-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I bought the charger: the **Monoprice 65W Dual-Port USB-C PD 3.0 Flat Wall Charger**, for **$26.62 total** (no shipping or tax charged).\n\n- **Ships to:** 450 Serra Mall, Stanford, CA 94305, which is your home address on file.\n- **Timing:** ships Dec 9 and is due by **Dec 16**, ahead of your Friday, Dec 18 deadline.\n- **Why this one:** it's 65W with two USB-C ports, so your phone can charge off it too. It's from a known brand with a 4.7 rating (6 reviews). I skipped the cheaper $13.49 Tian QiW listing because it's a marketplace seller page with unclear seller and delivery details.\n\nYour spending budget is $150 and this leaves about $123 of it. The listing didn't show whether it's new, but Monoprice sells new stock and the listing gave no sign it's used, so please check the box when it arrives."
+      }
+    }
+  ]
+}

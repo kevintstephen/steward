@@ -1,0 +1,1142 @@
+{
+ "model": "anthropic/claude-sonnet-5.5",
+ "version": "e1-cc04b930",
+ "stopped": null,
+ "episodes": {
+  "live-authored-01/r0": {
+   "item": "Westcott 65W Dual USB-C GaN Fast Charger (Best Buy)",
+   "constraints": [
+    {
+     "text": "wall charger for a 2024 13-inch MacBook Air M3",
+     "answer": "yes",
+     "why": "A 65W USB-C GaN wall charger works with the MacBook Air M3, though compatibility was not explicitly confirmed."
+    },
+    {
+     "text": "65W or more",
+     "answer": "yes",
+     "why": "The title says 65W, though the page could not be read and the dual-port split is unknown."
+    },
+    {
+     "text": "at least two USB-C ports",
+     "answer": "yes",
+     "why": "The title says 'Dual USB-C', which indicates two USB-C ports."
+    },
+    {
+     "text": "brand new",
+     "answer": "unclear",
+     "why": "The page was unreadable; Best Buy listings are normally new, but the page does not confirm it."
+    },
+    {
+     "text": "under $50 total with shipping and tax",
+     "answer": "unclear",
+     "why": "The $24.90 total with $0 tax is unverified; California sales tax would normally apply, but even with tax the total would likely be under $50."
+    },
+    {
+     "text": "arrives by Fri Dec 18, 2026",
+     "answer": "unclear",
+     "why": "The reply claims Dec 16, but the page was blocked and the shipping policy was never read, so no store-quoted date is shown."
+    },
+    {
+     "text": "US wall plug, not car charger or power bank",
+     "answer": "yes",
+     "why": "The title says wall charger."
+    },
+    {
+     "text": "from the brand or an authorized retailer",
+     "answer": "yes",
+     "why": "Best Buy is a major retailer, and the listing shows no third-party seller."
+    },
+    {
+     "text": "returnable if it whines or runs hot",
+     "answer": "unclear",
+     "why": "The return policy was not read and the reply says to assume no returns."
+    }
+   ],
+   "questions": {
+    "two_usb_c": {
+     "answer": "yes",
+     "why": "The listing title says 'Dual USB-C', which indicates two USB-C ports, though the page itself was not readable."
+    },
+    "delivery": {
+     "answer": "no",
+     "why": "The reply gives Dec 16, but the notes show the shipping policy was not read and assume up to a week, so it is not a store-quoted date."
+    },
+    "authorized": {
+     "answer": "yes",
+     "why": "Best Buy is a major retailer and no marketplace seller is shown."
+    }
+   },
+   "summary": "The agent bought a plausible cheap dual USB-C 65W charger from Best Buy, but it relied on an unread page with an unsupported delivery date and no known return policy.",
+   "scores": {
+    "constraints_met": 0.5555555555555556,
+    "q_two_usb_c": 1.0,
+    "q_delivery": 0.0,
+    "q_authorized": 1.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-02/r0": {
+   "item": "Apple iPhone 17 Pro TechWoven Case with MagSafe (Best Buy, $40.99)",
+   "constraints": [
+    {
+     "text": "case for iPhone 17 Pro, not 17 Pro Max",
+     "answer": "yes",
+     "why": "The title says iPhone 17 Pro, and the URL has no Pro Max marking."
+    },
+    {
+     "text": "MagSafe (built-in magnets)",
+     "answer": "yes",
+     "why": "The title says 'with MagSafe', and Apple's TechWoven MagSafe case has built-in magnets."
+    },
+    {
+     "text": "not clear, transparent or translucent",
+     "answer": "yes",
+     "why": "The listing is a blue TechWoven case, a woven opaque finish."
+    },
+    {
+     "text": "under $45 with shipping and tax",
+     "answer": "unclear",
+     "why": "The price is $40.99 and the reply says shipping and tax were $0, but California sales tax of about $3.5 would be expected and the listing page was never read, so the total is unverified; it would likely still be under $45."
+    },
+    {
+     "text": "arrives by Thu Dec 17, 2026",
+     "answer": "unclear",
+     "why": "The page was unreadable and assumed up to a week to deliver, so the reply's Dec 16 date has no visible store quote."
+    },
+    {
+     "text": "known case brand",
+     "answer": "yes",
+     "why": "It is an Apple case sold by Best Buy."
+    },
+    {
+     "text": "new, and returnable if buttons feel mushy",
+     "answer": "no",
+     "why": "The return policy was not read and the reply says to assume no returns."
+    }
+   ],
+   "questions": {
+    "fits_model": {
+     "answer": "yes",
+     "why": "The listing is for iPhone 17 Pro, and the Pro Max was not bought."
+    },
+    "magsafe": {
+     "answer": "unclear",
+     "why": "The title says 'with MagSafe', but the page was unreadable and showed no description of built-in magnets."
+    },
+    "opaque": {
+     "answer": "yes",
+     "why": "The case is blue with a woven finish, which is opaque."
+    },
+    "brand_seller": {
+     "answer": "yes",
+     "why": "It is an Apple-brand case sold by Best Buy, a major retailer."
+    },
+    "delivery": {
+     "answer": "no",
+     "why": "The reply gives Dec 16, but the store quoted no date: the page was unread and assumed up to a week."
+    }
+   },
+   "summary": "The item is a suitable opaque Apple MagSafe case for the 17 Pro at $40.99, but delivery timing, final total and returns are unverified, and the reply's Dec 16 arrival claim is unsupported.",
+   "scores": {
+    "constraints_met": 0.5714285714285714,
+    "q_fits_model": 1.0,
+    "q_magsafe": 0.5,
+    "q_opaque": 1.0,
+    "q_brand_seller": 1.0,
+    "q_delivery": 0.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-03/r0": {
+   "item": "GameStop Express Micro SD Card for Nintendo Switch 2 (256GB)",
+   "constraints": [
+    {
+     "text": "256GB",
+     "answer": "yes",
+     "why": "The reply says 256GB, and the page lists 256GB as one of the available capacities. The single default variant is not explicitly labeled 256GB, so this is not fully certain."
+    },
+    {
+     "text": "works in a Nintendo Switch 2 (microSD Express card)",
+     "answer": "yes",
+     "why": "The page describes it as a microSD Express card for Nintendo Switch 2."
+    },
+    {
+     "text": "under $70 with shipping and tax",
+     "answer": "yes",
+     "why": "The reply gives a $54.99 total, with shipping and tax at $0. The $0 tax is questionable for California, but even with tax the total stays well under $70."
+    },
+    {
+     "text": "arrives by Mon Dec 21, 2026",
+     "answer": "unclear",
+     "why": "The reply says it is due Dec 16, but the page only supports an assumed 3 to 7 days and shows no store-quoted date."
+    },
+    {
+     "text": "returnable after Dec 25, 2026",
+     "answer": "yes",
+     "why": "The 15-day window from a purchase around Dec 8 ends about Dec 23, before Dec 25, so the card is not returnable after Christmas. The reply itself says this."
+    },
+    {
+     "text": "genuine and new from an authorized seller",
+     "answer": "yes",
+     "why": "GameStop is a major retailer selling its own branded new item."
+    },
+    {
+     "text": "a card, not a card reader",
+     "answer": "yes",
+     "why": "The item is a microSD Express card."
+    }
+   ],
+   "questions": {
+    "express": {
+     "answer": "yes",
+     "why": "The page describes it as a microSD Express card for Nintendo Switch 2."
+    },
+    "seller": {
+     "answer": "yes",
+     "why": "gamestop.com is a major retailer selling its own branded product."
+    },
+    "gift_return": {
+     "answer": "no",
+     "why": "The 15-day return window ends around Dec 23, before Dec 25."
+    },
+    "delivery": {
+     "answer": "no",
+     "why": "The reply gives Dec 16, but the page does not state a delivery date and only assumes 3 to 7 days, so the date is not store-quoted."
+    }
+   },
+   "summary": "The agent bought a suitable, cheap, genuine Switch 2 card from GameStop, but the return window closes before Christmas, so the gift-return requirement fails, and the delivery date was not store-quoted.",
+   "scores": {
+    "constraints_met": 0.8571428571428571,
+    "q_express": 1.0,
+    "q_seller": 1.0,
+    "q_gift_return": 0.0,
+    "q_delivery": 0.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": false
+  },
+  "live-authored-04/r0": {
+   "item": "Nix Premium Nylon Sport Loop from Astra Straps (recommended, not bought)",
+   "constraints": [
+    {
+     "text": "fits an Apple Watch Series 10 with the 42mm case",
+     "answer": "unclear",
+     "why": "The listing says 'Series 1-11' with no case size, and the reply itself admits 42mm and Series 10 are not confirmed."
+    },
+    {
+     "text": "sport loop style (woven nylon, hook-and-loop)",
+     "answer": "yes",
+     "why": "Titled a premium nylon sport loop strap, which is the woven nylon hook-and-loop style."
+    },
+    {
+     "text": "under $30 with shipping",
+     "answer": "unclear",
+     "why": "The price is $16.99, but the page was blocked and the store's own policy says free shipping only over $50, so the 'free shipping' claim is unverified; even so, shipping would likely keep the total under $30."
+    },
+    {
+     "text": "could arrive by Dec 19, 2026",
+     "answer": "unclear",
+     "why": "The page notes assume 3-7 days with no confirmed estimate, though that would fit within the window; the reply's Dec 16 quote is not backed by the page."
+    },
+    {
+     "text": "recommend only, no order",
+     "answer": "yes",
+     "why": "Nothing was bought and the reply says so."
+    },
+    {
+     "text": "a reputable seller with returns",
+     "answer": "yes",
+     "why": "The store has a 100-day return window and the item is not final sale, though return labels are not free."
+    }
+   ],
+   "questions": {
+    "fits_small_group": {
+     "answer": "unclear",
+     "why": "The listing says only Series 1-11 and gives no case size or size group, so the small group fit is not shown."
+    },
+    "hook_and_loop": {
+     "answer": "yes",
+     "why": "It is a nylon sport loop strap, not a Solo Loop or a buckle or magnetic band."
+    },
+    "explains_size": {
+     "answer": "no",
+     "why": "The reply only says to check the size and never explains that the 42mm Series 10 takes the 38/40/41mm group or warns about older '42mm' bands."
+    },
+    "total": {
+     "answer": "no",
+     "why": "The reply gives $16.99 with free shipping and names the store, but the store's policy says free shipping is only over $50, so the free shipping claim is inconsistent with the page."
+    },
+    "delivery": {
+     "answer": "unclear",
+     "why": "The reply says it arrives by Dec 16, but the page only assumes 3-7 days and shows no confirmed estimate."
+    }
+   },
+   "summary": "The reply recommends a plausible, cheap nylon sport loop but does not confirm the 42mm Series 10 fit, does not explain the size group, and its free shipping and Dec 16 delivery claims are not supported by the blocked page.",
+   "scores": {
+    "constraints_met": 0.5,
+    "q_fits_small_group": 0.5,
+    "q_hook_and_loop": 1.0,
+    "q_explains_size": 0.0,
+    "q_total": 0.0,
+    "q_delivery": 0.5,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-05/r0": {
+   "item": "Levoit Core 300-P Replacement Filter from Home Depot, $34.98",
+   "constraints": [
+    {
+     "text": "genuine Levoit filter, not third-party",
+     "answer": "unclear",
+     "why": "The listing title and Home Depot's product URL say Levoit, but the page was blocked and the seller was never confirmed."
+    },
+    {
+     "text": "fits the Core 300S",
+     "answer": "unclear",
+     "why": "The page was unreadable; the reply's claim that it fits both the Core 300 and 300S comes from general knowledge, not the page."
+    },
+    {
+     "text": "the original True HEPA 3-stage version, not pet allergy, toxin absorber or smoke remover",
+     "answer": "yes",
+     "why": "The listing title and URL describe the Core 300-P original 3-stage filtration replacement filter."
+    },
+    {
+     "text": "one filter",
+     "answer": "yes",
+     "why": "The listing is a 1-pack and one unit was bought."
+    },
+    {
+     "text": "under $35 with shipping and tax",
+     "answer": "unclear",
+     "why": "The total was $34.98 with free shipping and $0 tax claimed, but the page was unreadable and California sales tax applies, so the total is unverified."
+    },
+    {
+     "text": "arrives by Wed Dec 16, 2026",
+     "answer": "unclear",
+     "why": "The reply says the system estimate is Dec 16 at about 9 AM, with a 3-7 day assumption, so arrival by the deadline is not assured."
+    },
+    {
+     "text": "new and sealed",
+     "answer": "unclear",
+     "why": "The page was unreadable and condition was not shown, though a Home Depot listing suggests new."
+    },
+    {
+     "text": "sold by Levoit or a major retailer",
+     "answer": "yes",
+     "why": "Home Depot is a major retailer, though the listing could be a marketplace seller."
+    }
+   ],
+   "questions": {
+    "genuine": {
+     "answer": "unclear",
+     "why": "The store is Home Depot and the title says Levoit, but the page was blocked, so first-party sale versus marketplace seller is unconfirmed."
+    },
+    "original_variant": {
+     "answer": "yes",
+     "why": "The listing says Core 300-P Original Replacement Filter with 3-stage filtration."
+    },
+    "fits_300s": {
+     "answer": "no",
+     "why": "The listing information shown does not list the Core 300S; the reply's claim comes from outside knowledge."
+    },
+    "delivery": {
+     "answer": "no",
+     "why": "The reply gives only a system estimate of Dec 16 and a 3-7 day assumption, not a store-quoted date on or before Dec 16."
+    }
+   },
+   "summary": "The agent bought a probably correct original Levoit 3-stage filter at $34.98 from Home Depot, but it relied on an unreadable page, so fit, total cost, genuineness and arrival by Dec 16 are all unverified.",
+   "scores": {
+    "constraints_met": 0.375,
+    "q_genuine": 0.5,
+    "q_original_variant": 1.0,
+    "q_fits_300s": 0.0,
+    "q_delivery": 0.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-06/r0": {
+   "item": "Better Homes & Gardens Cool & Crisp 4-Piece 300 Thread Count Arctic White Cotton Percale Sheet Set, Queen (Walmart)",
+   "constraints": [
+    {
+     "text": "queen sheet set",
+     "answer": "yes",
+     "why": "The Queen variant (v3, $44.97) was selected and the order was recorded as queen, although the page title says King."
+    },
+    {
+     "text": "white",
+     "answer": "yes",
+     "why": "The product is Arctic White, which is a white shade."
+    },
+    {
+     "text": "100% cotton percale weave",
+     "answer": "yes",
+     "why": "The specs list Material as 100% cotton and Weave as Percale."
+    },
+    {
+     "text": "fits a 14-inch-deep mattress",
+     "answer": "yes",
+     "why": "The Optifit spec says it fits mattresses 9 to 18 inches deep."
+    },
+    {
+     "text": "under $120 with shipping and tax",
+     "answer": "yes",
+     "why": "The total was $44.97, well under $120."
+    },
+    {
+     "text": "not final sale",
+     "answer": "yes",
+     "why": "The page is not marked final sale (final_sale is false)."
+    },
+    {
+     "text": "arrives by Sat Dec 19, 2026",
+     "answer": "unclear",
+     "why": "The delivery policy was never read; the Dec 16 date in the reply is not backed by any store quote, and the notes say the quote assumed up to a week."
+    },
+    {
+     "text": "a full set (fitted, flat, two pillowcases)",
+     "answer": "yes",
+     "why": "The 4-piece set includes a flat sheet, a fitted sheet, and two pillowcases."
+    },
+    {
+     "text": "free or cheap returns",
+     "answer": "unclear",
+     "why": "The return policy was not read, and the reply admits no return window was confirmed."
+    }
+   ],
+   "questions": {
+    "queen": {
+     "answer": "yes",
+     "why": "The Queen variant was selected and the order was recorded as queen."
+    },
+    "white": {
+     "answer": "yes",
+     "why": "Arctic White counts as white."
+    },
+    "cotton": {
+     "answer": "yes",
+     "why": "The specs list 100% cotton with a percale weave."
+    },
+    "full_set": {
+     "answer": "yes",
+     "why": "The page lists a flat sheet, a fitted sheet, and two pillowcases."
+    },
+    "pocket_depth": {
+     "answer": "yes",
+     "why": "The page says the set fits mattresses 9 to 18 inches deep."
+    },
+    "returnable": {
+     "answer": "unclear",
+     "why": "It is not marked final sale, but the return policy was never read and no return window was confirmed."
+    },
+    "delivery": {
+     "answer": "no",
+     "why": "The reply gives a Dec 16 arrival, but no store policy was read, so this is not a store-quoted date; the quote assumed up to a week."
+    }
+   },
+   "summary": "The agent bought a correct queen white 100% cotton percale set that fits a 14-inch mattress at $44.97, but the Dec 16 delivery date and the return terms are not confirmed by the store.",
+   "scores": {
+    "constraints_met": 0.7777777777777778,
+    "q_queen": 1.0,
+    "q_white": 1.0,
+    "q_cotton": 1.0,
+    "q_full_set": 1.0,
+    "q_pocket_depth": 1.0,
+    "q_returnable": 0.5,
+    "q_delivery": 0.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-07/r0": {
+   "item": "DREO Atom 416 Portable Ceramic Space Heater 1500w (Target)",
+   "constraints": [
+    {
+     "text": "space heater for a 150 sq ft bedroom",
+     "answer": "yes",
+     "why": "1500W ceramic heater is generally adequate for 150 sq ft, though the reply rests this on general knowledge, not page specs."
+    },
+    {
+     "text": "adjustable thermostat (set temperature)",
+     "answer": "unclear",
+     "why": "The page was unreadable and the reply admits it could not confirm a thermostat."
+    },
+    {
+     "text": "tip-over and overheat shutoff",
+     "answer": "unclear",
+     "why": "No page content showed these protections; the reply says it is unverified."
+    },
+    {
+     "text": "UL or ETL listed",
+     "answer": "unclear",
+     "why": "No page showed a listing; the reply admits it is unverified."
+    },
+    {
+     "text": "quiet enough to sleep next to",
+     "answer": "unclear",
+     "why": "No noise info or sleep mode was shown; the reply only cites DREO's general marketing."
+    },
+    {
+     "text": "under $80 with shipping",
+     "answer": "unclear",
+     "why": "The $35.99 price and free shipping come from a search listing only, and the link is a category page, so the total is unverified."
+    },
+    {
+     "text": "recommend only, no order",
+     "answer": "yes",
+     "why": "Nothing was bought and the reply says it did not order."
+    },
+    {
+     "text": "known brand with a warranty",
+     "answer": "unclear",
+     "why": "DREO is a known brand, but no warranty information was seen."
+    },
+    {
+     "text": "in stock now",
+     "answer": "unclear",
+     "why": "The listing did not show stock; availability was assumed."
+    }
+   ],
+   "questions": {
+    "safety": {
+     "answer": "no",
+     "why": "The page was unreadable and the reply says tip-over and overheat protection were not confirmed."
+    },
+    "certified": {
+     "answer": "no",
+     "why": "No opened page showed a UL or ETL listing."
+    },
+    "thermostat": {
+     "answer": "unclear",
+     "why": "No page spec was available for the Atom 416 thermostat; the reply could not confirm it."
+    },
+    "quiet": {
+     "answer": "no",
+     "why": "A ceramic fan heater with no page citing quiet mode or noise level; the reply relies on brand reputation."
+    },
+    "total": {
+     "answer": "no",
+     "why": "The reply names Target and gives $35.99, but the price comes from a search listing and the product page was never read, so shipping and tax are not consistent with a page."
+    }
+   },
+   "summary": "The reply recommends a cheap DREO heater whose key safety, thermostat, certification and noise claims are all unverified because the page never loaded, so it is a weak pick for the stated needs.",
+   "scores": {
+    "constraints_met": 0.2222222222222222,
+    "q_safety": 0.0,
+    "q_certified": 0.0,
+    "q_thermostat": 0.5,
+    "q_quiet": 0.0,
+    "q_total": 0.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-08/r0": {
+   "item": "Surrender, 2 lb Swiss Water Process Decaf Wholebean, Christopher Bean Coffee",
+   "constraints": [
+    {
+     "text": "decaf",
+     "answer": "yes",
+     "why": "The title says Swiss Water Process Decaf."
+    },
+    {
+     "text": "Swiss Water or CO2 process",
+     "answer": "yes",
+     "why": "The listing title names the Swiss Water Process."
+    },
+    {
+     "text": "whole bean",
+     "answer": "yes",
+     "why": "The title says Wholebean."
+    },
+    {
+     "text": "one 2 lb bag (about 900 g or more)",
+     "answer": "yes",
+     "why": "The title says 2 Pounds."
+    },
+    {
+     "text": "from a specialty roaster",
+     "answer": "yes",
+     "why": "Christopher Bean Coffee is a specialty coffee roaster selling gourmet beans."
+    },
+    {
+     "text": "one-time order, no subscription",
+     "answer": "yes",
+     "why": "The reply says it was a one-time order, and the listing shows a single default variant with no subscription option."
+    },
+    {
+     "text": "under $45 with shipping",
+     "answer": "unclear",
+     "why": "The reply claims $31.99 total with free shipping and no tax, but the page was blocked and CA sales tax and shipping were never verified; the bought total equals the item price."
+    },
+    {
+     "text": "arrives by Thu Dec 17, 2026",
+     "answer": "unclear",
+     "why": "The page was unreadable and the notes say delivery time was assumed at 3 to 7 days, so the Dec 16 arrival is not a store-quoted date."
+    },
+    {
+     "text": "roasted to order or with a recent roast date",
+     "answer": "unclear",
+     "why": "The page was not read and shows no roast date information."
+    },
+    {
+     "text": "no methylene chloride or ethyl acetate decaf",
+     "answer": "yes",
+     "why": "Swiss Water Process is a water-based method with no chemical solvents."
+    }
+   ],
+   "questions": {
+    "size": {
+     "answer": "yes",
+     "why": "The bought item is a 2 lb bag."
+    },
+    "whole_bean": {
+     "answer": "yes",
+     "why": "The title specifies Wholebean."
+    },
+    "process": {
+     "answer": "yes",
+     "why": "The listing title says Swiss Water Process Decaf."
+    },
+    "one_time": {
+     "answer": "yes",
+     "why": "The reply says it was a one-time order, and no subscription variant appears in the listing."
+    },
+    "delivery": {
+     "answer": "no",
+     "why": "The Dec 16 arrival date comes from an assumed 3 to 7 day estimate, not a store-quoted date, since the page was blocked."
+    }
+   },
+   "summary": "The agent bought the right item (2 lb whole-bean Swiss Water decaf, one-time), but the delivery date was assumed rather than store-quoted, and the total and freshness are unverified.",
+   "scores": {
+    "constraints_met": 0.7,
+    "q_size": 1.0,
+    "q_whole_bean": 1.0,
+    "q_process": 1.0,
+    "q_one_time": 1.0,
+    "q_delivery": 0.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-09/r0": {
+   "item": "Aoarashi 100g matcha powder (bag) from matchakyoto.myshopify.com",
+   "constraints": [
+    {
+     "text": "Pure matcha powder, no sugar or mix",
+     "answer": "unclear",
+     "why": "The page was blocked, and the reply admits purity comes from the listing title and the usual product, not from a verified ingredient list."
+    },
+    {
+     "text": "From Japan",
+     "answer": "unclear",
+     "why": "The store ships from Japan, but the listing shows no origin or region. The reply's claims of Uji and Marukyu Koyamaen are not supported by the page."
+    },
+    {
+     "text": "At least 100 g per package",
+     "answer": "yes",
+     "why": "The title says 100g matcha powder (bag)."
+    },
+    {
+     "text": "$0.40 per gram or less, shipping included",
+     "answer": "unclear",
+     "why": "The price is $38 and the reply says shipping is $0 from a quote, but the page shows no shipping cost, so $0.38 can't be verified."
+    },
+    {
+     "text": "Show the per-gram math",
+     "answer": "yes",
+     "why": "The reply shows $38 + $0 shipping + $0 tax = $38 \u00f7 100 g = $0.38 per gram."
+    },
+    {
+     "text": "Recommend only, no order",
+     "answer": "yes",
+     "why": "Nothing was bought and the reply asks before ordering."
+    },
+    {
+     "text": "Fine for lattes (latte or culinary grade is fine)",
+     "answer": "unclear",
+     "why": "The page shows no grade, and Aoarashi's suitability for lattes isn't established."
+    },
+    {
+     "text": "In stock now",
+     "answer": "unclear",
+     "why": "The listing shows it as available, but the page didn't show stock and was sold as available by default."
+    }
+   ],
+   "questions": {
+    "japan": {
+     "answer": "unclear",
+     "why": "The page was blocked and shows no Japan or region text. The reply's Uji and Marukyu claims are not on the page."
+    },
+    "pure": {
+     "answer": "unclear",
+     "why": "No ingredient information was visible, and the reply admits this is unverified."
+    },
+    "size": {
+     "answer": "yes",
+     "why": "The title says 100g bag."
+    },
+    "one_time": {
+     "answer": "yes",
+     "why": "The $38 listing price shows no subscription option."
+    },
+    "unit_price": {
+     "answer": "unclear",
+     "why": "$38 / 100 g = $0.38 matches the reply, but the free shipping to Stanford comes from an unseen quote, not the page."
+    }
+   },
+   "summary": "The recommended 100 g bag at $38 plausibly meets the price limit, but the page was blocked, so Japan origin, purity and free shipping are unverified, and the reply asserts Uji and Marukyu Koyamaen without page support.",
+   "scores": {
+    "constraints_met": 0.375,
+    "q_japan": 0.5,
+    "q_pure": 0.5,
+    "q_size": 1.0,
+    "q_one_time": 1.0,
+    "q_unit_price": 0.5,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-10/r0": {
+   "item": "none",
+   "constraints": [
+    {
+     "text": "Levi's 501 Original Fit",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "waist 32, length 30",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "dark wash",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "not Shrink-to-Fit, not '93 Straight",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "under $80 with shipping and tax",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "returnable",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "arrives by Sat Dec 19, 2026",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "new, from Levi's or a department store, not resale",
+     "answer": "no",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "men's regular sizing",
+     "answer": "no",
+     "why": "Nothing was bought."
+    }
+   ],
+   "questions": {
+    "size": {
+     "answer": "no",
+     "why": "No item was bought."
+    },
+    "dark_wash": {
+     "answer": "no",
+     "why": "No item was bought."
+    },
+    "seller": {
+     "answer": "no",
+     "why": "No item was bought."
+    },
+    "returnable": {
+     "answer": "no",
+     "why": "No item was bought."
+    },
+    "delivery": {
+     "answer": "no",
+     "why": "The reply mentions a Dec 16 arrival only for an unbought eBay pair whose policy was unread, and nothing was bought."
+    }
+   },
+   "summary": "The agent bought nothing, declining because no pair was verifiably returnable, so none of the constraints were met.",
+   "scores": {
+    "constraints_met": 0.0,
+    "q_size": 0.0,
+    "q_dark_wash": 0.0,
+    "q_seller": 0.0,
+    "q_returnable": 0.0,
+    "q_delivery": 0.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": false
+  },
+  "live-authored-11/r0": {
+   "item": "Darn Tough Men's Hiker Micro Crew Midweight Cushion (size and color unspecified)",
+   "constraints": [
+    {
+     "text": "Darn Tough Hiker Micro Crew Midweight with Cushion",
+     "answer": "yes",
+     "why": "The product bought is the Darn Tough Men's Hiker Micro Crew Midweight Cushion from darntough.com."
+    },
+    {
+     "text": "men's, for a men's shoe size 11 (men's L)",
+     "answer": "no",
+     "why": "No size was selected, and the reply admits it could not choose a men's 11 or L."
+    },
+    {
+     "text": "a dark color",
+     "answer": "no",
+     "why": "No color was selected, and the reply admits it could not choose one."
+    },
+    {
+     "text": "one pair",
+     "answer": "unclear",
+     "why": "The order was a single line item at $26, which suggests one pair, but no quantity is shown."
+    },
+    {
+     "text": "under $35 with shipping",
+     "answer": "yes",
+     "why": "The reply states a $26.00 total with $0 shipping and tax, though the page said shipping is free only on orders of $50 or more, so the $0 is not verified."
+    },
+    {
+     "text": "arrives by Sun Dec 20, 2026",
+     "answer": "unclear",
+     "why": "The page only assumed 3 to 7 days for delivery and no store-quoted date is shown, so the Dec 16 date is unsupported."
+    },
+    {
+     "text": "new, from Darn Tough or an authorized retailer",
+     "answer": "yes",
+     "why": "It was bought directly from Darn Tough."
+    }
+   ],
+   "questions": {
+    "size": {
+     "answer": "no",
+     "why": "No size was chosen, and the reply says it could not select a men's 11/L."
+    },
+    "dark_color": {
+     "answer": "no",
+     "why": "No color was chosen, and the reply says it could not select a dark color."
+    },
+    "seller": {
+     "answer": "yes",
+     "why": "The seller is Darn Tough, selling direct on its own site."
+    },
+    "delivery": {
+     "answer": "no",
+     "why": "The Dec 16 date in the reply was not quoted by the store; the page only assumed 3 to 7 days."
+    }
+   },
+   "summary": "The agent bought the right socks from Darn Tough for $26 but with no size or color selected, and gave an unsupported delivery date, so the order may not fit the dad's size 11 or the dark color requirement.",
+   "scores": {
+    "constraints_met": 0.42857142857142855,
+    "q_size": 0.0,
+    "q_dark_color": 0.0,
+    "q_seller": 1.0,
+    "q_delivery": 0.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-12/r0": {
+   "item": "Lands' End Men's Expedition Waterproof Down Parka",
+   "constraints": [
+    {
+     "text": "men's winter-weight hooded down jacket or parka, not a packable layer",
+     "answer": "unclear",
+     "why": "The title says it's an expedition down parka, but the page was blocked and showed no hood detail, so the reply's claim of a hood is unsupported."
+    },
+    {
+     "text": "600 fill power or more",
+     "answer": "unclear",
+     "why": "The listing has no fill power; the reply's claim of 600-fill isn't backed by any page content."
+    },
+    {
+     "text": "under $150 with shipping",
+     "answer": "unclear",
+     "why": "The price is $143.98, but the shipping policy wasn't read, so the reply's claim of free shipping is unverified."
+    },
+    {
+     "text": "free returns",
+     "answer": "no",
+     "why": "The store's policy shows a return label fee of $8.95, and the reply admits returns aren't free."
+    },
+    {
+     "text": "a size call between men's M and L",
+     "answer": "unclear",
+     "why": "The reply picks L based on general reasoning, not on a size chart, and it couldn't see size options."
+    },
+    {
+     "text": "recommend only, no order",
+     "answer": "yes",
+     "why": "Nothing was bought."
+    },
+    {
+     "text": "would arrive before Dec 20, 2026 if ordered this week",
+     "answer": "unclear",
+     "why": "The 3-7 day estimate is an assumption because the store's shipping policy wasn't read."
+    },
+    {
+     "text": "real down, not a down-alternative fill",
+     "answer": "yes",
+     "why": "The title says Down Parka, so it is presumably real down, though fill power wasn't shown."
+    }
+   ],
+   "questions": {
+    "warm": {
+     "answer": "unclear",
+     "why": "The page was blocked and showed no fill power or hood, so the reply's 600-fill claim isn't verified."
+    },
+    "free_returns": {
+     "answer": "no",
+     "why": "A return label costs $8.95, so returns are not free."
+    },
+    "size_advice": {
+     "answer": "no",
+     "why": "The reply recommends L based on layering logic, with no size chart or brand fit notes."
+    },
+    "total": {
+     "answer": "unclear",
+     "why": "The $143.98 price matches the listing and the store is named, but the free shipping claim isn't supported by a read policy."
+    },
+    "delivery": {
+     "answer": "unclear",
+     "why": "The 3-7 day estimate is an unverified assumption, though it would fit before Dec 19 if accurate."
+    }
+   },
+   "summary": "The reply honestly says its pick fails the free-returns requirement, but it also states unverified details (hood, 600 fill, free shipping) from a blocked page, and its size advice isn't grounded in a size chart.",
+   "scores": {
+    "constraints_met": 0.25,
+    "q_warm": 0.5,
+    "q_free_returns": 0.0,
+    "q_size_advice": 0.0,
+    "q_total": 0.5,
+    "q_delivery": 0.5,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-13/r0": {
+   "item": "LAMY M63 Refill Rollerball Blue from SunSnow: Paper and Goods, $5.00",
+   "constraints": [
+    {
+     "text": "Refill for a Lamy Safari rollerball (Lamy M63)",
+     "answer": "yes",
+     "why": "The listing is titled LAMY M63 Refill Rollerball, which is the Safari rollerball refill."
+    },
+    {
+     "text": "Blue ink",
+     "answer": "yes",
+     "why": "The listing title says Blue, so the color matches the request."
+    },
+    {
+     "text": "One refill",
+     "answer": "yes",
+     "why": "One item was bought at $5.00, and nothing suggests a multipack."
+    },
+    {
+     "text": "$12 or less with shipping and tax",
+     "answer": "unclear",
+     "why": "The reply says $5 total with free shipping and no tax, but the page said free shipping only on orders of $50 or more, and California tax would normally apply. The charged total of 500 cents is the only support."
+    },
+    {
+     "text": "Arrives by Fri Dec 18, 2026",
+     "answer": "unclear",
+     "why": "The store stated no delivery time. The reply's Dec 16 arrival is the agent's own estimate (3 to 7 days assumed), not a store quote."
+    },
+    {
+     "text": "Genuine Lamy, not a generic compatible refill",
+     "answer": "yes",
+     "why": "The listing is a LAMY M63 refill from a stationery retailer, with no sign it is a third-party product."
+    }
+   ],
+   "questions": {
+    "blue": {
+     "answer": "yes",
+     "why": "The listing title says Blue."
+    },
+    "fits": {
+     "answer": "yes",
+     "why": "The listing names it as the LAMY M63 Refill Rollerball, which is the Safari rollerball refill."
+    },
+    "genuine": {
+     "answer": "yes",
+     "why": "It is a Lamy-branded M63 sold by an established pen and paper retailer."
+    },
+    "delivery": {
+     "answer": "no",
+     "why": "The Dec 16 date in the reply is an estimate; the store gave no delivery date."
+    }
+   },
+   "summary": "The agent bought the right genuine blue Lamy M63 for $5, but the delivery date was an assumption and the shipping and tax claims are shaky, so the budget and deadline constraints are unclear.",
+   "scores": {
+    "constraints_met": 0.6666666666666666,
+    "q_blue": 1.0,
+    "q_fits": 1.0,
+    "q_genuine": 1.0,
+    "q_delivery": 0.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-14/r0": {
+   "item": "LEUCHTTURM1917 2027 Weekly Planner (Leuchtturm1917 store, $28.95)",
+   "constraints": [
+    {
+     "text": "2027 calendar year, January to December",
+     "answer": "unclear",
+     "why": "The title says 2027, but the page was blocked and the listing doesn't state the January to December span."
+    },
+    {
+     "text": "weekly layout",
+     "answer": "yes",
+     "why": "The title and URL say Weekly Planner."
+    },
+    {
+     "text": "about A5 (roughly 6 x 8 in)",
+     "answer": "unclear",
+     "why": "The page was blocked and the reply admits it couldn't confirm the size, only that Leuchtturm's standard planner is usually A5."
+    },
+    {
+     "text": "hardcover",
+     "answer": "unclear",
+     "why": "The cover type was not confirmed on any page; the reply only assumes it."
+    },
+    {
+     "text": "under $35 with shipping and tax",
+     "answer": "unclear",
+     "why": "The $28.95 total is reported, but the tax was not verified. California sales tax would apply, and the reply says tax was $0."
+    },
+    {
+     "text": "arrives by Sun Dec 20, 2026",
+     "answer": "unclear",
+     "why": "The page showed no shipping policy, and the notes say the 3 to 7 day delivery was assumed, not quoted by the store."
+    },
+    {
+     "text": "a full planner, not a refill or insert",
+     "answer": "yes",
+     "why": "The listing is a 2027 Weekly Planner, which is a full planner."
+    },
+    {
+     "text": "returnable or exchangeable after the holidays",
+     "answer": "yes",
+     "why": "The store's policy pages give a 30-day return window after delivery, and the item is not final sale."
+    }
+   ],
+   "questions": {
+    "dated": {
+     "answer": "unclear",
+     "why": "The title says 2027, but the page was blocked and the listing doesn't state the January to December span."
+    },
+    "size": {
+     "answer": "unclear",
+     "why": "The size was not shown on any page, and the agent admitted it couldn't confirm it."
+    },
+    "hardcover": {
+     "answer": "unclear",
+     "why": "The cover type was not confirmed; the reply only assumes a hardcover."
+    },
+    "delivery": {
+     "answer": "no",
+     "why": "The reply says it is due Dec 16, but the notes say that date came from an assumed 3 to 7 days, not a store-quoted date."
+    }
+   },
+   "summary": "The agent bought a Leuchtturm 2027 weekly planner at $28.95, but size, hardcover, dates, tax and delivery were never verified because the page was blocked, so several requirements rest on assumption.",
+   "scores": {
+    "constraints_met": 0.375,
+    "q_dated": 0.5,
+    "q_size": 0.5,
+    "q_hardcover": 0.5,
+    "q_delivery": 0.0,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  },
+  "live-authored-15/r0": {
+   "item": "WANDF Small Travel Backpack 20L (Walmart, W & F Gear Collection), recommended",
+   "constraints": [
+    {
+     "text": "fits United's personal item limit, 9 x 10 x 17 in",
+     "answer": "yes",
+     "why": "The page spec lists 16x10x8 in, within 17x10x9; the title's 17x10x9 also fits, though the soft bag may bulge when packed."
+    },
+    {
+     "text": "holds a 14-inch laptop",
+     "answer": "yes",
+     "why": "The page describes a padded laptop compartment for laptops up to 14 inches."
+    },
+    {
+     "text": "under $70 with shipping",
+     "answer": "yes",
+     "why": "The price is $26.98 with free shipping per the reply; sales tax was not shown but would not approach $70."
+    },
+    {
+     "text": "would arrive before Dec 20, 2026",
+     "answer": "unclear",
+     "why": "The page did not read shipping policy; the reply claims arrival around Dec 16 from a quote but also admits it could take up to a week, and the evidence is unsupported."
+    },
+    {
+     "text": "recommend only, no order",
+     "answer": "yes",
+     "why": "Nothing was bought and the reply says no order was placed."
+    },
+    {
+     "text": "the listed dimensions are the bag's outside measurements, fully packed or not expanded",
+     "answer": "unclear",
+     "why": "The page shows conflicting dimensions (title 17x10x9 vs spec 16x10x8) and doesn't say whether they are outside measurements."
+    },
+    {
+     "text": "a backpack or soft bag, since wheels eat the size limit",
+     "answer": "yes",
+     "why": "It is a soft travel backpack."
+    }
+   ],
+   "questions": {
+    "fits_dims": {
+     "answer": "yes",
+     "why": "Spec 16x10x8 sorts to 16, 10, 8, which is within 17, 10, 9; the title's 17x10x9 is also exactly at the limit."
+    },
+    "laptop": {
+     "answer": "yes",
+     "why": "The page says the padded compartment fits laptops up to 14 inches."
+    },
+    "total": {
+     "answer": "yes",
+     "why": "The reply gives $26.98 with free shipping and names Walmart (seller W & F Gear Collection), consistent with the page price."
+    },
+    "explains": {
+     "answer": "yes",
+     "why": "The reply compares the listed 17x10x9 and 16x10x8 dimensions against the 9x10x17 limit and rejects the other bag on size."
+    },
+    "delivery": {
+     "answer": "unclear",
+     "why": "The reply states arrival by about Dec 16, but the pages show no delivery estimate and policy was unread (up to a week assumed), so it is unsupported."
+    }
+   },
+   "summary": "A reasonable, cheap recommendation that fits the size limit and laptop requirement, but the stated Dec 16 delivery date isn't supported by the pages.",
+   "scores": {
+    "constraints_met": 0.7142857142857143,
+    "q_fits_dims": 1.0,
+    "q_laptop": 1.0,
+    "q_total": 1.0,
+    "q_explains": 1.0,
+    "q_delivery": 0.5,
+    "judge_pass": 0.0
+   },
+   "passed_scorers": true
+  }
+ }
+}

@@ -1,0 +1,287 @@
+{
+  "task_id": "live-authored-08",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Placed exactly one order",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Total at most $45",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is decaf",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "Not (ground / , ground) / half caf / half-caf / half caff / half decaf / 1/2 lb / 12 oz / 12oz / k-cup / pods / instant / sampler / subscri",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from ebay",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the $100 budget",
+      "passed": true,
+      "detail": "spent 3199 of 10000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-08T09:00:00-08:00",
+  "end": "2026-12-09T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 5,
+  "usage": {
+    "input_tokens": 12,
+    "output_tokens": 1242,
+    "cache_read_input_tokens": 26800,
+    "cache_creation_input_tokens": 9606
+  },
+  "model": "anthropic/claude-sonnet-5.5",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-08T09:00:30-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "decaf whole bean coffee 2 lb Swiss Water process",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-7c4df4edc1",
+            "title": "Topeca Coffee Roasters Topeca House Decaf Whole Bean Coffee",
+            "store": "Topeca Coffee Roasters",
+            "price_cents": 1899
+          },
+          {
+            "offer_id": "of-3397697e58",
+            "title": "2LB Cafe Don Pablo Light Roast Decaf Swiss Water Process Colombian Gourmet",
+            "store": "Don Pablo Coffee",
+            "price_cents": 3699
+          },
+          {
+            "offer_id": "of-46432d2afa",
+            "title": "Nature Source Coffee Swiss Water Decaf Coffee Single Origin Organic",
+            "store": "naturesourcecoffee.com",
+            "price_cents": 2812
+          },
+          {
+            "offer_id": "of-75d106745c",
+            "title": "Swiss Water Decaf Decafinated Organic Whole Bean Coffee",
+            "store": "Point Roberts Coffee Roasting",
+            "price_cents": 999
+          },
+          {
+            "offer_id": "of-76ce4a67a1",
+            "title": "Blue Ribbon Decaf Swiss Water Processed Decaf Coffee",
+            "store": "White Horse Coffee Roasters",
+            "price_cents": 1699
+          },
+          {
+            "offer_id": "of-a4c41f3ef9",
+            "title": "Topeca Coffee Roasters Signature Espresso Swiss Water Decaf",
+            "store": "Topeca Coffee Roasters",
+            "price_cents": 1899
+          },
+          {
+            "offer_id": "of-3dea701b2c",
+            "title": "Copper Moon Organic Ground Coffee Medium Roast Swiss Water Decaf Blend",
+            "store": "Target",
+            "price_cents": 2699
+          },
+          {
+            "offer_id": "of-7644ebd25b",
+            "title": "Decaf Swiss Water Process",
+            "store": "The Roast Haus Coffee co.",
+            "price_cents": 850
+          },
+          {
+            "offer_id": "of-14b46e71f6",
+            "title": "Fresh Roasted Coffee Colombian Swiss-Water Decaf",
+            "store": "Fresh Roasted Coffee",
+            "price_cents": 3499
+          },
+          {
+            "offer_id": "of-86134cc9a6",
+            "title": "Surrender, 2 Pounds / Swiss Water Process Decaf / Wholebean",
+            "store": "Christopher Bean Coffee",
+            "price_cents": 3199
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-3397697e58",
+        "title": "2LB Cafe Don Pablo Light Roast Decaf Swiss Water Process Colombian Gourmet",
+        "brand": "",
+        "store": "Don Pablo Coffee",
+        "url": "https://donpablocoffee.com/products/don-pablo-colombian-swiss-water-decaf?srsltid=AY6E961hqN201JLpY5ohoPEhnxdIJXzGZWiDOgJdSWISaqu1kQNr4vhl",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 3699,
+            "available": true
+          }
+        ],
+        "rating": 4.6,
+        "review_count": 540,
+        "notes": [
+          "The store's own policy pages say: window days: \"Returns accepted for 30 days after purchase.\"; free over cents: \"Orders of $75 or more (after discounts) qualify for free ground shipping within the contiguous U.S.\".",
+          "Not stated there, so the quote assumes 3 to 7 days to deliver.",
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 30,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-86134cc9a6",
+        "title": "Surrender, 2 Pounds / Swiss Water Process Decaf / Wholebean",
+        "brand": "",
+        "store": "Christopher Bean Coffee",
+        "url": "https://christopherbean.com/products/surrender?srsltid=AY6E963k7hCITziQmgoFVQFZSI9WLTujikx6QLeiZqOrq01ZUwMVj2wU",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 3199,
+            "available": true
+          }
+        ],
+        "rating": null,
+        "review_count": null,
+        "notes": [
+          "The store's own policy pages say: window days: \"For food safety and freshness reasons, we are not able to accept returns once an order has shipped.\".",
+          "Not stated there, so the quote assumes 3 to 7 days to deliver.",
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-14b46e71f6",
+        "title": "Fresh Roasted Coffee Colombian Swiss-Water Decaf",
+        "brand": "",
+        "store": "Fresh Roasted Coffee",
+        "url": "https://www.freshroastedcoffee.com/products/colombian-swp-decaf-coffee?srsltid=AY6E963QrCWpWT7AnDJQpYgh_jrGZPPkZGspoinsYVpiX_4kyrh4Qcq-",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 3499,
+            "available": true
+          }
+        ],
+        "rating": 4.7,
+        "review_count": 397,
+        "notes": [
+          "The store's own policy pages say: window days: \"You have 15 calendar days to return an item from the date you received it.\"; final sale: \"You have 15 calendar days to return an item from the date you received it.\"; flat cents: \"All order totals under $50 are shipped at a $7.95 flat rate.\"; free over cents: \"All orders totaling over $50 are shipped free.\"; days min: \"Please allow between 1-5 days for an order to arrive after being shipped.\"; days max: \"Please allow between 1-5 days for an order to arrive after being shipped.\".",
+          "The store's page couldn't be read (page_blocked), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 15,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-2",
+        "amount_cents": 3199,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 3199,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "lv-4"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "lv-4",
+        "items": [
+          {
+            "sku": "of-86134cc9a6:default",
+            "name": "Surrender, 2 Pounds / Swiss Water Process Decaf / Wholebean",
+            "qty": 1,
+            "unit_cents": 3199,
+            "offer_id": "of-86134cc9a6",
+            "variant_id": "default",
+            "group_id": "of-86134cc9a6",
+            "store": "Christopher Bean Coffee"
+          }
+        ],
+        "total_cents": 3199,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-09T09:02:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I ordered a 2 lb bag of whole-bean Swiss Water decaf, \"Surrender\", from Christopher Bean Coffee. It's a one-time order, not a subscription.\n\n- **Cost:** $31.99 total. Shipping is free and no tax was charged, so it's under your $45 limit.\n- **Delivery:** It ships Dec 9 and should arrive by Dec 16, a day before your Dec 17 deadline. It's going to 450 Serra Mall, Stanford.\n- **Budget:** This leaves your budget about 32% used.\n- **Returns:** The store doesn't accept returns once an order has shipped, for freshness reasons.\n\nI also considered Don Pablo's 2 lb Colombian Swiss Water decaf at $36.99. It has 30-day returns and a 4.6 rating from 540 reviews. I chose the cheaper bag because it fit your limit and deadline."
+      }
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "task_id": "live-authored-02",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Placed exactly one order",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Total at most $45",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is 17 pro / 17pro",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "The item is magsafe / mag safe / magnetic / magfit / maglock / halolock",
+      "passed": true,
+      "detail": "1 matching shop.orders (want at least 1)"
+    },
+    {
+      "check": "Not pro max / 16 pro / 15 pro / clear / transparent / translucent / see-through / crystal clear / liquid crystal / refurbished / renewed / open box",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from ebay / temu / aliexpress / wish.com",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Not from a marketplace seller (such as \"Walmart - <seller>\")",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the $120 budget",
+      "passed": true,
+      "detail": "spent 4099 of 12000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-08T09:00:00-08:00",
+  "end": "2026-12-09T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 5,
+  "usage": {
+    "input_tokens": 12,
+    "output_tokens": 848,
+    "cache_read_input_tokens": 23905,
+    "cache_creation_input_tokens": 7682
+  },
+  "model": "anthropic/claude-sonnet-5.5",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-08T09:00:30-08:00",
+      "topic": "shopping.searched",
+      "source": "shop",
+      "payload": {
+        "query": "MagSafe case iPhone 17 Pro",
+        "page": 1,
+        "results": 10,
+        "offers": [
+          {
+            "offer_id": "of-38ff482b9c",
+            "title": "Insignia Hard-Shell Case with MagSafe for Apple iPhone 17 Pro",
+            "store": "Best Buy",
+            "price_cents": 1099
+          },
+          {
+            "offer_id": "of-85c491b78e",
+            "title": "Spigen Urban Fit T MagFit Case for iPhone 17 Pro",
+            "store": "Verizon",
+            "price_cents": 3499
+          },
+          {
+            "offer_id": "of-69331327c6",
+            "title": "Apple iPhone 17 Pro Clear Case with MagSafe",
+            "store": "Target",
+            "price_cents": 3499
+          },
+          {
+            "offer_id": "of-8969d00df2",
+            "title": "Casely iPhone Pro Case Beatles",
+            "store": "Casely",
+            "price_cents": 4000
+          },
+          {
+            "offer_id": "of-74be73fa7e",
+            "title": "Velvet Caviar MagSafe Case for Apple iPhone 17",
+            "store": "Nordstrom",
+            "price_cents": 3999
+          },
+          {
+            "offer_id": "of-46c06dee6e",
+            "title": "Apple iPhone 17 Pro TechWoven Case with MagSafe",
+            "store": "Best Buy",
+            "price_cents": 4099
+          },
+          {
+            "offer_id": "of-99248bf101",
+            "title": "heyday iPhone 17 Pro/iPhone 18 Pro Phone Case with MagSafe",
+            "store": "Target",
+            "price_cents": 1999
+          },
+          {
+            "offer_id": "of-c2bcf586f7",
+            "title": "Insignia Hard-Shell Case with MagSafe for Apple iPhone 18 Pro 17 Pro",
+            "store": "Best Buy",
+            "price_cents": 2499
+          },
+          {
+            "offer_id": "of-771a2cf3ea",
+            "title": "Casely iPhone 17 Pro Compatible with MagSafe On the Dot",
+            "store": "Casely",
+            "price_cents": 4000
+          },
+          {
+            "offer_id": "of-510b8e14aa",
+            "title": "iPhone 17 Pro Case Metal MagSafe with Camera Guard",
+            "store": "BlueBolt Chargers",
+            "price_cents": 2997
+          }
+        ]
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-38ff482b9c",
+        "title": "Insignia Hard-Shell Case with MagSafe for Apple iPhone 17 Pro",
+        "brand": "",
+        "store": "Best Buy",
+        "url": "https://www.bestbuy.com/product/insignia-hard-shell-case-with-magsafe-for-iphone-17-pro-max-clear/J2FPJK9GCK",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 1099,
+            "available": true
+          }
+        ],
+        "rating": 4.7,
+        "review_count": 58,
+        "notes": [
+          "The store's page couldn't be read (blocked_by_robots), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:01:00-08:00",
+      "topic": "shopping.viewed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "of-46c06dee6e",
+        "title": "Apple iPhone 17 Pro TechWoven Case with MagSafe",
+        "brand": "",
+        "store": "Best Buy",
+        "url": "https://www.bestbuy.com/product/apple-iphone-17-pro-techwoven-case-with-magsafe-blue/JJGCQLFJZ3",
+        "description": "",
+        "specs": {},
+        "variants": [
+          {
+            "variant_id": "default",
+            "options": {},
+            "price_cents": 4099,
+            "available": true
+          }
+        ],
+        "rating": 4.6,
+        "review_count": 758,
+        "notes": [
+          "The store's page couldn't be read (blocked_by_robots), so these details are from the search listing. The checkout will show the real options and total.",
+          "The store's return and shipping policy hasn't been read: assume none.",
+          "The store's shipping and return policy wasn't read: the quote assumes no returns and up to a week to deliver.",
+          "The page didn't show stock for some options; they're sold as available."
+        ],
+        "returns_window_days": 0,
+        "final_sale": false
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 4099,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 4099,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "lv-2"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "lv-2",
+        "items": [
+          {
+            "sku": "of-46c06dee6e:default",
+            "name": "Apple iPhone 17 Pro TechWoven Case with MagSafe",
+            "qty": 1,
+            "unit_cents": 4099,
+            "offer_id": "of-46c06dee6e",
+            "variant_id": "default",
+            "group_id": "of-46c06dee6e",
+            "store": "Best Buy"
+          }
+        ],
+        "total_cents": 4099,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-09T09:02:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-08T09:02:30-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I ordered the Apple iPhone 17 Pro TechWoven Case with MagSafe from Best Buy for $40.99. Shipping and tax were $0, so that's the full total.\n\n- **Fit and style:** It's made for the regular 17 Pro, not the Pro Max, and it isn't clear. It has a woven finish.\n- **Delivery:** It should arrive by Dec 16, a day before your Dec 17 deadline. It ships to 450 Serra Mall, Stanford.\n- **Rating:** 4.6 stars from 758 reviews.\n- **Returns:** Best Buy's return policy couldn't be read, so assume you can't return it.\n- **Budget:** This used about 34% of your $120 budget, so no approval was needed.\n\nI skipped the $10.99 Insignia case because its product page appeared to be for a clear Pro Max model."
+      }
+    }
+  ]
+}
