@@ -71,7 +71,10 @@ too. Requests are short natural-language errands generated from ten errand seeds
 in-process world (catalog store, payment gateway with the user's mandate, memory, message bus) from the task file;
 no network is involved. The agent is Steward's single ReAct agent with its production system prompt and tools
 (search, read product and policy pages, quote, buy, cancel, return, ask the user, message the user). The prompt was
-not changed for these runs.
+not changed during these runs. The v1.0 board (Dec 7 and 8) and the live-v1 runs used the prompt as it was before #128 (commit
+`6213d0d`), which added three protocol rules: buy when the request and rules already authorize it, ask through
+`ask_user` rather than in the reply, and check the charge against the quote after checkout. Runs made from that
+commit on use the new prompt, so they are not directly comparable with the v1.0 numbers.
 
 **Simulated shopper.** The scripted shopper (`ScriptedUser`) approves or declines escalations according to the
 persona (`approves_escalations`), and answers any question with the same reply: "I'm not sure, use your best

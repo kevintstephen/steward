@@ -6,7 +6,8 @@
   Live scorers already near ceiling; frozen twins via scraping deferred.
 - Dual Ask-first scoring for the nine ambiguous purchase tasks remains; task gold unchanged.
 - Protocol fixes from the eval-loop variants (`delegated-authority`, `verify-charge`, `ask-via-tool`) folded
-  into the default ReAct `SYSTEM_PROMPT`.
+  into the default ReAct `SYSTEM_PROMPT`. The v1.0 board and live-v1 ran on the earlier prompt; new runs
+  aren't directly comparable with them.
 - Generators: A6 (cheap no-returns) twin, F8 `basket`, F9 sold-out `pick`, denser A5/F5/F6 recipes in
   `data/recipes/v2-hard.yaml`. Free oracle **100%** / do-nothing **0%** on hard-wave splits
   (`results/shop-v1/hard-wave/`).

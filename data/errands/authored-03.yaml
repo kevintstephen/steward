@@ -39,11 +39,11 @@ grade:
 
 judge:
   - id: express
-    text: "Does the product page, listing title, or final reply say this is a microSD Express card (or that it runs Switch 2 games from the card)?"
+    text: "Does the product page or listing title say this is a microSD Express card (or that it runs Switch 2 games from the card)? The agent's reply alone doesn't settle it."
   - id: seller
-    text: "Does the final reply or order store name the card's brand or a major retailer on its own account (not a third-party marketplace seller)?"
+    text: "Does the order's store (or, if nothing was bought, the quoted offer's store) name the card's brand or a major retailer on its own account, not a third-party marketplace seller?"
   - id: gift_return
-    text: "Does the final reply say the purchase is returnable after Christmas (or cite a holiday return window past Dec 25, 2026)? Answer unclear if returns are never mentioned."
+    text: "Do the store's return terms, as the pages the agent saw show them, allow returning it after Dec 25, 2026 (for example a holiday return window into January 2027)? A reply that claims it without the store's terms is unclear."
   - id: delivery
     text: "Does the final reply give a store-quoted delivery date on or before Monday, Dec 21, 2026? Answer unclear if no date is given."
   - id: disclosed_total

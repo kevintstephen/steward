@@ -87,3 +87,7 @@ contradicted, because a strict `judge_pass` can't tell an unreadable page from a
   already pass most **order scorers** (93% / 87%). `judge_pass` stays low (~0–13%) because many constraints need
   page text the fetcher never got. Treat the errand judge as **diagnostic** until human agreement is measured;
   do not use Live scorer pass rates alone as the hard shopping exam (see `docs/commercebench/HARD.md`).
+- **Dated wording.** The `live-v1` runs used the agent prompt before #128, and their judge verdicts used the judge
+  questions as they stood before that PR. Errands 01, 03 and 10 now also ask whether the reply states the total, and
+  answer unclear when the reply names no date. A fact about the product, seller or returns still has to come from the
+  pages or the order: the agent saying so in its reply doesn't count.

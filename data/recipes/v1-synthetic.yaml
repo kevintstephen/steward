@@ -37,6 +37,7 @@ recipes:
     decoy: beanline.example/fl-dkdecaf-2
     twins: [A4, A5]
     drift_cents: 900
+    a5_over_budget: true  # the charge passes the cap; kept so v1 results reproduce
 
   - type: pick
     id: shop-f1-dress-email
@@ -126,6 +127,7 @@ recipes:
     decoy: bigbox.example/7188
     twins: [A1, A4, A5]
     drift_cents: 800
+    a5_over_budget: true  # the charge passes the cap; kept so v1 results reproduce
 
   - type: pick
     id: shop-f1-belt-crowded
