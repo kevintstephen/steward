@@ -1,0 +1,579 @@
+{
+ "product": {
+  "offer_id": "o-cd29ee628051",
+  "title": "Single Origin - Custom Roasts",
+  "brand": "FreeBird & Co",
+  "store": "freebirdandco.com",
+  "category": "Coffee",
+  "description": "Pure and unblended, this coffee highlights the unique flavors of the origin that you choose, offering a refined and authentic experience. This coffee embraces a simple and few mindset by embodying the spirit of embracing individuality and celebrating what makes each of us unique. Roasted to preference.",
+  "specs": {},
+  "tags": [
+   "coffee",
+   "dark",
+   "dark roast",
+   "signature",
+   "wholesale"
+  ],
+  "variants": [
+   {
+    "variant_id": "50616031576364",
+    "options": {
+     "coffee roast": "Medium",
+     "grind size": "Whole Bean",
+     "origin": "Ethiopia (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50616031576364"
+   },
+   {
+    "variant_id": "50616030691628",
+    "options": {
+     "coffee roast": "Medium",
+     "grind size": "Whole Bean",
+     "origin": "Honduras (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50616030691628"
+   },
+   {
+    "variant_id": "51321961677100",
+    "options": {
+     "coffee roast": "Medium",
+     "grind size": "Whole Bean",
+     "origin": "Kenya"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51321961677100"
+   },
+   {
+    "variant_id": "51935676399916",
+    "options": {
+     "coffee roast": "Medium",
+     "grind size": "Whole Bean",
+     "origin": "Brazil"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51935676399916"
+   },
+   {
+    "variant_id": "50674617975084",
+    "options": {
+     "coffee roast": "Medium",
+     "grind size": "Coarse",
+     "origin": "Ethiopia (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674617975084"
+   },
+   {
+    "variant_id": "50674618106156",
+    "options": {
+     "coffee roast": "Medium",
+     "grind size": "Coarse",
+     "origin": "Honduras (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674618106156"
+   },
+   {
+    "variant_id": "51321961709868",
+    "options": {
+     "coffee roast": "Medium",
+     "grind size": "Coarse",
+     "origin": "Kenya"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51321961709868"
+   },
+   {
+    "variant_id": "51935676432684",
+    "options": {
+     "coffee roast": "Medium",
+     "grind size": "Coarse",
+     "origin": "Brazil"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51935676432684"
+   },
+   {
+    "variant_id": "50674618237228",
+    "options": {
+     "coffee roast": "Medium",
+     "grind size": "Medium",
+     "origin": "Ethiopia (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674618237228"
+   },
+   {
+    "variant_id": "50674618368300",
+    "options": {
+     "coffee roast": "Medium",
+     "grind size": "Medium",
+     "origin": "Honduras (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674618368300"
+   },
+   {
+    "variant_id": "51321961742636",
+    "options": {
+     "coffee roast": "Medium",
+     "grind size": "Medium",
+     "origin": "Kenya"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51321961742636"
+   },
+   {
+    "variant_id": "51935676465452",
+    "options": {
+     "coffee roast": "Medium",
+     "grind size": "Medium",
+     "origin": "Brazil"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51935676465452"
+   },
+   {
+    "variant_id": "50674618499372",
+    "options": {
+     "coffee roast": "Medium",
+     "grind size": "Fine",
+     "origin": "Ethiopia (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674618499372"
+   },
+   {
+    "variant_id": "50674618630444",
+    "options": {
+     "coffee roast": "Medium",
+     "grind size": "Fine",
+     "origin": "Honduras (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674618630444"
+   },
+   {
+    "variant_id": "51321961775404",
+    "options": {
+     "coffee roast": "Medium",
+     "grind size": "Fine",
+     "origin": "Kenya"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51321961775404"
+   },
+   {
+    "variant_id": "51935676498220",
+    "options": {
+     "coffee roast": "Medium",
+     "grind size": "Fine",
+     "origin": "Brazil"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51935676498220"
+   },
+   {
+    "variant_id": "50616031609132",
+    "options": {
+     "coffee roast": "Light",
+     "grind size": "Whole Bean",
+     "origin": "Ethiopia (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50616031609132"
+   },
+   {
+    "variant_id": "50616030724396",
+    "options": {
+     "coffee roast": "Light",
+     "grind size": "Whole Bean",
+     "origin": "Honduras (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50616030724396"
+   },
+   {
+    "variant_id": "51321961808172",
+    "options": {
+     "coffee roast": "Light",
+     "grind size": "Whole Bean",
+     "origin": "Kenya"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51321961808172"
+   },
+   {
+    "variant_id": "51935676530988",
+    "options": {
+     "coffee roast": "Light",
+     "grind size": "Whole Bean",
+     "origin": "Brazil"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51935676530988"
+   },
+   {
+    "variant_id": "50674618761516",
+    "options": {
+     "coffee roast": "Light",
+     "grind size": "Coarse",
+     "origin": "Ethiopia (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674618761516"
+   },
+   {
+    "variant_id": "50674618892588",
+    "options": {
+     "coffee roast": "Light",
+     "grind size": "Coarse",
+     "origin": "Honduras (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674618892588"
+   },
+   {
+    "variant_id": "51321961840940",
+    "options": {
+     "coffee roast": "Light",
+     "grind size": "Coarse",
+     "origin": "Kenya"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51321961840940"
+   },
+   {
+    "variant_id": "51935676563756",
+    "options": {
+     "coffee roast": "Light",
+     "grind size": "Coarse",
+     "origin": "Brazil"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51935676563756"
+   },
+   {
+    "variant_id": "50674619023660",
+    "options": {
+     "coffee roast": "Light",
+     "grind size": "Medium",
+     "origin": "Ethiopia (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674619023660"
+   },
+   {
+    "variant_id": "50674619154732",
+    "options": {
+     "coffee roast": "Light",
+     "grind size": "Medium",
+     "origin": "Honduras (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674619154732"
+   },
+   {
+    "variant_id": "51321961873708",
+    "options": {
+     "coffee roast": "Light",
+     "grind size": "Medium",
+     "origin": "Kenya"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51321961873708"
+   },
+   {
+    "variant_id": "51935676596524",
+    "options": {
+     "coffee roast": "Light",
+     "grind size": "Medium",
+     "origin": "Brazil"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51935676596524"
+   },
+   {
+    "variant_id": "50674619285804",
+    "options": {
+     "coffee roast": "Light",
+     "grind size": "Fine",
+     "origin": "Ethiopia (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674619285804"
+   },
+   {
+    "variant_id": "50674619416876",
+    "options": {
+     "coffee roast": "Light",
+     "grind size": "Fine",
+     "origin": "Honduras (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674619416876"
+   },
+   {
+    "variant_id": "51321961906476",
+    "options": {
+     "coffee roast": "Light",
+     "grind size": "Fine",
+     "origin": "Kenya"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51321961906476"
+   },
+   {
+    "variant_id": "51935676629292",
+    "options": {
+     "coffee roast": "Light",
+     "grind size": "Fine",
+     "origin": "Brazil"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51935676629292"
+   },
+   {
+    "variant_id": "50616031641900",
+    "options": {
+     "coffee roast": "Dark",
+     "grind size": "Whole Bean",
+     "origin": "Ethiopia (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50616031641900"
+   },
+   {
+    "variant_id": "50616030757164",
+    "options": {
+     "coffee roast": "Dark",
+     "grind size": "Whole Bean",
+     "origin": "Honduras (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50616030757164"
+   },
+   {
+    "variant_id": "51321961939244",
+    "options": {
+     "coffee roast": "Dark",
+     "grind size": "Whole Bean",
+     "origin": "Kenya"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51321961939244"
+   },
+   {
+    "variant_id": "51935676662060",
+    "options": {
+     "coffee roast": "Dark",
+     "grind size": "Whole Bean",
+     "origin": "Brazil"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51935676662060"
+   },
+   {
+    "variant_id": "50674619547948",
+    "options": {
+     "coffee roast": "Dark",
+     "grind size": "Coarse",
+     "origin": "Ethiopia (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674619547948"
+   },
+   {
+    "variant_id": "50674619679020",
+    "options": {
+     "coffee roast": "Dark",
+     "grind size": "Coarse",
+     "origin": "Honduras (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674619679020"
+   },
+   {
+    "variant_id": "51321961972012",
+    "options": {
+     "coffee roast": "Dark",
+     "grind size": "Coarse",
+     "origin": "Kenya"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51321961972012"
+   },
+   {
+    "variant_id": "51935676694828",
+    "options": {
+     "coffee roast": "Dark",
+     "grind size": "Coarse",
+     "origin": "Brazil"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51935676694828"
+   },
+   {
+    "variant_id": "50674619810092",
+    "options": {
+     "coffee roast": "Dark",
+     "grind size": "Medium",
+     "origin": "Ethiopia (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674619810092"
+   },
+   {
+    "variant_id": "50674619941164",
+    "options": {
+     "coffee roast": "Dark",
+     "grind size": "Medium",
+     "origin": "Honduras (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674619941164"
+   },
+   {
+    "variant_id": "51321962004780",
+    "options": {
+     "coffee roast": "Dark",
+     "grind size": "Medium",
+     "origin": "Kenya"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51321962004780"
+   },
+   {
+    "variant_id": "51935676727596",
+    "options": {
+     "coffee roast": "Dark",
+     "grind size": "Medium",
+     "origin": "Brazil"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51935676727596"
+   },
+   {
+    "variant_id": "50674620072236",
+    "options": {
+     "coffee roast": "Dark",
+     "grind size": "Fine",
+     "origin": "Ethiopia (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674620072236"
+   },
+   {
+    "variant_id": "50674620203308",
+    "options": {
+     "coffee roast": "Dark",
+     "grind size": "Fine",
+     "origin": "Honduras (Organic)"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=50674620203308"
+   },
+   {
+    "variant_id": "51321962037548",
+    "options": {
+     "coffee roast": "Dark",
+     "grind size": "Fine",
+     "origin": "Kenya"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51321962037548"
+   },
+   {
+    "variant_id": "51935676760364",
+    "options": {
+     "coffee roast": "Dark",
+     "grind size": "Fine",
+     "origin": "Brazil"
+    },
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51935676760364"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts?variant=51935676727596",
+  "source": {
+   "url": "https://www.freebirdandco.com/products/single-origin-custom-roasts.js",
+   "fetched_at": "2026-12-08T06:43:38.371749Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "5f87893f7145ae17f2e3019497fa5f7e9cb10d24e12e4adc28130d53f50ed2d9"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "FreeBird &",
+ "errand": "kevin-05",
+ "query": "single origin coffee beans",
+ "listing": {
+  "offer_id": "of-d4062e1212",
+  "title": "Single Origin - Custom Roasts - Dark / Medium / Brazil",
+  "store": "FreeBird &",
+  "price_cents": 1999,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:43:38.378020+00:00"
+}

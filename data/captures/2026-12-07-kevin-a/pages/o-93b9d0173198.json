@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-93b9d0173198",
+  "title": "GetPower Power Delivery AC USB Adapter, Black",
+  "brand": "ARIES",
+  "store": "hcinc.com",
+  "category": "",
+  "description": "USB Power Delivery, or USB PD, is a charging protocol that uses high speed USB-C connecters and cables. Smartphones, tablets, and laptops that are Power Delivery-enabled allow safe, faster charging and more power for larger devices, without the need of a separate power supply. USB PD will charge your smartphone up to 70% faster than standard 5W charging. You can even share power between USB PD devices.",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "872182DB",
+    "options": {},
+    "price_cents": 2149,
+    "available": true,
+    "url": "https://www.hcinc.com/product/getpower-power-delivery-ac-usb-adapter-black-872182db"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.hcinc.com/product/getpower-power-delivery-ac-usb-adapter-black-872182db?variant=69a0479238be36fe0c9cd997",
+  "source": {
+   "url": "https://www.hcinc.com/product/getpower-power-delivery-ac-usb-adapter-black-872182db?variant=69a0479238be36fe0c9cd997",
+   "fetched_at": "2026-12-08T06:39:17.883962Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "1edf67742923c2ba5b3d10a711fa2eaa0786c5c0ad6a02b2465320a014bc6c2b"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Home Central",
+ "errand": "kevin-04",
+ "query": "65w usb c charger 2 port",
+ "listing": {
+  "offer_id": "of-d6b53dff19",
+  "title": "GetPower Black USB PD Charger For Universal",
+  "store": "Home Central",
+  "price_cents": 2149,
+  "url": "",
+  "rating": 3.8,
+  "review_count": 56,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:39:17.894128+00:00"
+}

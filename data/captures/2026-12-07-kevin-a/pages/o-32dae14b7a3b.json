@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-32dae14b7a3b",
+  "title": "Men's | ASICS Road Short Sleeve Top",
+  "brand": "ASICS",
+  "store": "fleetfeet.com",
+  "category": "",
+  "description": "",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "6619528",
+    "options": {},
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://www.fleetfeet.com/products/mens-asics-road-short-sleeve-top-1"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.fleetfeet.com/products/mens-asics-road-short-sleeve-top-1?sku=2011D453-001",
+  "source": {
+   "url": "https://www.fleetfeet.com/products/mens-asics-road-short-sleeve-top-1?sku=2011D453-001",
+   "fetched_at": "2026-12-08T06:36:22.174071Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "36fac0265526ffc074607d5815ae941875b394524fb1377f881c7290653eecde"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Fleet Feet",
+ "errand": "kevin-03",
+ "query": "mens running t shirt breathable",
+ "listing": {
+  "offer_id": "of-9c25504ea1",
+  "title": "Asics Men's Road Short Sleeve Top",
+  "store": "Running Warehouse US",
+  "price_cents": 4495,
+  "url": "",
+  "rating": 4.9,
+  "review_count": 261,
+  "sponsored": false,
+  "snippet": "10% OFF"
+ },
+ "read_at": "2026-12-08T06:36:22.187517+00:00"
+}

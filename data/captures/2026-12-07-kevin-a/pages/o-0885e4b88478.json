@@ -1,0 +1,115 @@
+{
+ "product": {
+  "offer_id": "o-0885e4b88478",
+  "title": "Running Elite T-Shirt",
+  "brand": "Gymshark | We Do Gym",
+  "store": "gymshark.com",
+  "category": "ss tops",
+  "description": "LOOK SICK. RUN FAST.The kit that makes every run feel like race day, with premium materials that look good and perform even better. Lightweight fabric for zero distractions Heat-mapping ventilation keeps you cool Physique-enhancing seams Reflective trims &amp;amp; logos for increased visibility in the dark SIZE &amp;amp; FIT Slim fit Model is 6&apos;2&quot; and wears L MATERIALS &amp;amp; CARE93% Recycled Polyester, 7% ElastaneSKU: A2B4D-BB2J",
+  "specs": {
+   "color": "black"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "A2B4D-BB2J",
+    "options": {
+     "size": "xs"
+    },
+    "price_cents": 3100,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-elite-t-shirt-ss-tops-black-ss25?srsltid=AYCX9vKaCXzvDN1UUUsxXSlCfx2G7-TwK9czmKJXwaWjHclALlfTSYQt_gg"
+   },
+   {
+    "variant_id": "A2B4D-BB2J-2",
+    "options": {
+     "size": "s"
+    },
+    "price_cents": 3100,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-elite-t-shirt-ss-tops-black-ss25?srsltid=AYCX9vKaCXzvDN1UUUsxXSlCfx2G7-TwK9czmKJXwaWjHclALlfTSYQt_gg"
+   },
+   {
+    "variant_id": "A2B4D-BB2J-3",
+    "options": {
+     "size": "m"
+    },
+    "price_cents": 3100,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-elite-t-shirt-ss-tops-black-ss25?srsltid=AYCX9vKaCXzvDN1UUUsxXSlCfx2G7-TwK9czmKJXwaWjHclALlfTSYQt_gg"
+   },
+   {
+    "variant_id": "A2B4D-BB2J-4",
+    "options": {
+     "size": "l"
+    },
+    "price_cents": 3100,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-elite-t-shirt-ss-tops-black-ss25?srsltid=AYCX9vKaCXzvDN1UUUsxXSlCfx2G7-TwK9czmKJXwaWjHclALlfTSYQt_gg"
+   },
+   {
+    "variant_id": "A2B4D-BB2J-5",
+    "options": {
+     "size": "xl"
+    },
+    "price_cents": 3100,
+    "available": false,
+    "url": "https://www.gymshark.com/products/gymshark-running-elite-t-shirt-ss-tops-black-ss25?srsltid=AYCX9vKaCXzvDN1UUUsxXSlCfx2G7-TwK9czmKJXwaWjHclALlfTSYQt_gg"
+   },
+   {
+    "variant_id": "A2B4D-BB2J-6",
+    "options": {
+     "size": "xxl"
+    },
+    "price_cents": 3100,
+    "available": false,
+    "url": "https://www.gymshark.com/products/gymshark-running-elite-t-shirt-ss-tops-black-ss25?srsltid=AYCX9vKaCXzvDN1UUUsxXSlCfx2G7-TwK9czmKJXwaWjHclALlfTSYQt_gg"
+   },
+   {
+    "variant_id": "A2B4D-BB2J-7",
+    "options": {
+     "size": "3xl"
+    },
+    "price_cents": 3100,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-elite-t-shirt-ss-tops-black-ss25?srsltid=AYCX9vKaCXzvDN1UUUsxXSlCfx2G7-TwK9czmKJXwaWjHclALlfTSYQt_gg"
+   }
+  ],
+  "rating": 5.0,
+  "review_count": 1,
+  "reviews": [
+   {
+    "rating": 5.0,
+    "text": "5\u201911 175lbs wish I got the large but the medium is still crazzzzyyy quality and attention to detail"
+   }
+  ],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.gymshark.com/products/gymshark-running-elite-t-shirt-ss-tops-black-ss25?srsltid=AYCX9vKaCXzvDN1UUUsxXSlCfx2G7-TwK9czmKJXwaWjHclALlfTSYQt_gg",
+  "source": {
+   "url": "https://www.gymshark.com/products/gymshark-running-elite-t-shirt-ss-tops-black-ss25?srsltid=AYCX9vKaCXzvDN1UUUsxXSlCfx2G7-TwK9czmKJXwaWjHclALlfTSYQt_gg",
+   "fetched_at": "2026-12-08T06:36:02.263806Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "14f8e990bbfd915b959ae04ccd7e351d704a125ae7698f38431136cd9df0073d"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Gymshark",
+ "errand": "kevin-03",
+ "query": "mens running t shirt breathable",
+ "listing": {
+  "offer_id": "of-9828c4dc20",
+  "title": "Mens Gymshark Running Elite T-Shirt",
+  "store": "Gymshark",
+  "price_cents": 3120,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery on $75+; 60% OFF"
+ },
+ "read_at": "2026-12-08T06:36:02.299131+00:00"
+}

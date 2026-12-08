@@ -1,0 +1,58 @@
+{
+ "policy": {
+  "store": "hillsflatlumber.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": null,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": [
+    "chemicals",
+    "paint",
+    "opened software",
+    "clearance items",
+    "customized products"
+   ]
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://hillsflatlumber.com/returns-policy",
+   "fetched_at": "2026-12-08T06:41:06.005349Z",
+   "raw_sha256": "13118e712aa2f7f3c8edfdae18607d24d2fcdbcec6beebd08f1b72a8047a3748"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://hillsflatlumber.com/small-parcel-shipping",
+   "fetched_at": "2026-12-08T06:41:06.005414Z",
+   "raw_sha256": "1df7554b9349de97dad2072c1426d82cb1904c358bee5c438b7f2ffa3c59fc69"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.free_over_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.window_days": "We accept returns within 30 days of purchase, both for online and in-store purchases.",
+  "returns.final_sale": "We accept returns within 30 days of purchase",
+  "returns.final_sale_tags": "These include chemicals, paint, opened software, clearance items, and customized products."
+ },
+ "notes": [],
+ "verified_at": null
+}

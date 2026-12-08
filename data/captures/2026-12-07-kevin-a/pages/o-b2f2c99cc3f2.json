@@ -1,0 +1,61 @@
+{
+ "product": {
+  "offer_id": "o-b2f2c99cc3f2",
+  "title": "Petite Mid Rise Zig Zag Stitch Cargo Shorts",
+  "brand": "Style & Co.",
+  "store": "lyst.com",
+  "category": "Cargo shorts",
+  "description": "Cotton/spandex.",
+  "specs": {
+   "color": "Green"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "0",
+    "options": {},
+    "price_cents": 2181,
+    "available": true,
+    "url": "https://www.lyst.com/clothing/style-co-petite-zig-zag-stitch-cargo-shorts-created-for-macys-4/"
+   },
+   {
+    "variant_id": "1",
+    "options": {},
+    "price_cents": 2492,
+    "available": true,
+    "url": "https://www.lyst.com/clothing/style-co-petite-zig-zag-stitch-cargo-shorts-created-for-macys-4/"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.lyst.com/clothing/style-co-petite-zig-zag-stitch-cargo-shorts-created-for-macys-4/?product=EZMYWBV&link_id=516054228&_country=US&size=16&show_express_checkout=true&atc_medium=cpc&atc_campaign=USA-PLA-FL&srsltid=AYCX9vIfAAYEPoe8K5iGByOrdP-V53NJn1xfbfanIx0jUTBUoNJk0xtsvOs",
+  "source": {
+   "url": "https://www.lyst.com/clothing/style-co-petite-zig-zag-stitch-cargo-shorts-created-for-macys-4/?product=EZMYWBV&link_id=516054228&_country=US&size=16&show_express_checkout=true&atc_medium=cpc&atc_campaign=USA-PLA-FL&srsltid=AYCX9vIfAAYEPoe8K5iGByOrdP-V53NJn1xfbfanIx0jUTBUoNJk0xtsvOs",
+   "fetched_at": "2026-12-08T06:30:27.516747Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "af228f0b65c5c2c8b0f2a51bbef967700d417b7caad39ecd2b643158d2ca4c53"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Lyst",
+ "errand": "kevin-01",
+ "query": "mens 5 inch running shorts with liner",
+ "listing": {
+  "offer_id": "of-a15d677448",
+  "title": "Style & Co Women's Comfort Waist Cargo Shorts",
+  "store": "Macy's",
+  "price_cents": 2181,
+  "url": "",
+  "rating": 2.5,
+  "review_count": 1700,
+  "sponsored": false,
+  "snippet": "50% OFF"
+ },
+ "read_at": "2026-12-08T06:30:27.525206+00:00"
+}

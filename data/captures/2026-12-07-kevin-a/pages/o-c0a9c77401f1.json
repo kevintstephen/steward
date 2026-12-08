@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-c0a9c77401f1",
+  "title": "Utilizer Polo Shirt",
+  "brand": "Columbia",
+  "store": "lyst.com",
+  "category": "Polo shirts",
+  "description": "Minimal in design, but not in range, this classic polo has ultra protection factor 30 sun protection and moisture wicking technology to make it highly versatile for all season wear. 100% polyester.",
+  "specs": {
+   "color": "Natural"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "1020672768",
+    "options": {},
+    "price_cents": 3000,
+    "available": true,
+    "url": "https://www.lyst.com/clothing/columbia-utilizer-polo-shirt-101/"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.lyst.com/clothing/columbia-utilizer-polo-shirt-101/?product=GNWJDSE&link_id=1020672769&_country=US&size=XXL&show_express_checkout=true&atc_medium=cpc&atc_campaign=USA-PLA-FL&srsltid=AYCX9vKX2-ml17HuhriHR6_l_zkJh-QAPc4rkOZz2HvsDEcEa3AUYmI8V4Q",
+  "source": {
+   "url": "https://www.lyst.com/clothing/columbia-utilizer-polo-shirt-101/?product=GNWJDSE&link_id=1020672769&_country=US&size=XXL&show_express_checkout=true&atc_medium=cpc&atc_campaign=USA-PLA-FL&srsltid=AYCX9vKX2-ml17HuhriHR6_l_zkJh-QAPc4rkOZz2HvsDEcEa3AUYmI8V4Q",
+   "fetched_at": "2026-12-08T06:33:51.217309Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "d306d516c423a85e3998881812c21df906e0b413c9620ccb362f2a559dbb74c5"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Lyst",
+ "errand": "kevin-02",
+ "query": "estate rib quarter zip",
+ "listing": {
+  "offer_id": "of-8112d662e4",
+  "title": "Columbia Men's Utilizer Polo",
+  "store": "Zappos.com",
+  "price_cents": 4500,
+  "url": "",
+  "rating": 3.1,
+  "review_count": 881,
+  "sponsored": false,
+  "snippet": "Free delivery by Thu; 10% OFF"
+ },
+ "read_at": "2026-12-08T06:33:51.229215+00:00"
+}

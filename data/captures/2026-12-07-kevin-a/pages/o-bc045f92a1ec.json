@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-bc045f92a1ec",
+  "title": "Coffee",
+  "brand": "Cute Corner Boutique ",
+  "store": "ccornerboutique.com",
+  "category": "",
+  "description": "",
+  "specs": {},
+  "tags": [
+   "Beverages"
+  ],
+  "variants": [
+   {
+    "variant_id": "48703078269170",
+    "options": {},
+    "price_cents": 300,
+    "available": true,
+    "url": "https://www.ccornerboutique.com/products/coffee?variant=48703078269170"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.ccornerboutique.com/products/coffee",
+  "source": {
+   "url": "https://www.ccornerboutique.com/products/coffee.js",
+   "fetched_at": "2026-12-08T06:42:24.052405Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "871081f3b1bb87635b8829bd439dd20fafa0b49277f2db4bd29ae03ed9ccab5f"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Cute Corner Boutique",
+ "errand": "kevin-05",
+ "query": "fresh roasted coffee beans medium roast",
+ "listing": {
+  "offer_id": "of-7d153a3584",
+  "title": "Coffee",
+  "store": "Cute Corner Boutique",
+  "price_cents": 300,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:42:24.053935+00:00"
+}

@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-6482bd6a0864",
+  "title": "Fashion Nova Pink Relaxed Crewneck Sweater",
+  "brand": "Fashion Nova",
+  "store": "poshmark.com",
+  "category": "Women&lt;Sweaters&lt;Crew &amp; Scoop Necks",
+  "description": "Relaxed crewneck sweater in soft pink. Cozy knit with ribbed neckline, cuffs, and hem. Easy layering piece for everyday wear. Classic, simple silhouette pairs well with casual outfits.",
+  "specs": {
+   "color": "Pink"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "6afa11ffad242a4cb8ce6139",
+    "options": {},
+    "price_cents": 800,
+    "available": true,
+    "url": "https://poshmark.com/listing/Fashion-Nova-Pink-Relaxed-Crewneck-Sweater-6afa11ffad242a4cb8ce6139"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://poshmark.com/listing/Fashion-Nova-Pink-Relaxed-Crewneck-Sweater-6afa11ffad242a4cb8ce6139#utm_source=gdm_unpaid",
+  "source": {
+   "url": "https://poshmark.com/listing/Fashion-Nova-Pink-Relaxed-Crewneck-Sweater-6afa11ffad242a4cb8ce6139#utm_source=gdm_unpaid",
+   "fetched_at": "2026-12-08T06:32:47.941917Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "5caf3a10079bddc799e6066a258b370fef96b29a59d2e3f9635cec0c7f1e5cd2"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Poshmark",
+ "errand": "kevin-02",
+ "query": "mens cotton quarter zip pullover",
+ "listing": {
+  "offer_id": "of-0ec2241a66",
+  "title": "Women's Fashion Nova Cozy Touches Long Sleeve Pullover Sweater",
+  "store": "Fashion Nova",
+  "price_cents": 2099,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery on $75+; 30% OFF"
+ },
+ "read_at": "2026-12-08T06:32:47.972911+00:00"
+}

@@ -1,0 +1,646 @@
+{
+ "product": {
+  "offer_id": "o-64e5a13aaa4c",
+  "title": "Women's Sandy River Shorts II",
+  "brand": "Columbia",
+  "store": "columbia.com",
+  "category": "",
+  "description": "These shorts with UPF 30 sun protection and stain-repelling fabric feature a drawcord elastic waist.",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "195982338460",
+    "options": {
+     "size": "XS",
+     "color": "Razzle"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=581&size=XS"
+   },
+   {
+    "variant_id": "195982338453",
+    "options": {
+     "size": "M",
+     "color": "Razzle"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=581&size=M"
+   },
+   {
+    "variant_id": "195982338446",
+    "options": {
+     "size": "XL",
+     "color": "Razzle"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=581&size=XL"
+   },
+   {
+    "variant_id": "195982338491",
+    "options": {
+     "size": "XXL",
+     "color": "Razzle"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=581&size=XXL"
+   },
+   {
+    "variant_id": "195982338477",
+    "options": {
+     "size": "L",
+     "color": "Razzle"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=581&size=L"
+   },
+   {
+    "variant_id": "195982338484",
+    "options": {
+     "size": "S",
+     "color": "Razzle"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=581&size=S"
+   },
+   {
+    "variant_id": "195982338859",
+    "options": {
+     "size": "XXL",
+     "color": "City Grey"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=023&size=XXL"
+   },
+   {
+    "variant_id": "195982338811",
+    "options": {
+     "size": "L",
+     "color": "City Grey"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=023&size=L"
+   },
+   {
+    "variant_id": "195982338835",
+    "options": {
+     "size": "S",
+     "color": "City Grey"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=023&size=S"
+   },
+   {
+    "variant_id": "195982338828",
+    "options": {
+     "size": "XL",
+     "color": "City Grey"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=023&size=XL"
+   },
+   {
+    "variant_id": "195982338842",
+    "options": {
+     "size": "M",
+     "color": "City Grey"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=023&size=M"
+   },
+   {
+    "variant_id": "195982338804",
+    "options": {
+     "size": "XS",
+     "color": "City Grey"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=023&size=XS"
+   },
+   {
+    "variant_id": "195982338729",
+    "options": {
+     "size": "L",
+     "color": "Stone Green"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=397&size=L"
+   },
+   {
+    "variant_id": "195982338736",
+    "options": {
+     "size": "XXL",
+     "color": "Stone Green"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=397&size=XXL"
+   },
+   {
+    "variant_id": "195982338699",
+    "options": {
+     "size": "XL",
+     "color": "Stone Green"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=397&size=XL"
+   },
+   {
+    "variant_id": "195982338682",
+    "options": {
+     "size": "M",
+     "color": "Stone Green"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=397&size=M"
+   },
+   {
+    "variant_id": "195982338712",
+    "options": {
+     "size": "S",
+     "color": "Stone Green"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=397&size=S"
+   },
+   {
+    "variant_id": "195982338705",
+    "options": {
+     "size": "XS",
+     "color": "Stone Green"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=397&size=XS"
+   },
+   {
+    "variant_id": "195982338743",
+    "options": {
+     "size": "S",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=010&size=S"
+   },
+   {
+    "variant_id": "195982338781",
+    "options": {
+     "size": "XL",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=010&size=XL"
+   },
+   {
+    "variant_id": "195982338798",
+    "options": {
+     "size": "XXL",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=010&size=XXL"
+   },
+   {
+    "variant_id": "195982338750",
+    "options": {
+     "size": "XS",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=010&size=XS"
+   },
+   {
+    "variant_id": "195982338767",
+    "options": {
+     "size": "L",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=010&size=L"
+   },
+   {
+    "variant_id": "195982338774",
+    "options": {
+     "size": "M",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=010&size=M"
+   },
+   {
+    "variant_id": "195982338613",
+    "options": {
+     "size": "XS",
+     "color": "Alpenglow"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=685&size=XS"
+   },
+   {
+    "variant_id": "195982338576",
+    "options": {
+     "size": "XXL",
+     "color": "Alpenglow"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=685&size=XXL"
+   },
+   {
+    "variant_id": "195982338606",
+    "options": {
+     "size": "S",
+     "color": "Alpenglow"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=685&size=S"
+   },
+   {
+    "variant_id": "195982338569",
+    "options": {
+     "size": "XL",
+     "color": "Alpenglow"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=685&size=XL"
+   },
+   {
+    "variant_id": "195982338583",
+    "options": {
+     "size": "M",
+     "color": "Alpenglow"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=685&size=M"
+   },
+   {
+    "variant_id": "195982338590",
+    "options": {
+     "size": "L",
+     "color": "Alpenglow"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=685&size=L"
+   },
+   {
+    "variant_id": "195982338415",
+    "options": {
+     "size": "XL",
+     "color": "Collegiate Navy"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=464&size=XL"
+   },
+   {
+    "variant_id": "195982338385",
+    "options": {
+     "size": "L",
+     "color": "Collegiate Navy"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=464&size=L"
+   },
+   {
+    "variant_id": "195982338422",
+    "options": {
+     "size": "XXL",
+     "color": "Collegiate Navy"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=464&size=XXL"
+   },
+   {
+    "variant_id": "195982338439",
+    "options": {
+     "size": "M",
+     "color": "Collegiate Navy"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=464&size=M"
+   },
+   {
+    "variant_id": "195982338392",
+    "options": {
+     "size": "S",
+     "color": "Collegiate Navy"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=464&size=S"
+   },
+   {
+    "variant_id": "195982338408",
+    "options": {
+     "size": "XS",
+     "color": "Collegiate Navy"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=464&size=XS"
+   },
+   {
+    "variant_id": "195982338538",
+    "options": {
+     "size": "S",
+     "color": "Ancient Fossil"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=271&size=S"
+   },
+   {
+    "variant_id": "195982338545",
+    "options": {
+     "size": "XXL",
+     "color": "Ancient Fossil"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=271&size=XXL"
+   },
+   {
+    "variant_id": "195982338514",
+    "options": {
+     "size": "XS",
+     "color": "Ancient Fossil"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=271&size=XS"
+   },
+   {
+    "variant_id": "195982338507",
+    "options": {
+     "size": "M",
+     "color": "Ancient Fossil"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=271&size=M"
+   },
+   {
+    "variant_id": "195982338521",
+    "options": {
+     "size": "L",
+     "color": "Ancient Fossil"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=271&size=L"
+   },
+   {
+    "variant_id": "195982338552",
+    "options": {
+     "size": "XL",
+     "color": "Ancient Fossil"
+    },
+    "price_cents": 3150,
+    "available": true,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=271&size=XL"
+   },
+   {
+    "variant_id": "195982926742",
+    "options": {
+     "size": "M",
+     "color": "Rich Wine"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=624&size=M"
+   },
+   {
+    "variant_id": "195982926759",
+    "options": {
+     "size": "XS",
+     "color": "Rich Wine"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=624&size=XS"
+   },
+   {
+    "variant_id": "195982926735",
+    "options": {
+     "size": "S",
+     "color": "Rich Wine"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=624&size=S"
+   },
+   {
+    "variant_id": "195982926766",
+    "options": {
+     "size": "XXL",
+     "color": "Rich Wine"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=624&size=XXL"
+   },
+   {
+    "variant_id": "195982926728",
+    "options": {
+     "size": "L",
+     "color": "Rich Wine"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=624&size=L"
+   },
+   {
+    "variant_id": "195982926773",
+    "options": {
+     "size": "XL",
+     "color": "Rich Wine"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=624&size=XL"
+   },
+   {
+    "variant_id": "195982926780",
+    "options": {
+     "size": "L",
+     "color": "Shale Purple"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=554&size=L"
+   },
+   {
+    "variant_id": "195982926834",
+    "options": {
+     "size": "S",
+     "color": "Shale Purple"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=554&size=S"
+   },
+   {
+    "variant_id": "195982926803",
+    "options": {
+     "size": "XS",
+     "color": "Shale Purple"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=554&size=XS"
+   },
+   {
+    "variant_id": "195982926797",
+    "options": {
+     "size": "XXL",
+     "color": "Shale Purple"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=554&size=XXL"
+   },
+   {
+    "variant_id": "195982926827",
+    "options": {
+     "size": "M",
+     "color": "Shale Purple"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=554&size=M"
+   },
+   {
+    "variant_id": "195982926810",
+    "options": {
+     "size": "XL",
+     "color": "Shale Purple"
+    },
+    "price_cents": 1500,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=554&size=XL"
+   },
+   {
+    "variant_id": "198711842290",
+    "options": {
+     "size": "XXL",
+     "color": "Stormwatch"
+    },
+    "price_cents": 2250,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=525&size=XXL"
+   },
+   {
+    "variant_id": "198711842313",
+    "options": {
+     "size": "XL",
+     "color": "Stormwatch"
+    },
+    "price_cents": 2250,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=525&size=XL"
+   },
+   {
+    "variant_id": "198711842344",
+    "options": {
+     "size": "L",
+     "color": "Stormwatch"
+    },
+    "price_cents": 2250,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=525&size=L"
+   },
+   {
+    "variant_id": "198711842320",
+    "options": {
+     "size": "XS",
+     "color": "Stormwatch"
+    },
+    "price_cents": 2250,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=525&size=XS"
+   },
+   {
+    "variant_id": "198711842306",
+    "options": {
+     "size": "M",
+     "color": "Stormwatch"
+    },
+    "price_cents": 2250,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=525&size=M"
+   },
+   {
+    "variant_id": "198711842337",
+    "options": {
+     "size": "S",
+     "color": "Stormwatch"
+    },
+    "price_cents": 2250,
+    "available": false,
+    "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=525&size=S"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": "2118241",
+  "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=397&size=XL&dimension=5&srsltid=AYCX9vKFmJ-QcY-HrqvTGaRFr0cH5ZEzq2vDYz4ZVxi1JXH3VlAqNztbkLo",
+  "source": {
+   "url": "https://www.columbia.com/p/womens-sandy-river-shorts-ii-2118241.html?color=397&size=XL&dimension=5&srsltid=AYCX9vKFmJ-QcY-HrqvTGaRFr0cH5ZEzq2vDYz4ZVxi1JXH3VlAqNztbkLo",
+   "fetched_at": "2026-12-08T06:30:50.067550Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "3b8ed6447d052c805088263ab796a8432e90a041ee9e47e815656c2915cb6f2c"
+  }
+ },
+ "notes": [
+  "Showing the first 60 of 72 variants.",
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Columbia Sportswear",
+ "errand": "kevin-01",
+ "query": "mens 5 inch running shorts with liner",
+ "listing": {
+  "offer_id": "of-8ea434e8b2",
+  "title": "Columbia Women's Sandy River Shorts II",
+  "store": "Columbia Sportswear",
+  "price_cents": 4500,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 234,
+  "sponsored": false,
+  "snippet": "Free delivery on $150+"
+ },
+ "read_at": "2026-12-08T06:30:50.107052+00:00"
+}

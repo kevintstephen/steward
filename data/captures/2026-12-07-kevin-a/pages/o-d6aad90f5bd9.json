@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-d6aad90f5bd9",
+  "title": "BROOKS Men&#x27;s Atmosphere 3.0 Short Sleeve Shirt",
+  "brand": "Brooks",
+  "store": "rununited.com",
+  "category": "",
+  "description": "&lt;p&gt; &lt;strong&gt; BROOKS Men&amp;#x27;s Atmosphere 3.0 Short Sleeve Shirt: product description &lt;/strong&gt; &lt;/p&gt; &lt;div&gt; &lt;div&gt; &lt;p&gt;The &lt;strong&gt;Atmosphere Short Sleeve&lt;/strong&gt; provides cool coverage you can barely feel. Perfect for race day or on warmer runs, the ultra light fabric wicks away sweat and dries quickly for lasting comfort. To keep your Brooks gear looking and performing its best, machine wash separately before wearing, try not to use fabric softeners and tumble dry on low heat.&lt;/p&gt; &lt;/div&gt; &lt;p&gt; &lt;strong&gt;SS Shirts details:&lt;/strong&gt; &lt;/p&gt; &lt;div style=&quot;margin-left: 20px;&quot;&gt; &amp;nbsp;&amp;bull;&amp;nbsp;&amp;nbsp;Follows the shape of your body, with some breathing room for unrestricted movement &lt;br /&gt; &amp;nbsp;&amp;bull;&amp;nbsp;&amp;nbsp;Technical DriLayer fabric is engineered to minimize sweat for distraction-free miles &lt;br /&gt; &amp;nbsp;&amp;bull;&amp;nbsp;&amp;nbsp;Fabric&amp;#x27;s antimicrobial finish keeps the top fresh between washes &lt;br /&gt; &amp;nbsp;&amp;bull;&amp;nbsp;&amp;nbsp;Made with 100% recycled materials to reduce environmental impact &lt;br /&gt; &lt;/div&gt; &lt;/div&gt;",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "BROO-211538156.040",
+    "options": {},
+    "price_cents": 3000,
+    "available": true,
+    "url": "https://rununited.com/brooks-mens-atmosphere-3-0-short-sleeve-shirt"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": "211538.001",
+  "url": "https://rununited.com/brooks-mens-atmosphere-3-0-short-sleeve-shirt?sku=BROO-211538156.040&srsltid=AYCX9vL-CB1i702nS07HuG2Yde-cm3hX8h8s29-e7ZjkLZ1s2JYyJfjOoBk",
+  "source": {
+   "url": "https://rununited.com/brooks-mens-atmosphere-3-0-short-sleeve-shirt?sku=BROO-211538156.040&srsltid=AYCX9vL-CB1i702nS07HuG2Yde-cm3hX8h8s29-e7ZjkLZ1s2JYyJfjOoBk",
+   "fetched_at": "2026-12-08T06:35:31.496734Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "a3b0025e1e166bae0d7d03f9c0f1ef48f488fe65984d7988edc27a2c94b7f570"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "RunUnited",
+ "errand": "kevin-03",
+ "query": "mens running t shirt breathable",
+ "listing": {
+  "offer_id": "of-ebc180d771",
+  "title": "Brooks Men's Atmosphere Short Sleeve 3.0",
+  "store": "RunUnited",
+  "price_cents": 3000,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 11,
+  "sponsored": false,
+  "snippet": "Free delivery; 40% OFF"
+ },
+ "read_at": "2026-12-08T06:35:31.518779+00:00"
+}

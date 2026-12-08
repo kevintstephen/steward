@@ -1,0 +1,54 @@
+{
+ "policy": {
+  "store": "washlabshop.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": 3000,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": [
+    "final sale"
+   ]
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://washlabshop.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:35:03.934599Z",
+   "raw_sha256": "d0e1a16066d1f2ac184686a192da14ccf25dbf61581e749ff77f5f766967d404"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://washlabshop.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:35:03.934951Z",
+   "raw_sha256": "7eb5a04f24330022decebf12e17a3c9d98a264ca2bd94f4b8bb556c362e5cffe"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "shipping.free_over_cents": "Free Standard Shipping over $30 and Free Returns are available to delivery addresses in the contiguous 48 states",
+  "returns.window_days": "Your original form of payment will be refunded for items returned to WashlabShop within 30 days of purchase.",
+  "returns.final_sale_tags": "Items marked Final Sale are not eligible for a refund, exchange, or credit."
+ },
+ "notes": [],
+ "verified_at": null
+}

@@ -1,0 +1,207 @@
+{
+ "product": {
+  "offer_id": "o-b310bb1d8efe",
+  "title": "Lively Caramel",
+  "brand": "Chihuahua Coffee Company",
+  "store": "chihuahuacoffeecompany.com",
+  "category": "",
+  "description": "Chihuahuas are known for their lively spirit, our Lively Caramel coffee will bring you that same spirited energy these dogs possess. The all natural sweet buttery caramel flavor on this medium roasted coffee is fantastic alone or as the base for your blended drinks. All of our flavored coffees start as specialty grade single origin coffee roasted in small batches to a smooth medium. Each order is then carefully flavored with high quality flavoring oils while still warm. *All Natural Flavoring Roast: Medium",
+  "specs": {},
+  "tags": [
+   "flavored"
+  ],
+  "variants": [
+   {
+    "variant_id": "44261510086943",
+    "options": {
+     "size": "12oz",
+     "grind": "Standard"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261510086943"
+   },
+   {
+    "variant_id": "44261510119711",
+    "options": {
+     "size": "12oz",
+     "grind": "Espresso"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261510119711"
+   },
+   {
+    "variant_id": "44261509660959",
+    "options": {
+     "size": "12oz",
+     "grind": "Whole Bean"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261509660959"
+   },
+   {
+    "variant_id": "44261510152479",
+    "options": {
+     "size": "12oz",
+     "grind": "Coarse"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261510152479"
+   },
+   {
+    "variant_id": "44261509890335",
+    "options": {
+     "size": "1 LB",
+     "grind": "Standard"
+    },
+    "price_cents": 3299,
+    "available": true,
+    "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261509890335"
+   },
+   {
+    "variant_id": "44261509529887",
+    "options": {
+     "size": "1 LB",
+     "grind": "Espresso"
+    },
+    "price_cents": 3299,
+    "available": true,
+    "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261509529887"
+   },
+   {
+    "variant_id": "44261510054175",
+    "options": {
+     "size": "1 LB",
+     "grind": "Whole Bean"
+    },
+    "price_cents": 3299,
+    "available": true,
+    "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261510054175"
+   },
+   {
+    "variant_id": "44261509988639",
+    "options": {
+     "size": "1 LB",
+     "grind": "Coarse"
+    },
+    "price_cents": 3299,
+    "available": true,
+    "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261509988639"
+   },
+   {
+    "variant_id": "44261509857567",
+    "options": {
+     "size": "2 LB",
+     "grind": "Standard"
+    },
+    "price_cents": 5899,
+    "available": true,
+    "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261509857567"
+   },
+   {
+    "variant_id": "44261509792031",
+    "options": {
+     "size": "2 LB",
+     "grind": "Espresso"
+    },
+    "price_cents": 5899,
+    "available": true,
+    "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261509792031"
+   },
+   {
+    "variant_id": "44261509824799",
+    "options": {
+     "size": "2 LB",
+     "grind": "Whole Bean"
+    },
+    "price_cents": 5899,
+    "available": true,
+    "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261509824799"
+   },
+   {
+    "variant_id": "44261509955871",
+    "options": {
+     "size": "2 LB",
+     "grind": "Coarse"
+    },
+    "price_cents": 5899,
+    "available": true,
+    "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261509955871"
+   },
+   {
+    "variant_id": "44261509693727",
+    "options": {
+     "size": "5 LB",
+     "grind": "Standard"
+    },
+    "price_cents": 10999,
+    "available": true,
+    "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261509693727"
+   },
+   {
+    "variant_id": "44261509726495",
+    "options": {
+     "size": "5 LB",
+     "grind": "Espresso"
+    },
+    "price_cents": 10999,
+    "available": true,
+    "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261509726495"
+   },
+   {
+    "variant_id": "44261509923103",
+    "options": {
+     "size": "5 LB",
+     "grind": "Whole Bean"
+    },
+    "price_cents": 10999,
+    "available": true,
+    "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261509923103"
+   },
+   {
+    "variant_id": "44261510021407",
+    "options": {
+     "size": "5 LB",
+     "grind": "Coarse"
+    },
+    "price_cents": 10999,
+    "available": true,
+    "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261510021407"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://chihuahuacoffeecompany.com/products/caramel?variant=44261509824799&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AYCX9vI_Le2-jGNEnAE-GXDhvz-fO7GXPl__107B3WsgQSELEDT2xeNTfwI",
+  "source": {
+   "url": "https://chihuahuacoffeecompany.com/products/caramel.js",
+   "fetched_at": "2026-12-08T06:42:54.702858Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "8ff4d829c6d9eb9f419be30350a967295efac9d39373d1069a31b4a921aa0765"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Chihuahua Coffee Company",
+ "errand": "kevin-05",
+ "query": "fresh roasted coffee beans medium roast",
+ "listing": {
+  "offer_id": "of-fb0d42f91d",
+  "title": "Lively Caramel 1 lb / Coarse",
+  "store": "Chihuahua Coffee Company",
+  "price_cents": 5899,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:42:54.706431+00:00"
+}

@@ -1,0 +1,52 @@
+{
+ "policy": {
+  "store": "chihuahuacoffeecompany.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": null,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 7,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": []
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://chihuahuacoffeecompany.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:43:55.469058Z",
+   "raw_sha256": "059b329dca88106d64d596374492d634d45315bb7e96125582dbab90de64b18a"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://chihuahuacoffeecompany.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:43:55.469468Z",
+   "raw_sha256": "5f6d97a49f57e05d7d5a2635b7a4853c4dab92479b278e30579c17b5a7c927e3"
+  }
+ ],
+ "unknown": [
+  "shipping.free_over_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale_tags",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.final_sale": "We do not accept returns or offer refunds for any other reason",
+  "shipping.flat_cents": "Shipping is FREE, anywhere in the U.S.",
+  "returns.window_days": "all requests for returns must be made within seven days of receiving your items"
+ },
+ "notes": [],
+ "verified_at": null
+}

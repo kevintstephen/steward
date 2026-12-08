@@ -1,0 +1,114 @@
+{
+ "product": {
+  "offer_id": "o-2e2cd2aff45e",
+  "title": "Original Medium Roast Coffee",
+  "brand": "Fire Department Coffee",
+  "store": "firedeptcoffee.com",
+  "category": "Coffee",
+  "description": "The Original, Medium Roast Coffee is where it all began and continues to be a staple for Fire Department Coffee. It delivers a balanced and smooth taste in every cup. Founded in 2016, our mission is to craft great-tasting coffee and support our fellow firefighters and first responders by giving back.",
+  "specs": {},
+  "tags": [
+   "all",
+   "bundle-flat-discount:1.25",
+   "coffee",
+   "cp_coffee",
+   "MCF",
+   "mirakl_connect",
+   "new-layout",
+   "rec_sub"
+  ],
+  "variants": [
+   {
+    "variant_id": "20854594689",
+    "options": {
+     "type": "Ground",
+     "weight": "12 oz"
+    },
+    "price_cents": 1599,
+    "available": true,
+    "url": "https://www.firedeptcoffee.com/products/fire-dept-coffee?variant=20854594689"
+   },
+   {
+    "variant_id": "20854636993",
+    "options": {
+     "type": "Ground",
+     "weight": "24 oz"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://www.firedeptcoffee.com/products/fire-dept-coffee?variant=20854636993"
+   },
+   {
+    "variant_id": "118491152385",
+    "options": {
+     "type": "Ground",
+     "weight": "5 lbs"
+    },
+    "price_cents": 6960,
+    "available": true,
+    "url": "https://www.firedeptcoffee.com/products/fire-dept-coffee?variant=118491152385"
+   },
+   {
+    "variant_id": "20854636929",
+    "options": {
+     "type": "Whole Bean",
+     "weight": "12 oz"
+    },
+    "price_cents": 1599,
+    "available": true,
+    "url": "https://www.firedeptcoffee.com/products/fire-dept-coffee?variant=20854636929"
+   },
+   {
+    "variant_id": "20854637121",
+    "options": {
+     "type": "Whole Bean",
+     "weight": "24 oz"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://www.firedeptcoffee.com/products/fire-dept-coffee?variant=20854637121"
+   },
+   {
+    "variant_id": "118568058881",
+    "options": {
+     "type": "Whole Bean",
+     "weight": "5 lbs"
+    },
+    "price_cents": 6960,
+    "available": true,
+    "url": "https://www.firedeptcoffee.com/products/fire-dept-coffee?variant=118568058881"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.firedeptcoffee.com/products/fire-dept-coffee?variant=20854636929&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AYCX9vIkMuTsekG_RPMkeSOQPACAQxmiSnGZHV9qqiRiyYP-8oiRYY1Y8fU",
+  "source": {
+   "url": "https://www.firedeptcoffee.com/products/fire-dept-coffee.js",
+   "fetched_at": "2026-12-08T06:41:51.123111Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "c31b9d92745ef50486c9777649936395a773686ab016cffcb5cc329468917846"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Fire Department Coffee",
+ "errand": "kevin-05",
+ "query": "whole bean coffee medium roast 12 oz",
+ "listing": {
+  "offer_id": "of-e9a89a1d4e",
+  "title": "Original Medium Roast Coffee Fire Department Coffee",
+  "store": "Fire Department Coffee",
+  "price_cents": 1199,
+  "url": "",
+  "rating": 4.9,
+  "review_count": 3800,
+  "sponsored": false,
+  "snippet": "Free delivery on $45+; 25% OFF"
+ },
+ "read_at": "2026-12-08T06:41:51.125601+00:00"
+}

@@ -1,0 +1,110 @@
+{
+ "product": {
+  "offer_id": "o-62a8267d5732",
+  "title": "Under Armour Essential Mesh Shorts - Men's",
+  "brand": "Under Armour",
+  "store": "footlocker.com",
+  "category": "",
+  "description": "Spruce up your sporty look with the Under Armour Essential Mesh Shorts. Tailored from soft and all-over mesh fabric, these shorts ensure an extremely breathable fit and long-lasting comfort. The encased elastic waistband with an external drawcord provides a personalized feel, while the open hand pockets offer ample space to stash your essentials. Finished with sweat-wicking technology, the Under Armour Essential Mesh Shorts keep you feeling dry and fresh throughout the day and beyond. 100% polyester. Imported.",
+  "specs": {
+   "model": "424847"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "83355014",
+    "options": {
+     "color": "Halo Grey/White"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.footlocker.com/product/under-armour-essential-mesh-shorts-mens/83355014.html"
+   },
+   {
+    "variant_id": "13355320",
+    "options": {
+     "color": "Canteen Green/White"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.footlocker.com/product/under-armour-essential-mesh-shorts-mens/13355320.html"
+   },
+   {
+    "variant_id": "13355390",
+    "options": {
+     "color": "Marine Od Green/White"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.footlocker.com/product/under-armour-essential-mesh-shorts-mens/13355390.html"
+   },
+   {
+    "variant_id": "13355203",
+    "options": {
+     "color": "Timberwolf Taupe/White"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.footlocker.com/product/under-armour-essential-mesh-shorts-mens/13355203.html"
+   },
+   {
+    "variant_id": "13355452",
+    "options": {
+     "color": "Ether Blue/White"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.footlocker.com/product/under-armour-essential-mesh-shorts-mens/13355452.html"
+   },
+   {
+    "variant_id": "13355418",
+    "options": {
+     "color": "Blue Smoke/White"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.footlocker.com/product/under-armour-essential-mesh-shorts-mens/13355418.html"
+   },
+   {
+    "variant_id": "13855011",
+    "options": {
+     "color": "Gray/White"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.footlocker.com/product/under-armour-essential-mesh-shorts-mens/13855011.html"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.footlocker.com/product/~/13355390.html?srsltid=AYCX9vJFBwHaG_xiA4187B--AxKWn-JK2AWRPo6b3iMNAQ1RCH3gy4U_x0I",
+  "source": {
+   "url": "https://www.footlocker.com/product/~/13355390.html?srsltid=AYCX9vJFBwHaG_xiA4187B--AxKWn-JK2AWRPo6b3iMNAQ1RCH3gy4U_x0I",
+   "fetched_at": "2026-12-08T06:30:20.550620Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "ba3012a4c1084e1330deac8ca52dc5ed3be6971c1d5f28d318f81665a0cb22a3"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Foot Locker",
+ "errand": "kevin-01",
+ "query": "mens 5 inch running shorts with liner",
+ "listing": {
+  "offer_id": "of-a5f9415835",
+  "title": "Under Armour Men's Shorts Under Armour Icon Mesh Shorts",
+  "store": "Foot Locker",
+  "price_cents": 4000,
+  "url": "",
+  "rating": 3.5,
+  "review_count": 393,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:30:20.580026+00:00"
+}

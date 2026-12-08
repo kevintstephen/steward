@@ -1,0 +1,99 @@
+{
+ "product": {
+  "offer_id": "o-7c8de832ec74",
+  "title": "Lovely Shirt",
+  "brand": "Billy T",
+  "store": "washlabshop.com",
+  "category": "Shirts & Tops",
+  "description": "Ever-so-cute embroidery heart detail on our impossibly soft oversize denim shirt\u2014lovely! That's the Lovely Shirt, from Billy T. The model is 5'7\" wearing a size Small Fabric: Cotton Lyocell",
+  "specs": {},
+  "tags": [
+   "all tops",
+   "retro embroidery capsule",
+   "shirts"
+  ],
+  "variants": [
+   {
+    "variant_id": "40799183470674",
+    "options": {
+     "color": "Denim",
+     "size": "XS"
+    },
+    "price_cents": 12800,
+    "available": false,
+    "url": "https://washlabshop.com/products/lovely-shirt?variant=40799183470674"
+   },
+   {
+    "variant_id": "40799183503442",
+    "options": {
+     "color": "Denim",
+     "size": "S"
+    },
+    "price_cents": 12800,
+    "available": true,
+    "url": "https://washlabshop.com/products/lovely-shirt?variant=40799183503442"
+   },
+   {
+    "variant_id": "40799183536210",
+    "options": {
+     "color": "Denim",
+     "size": "M"
+    },
+    "price_cents": 12800,
+    "available": true,
+    "url": "https://washlabshop.com/products/lovely-shirt?variant=40799183536210"
+   },
+   {
+    "variant_id": "40799183568978",
+    "options": {
+     "color": "Denim",
+     "size": "L"
+    },
+    "price_cents": 12800,
+    "available": true,
+    "url": "https://washlabshop.com/products/lovely-shirt?variant=40799183568978"
+   },
+   {
+    "variant_id": "40799183601746",
+    "options": {
+     "color": "Denim",
+     "size": "XL"
+    },
+    "price_cents": 12800,
+    "available": true,
+    "url": "https://washlabshop.com/products/lovely-shirt?variant=40799183601746"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://washlabshop.com/products/lovely-shirt?variant=40799183601746&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AYCX9vKJab7EpX41iUqJd8M2cEMimCoSyx0BLwnPQpsg-2nXQ1-YZsNgJ9c",
+  "source": {
+   "url": "https://washlabshop.com/products/lovely-shirt.js",
+   "fetched_at": "2026-12-08T06:33:47.507502Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "c261f5ae0937fd55db2570952a464c976f1b61ebc78d5b19216281caa9a22030"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "washlabshop",
+ "errand": "kevin-02",
+ "query": "estate rib quarter zip",
+ "listing": {
+  "offer_id": "of-cbca684437",
+  "title": "Billy T Women's Hearts Embroidered Shirt",
+  "store": "billytshop",
+  "price_cents": 12800,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:33:47.509700+00:00"
+}

@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-4ed1259031c4",
+  "title": "Car Charger",
+  "brand": "",
+  "store": "whatnot.com",
+  "category": "",
+  "description": "Anker 323 52.5W USB C Car Charger with 30W PowerIQ 3.0 Fast Charging Cigarette Lighter Adapter, for iPhone 17 / 16 / 15 / 14 / 13 / 12 Series, Galaxy S25 / S24, Pixel, and More",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "default",
+    "options": {},
+    "price_cents": 1425,
+    "available": true,
+    "url": ""
+   }
+  ],
+  "rating": 4.6,
+  "review_count": 13,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.whatnot.com/ja-JP/listing/TGlzdGluZ05vZGU6MjY3MTExMTA3OA==?srsltid=AYCX9vKrtD-jDh95cdJsVKxk2P0NNoq63MNEUHNWlncVU0IxJAB-dGmq8yQ",
+  "source": {
+   "url": "https://www.whatnot.com/ja-JP/listing/TGlzdGluZ05vZGU6MjY3MTExMTA3OA==?srsltid=AYCX9vKrtD-jDh95cdJsVKxk2P0NNoq63MNEUHNWlncVU0IxJAB-dGmq8yQ",
+   "fetched_at": "2026-12-08T06:39:13.922671Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "e6690c9e88161c46cb2c305abdb373e6a507ea8672cfda2e83bc3938dd93b3c9"
+  }
+ },
+ "notes": [
+  "The page doesn't show stock; the checkout will.",
+  "The store's return and shipping policy hasn't been read: assume none.",
+  "Stock wasn't shown on the page; marked available in the capture."
+ ],
+ "store_name": "Whatnot",
+ "errand": "kevin-04",
+ "query": "65w usb c charger 2 port",
+ "listing": {
+  "offer_id": "of-96fdae45a4",
+  "title": "Car Charger",
+  "store": "Whatnot",
+  "price_cents": 1425,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 21,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:39:14.012570+00:00"
+}

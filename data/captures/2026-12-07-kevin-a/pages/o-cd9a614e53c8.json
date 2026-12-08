@@ -1,0 +1,90 @@
+{
+ "product": {
+  "offer_id": "o-cd9a614e53c8",
+  "title": "Organic Extra Long Slim Mercerised T-shirt (Black)",
+  "brand": "Just Tall",
+  "store": "justtall.com",
+  "category": "Crew Neck Plain Organic T-shirts",
+  "description": "TALL SLIM PEOPLE'S PROBLEMS Not everyone above 6'2\" is big and tall. Why should boxy, shapeless tees be the price you pay just to get the length you need? You shouldn\u2019t have to settle for awkward high street sizing just because you\u2019re vertically gifted. A sharp, tailored tee that nails the torso length without the extra bulk is your birthright. THE ELEVATED CUT FOR TALL BUILDS Meet our extra long fitted t-shirt engineered specifically for tall skinny, athletic, and lean builds above 188 cm: 3\" extra length to fall effortlessly past your belt line to your mid fly. Tailored chest and shoulders that highlight your upper frame without squeezing. Clean, straight waist taper that keeps things streamlined while leaving enough breathing room to stay effortlessly comfortable. BLACK: SLEEK, SHARP, EFFORTLESS Black is the ultimate multitasker. Deep, sleek, and infinitely versatile, this tee delivers that sharp, put-together edge the second you put it on. Pair it with an overshirt, style it under an unstructured blazer for an evening out, or keep it clean with dark denim. LUXURY 190GSM MERCERISED COTTON This isn't your average everyday jersey. Mercerisation is a specialised finishing process that transforms the cotton fibres, giving the fabric a subtle, silk-like lustre, richer colour depth, and supreme structural strength. At a substantial 190gsm weight, it hits the sweet spot between lightweight breathability and premium, drape-heavy durability. Silky-smooth hand feel: Exceptionally so",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "56160803848577",
+    "options": {
+     "size": "S Tall"
+    },
+    "price_cents": 2900,
+    "available": true,
+    "url": "https://justtall.com/products/plain-tall-mens-mercerised-t-shirt-black?variant=56160803848577"
+   },
+   {
+    "variant_id": "56160803881345",
+    "options": {
+     "size": "M Tall"
+    },
+    "price_cents": 2900,
+    "available": true,
+    "url": "https://justtall.com/products/plain-tall-mens-mercerised-t-shirt-black?variant=56160803881345"
+   },
+   {
+    "variant_id": "56160803914113",
+    "options": {
+     "size": "L Tall"
+    },
+    "price_cents": 2900,
+    "available": true,
+    "url": "https://justtall.com/products/plain-tall-mens-mercerised-t-shirt-black?variant=56160803914113"
+   },
+   {
+    "variant_id": "56160803946881",
+    "options": {
+     "size": "XL Tall"
+    },
+    "price_cents": 2900,
+    "available": true,
+    "url": "https://justtall.com/products/plain-tall-mens-mercerised-t-shirt-black?variant=56160803946881"
+   },
+   {
+    "variant_id": "56160803979649",
+    "options": {
+     "size": "2XLT"
+    },
+    "price_cents": 2900,
+    "available": true,
+    "url": "https://justtall.com/products/plain-tall-mens-mercerised-t-shirt-black?variant=56160803979649"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://justtall.com/en-us/products/plain-tall-mens-mercerised-t-shirt-black?variant=56160803848577&srsltid=AYCX9vIAUdd_u2bSl-LuLUnT6PkmIzAQ7Nvpm8WVANClHLIBSh5TslOu64k",
+  "source": {
+   "url": "https://justtall.com/products/plain-tall-mens-mercerised-t-shirt-black.js",
+   "fetched_at": "2026-12-08T06:36:29.783350Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "59bf2ec20f3c0e79430be8aabfd96b57a145dd63e327054fd739178f2e4f1624"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Just Tall",
+ "errand": "kevin-03",
+ "query": "adidas adi365 running tee",
+ "listing": {
+  "offer_id": "of-8b2340a60d",
+  "title": "Tall Slim Organic Cotton Mercerized T-Shirt for Men",
+  "store": "Just Tall",
+  "price_cents": 4100,
+  "url": "",
+  "rating": 1.0,
+  "review_count": 103,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:36:29.786866+00:00"
+}

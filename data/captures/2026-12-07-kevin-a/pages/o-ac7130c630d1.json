@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-ac7130c630d1",
+  "title": "Anker\u00ae 318 Wireless Charging Pad",
+  "brand": "Anker",
+  "store": "eloiusa.com",
+  "category": "Power Banks & Chargers",
+  "description": "Fast Wireless Charging: Qi-certified, elevates charging speed up to 10W. Reliable Wireless Performance: Offers standard wireless charging at up to 7.5W. Seamless Compatibility: Charges effortlessly through most cases (Note: Metal attachments or credit cards can disrupt charging.",
+  "specs": {
+   "color": "Black"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "102132-001",
+    "options": {},
+    "price_cents": 74540,
+    "available": true,
+    "url": "https://www.eloiusa.com/products/102132-gem?partId=102132-001"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": "102132",
+  "url": "https://www.eloiusa.com/products/102132-gem?srsltid=AYCX9vIzwRfVbVLPb6d7ymBZ3r-ceRdS25ScDnA0xLrVsJ9PAjbScpbW-cY",
+  "source": {
+   "url": "https://www.eloiusa.com/products/102132-gem?srsltid=AYCX9vIzwRfVbVLPb6d7ymBZ3r-ceRdS25ScDnA0xLrVsJ9PAjbScpbW-cY",
+   "fetched_at": "2026-12-08T06:39:43.030802Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "9853588015f5dea060f44eea7d1d93fcb157ec1591f2534fc41b0548ba56bd84"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "eloiusa.com",
+ "errand": "kevin-04",
+ "query": "gan charger 65w dual usb c",
+ "listing": {
+  "offer_id": "of-0f07e33e26",
+  "title": "Anker 10W Wireless Charging Pad with Cable",
+  "store": "Wordans.com",
+  "price_cents": 3174,
+  "url": "",
+  "rating": 4.5,
+  "review_count": 256,
+  "sponsored": false,
+  "snippet": "Also nearby"
+ },
+ "read_at": "2026-12-08T06:39:43.039455+00:00"
+}

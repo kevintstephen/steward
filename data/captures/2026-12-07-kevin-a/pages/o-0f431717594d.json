@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-0f431717594d",
+  "title": "Men's | Brooks Luxe Short Sleeve",
+  "brand": "Brooks",
+  "store": "fleetfeet.com",
+  "category": "",
+  "description": "Take your runs to the next level with the Brooks Luxe Short Sleeve top. Buttery-soft and super comfortable, yet has all of the performance features you need to workout, this top is a great running staple for your wardrobe. Details Moisture-wicking GO2 Soft&trade; fabric feels dry in as little as eight minutes Super soft and smooth Breathable Odor-resistant thanks to an antimicrobial treatment that helps prevent bacteria Run-ready fit Semi-fitted",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "6098641",
+    "options": {},
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://www.fleetfeet.com/products/mens-brooks-luxe-short-sleeve"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.fleetfeet.com/products/mens-brooks-luxe-short-sleeve?upc=195394449129&srsltid=AYCX9vJsYRGNnz6XFCso46JPhL9hl1JfLfIuV7-dPfYNdKXFRqLgEr18y5g",
+  "source": {
+   "url": "https://www.fleetfeet.com/products/mens-brooks-luxe-short-sleeve?upc=195394449129&srsltid=AYCX9vJsYRGNnz6XFCso46JPhL9hl1JfLfIuV7-dPfYNdKXFRqLgEr18y5g",
+   "fetched_at": "2026-12-08T06:35:56.480200Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "6809f82936611df0df6944d8b7d780794da219493d861d0e7485f3831679cad0"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Fleet Feet",
+ "errand": "kevin-03",
+ "query": "mens running t shirt breathable",
+ "listing": {
+  "offer_id": "of-9dfd9c529d",
+  "title": "Brooks Men's Luxe Short Sleeve",
+  "store": "REI",
+  "price_cents": 5000,
+  "url": "",
+  "rating": 4.5,
+  "review_count": 50,
+  "sponsored": false,
+  "snippet": "Free delivery on $100+"
+ },
+ "read_at": "2026-12-08T06:35:56.493263+00:00"
+}

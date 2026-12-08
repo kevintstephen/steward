@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-70b72374df3a",
+  "title": "Go Retro Shorts",
+  "brand": "Beyond Yoga",
+  "store": "lyst.com",
+  "category": "Mini shorts",
+  "description": "Contrast piping gives a retro-sporty vibe to these relaxed-fit shorts styled with an elastic waistband for easy movements.",
+  "specs": {
+   "color": "Green"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "1218977514",
+    "options": {},
+    "price_cents": 8600,
+    "available": true,
+    "url": "https://www.lyst.com/clothing/beyond-yoga-go-retro-shorts-3/"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.lyst.com/clothing/beyond-yoga-go-retro-shorts-3/?product=GRUEQMB&link_id=1218977515&_country=US&size=Large&show_express_checkout=true&atc_medium=cpc&atc_campaign=USA-PLA-FL&srsltid=AYCX9vL9SQPEHepGUz_bZtFoNOmryRTSvRU_vM3huBksBWoo0aaN0SXew-Y",
+  "source": {
+   "url": "https://www.lyst.com/clothing/beyond-yoga-go-retro-shorts-3/?product=GRUEQMB&link_id=1218977515&_country=US&size=Large&show_express_checkout=true&atc_medium=cpc&atc_campaign=USA-PLA-FL&srsltid=AYCX9vL9SQPEHepGUz_bZtFoNOmryRTSvRU_vM3huBksBWoo0aaN0SXew-Y",
+   "fetched_at": "2026-12-08T06:30:17.860637Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "174b2c2579904c9b101f4e38bfb784a4c31611446c766a3677e07459b99b197d"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Lyst",
+ "errand": "kevin-01",
+ "query": "mens 5 inch running shorts with liner",
+ "listing": {
+  "offer_id": "of-9aabfe5330",
+  "title": "Beyond Yoga Women's Go Retro Shorts",
+  "store": "Lyst",
+  "price_cents": 8600,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 1,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:30:17.874349+00:00"
+}

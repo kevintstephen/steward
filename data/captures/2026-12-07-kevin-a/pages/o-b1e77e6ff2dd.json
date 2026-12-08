@@ -1,0 +1,117 @@
+{
+ "product": {
+  "offer_id": "o-b1e77e6ff2dd",
+  "title": "Women's 5\" Core Shorts",
+  "brand": "On",
+  "store": "on.com",
+  "category": "",
+  "description": "Lightweight running shorts with a secure inner brief, an elastic waist, and three pockets for all your essentials.",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "1WF11054977",
+    "options": {
+     "color": "Barberry"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.on.com/en-us/products/5-core-shorts-1wf1105/womens/barberry-apparel-1WF11054977"
+   },
+   {
+    "variant_id": "1WF11052608",
+    "options": {
+     "color": "Eclipse"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.on.com/en-us/products/5-core-shorts-1wf1105/womens/eclipse-apparel-1WF11052608"
+   },
+   {
+    "variant_id": "1WF11054975",
+    "options": {
+     "color": "Flurry"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.on.com/en-us/products/5-core-shorts-1wf1105/womens/flurry-apparel-1WF11054975"
+   },
+   {
+    "variant_id": "1WF11051573",
+    "options": {
+     "color": "Midnight"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.on.com/en-us/products/5-core-shorts-1wf1105/womens/midnight-apparel-1WF11051573"
+   },
+   {
+    "variant_id": "1WF11050553",
+    "options": {
+     "color": "Black"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.on.com/en-us/products/5-core-shorts-1wf1105/womens/black-apparel-1WF11050553"
+   },
+   {
+    "variant_id": "1WF11054390",
+    "options": {
+     "color": "Heron"
+    },
+    "price_cents": 3500,
+    "available": true,
+    "url": "https://www.on.com/en-us/products/5-core-shorts-1wf1105/womens/heron-apparel-1WF11054390"
+   },
+   {
+    "variant_id": "1WF11050153",
+    "options": {
+     "color": "Olive"
+    },
+    "price_cents": 3500,
+    "available": true,
+    "url": "https://www.on.com/en-us/products/5-core-shorts-1wf1105/womens/olive-apparel-1WF11050153"
+   },
+   {
+    "variant_id": "1WF11050773",
+    "options": {
+     "color": "Twilight"
+    },
+    "price_cents": 3500,
+    "available": true,
+    "url": "https://www.on.com/en-us/products/5-core-shorts-1wf1105/womens/twilight-apparel-1WF11050773"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.on.com/en-us/products/5-core-shorts-1wf1105/womens/black-apparel-1WF11050553?variant=L&srsltid=AYCX9vL1MGoDBdAdvsi9Uq4KwV2w9xGMOWwOA9pcy-t_LwfKCpxiMJYiS_0",
+  "source": {
+   "url": "https://www.on.com/en-us/products/5-core-shorts-1wf1105/womens/black-apparel-1WF11050553?variant=L&srsltid=AYCX9vL1MGoDBdAdvsi9Uq4KwV2w9xGMOWwOA9pcy-t_LwfKCpxiMJYiS_0",
+   "fetched_at": "2026-12-08T06:31:12.800186Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "b9f8fe0ee562c1ff579e8ac52d2ddfa1681a3a0761fbd58f16dbcb0be2b09c34"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "On",
+ "errand": "kevin-01",
+ "query": "on core shorts 5 inch",
+ "listing": {
+  "offer_id": "of-1aac16c582",
+  "title": "On Women's Core Shorts",
+  "store": "Fleet Feet",
+  "price_cents": 6000,
+  "url": "",
+  "rating": 4.5,
+  "review_count": 34,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:31:12.825767+00:00"
+}

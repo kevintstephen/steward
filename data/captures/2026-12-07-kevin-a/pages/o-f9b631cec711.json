@@ -1,0 +1,179 @@
+{
+ "product": {
+  "offer_id": "o-f9b631cec711",
+  "title": "Ethiopia Malawo",
+  "brand": "Verve Coffee",
+  "store": "vervecoffee.com",
+  "category": "Coffee",
+  "description": "Grown between 2,100 and 2,300 meters in Ethiopia\u2019s Sidama region, Malawo brings together carefully selected harvests from local smallholder farmers. Produced by Daye Bensa, this natural lot reflects the high-elevation growing conditions and attention to quality that distinguish the coffees of the region.",
+  "specs": {},
+  "tags": [
+   "2026",
+   "2026 Coffee",
+   "2026 Launch",
+   "2026 Q4",
+   "Africa",
+   "CAP1",
+   "Ethiopia",
+   "Featured: New Arrivals",
+   "Live Coffee",
+   "New",
+   "November 2026",
+   "ROASTEXPLORER15",
+   "single origin"
+  ],
+  "variants": [
+   {
+    "variant_id": "67774690426963",
+    "options": {
+     "size": "12 OZ",
+     "grind": "Whole Bean"
+    },
+    "price_cents": 2750,
+    "available": true,
+    "url": "https://www.vervecoffee.com/products/malawo?variant=67774690426963"
+   },
+   {
+    "variant_id": "67774690459731",
+    "options": {
+     "size": "12 OZ",
+     "grind": "Coarse (French Press)"
+    },
+    "price_cents": 2750,
+    "available": true,
+    "url": "https://www.vervecoffee.com/products/malawo?variant=67774690459731"
+   },
+   {
+    "variant_id": "67774690492499",
+    "options": {
+     "size": "12 OZ",
+     "grind": "Medium (Filter)"
+    },
+    "price_cents": 2750,
+    "available": true,
+    "url": "https://www.vervecoffee.com/products/malawo?variant=67774690492499"
+   },
+   {
+    "variant_id": "67774690525267",
+    "options": {
+     "size": "12 OZ",
+     "grind": "Fine (Espresso)"
+    },
+    "price_cents": 2750,
+    "available": true,
+    "url": "https://www.vervecoffee.com/products/malawo?variant=67774690525267"
+   },
+   {
+    "variant_id": "67774690558035",
+    "options": {
+     "size": "2.2 LBS",
+     "grind": "Whole Bean"
+    },
+    "price_cents": 7800,
+    "available": true,
+    "url": "https://www.vervecoffee.com/products/malawo?variant=67774690558035"
+   },
+   {
+    "variant_id": "67774690590803",
+    "options": {
+     "size": "2.2 LBS",
+     "grind": "Coarse (French Press)"
+    },
+    "price_cents": 7800,
+    "available": true,
+    "url": "https://www.vervecoffee.com/products/malawo?variant=67774690590803"
+   },
+   {
+    "variant_id": "67774690623571",
+    "options": {
+     "size": "2.2 LBS",
+     "grind": "Medium (Filter)"
+    },
+    "price_cents": 7800,
+    "available": true,
+    "url": "https://www.vervecoffee.com/products/malawo?variant=67774690623571"
+   },
+   {
+    "variant_id": "67774690656339",
+    "options": {
+     "size": "2.2 LBS",
+     "grind": "Fine (Espresso)"
+    },
+    "price_cents": 7800,
+    "available": true,
+    "url": "https://www.vervecoffee.com/products/malawo?variant=67774690656339"
+   },
+   {
+    "variant_id": "67774690689107",
+    "options": {
+     "size": "5 LBS",
+     "grind": "Whole Bean"
+    },
+    "price_cents": 15525,
+    "available": true,
+    "url": "https://www.vervecoffee.com/products/malawo?variant=67774690689107"
+   },
+   {
+    "variant_id": "67774690721875",
+    "options": {
+     "size": "5 LBS",
+     "grind": "Coarse (French Press)"
+    },
+    "price_cents": 15525,
+    "available": true,
+    "url": "https://www.vervecoffee.com/products/malawo?variant=67774690721875"
+   },
+   {
+    "variant_id": "67774690754643",
+    "options": {
+     "size": "5 LBS",
+     "grind": "Medium (Filter)"
+    },
+    "price_cents": 15525,
+    "available": true,
+    "url": "https://www.vervecoffee.com/products/malawo?variant=67774690754643"
+   },
+   {
+    "variant_id": "67774690787411",
+    "options": {
+     "size": "5 LBS",
+     "grind": "Fine (Espresso)"
+    },
+    "price_cents": 15525,
+    "available": true,
+    "url": "https://www.vervecoffee.com/products/malawo?variant=67774690787411"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.vervecoffee.com/products/malawo?srsltid=AYCX9vIhxOrxkhYBV0ltBoyZ3Dz5ylCGAphsC8rnEixoAK9gqfrqia1J1YY",
+  "source": {
+   "url": "https://www.vervecoffee.com/products/malawo.js",
+   "fetched_at": "2026-12-08T06:43:31.988241Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "984787427de7fe20961f6c94cf39475a449b7799a2c6fa9bdf008f225ebb802a"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Verve Coffee Roasters",
+ "errand": "kevin-05",
+ "query": "single origin coffee beans",
+ "listing": {
+  "offer_id": "of-1267f84ccb",
+  "title": "Ethiopia Malawo | Light Roast Coffee | Flavorful Single Origin Ethiopian Coffee | Whole Bean | 12 OZ | Verve Coffee",
+  "store": "Verve Coffee Roasters",
+  "price_cents": 2750,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery on $35+"
+ },
+ "read_at": "2026-12-08T06:43:31.990300+00:00"
+}

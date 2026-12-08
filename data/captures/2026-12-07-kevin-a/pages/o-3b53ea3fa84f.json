@@ -1,0 +1,649 @@
+{
+ "product": {
+  "offer_id": "o-3b53ea3fa84f",
+  "title": "Heather CVC Long Sleeve Tee - 3501CVC",
+  "brand": "BELLA + CANVAS",
+  "store": "transferkingdom.com",
+  "category": "Blank Apparel",
+  "description": "4.2 oz./yd\u00b2 (US), 7 oz./L yd (CA), 52/48 Airlume combed and ring-spun cotton/polyester, 32 singles Athletic Heather & Black Heather are 90/10 Airlume combed and ring-spun cotton/polyester Pre-shrunk Retail fit Unisex sizing 2\" ribbed cuffs Coverstitched collar Side seams Tear away label",
+  "specs": {},
+  "tags": [
+   "Blank Apparel",
+   "T-Shirts - Long Sleeve"
+  ],
+  "variants": [
+   {
+    "variant_id": "55277210435953",
+    "options": {
+     "color": "Athletic Heather",
+     "size": "XS"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=55277210435953"
+   },
+   {
+    "variant_id": "62703300837745",
+    "options": {
+     "color": "Athletic Heather",
+     "size": "S"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703300837745"
+   },
+   {
+    "variant_id": "62703300870513",
+    "options": {
+     "color": "Athletic Heather",
+     "size": "M"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703300870513"
+   },
+   {
+    "variant_id": "62703300903281",
+    "options": {
+     "color": "Athletic Heather",
+     "size": "L"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703300903281"
+   },
+   {
+    "variant_id": "62703300936049",
+    "options": {
+     "color": "Athletic Heather",
+     "size": "XL"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703300936049"
+   },
+   {
+    "variant_id": "62703300968817",
+    "options": {
+     "color": "Athletic Heather",
+     "size": "2XL"
+    },
+    "price_cents": 1460,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703300968817"
+   },
+   {
+    "variant_id": "62703301001585",
+    "options": {
+     "color": "Athletic Heather",
+     "size": "3XL"
+    },
+    "price_cents": 1750,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301001585"
+   },
+   {
+    "variant_id": "62703301034353",
+    "options": {
+     "color": "Athletic Heather",
+     "size": "4XL"
+    },
+    "price_cents": 1940,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301034353"
+   },
+   {
+    "variant_id": "55277210468721",
+    "options": {
+     "color": "Black Heather",
+     "size": "XS"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=55277210468721"
+   },
+   {
+    "variant_id": "62703301067121",
+    "options": {
+     "color": "Black Heather",
+     "size": "S"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301067121"
+   },
+   {
+    "variant_id": "62703301099889",
+    "options": {
+     "color": "Black Heather",
+     "size": "M"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301099889"
+   },
+   {
+    "variant_id": "62703301132657",
+    "options": {
+     "color": "Black Heather",
+     "size": "L"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301132657"
+   },
+   {
+    "variant_id": "62703301165425",
+    "options": {
+     "color": "Black Heather",
+     "size": "XL"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301165425"
+   },
+   {
+    "variant_id": "62703301198193",
+    "options": {
+     "color": "Black Heather",
+     "size": "2XL"
+    },
+    "price_cents": 1460,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301198193"
+   },
+   {
+    "variant_id": "62703301230961",
+    "options": {
+     "color": "Black Heather",
+     "size": "3XL"
+    },
+    "price_cents": 1750,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301230961"
+   },
+   {
+    "variant_id": "55277210501489",
+    "options": {
+     "color": "Dark Grey Heather",
+     "size": "XS"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=55277210501489"
+   },
+   {
+    "variant_id": "62703301263729",
+    "options": {
+     "color": "Dark Grey Heather",
+     "size": "S"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301263729"
+   },
+   {
+    "variant_id": "62703301296497",
+    "options": {
+     "color": "Dark Grey Heather",
+     "size": "M"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301296497"
+   },
+   {
+    "variant_id": "62703301329265",
+    "options": {
+     "color": "Dark Grey Heather",
+     "size": "L"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301329265"
+   },
+   {
+    "variant_id": "62703301362033",
+    "options": {
+     "color": "Dark Grey Heather",
+     "size": "XL"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301362033"
+   },
+   {
+    "variant_id": "62703301394801",
+    "options": {
+     "color": "Dark Grey Heather",
+     "size": "2XL"
+    },
+    "price_cents": 1460,
+    "available": false,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301394801"
+   },
+   {
+    "variant_id": "62703301427569",
+    "options": {
+     "color": "Dark Grey Heather",
+     "size": "3XL"
+    },
+    "price_cents": 1750,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301427569"
+   },
+   {
+    "variant_id": "62703301460337",
+    "options": {
+     "color": "Dark Grey Heather",
+     "size": "4XL"
+    },
+    "price_cents": 1940,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301460337"
+   },
+   {
+    "variant_id": "55277210534257",
+    "options": {
+     "color": "Deep Heather",
+     "size": "XS"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=55277210534257"
+   },
+   {
+    "variant_id": "62703301493105",
+    "options": {
+     "color": "Deep Heather",
+     "size": "S"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301493105"
+   },
+   {
+    "variant_id": "62703301525873",
+    "options": {
+     "color": "Deep Heather",
+     "size": "M"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301525873"
+   },
+   {
+    "variant_id": "62703301558641",
+    "options": {
+     "color": "Deep Heather",
+     "size": "L"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301558641"
+   },
+   {
+    "variant_id": "62703301591409",
+    "options": {
+     "color": "Deep Heather",
+     "size": "XL"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301591409"
+   },
+   {
+    "variant_id": "62703301624177",
+    "options": {
+     "color": "Deep Heather",
+     "size": "2XL"
+    },
+    "price_cents": 1460,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301624177"
+   },
+   {
+    "variant_id": "62703301656945",
+    "options": {
+     "color": "Deep Heather",
+     "size": "3XL"
+    },
+    "price_cents": 1750,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301656945"
+   },
+   {
+    "variant_id": "55277210567025",
+    "options": {
+     "color": "Heather Brown",
+     "size": "XS"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=55277210567025"
+   },
+   {
+    "variant_id": "62703301689713",
+    "options": {
+     "color": "Heather Brown",
+     "size": "S"
+    },
+    "price_cents": 1090,
+    "available": false,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301689713"
+   },
+   {
+    "variant_id": "62703301722481",
+    "options": {
+     "color": "Heather Brown",
+     "size": "M"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301722481"
+   },
+   {
+    "variant_id": "62703301755249",
+    "options": {
+     "color": "Heather Brown",
+     "size": "L"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301755249"
+   },
+   {
+    "variant_id": "62703301820785",
+    "options": {
+     "color": "Heather Brown",
+     "size": "2XL"
+    },
+    "price_cents": 1460,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301820785"
+   },
+   {
+    "variant_id": "62703301853553",
+    "options": {
+     "color": "Heather Brown",
+     "size": "3XL"
+    },
+    "price_cents": 1750,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301853553"
+   },
+   {
+    "variant_id": "55277210599793",
+    "options": {
+     "color": "Heather Cardinal",
+     "size": "XS"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=55277210599793"
+   },
+   {
+    "variant_id": "62703301886321",
+    "options": {
+     "color": "Heather Cardinal",
+     "size": "S"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301886321"
+   },
+   {
+    "variant_id": "62703301919089",
+    "options": {
+     "color": "Heather Cardinal",
+     "size": "M"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301919089"
+   },
+   {
+    "variant_id": "62703301951857",
+    "options": {
+     "color": "Heather Cardinal",
+     "size": "L"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301951857"
+   },
+   {
+    "variant_id": "62703301984625",
+    "options": {
+     "color": "Heather Cardinal",
+     "size": "XL"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301984625"
+   },
+   {
+    "variant_id": "62703302017393",
+    "options": {
+     "color": "Heather Cardinal",
+     "size": "2XL"
+    },
+    "price_cents": 1460,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703302017393"
+   },
+   {
+    "variant_id": "62703302050161",
+    "options": {
+     "color": "Heather Cardinal",
+     "size": "3XL"
+    },
+    "price_cents": 1750,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703302050161"
+   },
+   {
+    "variant_id": "55277210632561",
+    "options": {
+     "color": "Heather Carolina Blue",
+     "size": "XS"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=55277210632561"
+   },
+   {
+    "variant_id": "62703302115697",
+    "options": {
+     "color": "Heather Carolina Blue",
+     "size": "M"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703302115697"
+   },
+   {
+    "variant_id": "62703302148465",
+    "options": {
+     "color": "Heather Carolina Blue",
+     "size": "L"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703302148465"
+   },
+   {
+    "variant_id": "62703302181233",
+    "options": {
+     "color": "Heather Carolina Blue",
+     "size": "XL"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703302181233"
+   },
+   {
+    "variant_id": "62703302214001",
+    "options": {
+     "color": "Heather Carolina Blue",
+     "size": "2XL"
+    },
+    "price_cents": 1460,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703302214001"
+   },
+   {
+    "variant_id": "62703302246769",
+    "options": {
+     "color": "Heather Carolina Blue",
+     "size": "3XL"
+    },
+    "price_cents": 1220,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703302246769"
+   },
+   {
+    "variant_id": "55277210665329",
+    "options": {
+     "color": "Heather Clay",
+     "size": "XS"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=55277210665329"
+   },
+   {
+    "variant_id": "62703302279537",
+    "options": {
+     "color": "Heather Clay",
+     "size": "S"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703302279537"
+   },
+   {
+    "variant_id": "62703302312305",
+    "options": {
+     "color": "Heather Clay",
+     "size": "M"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703302312305"
+   },
+   {
+    "variant_id": "62703302345073",
+    "options": {
+     "color": "Heather Clay",
+     "size": "L"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703302345073"
+   },
+   {
+    "variant_id": "62703302377841",
+    "options": {
+     "color": "Heather Clay",
+     "size": "XL"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703302377841"
+   },
+   {
+    "variant_id": "62703302410609",
+    "options": {
+     "color": "Heather Clay",
+     "size": "2XL"
+    },
+    "price_cents": 1460,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703302410609"
+   },
+   {
+    "variant_id": "62703302443377",
+    "options": {
+     "color": "Heather Clay",
+     "size": "3XL"
+    },
+    "price_cents": 1750,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703302443377"
+   },
+   {
+    "variant_id": "55277210698097",
+    "options": {
+     "color": "Heather Columbia Blue",
+     "size": "XS"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=55277210698097"
+   },
+   {
+    "variant_id": "62703302476145",
+    "options": {
+     "color": "Heather Columbia Blue",
+     "size": "S"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703302476145"
+   },
+   {
+    "variant_id": "62703302508913",
+    "options": {
+     "color": "Heather Columbia Blue",
+     "size": "M"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703302508913"
+   },
+   {
+    "variant_id": "62703302574449",
+    "options": {
+     "color": "Heather Columbia Blue",
+     "size": "XL"
+    },
+    "price_cents": 1090,
+    "available": true,
+    "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703302574449"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs?variant=62703301722481&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AY6E960db7xwpzQKOGks03BO2ef1IqSKZrH0oJku0NTbXjvMYi0ypMz4B-8",
+  "source": {
+   "url": "https://transferkingdom.com/products/3531ca3e6932480a8b920791318474c1-10629-xs.js",
+   "fetched_at": "2026-12-08T06:37:02.700212Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "b4800dc5da468ea2813cda37b20e55cfc48b09c97700736cc742291ceeed52b7"
+  }
+ },
+ "notes": [
+  "Showing the first 60 of 208 variants.",
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Transfer Kingdom",
+ "errand": "kevin-03",
+ "query": "adidas adi365 running tee",
+ "listing": {
+  "offer_id": "of-82d82d060c",
+  "title": "Bella + Canvas BC3501CVC Unisex Heather CVC Long Sleeve Tee",
+  "store": "Walmart - US Trade Ent",
+  "price_cents": 1402,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 9500,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:37:02.716290+00:00"
+}

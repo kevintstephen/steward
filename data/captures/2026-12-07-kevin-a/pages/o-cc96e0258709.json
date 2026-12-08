@@ -1,0 +1,57 @@
+{
+ "product": {
+  "offer_id": "o-cc96e0258709",
+  "title": "Breakfast Blend Whole Bean Coffee",
+  "brand": "Community Coffee",
+  "store": "communitycoffee.com",
+  "category": "Whole Bean",
+  "description": "A bright, smooth blend with a medium body and a sweet, clean finish. Our careful roasting highlights hints of honey and hazelnut, complemented by notes of milk chocolate.",
+  "specs": {},
+  "tags": [
+   "Breakfast Blend",
+   "Whole Bean"
+  ],
+  "variants": [
+   {
+    "variant_id": "51730163171607",
+    "options": {
+     "size": "12 oz."
+    },
+    "price_cents": 999,
+    "available": true,
+    "url": "https://www.communitycoffee.com/products/breakfast-blend-whole-bean?variant=51730163171607"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": "035700018802",
+  "mpn": null,
+  "url": "https://www.communitycoffee.com/products/breakfast-blend-whole-bean?bvstate=pg%3A26%2Fct%3Ar",
+  "source": {
+   "url": "https://www.communitycoffee.com/products/breakfast-blend-whole-bean.js",
+   "fetched_at": "2026-12-08T06:42:02.759432Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "dce5dd9885755deaadb9b36c45487b0d4861e685476863f401d6b8a63e6cabbc"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "communitycoffee.com",
+ "errand": "kevin-05",
+ "query": "whole bean coffee medium roast 12 oz",
+ "listing": {
+  "offer_id": "of-b06f08b9a1",
+  "title": "Community Coffee Breakfast Blend Medium Roast Whole Bean Coffee",
+  "store": "eBay - tzephan-50",
+  "price_cents": 1041,
+  "url": "",
+  "rating": 4.4,
+  "review_count": 152,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:42:02.760236+00:00"
+}

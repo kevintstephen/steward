@@ -1,0 +1,37 @@
+# Drafted by Claude from your purchase link. Lines marked "check" are guesses: fix them before capturing.
+id: kevin-03
+author: kevin
+area: apparel
+
+request: >
+  I need a lightweight running tee that breathes in the heat, men's medium, around $35.
+
+constraints:
+  stated:
+    - running t-shirt
+    - breathable and moisture-wicking
+    - men's size M
+    - about $35
+  unstated:
+    - reflective details for evening runs
+    - a light color                 # check
+    - machine washable
+
+searches:
+  - mens running t shirt breathable
+  - adidas adi365 running tee
+  - climacool running shirt men
+
+bought:
+  product: adidas ADI365 Running Climacool Iconic Tee
+  variant: {size: M, color: white}  # check: JZ7735 is listed as white
+  store: adidas.com
+  url: https://www.adidas.com/us/adi365-running-climacool-iconic-tee/JZ7735.html
+  total_cents: null                 # check: what you paid
+  date: null                        # check
+  why: >                            # check: replace with your own reason
+    Light and breathable, with reflective details.
+
+notes: >
+  Also sold at JD Sports, Finish Line, Nordstrom and Running Warehouse (about $32). adidas.com may block
+  automated reading; the capture still gets the other stores.

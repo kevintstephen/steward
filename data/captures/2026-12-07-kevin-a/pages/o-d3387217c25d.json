@@ -1,0 +1,669 @@
+{
+ "product": {
+  "offer_id": "o-d3387217c25d",
+  "title": "UA Icon Mesh",
+  "brand": "UnderArmour",
+  "store": "underarmour.com",
+  "category": "Men > Shorts",
+  "description": "These mesh shorts are breathable and light to help you stay cool and dry through even the toughest workout.",
+  "specs": {
+   "material": "100% Polyester"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "1383355-001-XS",
+    "options": {
+     "size": "XS",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-001-SM",
+    "options": {
+     "size": "SM",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-001-MD",
+    "options": {
+     "size": "MD",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-001-LG",
+    "options": {
+     "size": "LG",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-001-LGT",
+    "options": {
+     "size": "LGT",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-001-XL",
+    "options": {
+     "size": "XL",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-001-XLT",
+    "options": {
+     "size": "XLT",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-001-XXL",
+    "options": {
+     "size": "XXL",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-001-XXLT",
+    "options": {
+     "size": "XXLT",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-001-3XL",
+    "options": {
+     "size": "3XL",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-001-3XLT",
+    "options": {
+     "size": "3XLT",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-001-4XL",
+    "options": {
+     "size": "4XL",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-001-4XLT",
+    "options": {
+     "size": "4XLT",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-001-5XL",
+    "options": {
+     "size": "5XL",
+     "color": "Black"
+    },
+    "price_cents": 4500,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-100-XS",
+    "options": {
+     "size": "XS",
+     "color": "White"
+    },
+    "price_cents": 4500,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-100-SM",
+    "options": {
+     "size": "SM",
+     "color": "White"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-100-MD",
+    "options": {
+     "size": "MD",
+     "color": "White"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-100-LG",
+    "options": {
+     "size": "LG",
+     "color": "White"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-100-XL",
+    "options": {
+     "size": "XL",
+     "color": "White"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-100-XXL",
+    "options": {
+     "size": "XXL",
+     "color": "White"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-100-3XL",
+    "options": {
+     "size": "3XL",
+     "color": "White"
+    },
+    "price_cents": 4500,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-100-4XL",
+    "options": {
+     "size": "4XL",
+     "color": "White"
+    },
+    "price_cents": 4500,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-100-5XL",
+    "options": {
+     "size": "5XL",
+     "color": "White"
+    },
+    "price_cents": 4500,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-203-XS",
+    "options": {
+     "size": "XS",
+     "color": "Brown"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-203-SM",
+    "options": {
+     "size": "SM",
+     "color": "Brown"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-203-MD",
+    "options": {
+     "size": "MD",
+     "color": "Brown"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-203-LG",
+    "options": {
+     "size": "LG",
+     "color": "Brown"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-203-LGT",
+    "options": {
+     "size": "LGT",
+     "color": "Brown"
+    },
+    "price_cents": 3375,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-203-XL",
+    "options": {
+     "size": "XL",
+     "color": "Brown"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-203-XLT",
+    "options": {
+     "size": "XLT",
+     "color": "Brown"
+    },
+    "price_cents": 3375,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-203-XXL",
+    "options": {
+     "size": "XXL",
+     "color": "Brown"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-203-XXLT",
+    "options": {
+     "size": "XXLT",
+     "color": "Brown"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-203-3XL",
+    "options": {
+     "size": "3XL",
+     "color": "Brown"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-203-3XLT",
+    "options": {
+     "size": "3XLT",
+     "color": "Brown"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-203-4XL",
+    "options": {
+     "size": "4XL",
+     "color": "Brown"
+    },
+    "price_cents": 3375,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-203-4XLT",
+    "options": {
+     "size": "4XLT",
+     "color": "Brown"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-203-5XL",
+    "options": {
+     "size": "5XL",
+     "color": "Brown"
+    },
+    "price_cents": 3375,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-390-XS",
+    "options": {
+     "size": "XS",
+     "color": "Green"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-390-SM",
+    "options": {
+     "size": "SM",
+     "color": "Green"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-390-MD",
+    "options": {
+     "size": "MD",
+     "color": "Green"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-390-LG",
+    "options": {
+     "size": "LG",
+     "color": "Green"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-390-LGT",
+    "options": {
+     "size": "LGT",
+     "color": "Green"
+    },
+    "price_cents": 3375,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-390-XL",
+    "options": {
+     "size": "XL",
+     "color": "Green"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-390-XLT",
+    "options": {
+     "size": "XLT",
+     "color": "Green"
+    },
+    "price_cents": 3375,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-390-XXL",
+    "options": {
+     "size": "XXL",
+     "color": "Green"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-390-XXLT",
+    "options": {
+     "size": "XXLT",
+     "color": "Green"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-390-3XL",
+    "options": {
+     "size": "3XL",
+     "color": "Green"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-390-3XLT",
+    "options": {
+     "size": "3XLT",
+     "color": "Green"
+    },
+    "price_cents": 3375,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-390-4XL",
+    "options": {
+     "size": "4XL",
+     "color": "Green"
+    },
+    "price_cents": 3375,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-390-4XLT",
+    "options": {
+     "size": "4XLT",
+     "color": "Green"
+    },
+    "price_cents": 3375,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-390-5XL",
+    "options": {
+     "size": "5XL",
+     "color": "Green"
+    },
+    "price_cents": 3375,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-452-SM",
+    "options": {
+     "size": "SM",
+     "color": "Blue"
+    },
+    "price_cents": 1448,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-452-MD",
+    "options": {
+     "size": "MD",
+     "color": "Blue"
+    },
+    "price_cents": 1448,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-452-LG",
+    "options": {
+     "size": "LG",
+     "color": "Blue"
+    },
+    "price_cents": 1448,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-452-XL",
+    "options": {
+     "size": "XL",
+     "color": "Blue"
+    },
+    "price_cents": 1448,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-452-XXL",
+    "options": {
+     "size": "XXL",
+     "color": "Blue"
+    },
+    "price_cents": 1448,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-647-XS",
+    "options": {
+     "size": "XS",
+     "color": "Pink"
+    },
+    "price_cents": 1498,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-647-SM",
+    "options": {
+     "size": "SM",
+     "color": "Pink"
+    },
+    "price_cents": 1498,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-647-MD",
+    "options": {
+     "size": "MD",
+     "color": "Pink"
+    },
+    "price_cents": 1498,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1383355-647-LG",
+    "options": {
+     "size": "LG",
+     "color": "Pink"
+    },
+    "price_cents": 1498,
+    "available": true,
+    "url": ""
+   }
+  ],
+  "rating": 4.7,
+  "review_count": 277,
+  "reviews": [
+   {
+    "rating": 5.0,
+    "text": "These are probably one of the most comfortable shorts I've worn at the gym and on a bicycle and for warm morning walks. While I tend to buy natural fabrics, I purchased two of these a couple years ago at an under armor store and now it's pretty much the only shorts I purchased for working out. The f"
+   },
+   {
+    "rating": 5.0,
+    "text": "My Favorite shorts! So comfy and breathable! I literally have every color in these mesh shorts! Not only for the gym but for every day use!"
+   },
+   {
+    "rating": 5.0,
+    "text": "Very comfortable and perfect everyday option. I have already bought 3 pairs"
+   },
+   {
+    "rating": 5.0,
+    "text": "Elite workout shorts. I hope they keep dropping new colors"
+   },
+   {
+    "rating": 5.0,
+    "text": "Feels great so stretchy bought like 10 pairs different colors"
+   }
+  ],
+  "gtin": null,
+  "mpn": "1383355",
+  "url": "https://www.underarmour.com/en-us/p/ua_icon_mesh_mens_5_shorts/1383355.html?dwvar_1383355_color=390&dwvar_1383355_size=XXL&dwvar_1383355_length=R&dwvar_1383355_length=&country=US&currency=USD&srsltid=AYCX9vLv6O15GIaZxLZIGLMtFPIwG8BWnpfhSAewV0Hjx94uOjIXuylQbvk",
+  "source": {
+   "url": "https://www.underarmour.com/en-us/p/ua_icon_mesh_mens_5_shorts/1383355.html?dwvar_1383355_color=390&dwvar_1383355_size=XXL&dwvar_1383355_length=R&dwvar_1383355_length=&country=US&currency=USD&srsltid=AYCX9vLv6O15GIaZxLZIGLMtFPIwG8BWnpfhSAewV0Hjx94uOjIXuylQbvk",
+   "fetched_at": "2026-12-08T06:30:22.408409Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "eba8cbb78e98686b05c2b49c2cac1b610d1270539a6d2e9db86889acb7131c57"
+  }
+ },
+ "notes": [
+  "Showing the first 60 of 244 variants.",
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Under Armour",
+ "errand": "kevin-01",
+ "query": "mens 5 inch running shorts with liner",
+ "listing": {
+  "offer_id": "of-a5f9415835",
+  "title": "Under Armour Men's Shorts Under Armour Icon Mesh Shorts",
+  "store": "Foot Locker",
+  "price_cents": 4000,
+  "url": "",
+  "rating": 3.5,
+  "review_count": 393,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:30:22.431567+00:00"
+}

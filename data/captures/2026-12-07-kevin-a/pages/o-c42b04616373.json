@@ -1,0 +1,89 @@
+{
+ "product": {
+  "offer_id": "o-c42b04616373",
+  "title": "Kids Gap Logo Pull-On Shorts",
+  "brand": "Gap Factory",
+  "store": "gapfactory.com",
+  "category": "",
+  "description": "This product is made with/contains 23% recycled polyester. Compared to virgin materials, using recycled materials helps reduce resource use and waste. Soft, comfy fleece. Drawcord ties at elasticized waist. Front slant pockets. Gap logo and slits at hem. Product #1178522",
+  "specs": {
+   "color": "Blue floral"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "11785220010005",
+    "options": {},
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.gapfactory.com/browse/product.do?pid=11785220010005"
+   },
+   {
+    "variant_id": "11785220010002",
+    "options": {},
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.gapfactory.com/browse/product.do?pid=11785220010002"
+   },
+   {
+    "variant_id": "11785220010003",
+    "options": {},
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.gapfactory.com/browse/product.do?pid=11785220010003"
+   },
+   {
+    "variant_id": "11785220010001",
+    "options": {},
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.gapfactory.com/browse/product.do?pid=11785220010001"
+   },
+   {
+    "variant_id": "11785220010000",
+    "options": {},
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.gapfactory.com/browse/product.do?pid=11785220010000"
+   },
+   {
+    "variant_id": "11785220010004",
+    "options": {},
+    "price_cents": 1999,
+    "available": true,
+    "url": "https://www.gapfactory.com/browse/product.do?pid=11785220010004"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.gapfactory.com/browse/product.do?pid=1178522001&vid=1&tid=gfns000002",
+  "source": {
+   "url": "https://www.gapfactory.com/browse/product.do?pid=1178522001&vid=1&tid=gfns000002",
+   "fetched_at": "2026-12-08T06:30:35.586314Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "780473531638850d1d42e07552f4caf2ab4ebe234497c26e5c958532fe9514a6"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Gap Factory",
+ "errand": "kevin-01",
+ "query": "mens 5 inch running shorts with liner",
+ "listing": {
+  "offer_id": "of-23e27fe3d1",
+  "title": "Gap Factory Girls' Kids Gap Logo Pull-On Shorts Size",
+  "store": "Gap Factory",
+  "price_cents": 1999,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "50% OFF"
+ },
+ "read_at": "2026-12-08T06:30:35.610458+00:00"
+}

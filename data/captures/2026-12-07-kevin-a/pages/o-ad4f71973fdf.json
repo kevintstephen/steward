@@ -1,0 +1,110 @@
+{
+ "product": {
+  "offer_id": "o-ad4f71973fdf",
+  "title": "Medium Roast \u2014 12 oz",
+  "brand": "Stack Street Coffee",
+  "store": "flipcoffee.com",
+  "category": "COFFEE",
+  "description": "Medium Roast, Balanced & Easy to Love Flip Medium Roast is a smooth, balanced everyday coffee with a clean flavor, gentle brightness and an easy finish. Approachable enough for casual coffee drinkers and flavorful enough for longtime coffee lovers, it\u2019s the kind of cup that works just as well first thing in the morning as it does alongside your favorite meal. Taste Clean, smooth & balanced Roast Medium Profile Bright & approachable Size 12 oz Why You\u2019ll Love It + Balanced flavor: Smooth and flavorful without being too light or too intense. Clean finish: An easy-drinking cup with a crisp, satisfying finish. Low-acid profile: Gentle brightness without overpowering acidity. Everyday versatility: A great choice for mornings, meals or an afternoon cup. Coffee with a purpose: Every purchase helps support shelter dogs in need. Flavor Profile + Medium Roast is all about balance: enough roast development to create body and richness, while still preserving a clean, bright coffee character. The cup is smooth and approachable with gentle brightness, low acidity and a crisp finish that makes it easy to drink every day. Expect a clean first sip, a smooth, balanced body, and a bright, crisp finish. What Makes a Medium Roast Different? + Medium roast sits right between the brighter character of a light roast and the deeper roasted flavor of a dark roast. That balance makes it one of the most versatile roast styles: flavorful enough to enjoy black, but smooth enough to pair beautifully with m",
+  "specs": {},
+  "tags": [
+   "COFFEE",
+   "Original",
+   "subscription product",
+   "Year Round Coffee"
+  ],
+  "variants": [
+   {
+    "variant_id": "44075163320489",
+    "options": {
+     "how many would you like?": "1 Bag",
+     "choose a grind": "Ground"
+    },
+    "price_cents": 2399,
+    "available": true,
+    "url": "https://flipcoffee.com/products/original-roast-medium-coffee-copy?variant=44075163320489"
+   },
+   {
+    "variant_id": "44075164958889",
+    "options": {
+     "how many would you like?": "1 Bag",
+     "choose a grind": "Whole Bean"
+    },
+    "price_cents": 2399,
+    "available": true,
+    "url": "https://flipcoffee.com/products/original-roast-medium-coffee-copy?variant=44075164958889"
+   },
+   {
+    "variant_id": "44075164991657",
+    "options": {
+     "how many would you like?": "3 Bags (Save 5% + Free Shipping)",
+     "choose a grind": "Ground"
+    },
+    "price_cents": 6799,
+    "available": true,
+    "url": "https://flipcoffee.com/products/original-roast-medium-coffee-copy?variant=44075164991657"
+   },
+   {
+    "variant_id": "44075165024425",
+    "options": {
+     "how many would you like?": "3 Bags (Save 5% + Free Shipping)",
+     "choose a grind": "Whole Bean"
+    },
+    "price_cents": 6799,
+    "available": true,
+    "url": "https://flipcoffee.com/products/original-roast-medium-coffee-copy?variant=44075165024425"
+   },
+   {
+    "variant_id": "44075165057193",
+    "options": {
+     "how many would you like?": "6 Bags (Save 10% + Free Shipping)",
+     "choose a grind": "Ground"
+    },
+    "price_cents": 12899,
+    "available": true,
+    "url": "https://flipcoffee.com/products/original-roast-medium-coffee-copy?variant=44075165057193"
+   },
+   {
+    "variant_id": "44075165089961",
+    "options": {
+     "how many would you like?": "6 Bags (Save 10% + Free Shipping)",
+     "choose a grind": "Whole Bean"
+    },
+    "price_cents": 12899,
+    "available": true,
+    "url": "https://flipcoffee.com/products/original-roast-medium-coffee-copy?variant=44075165089961"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://flipcoffee.com/products/original-roast-medium-coffee-copy?variant=44075165089961&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AYCX9vKaJBJVlr316n8p-Tlz7n4kk6qdIClBwESXRi1Nha3gggNsDmS7Do0",
+  "source": {
+   "url": "https://flipcoffee.com/products/original-roast-medium-coffee-copy.js",
+   "fetched_at": "2026-12-08T06:42:08.346192Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "1123c29e6be545f56e6e66424ffb4f160639b113daea5b5499fc531b9dbdba25"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Flip Coffee",
+ "errand": "kevin-05",
+ "query": "whole bean coffee medium roast 12 oz",
+ "listing": {
+  "offer_id": "of-4b07d95928",
+  "title": "Medium Roast \u2014 12 oz 6 Bags (Save 10% + Free Shipping) / Whole Bean",
+  "store": "Flip Coffee",
+  "price_cents": 12899,
+  "url": "",
+  "rating": 4.9,
+  "review_count": 1300,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:42:08.350336+00:00"
+}

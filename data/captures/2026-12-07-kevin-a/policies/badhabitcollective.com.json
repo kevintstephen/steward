@@ -1,0 +1,55 @@
+{
+ "policy": {
+  "store": "badhabitcollective.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": 10000,
+   "per_item_cents": 0,
+   "days_min": 4,
+   "days_max": 14
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": [
+    "sale items",
+    "gift cards"
+   ]
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://www.badhabitcollective.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:43:48.998356Z",
+   "raw_sha256": "ab718f1b7dec1f4355f2fbc3624d6d27382cbd3e4ac26499a6f50bca39c2294a"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://www.badhabitcollective.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:43:48.998869Z",
+   "raw_sha256": "4b49a6e7b79ca1356e06a98985e3396769686f249809022012c3bf0233e3a81d"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.per_item_cents",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "shipping.free_over_cents": "US orders of $100 or more qualify for free shipping",
+  "shipping.days_min": "an estimated 4\u201314 business days for shipping",
+  "shipping.days_max": "an estimated 4\u201314 business days for shipping",
+  "returns.window_days": "Email Crew@badhabitcollective.com within 30 days of delivery with your order number and a clear photo.",
+  "returns.final_sale_tags": "we cannot accept returns on sale items or gift cards."
+ },
+ "notes": [],
+ "verified_at": null
+}

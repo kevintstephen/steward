@@ -1,0 +1,105 @@
+{
+ "product": {
+  "offer_id": "o-288979836ba1",
+  "title": "Essential Training Top in Khaki",
+  "brand": "TAILORED ATHLETE",
+  "store": "tailoredathlete.com",
+  "category": "Sports Bundles",
+  "description": "Experience ultimate comfort and versatility with this Top, crafted from a unique poly-cotton blend that is super soft and feels cool to the touch. Featuring a lightweight, quick-drying, and 4-way stretch fabric, it\u2019s perfect for movement and everyday wear. Designed with a modern crew neck, raglan sleeves, fine twin needle finish, and updated TA branding, the Top delivers effortless style and performance. True Athletic Fit | Raglan-Cut Sleeves 4-Way Stretch | Buttery Soft Fine Twin-Needle Finish TA Printed Logo at the Hem | TA Tech Branding at the Back Hem Machine Washable | 65% Polyester, 35% Cotton Model is 5'11 and wears a size L (His measurements are 43\" chest, 31\" waist)",
+  "specs": {},
+  "tags": [
+   "60-70%",
+   "70-80%",
+   "button-size-selector",
+   "Casual",
+   "casual-occasions",
+   "colour-green",
+   "Crew Neck",
+   "meta-size-chart-tops-size-guide",
+   "NEW IN",
+   "short-sleeve",
+   "SportsBundle",
+   "sportswear",
+   "sportswear-tops",
+   "Upsell"
+  ],
+  "variants": [
+   {
+    "variant_id": "45734559252701",
+    "options": {
+     "size": "S"
+    },
+    "price_cents": 1200,
+    "available": false,
+    "url": "https://tailoredathlete.com/products/basic-training-top-in-khaki?variant=45734559252701"
+   },
+   {
+    "variant_id": "45734559285469",
+    "options": {
+     "size": "M"
+    },
+    "price_cents": 1200,
+    "available": true,
+    "url": "https://tailoredathlete.com/products/basic-training-top-in-khaki?variant=45734559285469"
+   },
+   {
+    "variant_id": "45734559318237",
+    "options": {
+     "size": "L"
+    },
+    "price_cents": 1200,
+    "available": true,
+    "url": "https://tailoredathlete.com/products/basic-training-top-in-khaki?variant=45734559318237"
+   },
+   {
+    "variant_id": "45734559351005",
+    "options": {
+     "size": "XL"
+    },
+    "price_cents": 1200,
+    "available": true,
+    "url": "https://tailoredathlete.com/products/basic-training-top-in-khaki?variant=45734559351005"
+   },
+   {
+    "variant_id": "45734559383773",
+    "options": {
+     "size": "XXL"
+    },
+    "price_cents": 1200,
+    "available": true,
+    "url": "https://tailoredathlete.com/products/basic-training-top-in-khaki?variant=45734559383773"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://tailoredathlete.com/products/basic-training-top-in-khaki?currency=USD&country=US&variant=45734559383773&stkn=453dceecad46&srsltid=AYCX9vK8EIwlJoK6lWHa3-zlbTtltcWPyoBY1CBAeQ_dNz-w3rlPzuupjA4",
+  "source": {
+   "url": "https://tailoredathlete.com/products/basic-training-top-in-khaki.js",
+   "fetched_at": "2026-12-08T06:36:52.394652Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "3be4a1267cc9dc3457ee0b0ce0caefd73794f10456defc6fe9fbcd6039d59f65"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Tailored Athlete - USA",
+ "errand": "kevin-03",
+ "query": "adidas adi365 running tee",
+ "listing": {
+  "offer_id": "of-b44dc30fa9",
+  "title": "Essential Training Top",
+  "store": "Tailored Athlete - USA",
+  "price_cents": 1200,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 1,
+  "sponsored": false,
+  "snippet": "70% OFF"
+ },
+ "read_at": "2026-12-08T06:36:52.397667+00:00"
+}

@@ -1,0 +1,656 @@
+{
+ "product": {
+  "offer_id": "o-64fdac083c91",
+  "title": "DRI-EQUIP Womens Short Sleeve Moisture Wicking Athletic Shirts",
+  "brand": "Dri-Equip",
+  "store": "driequip.com",
+  "category": "Women's Athletic Shirt",
+  "description": "DRI-EQUIP Women's Short Sleeve Moisture Wicking Athletic Shirts - Performance Meets Comfort Stay dry and comfortable during every workout! DRI-EQUIP Women's Short Sleeve Moisture Wicking Athletic Shirts combine advanced PosiCharge technology with a flattering fit, creating the perfect performance tee for active women who demand both style and function. Key Features: Advanced Moisture-Wicking Technology: PosiCharge interlock fabric pulls sweat away from your skin to keep you dry during workouts Lightweight 3.8-Ounce Fabric: Breathable and comfortable without being bulky or heavy Gently Contoured Silhouette: Feminine fit that flatters your shape without being too tight or restrictive PosiCharge Color-Lock: Vibrant colors that resist fading wash after wash Set-In Sleeves: Comfortable sleeve construction provides full range of motion for any activity Removable Tag: Extra comfort without irritating labels Quick-Dry Performance: Dries significantly faster than cotton for all-day comfort Versatile Athletic Wear: Perfect for gym workouts, running, yoga, training, or casual athletic wear Perfect For Active Women: These moisture-wicking athletic shirts are ideal for gym workouts, running, yoga, CrossFit, team sports, outdoor training, or any activity where staying dry and comfortable matters. The gently contoured fit flatters your shape while providing the freedom of movement you need for dynamic exercises. Whether you're crushing a HIIT workout, going for a run, or practicing yoga, th",
+  "specs": {},
+  "tags": [
+   "gym shirt",
+   "moisture-wicking",
+   "performance tee",
+   "performance wear",
+   "PosiCharge technology",
+   "quick-dry",
+   "women's activewear",
+   "women's athletic shirt",
+   "workout shirt"
+  ],
+  "variants": [
+   {
+    "variant_id": "47059162956018",
+    "options": {
+     "color": "Black",
+     "size": "XS"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=47059162956018"
+   },
+   {
+    "variant_id": "48524975440114",
+    "options": {
+     "color": "Black",
+     "size": "S"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524975440114"
+   },
+   {
+    "variant_id": "48524975472882",
+    "options": {
+     "color": "Black",
+     "size": "M"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524975472882"
+   },
+   {
+    "variant_id": "48524975505650",
+    "options": {
+     "color": "Black",
+     "size": "L"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524975505650"
+   },
+   {
+    "variant_id": "48524975538418",
+    "options": {
+     "color": "Black",
+     "size": "XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524975538418"
+   },
+   {
+    "variant_id": "48524975571186",
+    "options": {
+     "color": "Black",
+     "size": "2XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524975571186"
+   },
+   {
+    "variant_id": "48524975603954",
+    "options": {
+     "color": "Black",
+     "size": "3XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524975603954"
+   },
+   {
+    "variant_id": "48524975636722",
+    "options": {
+     "color": "Black",
+     "size": "4XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524975636722"
+   },
+   {
+    "variant_id": "47059163382002",
+    "options": {
+     "color": "Neon Yellow",
+     "size": "XS"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=47059163382002"
+   },
+   {
+    "variant_id": "48524975669490",
+    "options": {
+     "color": "Neon Yellow",
+     "size": "S"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524975669490"
+   },
+   {
+    "variant_id": "48524975702258",
+    "options": {
+     "color": "Neon Yellow",
+     "size": "M"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524975702258"
+   },
+   {
+    "variant_id": "48524975735026",
+    "options": {
+     "color": "Neon Yellow",
+     "size": "L"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524975735026"
+   },
+   {
+    "variant_id": "48524975767794",
+    "options": {
+     "color": "Neon Yellow",
+     "size": "XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524975767794"
+   },
+   {
+    "variant_id": "48524975800562",
+    "options": {
+     "color": "Neon Yellow",
+     "size": "2XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524975800562"
+   },
+   {
+    "variant_id": "48524975833330",
+    "options": {
+     "color": "Neon Yellow",
+     "size": "3XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524975833330"
+   },
+   {
+    "variant_id": "48524975866098",
+    "options": {
+     "color": "Neon Yellow",
+     "size": "4XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524975866098"
+   },
+   {
+    "variant_id": "47059162923250",
+    "options": {
+     "color": "Atomic Blue",
+     "size": "XS"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=47059162923250"
+   },
+   {
+    "variant_id": "48524976128242",
+    "options": {
+     "color": "Atomic Blue",
+     "size": "S"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976128242"
+   },
+   {
+    "variant_id": "48524976161010",
+    "options": {
+     "color": "Atomic Blue",
+     "size": "M"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976161010"
+   },
+   {
+    "variant_id": "48524976193778",
+    "options": {
+     "color": "Atomic Blue",
+     "size": "L"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976193778"
+   },
+   {
+    "variant_id": "48524976226546",
+    "options": {
+     "color": "Atomic Blue",
+     "size": "XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976226546"
+   },
+   {
+    "variant_id": "48524976259314",
+    "options": {
+     "color": "Atomic Blue",
+     "size": "2XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976259314"
+   },
+   {
+    "variant_id": "48524976292082",
+    "options": {
+     "color": "Atomic Blue",
+     "size": "3XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976292082"
+   },
+   {
+    "variant_id": "48524976324850",
+    "options": {
+     "color": "Atomic Blue",
+     "size": "4XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976324850"
+   },
+   {
+    "variant_id": "47059162988786",
+    "options": {
+     "color": "Cardinal",
+     "size": "XS"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=47059162988786"
+   },
+   {
+    "variant_id": "48524976357618",
+    "options": {
+     "color": "Cardinal",
+     "size": "S"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976357618"
+   },
+   {
+    "variant_id": "48524976390386",
+    "options": {
+     "color": "Cardinal",
+     "size": "M"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976390386"
+   },
+   {
+    "variant_id": "48524976423154",
+    "options": {
+     "color": "Cardinal",
+     "size": "L"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976423154"
+   },
+   {
+    "variant_id": "48524976455922",
+    "options": {
+     "color": "Cardinal",
+     "size": "XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976455922"
+   },
+   {
+    "variant_id": "48524976488690",
+    "options": {
+     "color": "Cardinal",
+     "size": "2XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976488690"
+   },
+   {
+    "variant_id": "48524976521458",
+    "options": {
+     "color": "Cardinal",
+     "size": "3XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976521458"
+   },
+   {
+    "variant_id": "48524976554226",
+    "options": {
+     "color": "Cardinal",
+     "size": "4XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976554226"
+   },
+   {
+    "variant_id": "47059163021554",
+    "options": {
+     "color": "Carolina Blue",
+     "size": "XS"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=47059163021554"
+   },
+   {
+    "variant_id": "48524976586994",
+    "options": {
+     "color": "Carolina Blue",
+     "size": "S"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976586994"
+   },
+   {
+    "variant_id": "48524976619762",
+    "options": {
+     "color": "Carolina Blue",
+     "size": "M"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976619762"
+   },
+   {
+    "variant_id": "48524976652530",
+    "options": {
+     "color": "Carolina Blue",
+     "size": "L"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976652530"
+   },
+   {
+    "variant_id": "48524976685298",
+    "options": {
+     "color": "Carolina Blue",
+     "size": "XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976685298"
+   },
+   {
+    "variant_id": "48524976718066",
+    "options": {
+     "color": "Carolina Blue",
+     "size": "2XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976718066"
+   },
+   {
+    "variant_id": "48524976750834",
+    "options": {
+     "color": "Carolina Blue",
+     "size": "3XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976750834"
+   },
+   {
+    "variant_id": "48524976783602",
+    "options": {
+     "color": "Carolina Blue",
+     "size": "4XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976783602"
+   },
+   {
+    "variant_id": "47059163152626",
+    "options": {
+     "color": "Grey Concrete",
+     "size": "XS"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=47059163152626"
+   },
+   {
+    "variant_id": "48524976816370",
+    "options": {
+     "color": "Grey Concrete",
+     "size": "S"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976816370"
+   },
+   {
+    "variant_id": "48524976849138",
+    "options": {
+     "color": "Grey Concrete",
+     "size": "M"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976849138"
+   },
+   {
+    "variant_id": "48524976881906",
+    "options": {
+     "color": "Grey Concrete",
+     "size": "L"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976881906"
+   },
+   {
+    "variant_id": "48524976914674",
+    "options": {
+     "color": "Grey Concrete",
+     "size": "XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976914674"
+   },
+   {
+    "variant_id": "48524976947442",
+    "options": {
+     "color": "Grey Concrete",
+     "size": "2XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976947442"
+   },
+   {
+    "variant_id": "48524976980210",
+    "options": {
+     "color": "Grey Concrete",
+     "size": "3XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976980210"
+   },
+   {
+    "variant_id": "48524977012978",
+    "options": {
+     "color": "Grey Concrete",
+     "size": "4XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524977012978"
+   },
+   {
+    "variant_id": "47059163054322",
+    "options": {
+     "color": "Deep Orange",
+     "size": "XS"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=47059163054322"
+   },
+   {
+    "variant_id": "48524977045746",
+    "options": {
+     "color": "Deep Orange",
+     "size": "S"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524977045746"
+   },
+   {
+    "variant_id": "48524977078514",
+    "options": {
+     "color": "Deep Orange",
+     "size": "M"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524977078514"
+   },
+   {
+    "variant_id": "48524977111282",
+    "options": {
+     "color": "Deep Orange",
+     "size": "L"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524977111282"
+   },
+   {
+    "variant_id": "48524977144050",
+    "options": {
+     "color": "Deep Orange",
+     "size": "XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524977144050"
+   },
+   {
+    "variant_id": "48524977176818",
+    "options": {
+     "color": "Deep Orange",
+     "size": "2XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524977176818"
+   },
+   {
+    "variant_id": "48524977209586",
+    "options": {
+     "color": "Deep Orange",
+     "size": "3XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524977209586"
+   },
+   {
+    "variant_id": "48524977242354",
+    "options": {
+     "color": "Deep Orange",
+     "size": "4XL"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524977242354"
+   },
+   {
+    "variant_id": "47059163087090",
+    "options": {
+     "color": "Forest Green",
+     "size": "XS"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=47059163087090"
+   },
+   {
+    "variant_id": "48524977275122",
+    "options": {
+     "color": "Forest Green",
+     "size": "S"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524977275122"
+   },
+   {
+    "variant_id": "48524977307890",
+    "options": {
+     "color": "Forest Green",
+     "size": "M"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524977307890"
+   },
+   {
+    "variant_id": "48524977340658",
+    "options": {
+     "color": "Forest Green",
+     "size": "L"
+    },
+    "price_cents": 1299,
+    "available": true,
+    "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524977340658"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts?variant=48524976652530&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AYCX9vJSF6E04Q2mj7aXYzva1aK5ED-3p-SFnTWIM1xNd0HJYRSAwJdBnT0",
+  "source": {
+   "url": "https://driequip.com/products/dri-equip-womens-short-sleeve-moisture-wicking-athletic-shirts.js",
+   "fetched_at": "2026-12-08T06:36:54.917371Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "a6bbf63de978f60d36676a874ea7df613cdb8c3cf55b36368d31df3c1f1d0720"
+  }
+ },
+ "notes": [
+  "Showing the first 60 of 176 variants.",
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Dri-Equip",
+ "errand": "kevin-03",
+ "query": "adidas adi365 running tee",
+ "listing": {
+  "offer_id": "of-79edfb1f43",
+  "title": "DRI-EQUIP Womens Short Sleeve Moisture Wicking Athletic Shirts",
+  "store": "Dri-Equip",
+  "price_cents": 1299,
+  "url": "",
+  "rating": 3.0,
+  "review_count": 1,
+  "sponsored": false,
+  "snippet": "Free delivery on $200+"
+ },
+ "read_at": "2026-12-08T06:36:54.933254+00:00"
+}

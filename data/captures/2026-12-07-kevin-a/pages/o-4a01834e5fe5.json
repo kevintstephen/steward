@@ -1,0 +1,309 @@
+{
+ "product": {
+  "offer_id": "o-4a01834e5fe5",
+  "title": "12oz Surje Coffee",
+  "brand": "Surje Coffee Co.",
+  "store": "surjecoffee.com",
+  "category": "Coffee",
+  "description": "Premium Whole Bean Coffee, Rooted In Ritual Discover Surje Coffee Co.'s collection of premium whole bean coffees crafted for those who seek more than an ordinary cup. From luxury single origin offerings to smooth decaf and curated tasting sets, each specialty roast is intentionally selected for depth, refinement, and elevated daily ritual. Whether you prefer chocolate-forward comfort, fruit-forward brightness, or rich dessert-like body, our premium specialty coffee collection delivers a refined experience for every palate. GUATEMALA \u2014 Balanced, Comforting, Chocolate-Forward Guatemala Single Origin Whole Bean Coffee Our Guatemala single origin whole bean coffee is crafted for those who crave depth without bitterness. This premium specialty coffee delivers a beautifully balanced cup layered with rich chocolate, smooth caramel sweetness, and warm nutty undertones. Notes of cocoa-dusted almond, chocolate-covered pistachio, and soft cocoa butter create a luxurious, dessert-like experience that remains clean, comforting, and refined. A premium everyday indulgence roasted for slow mornings and intentional ritual. Why it stands out: Chocolate-rich \u2022 Smooth caramel body \u2022 Elegant nut complexity \u2022 Low-acid comfort cup BRAZIL \u2014 Rich, Velvety, Dessert-Like Brazil Single Origin Whole Bean Coffee Our Brazil single origin whole bean coffee is bold, velvety, and unapologetically indulgent. Built on a foundation of chocolate pistachio and toasted walnut, this premium gourmet coffee opens into",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "41638819692702",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Ethiopia (Dark)",
+     "ground/brew type": "Whole Bean"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=41638819692702"
+   },
+   {
+    "variant_id": "41638819725470",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Ethiopia (Dark)",
+     "ground/brew type": "Drip Coffee Maker"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=41638819725470"
+   },
+   {
+    "variant_id": "41638819758238",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Ethiopia (Dark)",
+     "ground/brew type": "Espresso"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=41638819758238"
+   },
+   {
+    "variant_id": "41638819823774",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Ethiopia (Dark)",
+     "ground/brew type": "French Press"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=41638819823774"
+   },
+   {
+    "variant_id": "41638819791006",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Ethiopia (Dark)",
+     "ground/brew type": "Pour-Over"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=41638819791006"
+   },
+   {
+    "variant_id": "42253956874398",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Ethiopia (Dark)",
+     "ground/brew type": "Cold Brew"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=42253956874398"
+   },
+   {
+    "variant_id": "41638819922078",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Ethiopia (Dark)",
+     "ground/brew type": "Keurig Ground for Reusable K-Cup"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=41638819922078"
+   },
+   {
+    "variant_id": "41638819954846",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Ethiopia (Dark)",
+     "ground/brew type": "Nespresso Ground for Reusable Pod"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=41638819954846"
+   },
+   {
+    "variant_id": "46399429476510",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Brazil (Medium-Dark)",
+     "ground/brew type": "Whole Bean"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=46399429476510"
+   },
+   {
+    "variant_id": "46399429509278",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Brazil (Medium-Dark)",
+     "ground/brew type": "Drip Coffee Maker"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=46399429509278"
+   },
+   {
+    "variant_id": "46399429542046",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Brazil (Medium-Dark)",
+     "ground/brew type": "Espresso"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=46399429542046"
+   },
+   {
+    "variant_id": "46399429574814",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Brazil (Medium-Dark)",
+     "ground/brew type": "French Press"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=46399429574814"
+   },
+   {
+    "variant_id": "46399429607582",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Brazil (Medium-Dark)",
+     "ground/brew type": "Pour-Over"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=46399429607582"
+   },
+   {
+    "variant_id": "46399429640350",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Brazil (Medium-Dark)",
+     "ground/brew type": "Cold Brew"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=46399429640350"
+   },
+   {
+    "variant_id": "46399429673118",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Brazil (Medium-Dark)",
+     "ground/brew type": "Keurig Ground for Reusable K-Cup"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=46399429673118"
+   },
+   {
+    "variant_id": "46399429705886",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Brazil (Medium-Dark)",
+     "ground/brew type": "Nespresso Ground for Reusable Pod"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=46399429705886"
+   },
+   {
+    "variant_id": "41638819102878",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Guatemala (Medium)",
+     "ground/brew type": "Whole Bean"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=41638819102878"
+   },
+   {
+    "variant_id": "41638819135646",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Guatemala (Medium)",
+     "ground/brew type": "Drip Coffee Maker"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=41638819135646"
+   },
+   {
+    "variant_id": "41638819168414",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Guatemala (Medium)",
+     "ground/brew type": "Espresso"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=41638819168414"
+   },
+   {
+    "variant_id": "41638819233950",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Guatemala (Medium)",
+     "ground/brew type": "French Press"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=41638819233950"
+   },
+   {
+    "variant_id": "41638819201182",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Guatemala (Medium)",
+     "ground/brew type": "Pour-Over"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=41638819201182"
+   },
+   {
+    "variant_id": "42253956808862",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Guatemala (Medium)",
+     "ground/brew type": "Cold Brew"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=42253956808862"
+   },
+   {
+    "variant_id": "41638819332254",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Guatemala (Medium)",
+     "ground/brew type": "Keurig Ground for Reusable K-Cup"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=41638819332254"
+   },
+   {
+    "variant_id": "41638819365022",
+    "options": {
+     "bag size": "12oz",
+     "bean origin": "Guatemala (Medium)",
+     "ground/brew type": "Nespresso Ground for Reusable Pod"
+    },
+    "price_cents": 2800,
+    "available": true,
+    "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=41638819365022"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": "00860015391414",
+  "mpn": null,
+  "url": "https://surjecoffee.com/products/12oz-surje-coffee?variant=42253956874398&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AYCX9vIa8RjFxLTInvsClhLKPUgEy36U0EbrffIiybj489VYVtUtWNVAKs0",
+  "source": {
+   "url": "https://surjecoffee.com/products/12oz-surje-coffee.js",
+   "fetched_at": "2026-12-08T06:43:15.893859Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "eee95102d30ef3e80b8e8595c66723bb9e27b0a5ae83f09d9771c68a89bbfaf5"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Surje Coffee Co.",
+ "errand": "kevin-05",
+ "query": "single origin coffee beans",
+ "listing": {
+  "offer_id": "of-c6b5961f1e",
+  "title": "Premium Whole Bean Coffee | Luxury Single Origin Specialty Coffee | Surje Coffee Co. 12oz / Ethiopia (Dark) / Cold Brew",
+  "store": "Surje Coffee Co.",
+  "price_cents": 2800,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery on $50+"
+ },
+ "read_at": "2026-12-08T06:43:15.899806+00:00"
+}

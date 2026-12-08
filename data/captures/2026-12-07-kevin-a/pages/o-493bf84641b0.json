@@ -1,0 +1,100 @@
+{
+ "product": {
+  "offer_id": "o-493bf84641b0",
+  "title": "Lovely Shirt",
+  "brand": "Billy T",
+  "store": "billytshop.com",
+  "category": "Shirts & Tops",
+  "description": "Ever-so-cute embroidery heart detail on our impossibly soft oversize denim shirt\u2014lovely! That's the Lovely Shirt, from Billy T. The model is 5'7\" wearing a size Small Fabric: Cotton Lyocell",
+  "specs": {},
+  "tags": [
+   "all tops",
+   "cute denim tops",
+   "retro embroidery capsule",
+   "shirts"
+  ],
+  "variants": [
+   {
+    "variant_id": "47511643423032",
+    "options": {
+     "color": "Denim",
+     "size": "XS"
+    },
+    "price_cents": 12800,
+    "available": false,
+    "url": "https://billytshop.com/products/lovely-shirt?variant=47511643423032"
+   },
+   {
+    "variant_id": "47511643455800",
+    "options": {
+     "color": "Denim",
+     "size": "S"
+    },
+    "price_cents": 12800,
+    "available": true,
+    "url": "https://billytshop.com/products/lovely-shirt?variant=47511643455800"
+   },
+   {
+    "variant_id": "47511643488568",
+    "options": {
+     "color": "Denim",
+     "size": "M"
+    },
+    "price_cents": 12800,
+    "available": true,
+    "url": "https://billytshop.com/products/lovely-shirt?variant=47511643488568"
+   },
+   {
+    "variant_id": "47511643521336",
+    "options": {
+     "color": "Denim",
+     "size": "L"
+    },
+    "price_cents": 12800,
+    "available": true,
+    "url": "https://billytshop.com/products/lovely-shirt?variant=47511643521336"
+   },
+   {
+    "variant_id": "47511643554104",
+    "options": {
+     "color": "Denim",
+     "size": "XL"
+    },
+    "price_cents": 12800,
+    "available": true,
+    "url": "https://billytshop.com/products/lovely-shirt?variant=47511643554104"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://billytshop.com/products/lovely-shirt?variant=47511643455800&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AYCX9vIEJWWhEadQVr6ve5u9p5szXCf5MXJhzba1rJ2J3DLQCvk2PecWFcc",
+  "source": {
+   "url": "https://billytshop.com/products/lovely-shirt.js",
+   "fetched_at": "2026-12-08T06:33:46.354296Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "8c30f7b9f878c978d4a270e98ffb6c471711614a70456ce0e100a4f5ef5a5cc1"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "billytshop",
+ "errand": "kevin-02",
+ "query": "estate rib quarter zip",
+ "listing": {
+  "offer_id": "of-cbca684437",
+  "title": "Billy T Women's Hearts Embroidered Shirt",
+  "store": "billytshop",
+  "price_cents": 12800,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:33:46.355711+00:00"
+}

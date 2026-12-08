@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-3ccfdca9cb04",
+  "title": "UA Vanish Racerback Women's Tank",
+  "brand": "",
+  "store": "lifestylelife.us",
+  "category": "",
+  "description": "Designed to withstand tough training. UA Vanish is the best of the best\u2014it's lightweight with a 4-way stretch material, plus fast-drying and sweat-wicking technology so you can work hard without getting weighed down.",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "UA-6010871",
+    "options": {},
+    "price_cents": 629,
+    "available": true,
+    "url": "https://lifestylelife.us/product/vanish-racerback-womens-tank-2/"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://lifestylelife.us/product/vanish-racerback-womens-tank-2/",
+  "source": {
+   "url": "https://lifestylelife.us/product/vanish-racerback-womens-tank-2/",
+   "fetched_at": "2026-12-08T06:34:04.199441Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "7c453300dfcf448360ff08ecab7c63a10ae5f7379d0b8427e26062ce84efe82d"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "life",
+ "errand": "kevin-02",
+ "query": "estate rib quarter zip",
+ "listing": {
+  "offer_id": "of-926d6d8da6",
+  "title": "Under Armour Women's Sportstyle Stadium Tank",
+  "store": "life",
+  "price_cents": 629,
+  "url": "",
+  "rating": 2.6,
+  "review_count": 70,
+  "sponsored": false,
+  "snippet": "Free delivery; 70% OFF"
+ },
+ "read_at": "2026-12-08T06:34:04.215251+00:00"
+}

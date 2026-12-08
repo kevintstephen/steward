@@ -1,0 +1,46 @@
+{
+ "policy": {
+  "store": "kickscrew.com",
+  "shipping": {
+   "flat_cents": 3500,
+   "free_over_cents": null,
+   "per_item_cents": 3500,
+   "days_min": 2,
+   "days_max": 6
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": []
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "shipping",
+   "url": "https://www.kickscrew.com/shipping-info",
+   "fetched_at": "2026-12-08T06:31:57.727032Z",
+   "raw_sha256": "846cd32e11cbd9e86b8ba0507f2445ca97f41ac34b76c601465143dee8f65284"
+  }
+ ],
+ "unknown": [
+  "shipping.free_over_cents",
+  "returns.window_days",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale",
+  "returns.final_sale_tags",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "shipping.flat_cents": "United States US$ 35",
+  "shipping.per_item_cents": "Shipping fees are charged per item. If your order contains multiple items, shipping charges will apply to each item individually.",
+  "shipping.days_min": "United States US$ 35 2 - 6 business days",
+  "shipping.days_max": "United States US$ 35 2 - 6 business days"
+ },
+ "notes": [],
+ "verified_at": null
+}

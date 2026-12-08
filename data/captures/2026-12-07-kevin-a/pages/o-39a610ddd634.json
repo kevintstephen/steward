@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-39a610ddd634",
+  "title": "Adi365 Iconic Running Half-zip",
+  "brand": "adidas",
+  "store": "zappos.com",
+  "category": "hoodies &amp; sweatshirts",
+  "description": "&lt;strong&gt;The primary materials that compose this product contain a minimum of 20 percent recycled content.&lt;/strong&gt;",
+  "specs": {
+   "color": "Black"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "10027760",
+    "options": {},
+    "price_cents": 5495,
+    "available": true,
+    "url": "https://www.zappos.com/p/mens-adidas-adi365-iconic-running-half-zip-black/product/10027760/color/3"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.zappos.com/p/mens-adidas-adi365-iconic-running-half-zip-black/product/10027760/color/3?utm_medium=fpa&utm_campaign=free_listings",
+  "source": {
+   "url": "https://www.zappos.com/p/mens-adidas-adi365-iconic-running-half-zip-black/product/10027760/color/3?utm_medium=fpa&utm_campaign=free_listings",
+   "fetched_at": "2026-12-08T06:37:26.462343Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "e0d7fd5e7b36a61eb3de4c85b2b65b7487504df00fdc4aa7d21789682565fddf"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Zappos.com",
+ "errand": "kevin-03",
+ "query": "climacool running shirt men",
+ "listing": {
+  "offer_id": "of-ea537a3e62",
+  "title": "adidas Adi365 Iconic Half Zip Men's Top",
+  "store": "Academy Sports + Outdoors",
+  "price_cents": 5500,
+  "url": "",
+  "rating": 4.7,
+  "review_count": 142,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:37:26.486272+00:00"
+}

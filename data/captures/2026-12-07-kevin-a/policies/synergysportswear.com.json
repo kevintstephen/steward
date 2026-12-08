@@ -1,0 +1,54 @@
+{
+ "policy": {
+  "store": "synergysportswear.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": 7500,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 14,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": [
+    "final sale"
+   ]
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://synergysportswear.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:32:02.339127Z",
+   "raw_sha256": "4bc56af15990531ebd5b3b2f60b38ae62e02b7980f3f9127f51dea3024c44b8b"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://synergysportswear.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:32:02.339660Z",
+   "raw_sha256": "421ae7a80fae8a16466bb83675204b07c3d2ba310993afc30f69189e8508052d"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.window_days": "Our policy lasts 14 days from the date of delivery.",
+  "shipping.free_over_cents": "FREE SHIPPING on orders over $75",
+  "returns.final_sale_tags": "Additional non-returnable items: ... Final Sale items",
+  "returns.final_sale": "Our policy lasts 14 days from the date of delivery."
+ },
+ "notes": [],
+ "verified_at": null
+}

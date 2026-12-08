@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-579252096a87",
+  "title": "19V 3.42A 65W Samsung Adapter Charger 3.0mm 1.0mm Connector",
+  "brand": "Upgrade My Laptop",
+  "store": "upgrade-my-laptop.com",
+  "category": "Charger for Samsung",
+  "description": "Comprehensive protection: over-voltage, over-current, short circuit, over-temperature, over-power &amp;amp; surge safety Safe &amp;amp; stable charging for home, study, office, or travel Free Shipping &amp;amp; No Sales Tax | Includes All Accessories (US AC Plug Power Cord)",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "USUP-Samsung19V3.42A3010",
+    "options": {},
+    "price_cents": 5700,
+    "available": true,
+    "url": "https://www.upgrade-my-laptop.com/charger-for-samsung/1321-19v-342a-65w-samsung-adapter-charger-30mm-10mm-connector.html"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": "USUP-Samsung19V3.42A3010",
+  "url": "https://www.upgrade-my-laptop.com/charger-for-samsung/1321-19v-342a-65w-samsung-adapter-charger-30mm-10mm-connector.html?modemodel=Samsung+NP900X3A&srsltid=AYCX9vJ4YJGk9qIJd37fYSEq8ty_5Q8CUGXRI5b869Zp6Z67S0piox5FnIs",
+  "source": {
+   "url": "https://www.upgrade-my-laptop.com/charger-for-samsung/1321-19v-342a-65w-samsung-adapter-charger-30mm-10mm-connector.html?modemodel=Samsung+NP900X3A&srsltid=AYCX9vJ4YJGk9qIJd37fYSEq8ty_5Q8CUGXRI5b869Zp6Z67S0piox5FnIs",
+   "fetched_at": "2026-12-08T06:39:47.315949Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "6ce9cd1ad38d9d48ca26da5eafee843443cdc1ce3aa2631779ec16060cb8b1bc"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Upgrade My Laptop",
+ "errand": "kevin-04",
+ "query": "gan charger 65w dual usb c",
+ "listing": {
+  "offer_id": "of-a37ee8182a",
+  "title": "65W Samsung NP900X3A Charger Adapter",
+  "store": "eBay - ykda9708",
+  "price_cents": 3295,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "LOW PRICE"
+ },
+ "read_at": "2026-12-08T06:39:47.327774+00:00"
+}

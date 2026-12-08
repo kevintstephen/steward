@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-43a1809d1c9d",
+  "title": "Mock Neck 1/2 Zip Pullover",
+  "brand": "Polo Ralph Lauren",
+  "store": "zappos.com",
+  "category": "Sweaters",
+  "description": "The Polo Ralph Lauren\u00ae Mock Neck 1/2 Zip Pullover is designed with timeless details and everyday versatility, making it perfect for casual days and outings. The pullover features a standing collar, a half-zipper closure, long sleeves with banded cuffs, and side slits at the hem for easy movement. The checkered print elevates the style game, while the embroidered Pony detail at the left chest adds an authentic touch.",
+  "specs": {
+   "color": "Micro Holiday Check/Red"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "10087128",
+    "options": {},
+    "price_cents": 7975,
+    "available": true,
+    "url": "https://www.zappos.com/p/mens-polo-ralph-lauren-mock-neck-1-2-zip-pullover-micro-holiday-check-red/product/10087128/color/1125504"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.zappos.com/p/mens-polo-ralph-lauren-mock-neck-1-2-zip-pullover-micro-holiday-check-red/product/10087128/color/1125504?utm_medium=fpa&utm_campaign=free_listings",
+  "source": {
+   "url": "https://www.zappos.com/p/mens-polo-ralph-lauren-mock-neck-1-2-zip-pullover-micro-holiday-check-red/product/10087128/color/1125504?utm_medium=fpa&utm_campaign=free_listings",
+   "fetched_at": "2026-12-08T06:33:18.847835Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "2c37dc6ae9c59221bfb2ec97fcd0f5a5d06c867d761a20c203c105421756b87d"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Zappos.com",
+ "errand": "kevin-02",
+ "query": "ralph lauren quarter zip pullover",
+ "listing": {
+  "offer_id": "of-61fe8f354d",
+  "title": "Polo Ralph Lauren Men's Checked Estate-Rib Quarter-Zip Pullover",
+  "store": "Macy's",
+  "price_cents": 8999,
+  "url": "",
+  "rating": 4.2,
+  "review_count": 967,
+  "sponsored": false,
+  "snippet": "Free delivery by Mon; 37% OFF"
+ },
+ "read_at": "2026-12-08T06:33:18.870604+00:00"
+}

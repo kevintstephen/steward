@@ -1,0 +1,89 @@
+{
+ "product": {
+  "offer_id": "o-a6cb20159dd8",
+  "title": "Hug Double-Layer Short-Sleeve Top",
+  "brand": "Old Navy",
+  "store": "oldnavy.gap.com",
+  "category": "",
+  "description": "crew neck short sleeves Product #1188413",
+  "specs": {
+   "color": "Cavernous"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "11884130320304",
+    "options": {},
+    "price_cents": 799,
+    "available": true,
+    "url": "https://oldnavy.gap.com/browse/product.do?pid=11884130320304"
+   },
+   {
+    "variant_id": "11884130321004",
+    "options": {},
+    "price_cents": 799,
+    "available": true,
+    "url": "https://oldnavy.gap.com/browse/product.do?pid=11884130321004"
+   },
+   {
+    "variant_id": "11884130320404",
+    "options": {},
+    "price_cents": 799,
+    "available": true,
+    "url": "https://oldnavy.gap.com/browse/product.do?pid=11884130320404"
+   },
+   {
+    "variant_id": "11884130320204",
+    "options": {},
+    "price_cents": 799,
+    "available": true,
+    "url": "https://oldnavy.gap.com/browse/product.do?pid=11884130320204"
+   },
+   {
+    "variant_id": "11884130320104",
+    "options": {},
+    "price_cents": 799,
+    "available": true,
+    "url": "https://oldnavy.gap.com/browse/product.do?pid=11884130320104"
+   },
+   {
+    "variant_id": "11884130320504",
+    "options": {},
+    "price_cents": 799,
+    "available": true,
+    "url": "https://oldnavy.gap.com/browse/product.do?pid=11884130320504"
+   }
+  ],
+  "rating": 4.18,
+  "review_count": 11,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://oldnavy.gap.com/browse/product.do?pid=1188413032&vid=2&tid=onns000009",
+  "source": {
+   "url": "https://oldnavy.gap.com/browse/product.do?pid=1188413032&vid=2&tid=onns000009",
+   "fetched_at": "2026-12-08T06:33:54.941254Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "75f8c192ffaea8f2c455234b7cff54788e804ede6197aec3974f023863c31f61"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Old Navy",
+ "errand": "kevin-02",
+ "query": "estate rib quarter zip",
+ "listing": {
+  "offer_id": "of-f73830cf95",
+  "title": "Old Navy Women's Hug Double-Layer Short-Sleeve Top",
+  "store": "Old Navy",
+  "price_cents": 799,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "60% OFF"
+ },
+ "read_at": "2026-12-08T06:33:54.981152+00:00"
+}

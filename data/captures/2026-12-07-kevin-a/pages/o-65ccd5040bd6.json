@@ -1,0 +1,92 @@
+{
+ "product": {
+  "offer_id": "o-65ccd5040bd6",
+  "title": "Under Armour Vanish Energy Short Sleeve T-Shirt - Men's",
+  "brand": "Under Armour",
+  "store": "footlocker.com",
+  "category": "",
+  "description": "'Eliminate distractions and focus on your goals with the Under Armour Vanish Energy Short Sleeve T-Shirt. Powered by UA RUSH technology, this T-shirt absorbs your body\u201a\u00c4\u00f4s energy during workouts and reflects it back to help you train harder for longer. Lightweight and breathable, this T-shirt keeps you cool and comfortable as you push through one rep to another. Conquer your fears and get fit with the Under Armour Vanish Energy Short Sleeve T-Shirt. Under Armour Vanish Energy Short Sleeve T-Shirt features: Sweat-wicking material offers a fresh and cool feel. Four-way stretch material enhances agility. Side-vent hem allows free movement. 90% polyester/10% elastane. Imported. From tough training days to warm-weather runs, this performance tee is built to keep you cool, dry, and moving freely. The Under Armour Vanish Energy Short Sleeve T-Shirt blends lightweight comfort with workout-ready tech, so it feels easy to wear in the gym, on the go, or anywhere your day picks up pace.UA RUSH technology is designed to absorb your body\u201a\u00c4\u00f4s energy and reflect it back during training.Sweat-wicking fabric helps keep the feel fresh and dry.Four-way stretch construction supports easier movement in every direction.Side-vent hem adds mobility and a more natural range of motion.90% polyester/10% elastane. Imported. Size &amp; Fit GuidanceMost reviewers say it fits true to size with an athletic feel through the chest and shoulders and a slightly longer length for added coverage. For the best fit,",
+  "specs": {
+   "model": "433351"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "83973410",
+    "options": {
+     "color": "Silt/ Midnight Navy"
+    },
+    "price_cents": 1800,
+    "available": true,
+    "url": "https://www.footlocker.com/product/under-armour-vanish-energy-short-sleeve-t-shirt-mens/83973410.html"
+   },
+   {
+    "variant_id": "13973001",
+    "options": {
+     "color": "Black/Black"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.footlocker.com/product/under-armour-vanish-energy-short-sleeve-t-shirt-mens/13973001.html"
+   },
+   {
+    "variant_id": "83973390",
+    "options": {
+     "color": "Green/Green"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.footlocker.com/product/under-armour-vanish-energy-short-sleeve-t-shirt-mens/83973390.html"
+   },
+   {
+    "variant_id": "83973011",
+    "options": {
+     "color": "Mod Grey/Light Heather"
+    },
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.footlocker.com/product/under-armour-vanish-energy-short-sleeve-t-shirt-mens/83973011.html"
+   },
+   {
+    "variant_id": "U3833100",
+    "options": {
+     "color": "White/White"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://www.footlocker.com/product/under-armour-vanish-energy-short-sleeve-t-shirt-mens/U3833100.html"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.footlocker.com/product/~/13973001.html?srsltid=AYCX9vKyakO1WI3C6nthu0eFLIVEP2kIVj5lcxk0CBh1TRM3-BLnp92PiKA",
+  "source": {
+   "url": "https://www.footlocker.com/product/~/13973001.html?srsltid=AYCX9vKyakO1WI3C6nthu0eFLIVEP2kIVj5lcxk0CBh1TRM3-BLnp92PiKA",
+   "fetched_at": "2026-12-08T06:35:26.971721Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "cd3412deff0ad6502a1d16fd3d18338163fcfee552f167e82b180ee1f823dcc0"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Foot Locker",
+ "errand": "kevin-03",
+ "query": "mens running t shirt breathable",
+ "listing": {
+  "offer_id": "of-2a2d95e009",
+  "title": "Men's Under Armour Vanish Energy Short Sleeve T-Shirt",
+  "store": "81-sports.com",
+  "price_cents": 4887,
+  "url": "",
+  "rating": 4.8,
+  "review_count": 769,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:35:27.006809+00:00"
+}

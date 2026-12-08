@@ -1,0 +1,653 @@
+{
+ "product": {
+  "offer_id": "o-bcf2f4ae8597",
+  "title": "Tamsin | Relaxed Fair Isle Sweater",
+  "brand": "Dima Boutique",
+  "store": "dimaboutique.com",
+  "category": "Apparel & Accessories > Clothing > Tops > Sweaters",
+  "description": "This Women's Fair Isle Sweater is built around a yoke-concentrated geometric and snowflake-motif knit that transitions into a largely solid body below, giving the piece a considered, graphic quality without overwhelming it. The ribbed crew neckline sits low and close to the base of the neck, and the relaxed straight silhouette falls to the hip with a clean, composed finish. It layers easily under a coat for the commute or sits on its own over a collared shirt for a pulled-together daytime look, and the long set-in sleeves with ribbed cuffs keep the silhouette neat at the wrist. Pair it with jeans, tailored pants, or a skirt and it settles into the outfit rather than competing with it. The ribbed cuffs, ribbed hem, and ribbed neckline are knit as part of the same construction, so the finished edges move with the garment rather than pulling away from it. Cold water hand washing keeps the stitch definition and the pattern motifs looking as clean as the day the sweater arrived. Key Features Yoke PatternFair Isle geometric and snowflake motifs concentrated on the upper chest, transitioning to a solid body below NecklineLow ribbed crew neck that sits close to the base of the neck for a neat, classic look FitRelaxed straight silhouette through the body, hip length Sleeve & HemLong set-in sleeves with ribbed cuffs at the wrist and a ribbed hem CareCold water hand wash Specifications Size Guide Size Bust (in) Length (in) Shoulder (in) Sleeve (in) S 38 25 16.5 26 M 39.5 25 17 26 L 41 2",
+  "specs": {},
+  "tags": [
+   "crew neck sweater women",
+   "fair isle knit sweater",
+   "nordic pattern sweater",
+   "patterned knit sweater",
+   "women's knit sweater",
+   "women's winter sweater"
+  ],
+  "variants": [
+   {
+    "variant_id": "62584409850226",
+    "options": {
+     "color": "Dark Gray",
+     "size": "S"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584409850226"
+   },
+   {
+    "variant_id": "62584409882994",
+    "options": {
+     "color": "Dark Gray",
+     "size": "M"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584409882994"
+   },
+   {
+    "variant_id": "62584409915762",
+    "options": {
+     "color": "Dark Gray",
+     "size": "L"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584409915762"
+   },
+   {
+    "variant_id": "62584409948530",
+    "options": {
+     "color": "Dark Gray",
+     "size": "XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584409948530"
+   },
+   {
+    "variant_id": "62584409981298",
+    "options": {
+     "color": "Dark Gray",
+     "size": "2XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584409981298"
+   },
+   {
+    "variant_id": "62584410014066",
+    "options": {
+     "color": "Dark Gray",
+     "size": "3XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410014066"
+   },
+   {
+    "variant_id": "62584410046834",
+    "options": {
+     "color": "Navy",
+     "size": "S"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410046834"
+   },
+   {
+    "variant_id": "62584410079602",
+    "options": {
+     "color": "Navy",
+     "size": "M"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410079602"
+   },
+   {
+    "variant_id": "62584410112370",
+    "options": {
+     "color": "Navy",
+     "size": "L"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410112370"
+   },
+   {
+    "variant_id": "62584410145138",
+    "options": {
+     "color": "Navy",
+     "size": "XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410145138"
+   },
+   {
+    "variant_id": "62584410177906",
+    "options": {
+     "color": "Navy",
+     "size": "2XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410177906"
+   },
+   {
+    "variant_id": "62584410210674",
+    "options": {
+     "color": "Navy",
+     "size": "3XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410210674"
+   },
+   {
+    "variant_id": "62584410243442",
+    "options": {
+     "color": "Light Blue",
+     "size": "S"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410243442"
+   },
+   {
+    "variant_id": "62584410276210",
+    "options": {
+     "color": "Light Blue",
+     "size": "M"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410276210"
+   },
+   {
+    "variant_id": "62584410308978",
+    "options": {
+     "color": "Light Blue",
+     "size": "L"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410308978"
+   },
+   {
+    "variant_id": "62584410341746",
+    "options": {
+     "color": "Light Blue",
+     "size": "XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410341746"
+   },
+   {
+    "variant_id": "62584410374514",
+    "options": {
+     "color": "Light Blue",
+     "size": "2XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410374514"
+   },
+   {
+    "variant_id": "62584410407282",
+    "options": {
+     "color": "Light Blue",
+     "size": "3XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410407282"
+   },
+   {
+    "variant_id": "62584410440050",
+    "options": {
+     "color": "Pink",
+     "size": "S"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410440050"
+   },
+   {
+    "variant_id": "62584410472818",
+    "options": {
+     "color": "Pink",
+     "size": "M"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410472818"
+   },
+   {
+    "variant_id": "62584410505586",
+    "options": {
+     "color": "Pink",
+     "size": "L"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410505586"
+   },
+   {
+    "variant_id": "62584410538354",
+    "options": {
+     "color": "Pink",
+     "size": "XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410538354"
+   },
+   {
+    "variant_id": "62584410571122",
+    "options": {
+     "color": "Pink",
+     "size": "2XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410571122"
+   },
+   {
+    "variant_id": "62584410603890",
+    "options": {
+     "color": "Pink",
+     "size": "3XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410603890"
+   },
+   {
+    "variant_id": "62584410636658",
+    "options": {
+     "color": "Gray",
+     "size": "S"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410636658"
+   },
+   {
+    "variant_id": "62584410669426",
+    "options": {
+     "color": "Gray",
+     "size": "M"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410669426"
+   },
+   {
+    "variant_id": "62584410702194",
+    "options": {
+     "color": "Gray",
+     "size": "L"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410702194"
+   },
+   {
+    "variant_id": "62584410734962",
+    "options": {
+     "color": "Gray",
+     "size": "XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410734962"
+   },
+   {
+    "variant_id": "62584410767730",
+    "options": {
+     "color": "Gray",
+     "size": "2XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410767730"
+   },
+   {
+    "variant_id": "62584410800498",
+    "options": {
+     "color": "Gray",
+     "size": "3XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410800498"
+   },
+   {
+    "variant_id": "62584410833266",
+    "options": {
+     "color": "Blue",
+     "size": "S"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410833266"
+   },
+   {
+    "variant_id": "62584410866034",
+    "options": {
+     "color": "Blue",
+     "size": "M"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410866034"
+   },
+   {
+    "variant_id": "62584410898802",
+    "options": {
+     "color": "Blue",
+     "size": "L"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410898802"
+   },
+   {
+    "variant_id": "62584410931570",
+    "options": {
+     "color": "Blue",
+     "size": "XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410931570"
+   },
+   {
+    "variant_id": "62584410964338",
+    "options": {
+     "color": "Blue",
+     "size": "2XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410964338"
+   },
+   {
+    "variant_id": "62584410997106",
+    "options": {
+     "color": "Blue",
+     "size": "3XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584410997106"
+   },
+   {
+    "variant_id": "62584411029874",
+    "options": {
+     "color": "Light Pink",
+     "size": "S"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411029874"
+   },
+   {
+    "variant_id": "62584411062642",
+    "options": {
+     "color": "Light Pink",
+     "size": "M"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411062642"
+   },
+   {
+    "variant_id": "62584411095410",
+    "options": {
+     "color": "Light Pink",
+     "size": "L"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411095410"
+   },
+   {
+    "variant_id": "62584411128178",
+    "options": {
+     "color": "Light Pink",
+     "size": "XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411128178"
+   },
+   {
+    "variant_id": "62584411160946",
+    "options": {
+     "color": "Light Pink",
+     "size": "2XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411160946"
+   },
+   {
+    "variant_id": "62584411193714",
+    "options": {
+     "color": "Light Pink",
+     "size": "3XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411193714"
+   },
+   {
+    "variant_id": "62584411226482",
+    "options": {
+     "color": "Light Gray",
+     "size": "S"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411226482"
+   },
+   {
+    "variant_id": "62584411259250",
+    "options": {
+     "color": "Light Gray",
+     "size": "M"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411259250"
+   },
+   {
+    "variant_id": "62584411324786",
+    "options": {
+     "color": "Light Gray",
+     "size": "L"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411324786"
+   },
+   {
+    "variant_id": "62584411357554",
+    "options": {
+     "color": "Light Gray",
+     "size": "XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411357554"
+   },
+   {
+    "variant_id": "62584411390322",
+    "options": {
+     "color": "Light Gray",
+     "size": "2XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411390322"
+   },
+   {
+    "variant_id": "62584411423090",
+    "options": {
+     "color": "Light Gray",
+     "size": "3XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411423090"
+   },
+   {
+    "variant_id": "62584411455858",
+    "options": {
+     "color": "Green",
+     "size": "S"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411455858"
+   },
+   {
+    "variant_id": "62584411488626",
+    "options": {
+     "color": "Green",
+     "size": "M"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411488626"
+   },
+   {
+    "variant_id": "62584411521394",
+    "options": {
+     "color": "Green",
+     "size": "L"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411521394"
+   },
+   {
+    "variant_id": "62584411554162",
+    "options": {
+     "color": "Green",
+     "size": "XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411554162"
+   },
+   {
+    "variant_id": "62584411586930",
+    "options": {
+     "color": "Green",
+     "size": "2XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411586930"
+   },
+   {
+    "variant_id": "62584411619698",
+    "options": {
+     "color": "Green",
+     "size": "3XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411619698"
+   },
+   {
+    "variant_id": "62584411652466",
+    "options": {
+     "color": "Black",
+     "size": "S"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411652466"
+   },
+   {
+    "variant_id": "62584411685234",
+    "options": {
+     "color": "Black",
+     "size": "M"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411685234"
+   },
+   {
+    "variant_id": "62584411718002",
+    "options": {
+     "color": "Black",
+     "size": "L"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411718002"
+   },
+   {
+    "variant_id": "62584411750770",
+    "options": {
+     "color": "Black",
+     "size": "XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411750770"
+   },
+   {
+    "variant_id": "62584411783538",
+    "options": {
+     "color": "Black",
+     "size": "2XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411783538"
+   },
+   {
+    "variant_id": "62584411816306",
+    "options": {
+     "color": "Black",
+     "size": "3XL"
+    },
+    "price_cents": 3499,
+    "available": true,
+    "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?variant=62584411816306"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater?currency=USD&country=US&variant=62584410702194&utm_source=google&utm_medium=cpc&utm_campaign=Google%20Shopping&stkn=a0eb70ba79f0",
+  "source": {
+   "url": "https://dimaboutique.com/products/tamsin-relaxed-fair-isle-sweater.js",
+   "fetched_at": "2026-12-08T06:32:50.300183Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "b1d30c9b3be2be799c93994dbb53d583b8cb9a07ce4d8c06767515c289c941f5"
+  }
+ },
+ "notes": [
+  "Showing the first 60 of 78 variants.",
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Dimaboutique",
+ "errand": "kevin-02",
+ "query": "mens cotton quarter zip pullover",
+ "listing": {
+  "offer_id": "of-4e4ecce300",
+  "title": "Tamsin | Relaxed Fair Isle Sweater, Gray / L",
+  "store": "Dimaboutique",
+  "price_cents": 3499,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:32:50.307604+00:00"
+}

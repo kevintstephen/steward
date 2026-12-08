@@ -1,0 +1,54 @@
+{
+ "policy": {
+  "store": "vervecoffee.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": 3500,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": [
+    "coffee"
+   ]
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://www.vervecoffee.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:44:47.112528Z",
+   "raw_sha256": "b04bdf56a6cfcfaf0f0c5e2dbb3d00e75814720ac20dd6a783af6f4b4373e273"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://www.vervecoffee.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:44:47.112972Z",
+   "raw_sha256": "77609aae7953158cc4d19cec0172bd6a56488c7ff8ff82ae0b68b198c3d3b8ba"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "shipping.free_over_cents": "orders placed that are equal to or more than $35 will qualify for free standard shipping",
+  "returns.window_days": "a return or exchange within 30 days of purchase",
+  "returns.final_sale_tags": "we can not accept returns on coffee due to its perishable nature"
+ },
+ "notes": [],
+ "verified_at": null
+}

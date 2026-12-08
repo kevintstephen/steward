@@ -1,0 +1,89 @@
+{
+ "product": {
+  "offer_id": "o-bbe7dcef524c",
+  "title": "Men's Run All Day Tee",
+  "brand": "Janji",
+  "store": "skirack.com",
+  "category": "Fitness - Spring Fitness Men",
+  "description": "Optimal for high-sweat efforts, the superlight men's Run All Day Tee from Janji dries exceptionally fast to ensure cling-free comfort during high-output movement. Three-point reflective details keep you visible at night and won\u2019t be obstructed by a pack or vest. Materials 100% polyester with HeiQ\u00ae Fresh treatment High-speed drying for maximal comfort Ultra fast-drying, moisture-wicking fabric keeps you dry and comfortable, even when the weather is anything but Stink-free bliss HeiQ\u00ae Fresh odor control treatment keeps you smelling fresh through all-day adventures Sun protection UPF 25 sun protection Fit Regular fit Athletic fit that provides enough room for range of motion and air circulation \u2013 just right for comfortable movement Details Cling-resistant fit Designed to resist cling even when soaked with sweat Quick-dry to its core Excellent moisture dispersal for sweat-wicking performance Stay seen Janji signature reflective logo on front hem + \u201cwatermark\u201d reflectivity on back increase visibility in low light Weight 99g / 3.5oz",
+  "specs": {},
+  "tags": [
+   "Shirts",
+   "ss26",
+   "T-Shirts"
+  ],
+  "variants": [
+   {
+    "variant_id": "51032047157554",
+    "options": {
+     "color": "Tidal",
+     "size": "Medium"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://www.skirack.com/products/mens-run-all-day-tee?variant=51032047157554"
+   },
+   {
+    "variant_id": "51032047190322",
+    "options": {
+     "color": "Tidal",
+     "size": "Large"
+    },
+    "price_cents": 6400,
+    "available": true,
+    "url": "https://www.skirack.com/products/mens-run-all-day-tee?variant=51032047190322"
+   },
+   {
+    "variant_id": "51034862715186",
+    "options": {
+     "color": "Tidal",
+     "size": "Small"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://www.skirack.com/products/mens-run-all-day-tee?variant=51034862715186"
+   },
+   {
+    "variant_id": "51034862846258",
+    "options": {
+     "color": "Tidal",
+     "size": "X-Large"
+    },
+    "price_cents": 6400,
+    "available": true,
+    "url": "https://www.skirack.com/products/mens-run-all-day-tee?variant=51034862846258"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.skirack.com/products/mens-run-all-day-tee?variant=51034862846258&utm_source=google&utm_medium=organic&utm_campaign=SR%20Google%20Shopping&utm_content=Men's%20Run%20All%20Day%20Tee&srsltid=AY6E9601brhXtvsm6SAOkKBldZsb8VDlbyLgypvg5aD624kFPStln-olD0g",
+  "source": {
+   "url": "https://www.skirack.com/products/mens-run-all-day-tee.js",
+   "fetched_at": "2026-12-08T06:35:21.622328Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "9b5c6ce6ea138bdb1abd27a8040fe0181eb43541b396e8c9428e000b54ee7dc6"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Skirack",
+ "errand": "kevin-03",
+ "query": "mens running t shirt breathable",
+ "listing": {
+  "offer_id": "of-fec71e260a",
+  "title": "Janji Men's Run All Day Tee",
+  "store": "Janji",
+  "price_cents": 6400,
+  "url": "",
+  "rating": 4.6,
+  "review_count": 153,
+  "sponsored": false,
+  "snippet": "Free delivery on $100+"
+ },
+ "read_at": "2026-12-08T06:35:21.624333+00:00"
+}

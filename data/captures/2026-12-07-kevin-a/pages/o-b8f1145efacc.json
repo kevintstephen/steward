@@ -1,0 +1,208 @@
+{
+ "product": {
+  "offer_id": "o-b8f1145efacc",
+  "title": "Medium Blend",
+  "brand": "Bad Habit Collective",
+  "store": "badhabitcollective.com",
+  "category": "Coffee",
+  "description": "Middle of the Roast. Not the Road. Medium Blend is a well-balanced house coffee with medium body and acidity. No complicated pitch. Just a steady cup that knows its job. For early starts, second cups and the five minutes nobody else gets to claim, this medium roast keeps the ritual straightforward. Choose whole bean or the grind that works for your setup. Roast: Medium Statement of identity: Coffee Ingredients: Coffee",
+  "specs": {},
+  "tags": [
+   "blend",
+   "Core"
+  ],
+  "variants": [
+   {
+    "variant_id": "48446926192796",
+    "options": {
+     "grind": "Coarse",
+     "size": "12oz"
+    },
+    "price_cents": 2495,
+    "available": true,
+    "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926192796"
+   },
+   {
+    "variant_id": "48446926225564",
+    "options": {
+     "grind": "Coarse",
+     "size": "1 LB"
+    },
+    "price_cents": 3095,
+    "available": true,
+    "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926225564"
+   },
+   {
+    "variant_id": "48446926258332",
+    "options": {
+     "grind": "Coarse",
+     "size": "2 LB"
+    },
+    "price_cents": 5695,
+    "available": true,
+    "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926258332"
+   },
+   {
+    "variant_id": "48446926291100",
+    "options": {
+     "grind": "Coarse",
+     "size": "5 LB"
+    },
+    "price_cents": 10895,
+    "available": true,
+    "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926291100"
+   },
+   {
+    "variant_id": "48446926356636",
+    "options": {
+     "grind": "Espresso",
+     "size": "12oz"
+    },
+    "price_cents": 2495,
+    "available": true,
+    "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926356636"
+   },
+   {
+    "variant_id": "48446926389404",
+    "options": {
+     "grind": "Espresso",
+     "size": "1 LB"
+    },
+    "price_cents": 3095,
+    "available": true,
+    "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926389404"
+   },
+   {
+    "variant_id": "48446926422172",
+    "options": {
+     "grind": "Espresso",
+     "size": "2 LB"
+    },
+    "price_cents": 5695,
+    "available": true,
+    "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926422172"
+   },
+   {
+    "variant_id": "48446926454940",
+    "options": {
+     "grind": "Espresso",
+     "size": "5 LB"
+    },
+    "price_cents": 10895,
+    "available": true,
+    "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926454940"
+   },
+   {
+    "variant_id": "48446926520476",
+    "options": {
+     "grind": "Standard",
+     "size": "12oz"
+    },
+    "price_cents": 2495,
+    "available": true,
+    "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926520476"
+   },
+   {
+    "variant_id": "48446926553244",
+    "options": {
+     "grind": "Standard",
+     "size": "1 LB"
+    },
+    "price_cents": 3095,
+    "available": true,
+    "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926553244"
+   },
+   {
+    "variant_id": "48446926586012",
+    "options": {
+     "grind": "Standard",
+     "size": "2 LB"
+    },
+    "price_cents": 5695,
+    "available": true,
+    "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926586012"
+   },
+   {
+    "variant_id": "48446926618780",
+    "options": {
+     "grind": "Standard",
+     "size": "5 LB"
+    },
+    "price_cents": 10895,
+    "available": true,
+    "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926618780"
+   },
+   {
+    "variant_id": "48446926684316",
+    "options": {
+     "grind": "Whole Bean",
+     "size": "12oz"
+    },
+    "price_cents": 2495,
+    "available": true,
+    "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926684316"
+   },
+   {
+    "variant_id": "48446926717084",
+    "options": {
+     "grind": "Whole Bean",
+     "size": "1 LB"
+    },
+    "price_cents": 3095,
+    "available": true,
+    "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926717084"
+   },
+   {
+    "variant_id": "48446926749852",
+    "options": {
+     "grind": "Whole Bean",
+     "size": "2 LB"
+    },
+    "price_cents": 5695,
+    "available": true,
+    "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926749852"
+   },
+   {
+    "variant_id": "48446926782620",
+    "options": {
+     "grind": "Whole Bean",
+     "size": "5 LB"
+    },
+    "price_cents": 10895,
+    "available": true,
+    "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926782620"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.badhabitcollective.com/products/medium-blend?variant=48446926684316&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AYCX9vK_i6vb_unc7Ay-wXMO_amBIEA4y_ng831jEdZi1LjQWe5fcMqWtQE",
+  "source": {
+   "url": "https://www.badhabitcollective.com/products/medium-blend.js",
+   "fetched_at": "2026-12-08T06:41:56.173924Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "c9cce279f7ec8b10df680af58f176770c6261379a01461450f058380aedc3b85"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "bad habit collective",
+ "errand": "kevin-05",
+ "query": "whole bean coffee medium roast 12 oz",
+ "listing": {
+  "offer_id": "of-4c1f563b25",
+  "title": "Medium Blend Coffee | Bad Habit Collective Whole Bean / 12oz",
+  "store": "bad habit collective",
+  "price_cents": 2495,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:41:56.176020+00:00"
+}

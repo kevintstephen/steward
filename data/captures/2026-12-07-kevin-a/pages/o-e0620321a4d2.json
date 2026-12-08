@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-e0620321a4d2",
+  "title": "COFFEE",
+  "brand": "Walmart",
+  "store": "highmarketsports.shop",
+  "category": "Snacks Drinks Health",
+  "description": "",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "47927878615332",
+    "options": {},
+    "price_cents": 200,
+    "available": true,
+    "url": "https://highmarketsports.shop/products/coffee?variant=47927878615332"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://highmarketsports.shop/products/coffee?srsltid=AYCX9vK181ceod1hM12DDd9A7G81-DeSLGqVoVCyeh7YPVzDDEIJTGgEGHw",
+  "source": {
+   "url": "https://highmarketsports.shop/products/coffee.js",
+   "fetched_at": "2026-12-08T06:42:38.295451Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "0d04657511f630f8c7a29a7d4b53a88ae2d98769e87a48a92d8f5064f6cdefd8"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Highmarket Sports",
+ "errand": "kevin-05",
+ "query": "fresh roasted coffee beans medium roast",
+ "listing": {
+  "offer_id": "of-8f884aa2ce",
+  "title": "Coffee",
+  "store": "Highmarket Sports",
+  "price_cents": 200,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:42:38.297644+00:00"
+}

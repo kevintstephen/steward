@@ -1,0 +1,68 @@
+{
+ "product": {
+  "offer_id": "o-246019bdf5f3",
+  "title": "Wireless Charging Pad",
+  "brand": "OtterBox",
+  "store": "otterbox.com",
+  "category": "Power Product",
+  "description": "You don't have to put your phone down to charge it up. This Wireless Charging Pad cuts the complications and delivers blazing-fast power while the built-in kickstand holds your device at the ideal viewing angle. We built both MagSafe and Qi2 wireless charging into this pad, so it works for the entire mobile ecosystem.",
+  "specs": {},
+  "tags": [
+   "new-threads",
+   "top-rated",
+   "top-sellers",
+   "top-selling-power"
+  ],
+  "variants": [
+   {
+    "variant_id": "47761769988283",
+    "options": {
+     "color": "White"
+    },
+    "price_cents": 2999,
+    "available": false,
+    "url": "https://www.otterbox.com/products/wireless-charging-pad?variant=47761769988283"
+   },
+   {
+    "variant_id": "47761770021051",
+    "options": {
+     "color": "Black"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://www.otterbox.com/products/wireless-charging-pad?variant=47761770021051"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.otterbox.com/products/wireless-charging-pad?variant=47761770021051&srsltid=AYCX9vKoWQDzo8Tvvjx_saoR6cWrs5OFjrSqsOwTagBCOce6nlSNywZtvOc",
+  "source": {
+   "url": "https://www.otterbox.com/products/wireless-charging-pad.js",
+   "fetched_at": "2026-12-08T06:38:46.954358Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "2c67ddf4f8747fc39e52c2ca883538c7127d47f0e7f9c9f9704dc0ca7e1bddb8"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "OtterBox",
+ "errand": "kevin-04",
+ "query": "65w usb c charger 2 port",
+ "listing": {
+  "offer_id": "of-b56a743bfc",
+  "title": "OtterBox Wireless Charging Pad",
+  "store": "OtterBox",
+  "price_cents": 2999,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery on $65+"
+ },
+ "read_at": "2026-12-08T06:38:46.958150+00:00"
+}

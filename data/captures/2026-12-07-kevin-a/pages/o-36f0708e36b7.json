@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-36f0708e36b7",
+  "title": "ASUS 90W Universal Adapter ADP-90LE B Laptop Power Adapter",
+  "brand": "asus-enjoy",
+  "store": "en.pinkoi.com",
+  "category": "",
+  "description": "Simply plug it into any power outlet for effortless charging.",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "5m9AKvz7",
+    "options": {},
+    "price_cents": 7436,
+    "available": true,
+    "url": "https://en.pinkoi.com/product/5m9AKvz7"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://en.pinkoi.com/product/5m9AKvz7",
+  "source": {
+   "url": "https://en.pinkoi.com/product/5m9AKvz7",
+   "fetched_at": "2026-12-08T06:39:59.197100Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "6962a59fa77af37b08816bded73443fbacb2e1a5ea85576a679884fb0caee469"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "pinkoi.com",
+ "errand": "kevin-04",
+ "query": "gan charger 65w dual usb c",
+ "listing": {
+  "offer_id": "of-a8636dee7b",
+  "title": "Asus 90XB014N-MPW0E0 AC Adapter",
+  "store": "eBay - youcu-lbb",
+  "price_cents": 3774,
+  "url": "",
+  "rating": 4.7,
+  "review_count": 1,
+  "sponsored": false,
+  "snippet": "Free delivery; 6% OFF"
+ },
+ "read_at": "2026-12-08T06:39:59.213793+00:00"
+}

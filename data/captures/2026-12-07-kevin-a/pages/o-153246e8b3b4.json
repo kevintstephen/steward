@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-153246e8b3b4",
+  "title": "Gymshark Black Short Sleeve Tee",
+  "brand": "Gymshark",
+  "store": "poshmark.com",
+  "category": "Women&lt;Tops&lt;Tees - Short Sleeve",
+  "description": "This Gymshark short sleeve tee features a sleek black design with a crew neck collar, perfect for athletic activities. Made from a soft, moisture-wicking fabric, it offers a snug fit that enhances performance while maintaining comfort. Slight wear and tear shown in last photo with logo peeling up.",
+  "specs": {
+   "color": "Black"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "67a247625af6e604f0f09c0d",
+    "options": {},
+    "price_cents": 2000,
+    "available": true,
+    "url": "https://poshmark.com/listing/Gymshark-Black-Short-Sleeve-Tee-67a247625af6e604f0f09c0d"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://poshmark.com/listing/Gymshark-Black-Short-Sleeve-Tee-67a247625af6e604f0f09c0d#utm_source=gdm_unpaid",
+  "source": {
+   "url": "https://poshmark.com/listing/Gymshark-Black-Short-Sleeve-Tee-67a247625af6e604f0f09c0d#utm_source=gdm_unpaid",
+   "fetched_at": "2026-12-08T06:36:50.023992Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "b3882dfa7d983b8e569ada32caae44eb9bb147c71153c6b76a2d1c7e5e444160"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Poshmark",
+ "errand": "kevin-03",
+ "query": "adidas adi365 running tee",
+ "listing": {
+  "offer_id": "of-f2391d70d0",
+  "title": "Gymshark Training T-Shirt - Black | Womens, Size S",
+  "store": "Gymshark",
+  "price_cents": 2600,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery on $75+"
+ },
+ "read_at": "2026-12-08T06:36:50.060496+00:00"
+}

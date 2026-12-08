@@ -1,0 +1,103 @@
+{
+ "product": {
+  "offer_id": "o-29bdfcf4cd3d",
+  "title": "Men's Atmosphere Short Sleeve 3.0",
+  "brand": "BROOKS",
+  "store": "runninglabstore.com",
+  "category": "Apparel - M. Apparel - M. Running App - M. Tops",
+  "description": "Stay cool, dry, and comfortable during every run with the Brooks Men's Atmosphere Short Sleeve 3.0. Made with highly breathable GO\u2082 Fabric, this semi-fitted tee wicks away sweat and regulates body temperature for maximum comfort. The ultralight design ensures effortless movement, while UPF 40+ protection shields your skin from the sun. Odor-resistant technology keeps you feeling fresh mile after mile. Why You\u2019ll Love It Semi-fitted, run-ready design for natural movement GO\u2082 Fabric wicks sweat and keeps you cool Ultralight feel for distraction-free performance UPF 40+ protection for sunny runs Odor-resistant materials for long-lasting freshness",
+  "specs": {},
+  "tags": [
+   "groupbycolor",
+   "main-color",
+   "matmosphereshortsleeve30"
+  ],
+  "variants": [
+   {
+    "variant_id": "50747026604343",
+    "options": {
+     "size": "XS"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://runninglabstore.com/products/m-atmosphere-short-sleeve-3-0-smoke-shadow-stripe?variant=50747026604343"
+   },
+   {
+    "variant_id": "50747026637111",
+    "options": {
+     "size": "S"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://runninglabstore.com/products/m-atmosphere-short-sleeve-3-0-smoke-shadow-stripe?variant=50747026637111"
+   },
+   {
+    "variant_id": "50747026669879",
+    "options": {
+     "size": "M"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://runninglabstore.com/products/m-atmosphere-short-sleeve-3-0-smoke-shadow-stripe?variant=50747026669879"
+   },
+   {
+    "variant_id": "50747026735415",
+    "options": {
+     "size": "L"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://runninglabstore.com/products/m-atmosphere-short-sleeve-3-0-smoke-shadow-stripe?variant=50747026735415"
+   },
+   {
+    "variant_id": "50747026768183",
+    "options": {
+     "size": "XL"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://runninglabstore.com/products/m-atmosphere-short-sleeve-3-0-smoke-shadow-stripe?variant=50747026768183"
+   },
+   {
+    "variant_id": "50747026800951",
+    "options": {
+     "size": "XXL"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://runninglabstore.com/products/m-atmosphere-short-sleeve-3-0-smoke-shadow-stripe?variant=50747026800951"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://runninglabstore.com/products/m-atmosphere-short-sleeve-3-0-smoke-shadow-stripe?variant=50747026669879&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AYCX9vKeHugOyYij1TLFwEbUlVehMknsaJgBtgy4OamfAdVlZMY207Uqp5A",
+  "source": {
+   "url": "https://runninglabstore.com/products/m-atmosphere-short-sleeve-3-0-smoke-shadow-stripe.js",
+   "fetched_at": "2026-12-08T06:35:32.696104Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "bb75cd0d917149e74ca2e51fd415955dd686298e5f78f6226a266261ca9d19f7"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Running Lab Brighton",
+ "errand": "kevin-03",
+ "query": "mens running t shirt breathable",
+ "listing": {
+  "offer_id": "of-ebc180d771",
+  "title": "Brooks Men's Atmosphere Short Sleeve 3.0",
+  "store": "RunUnited",
+  "price_cents": 3000,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 11,
+  "sponsored": false,
+  "snippet": "Free delivery; 40% OFF"
+ },
+ "read_at": "2026-12-08T06:35:32.698486+00:00"
+}

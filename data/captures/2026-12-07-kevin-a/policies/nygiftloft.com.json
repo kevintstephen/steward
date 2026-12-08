@@ -1,0 +1,52 @@
+{
+ "policy": {
+  "store": "nygiftloft.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": 7500,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": []
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://nygiftloft.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:34:59.623676Z",
+   "raw_sha256": "61fc75dbf528a8e436a90b1a2b277d89d6c527da64b79671cb8e71c510a73b03"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://nygiftloft.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:34:59.624915Z",
+   "raw_sha256": "f4f2c37588695deacd76a4e257ae3e3002e45ced50707974f2d43bb4c9c6a04d"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.window_days",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale",
+  "returns.final_sale_tags",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "shipping.free_over_cents": "Free U.S. shipping on orders $75+"
+ },
+ "notes": [],
+ "verified_at": null
+}

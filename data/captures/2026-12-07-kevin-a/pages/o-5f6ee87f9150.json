@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-5f6ee87f9150",
+  "title": "Anker 102132 - Black - 318 Wireless Charging Pad",
+  "brand": "Anker",
+  "store": "wordans.com",
+  "category": "",
+  "description": "The Anker\u00ae 318 Wireless Charging Pad delivers fast, reliable power with Qi-certified charging up to 10W. Its sleek, fabric-inspired surface protects your phone while charging through most cases. With LED indicators, a non-slip base, USB-C connection, and built-in safety features, it\u2019s the perfect everyday charging solution.",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "default",
+    "options": {},
+    "price_cents": 3174,
+    "available": true,
+    "url": ""
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.wordans.com/anker-102132-318-wireless-charging-pad-708607/c20-black/s1329966-os?srsltid=AYCX9vJNWYOrdKGyiU4_JbR8kV63eD6XdsSULk-X1KA70RS7PD2gIr0y1Xg",
+  "source": {
+   "url": "https://www.wordans.com/anker-102132-318-wireless-charging-pad-708607/c20-black/s1329966-os?srsltid=AYCX9vJNWYOrdKGyiU4_JbR8kV63eD6XdsSULk-X1KA70RS7PD2gIr0y1Xg",
+   "fetched_at": "2026-12-08T06:39:37.803680Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "542deb64179c5d901cfae0fbb9b301a2b7e7df0989e2ea043f7e0d9183636a32"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Wordans.com",
+ "errand": "kevin-04",
+ "query": "gan charger 65w dual usb c",
+ "listing": {
+  "offer_id": "of-0f07e33e26",
+  "title": "Anker 10W Wireless Charging Pad with Cable",
+  "store": "Wordans.com",
+  "price_cents": 3174,
+  "url": "",
+  "rating": 4.5,
+  "review_count": 256,
+  "sponsored": false,
+  "snippet": "Also nearby"
+ },
+ "read_at": "2026-12-08T06:39:37.821770+00:00"
+}

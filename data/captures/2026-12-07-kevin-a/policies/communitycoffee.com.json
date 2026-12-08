@@ -1,0 +1,52 @@
+{
+ "policy": {
+  "store": "communitycoffee.com",
+  "shipping": {
+   "flat_cents": 795,
+   "free_over_cents": 2000,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": []
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://www.communitycoffee.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:44:02.793490Z",
+   "raw_sha256": "7ee3f3d1ba3e104bbf7528027d16f75bde6894e3bc8a10b63ea3ad6bd7607d96"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://www.communitycoffee.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:44:02.793661Z",
+   "raw_sha256": "1cdc299b7fdb7486da320f26a5d7b7ada8911249f30b13051d68ed3b79ad6d04"
+  }
+ ],
+ "unknown": [
+  "shipping.per_item_cents",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale",
+  "returns.final_sale_tags",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "shipping.flat_cents": "One-Time Purchase of $0 - $19.99 $7.95",
+  "shipping.free_over_cents": "One-Time Purchase of $20.00 and above FREE",
+  "shipping.days_min": "Orders typically arrive within 3\u20137 business days.",
+  "shipping.days_max": "Orders typically arrive within 3\u20137 business days.",
+  "returns.window_days": "can be returned only within 30 days of delivery"
+ },
+ "notes": [],
+ "verified_at": null
+}

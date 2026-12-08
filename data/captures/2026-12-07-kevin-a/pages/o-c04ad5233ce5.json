@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-c04ad5233ce5",
+  "title": "Dunkin Original Blend Medium Roast Whole Bean Coffee, 12 Ounce -- 6 per case",
+  "brand": "Dunkin' Donuts Coffee",
+  "store": "foodservicedirect.com",
+  "category": "",
+  "description": "",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "362188",
+    "options": {},
+    "price_cents": 9495,
+    "available": true,
+    "url": "https://www.foodservicedirect.com/dunkin-original-blend-medium-roast-whole-bean-coffee--12-oz----6-per-case-362188.html"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": "10881334000518",
+  "mpn": "8133400051",
+  "url": "https://www.foodservicedirect.com/dunkin-original-blend-medium-roast-whole-bean-coffee-12-ounce-6-per-case-362188.html?srsltid=AYCX9vIlZWYhbiZuVvnGjUaP48uMen3KgysYGwmF3nqCRzkuAdXniQoXx8A",
+  "source": {
+   "url": "https://www.foodservicedirect.com/dunkin-original-blend-medium-roast-whole-bean-coffee-12-ounce-6-per-case-362188.html?srsltid=AYCX9vIlZWYhbiZuVvnGjUaP48uMen3KgysYGwmF3nqCRzkuAdXniQoXx8A",
+   "fetched_at": "2026-12-08T06:42:15.217991Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "9d4afd2ff26a3e38035b2008f41b31d1e3955782b61de6ee06029b234d840cb7"
+  }
+ },
+ "notes": [
+  "The page doesn't show stock; the checkout will.",
+  "The store's return and shipping policy hasn't been read: assume none.",
+  "Stock wasn't shown on the page; marked available in the capture."
+ ],
+ "store_name": "FoodServiceDirect.com",
+ "errand": "kevin-05",
+ "query": "whole bean coffee medium roast 12 oz",
+ "listing": {
+  "offer_id": "of-d6b3be8085",
+  "title": "Dunkin Original Blend Whole Bean Coffee",
+  "store": "eBay - mdad901",
+  "price_cents": 5772,
+  "url": "",
+  "rating": 4.5,
+  "review_count": 4000,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:42:15.235847+00:00"
+}

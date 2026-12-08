@@ -1,0 +1,54 @@
+{
+ "policy": {
+  "store": "compudevices.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": null,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 30,
+   "final_sale": false,
+   "final_sale_tags": []
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://www.compudevices.com/return-policy",
+   "fetched_at": "2026-12-08T06:40:47.483228Z",
+   "raw_sha256": "e49fdc3f978e54597032796af3f30521888632a5435373a4462de401f92624a6"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://www.compudevices.com/shipping-policy",
+   "fetched_at": "2026-12-08T06:40:47.483460Z",
+   "raw_sha256": "2684f2a9a1136bd950cda336ccf620868e7872f1fff540ad9d29bee4e01f57b3"
+  }
+ ],
+ "unknown": [
+  "shipping.free_over_cents",
+  "shipping.per_item_cents",
+  "returns.window_days",
+  "returns.return_shipping_cents",
+  "returns.final_sale",
+  "returns.final_sale_tags",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "shipping.days_min": "Ground is Free Upto 10 LBS - (Transit time of 3-7 business days, exclusively within the US)",
+  "shipping.days_max": "Ground - 3-7 business days transit time. US ONLY.",
+  "shipping.flat_cents": "FREE GROUND SHIPPING UPTO 10LBS WITH IN THE UNITED STATES",
+  "returns.restocking_fee_pct": "A 30% re-stocking fee will be applied on all non-faulty items sent back"
+ },
+ "notes": [
+  "Couldn't use return_shipping='Customer pays'; left as the default."
+ ],
+ "verified_at": null
+}

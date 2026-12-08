@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-e5153482d184",
+  "title": "Belkin 25-Watt USB-C Wall Charger With PPS, White",
+  "brand": "Belkin",
+  "store": "officedepot.com",
+  "category": "",
+  "description": "Fast charge your iPhone or Samsung with our 25W USB-C PD 3.0 PPS Wall Charger. Supports up to 25W for Samsung and 20W for iPhone. Safe, efficient, and universally compatible.",
+  "specs": {
+   "color": "White"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "6287813",
+    "options": {},
+    "price_cents": 1499,
+    "available": true,
+    "url": ""
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": "WCA004DQWH",
+  "url": "https://www.officedepot.com/a/products/6287813/Belkin-BOOST-CHARGE-Power-Adapter-White/?utm_source=google&utm_medium=sag&srsltid=AYCX9vLCCOGDiEQZilVvCnr8OWPFUOIOn37uwU0jOAVpd3T-CSNsZrvGYa4",
+  "source": {
+   "url": "https://www.officedepot.com/a/products/6287813/Belkin-BOOST-CHARGE-Power-Adapter-White/?utm_source=google&utm_medium=sag&srsltid=AYCX9vLCCOGDiEQZilVvCnr8OWPFUOIOn37uwU0jOAVpd3T-CSNsZrvGYa4",
+   "fetched_at": "2026-12-08T06:40:38.306774Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "42dced87257082a1b17e7b8a5889c74486d6cd58c6ab7eeca5077b86b1a1e800"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Office Depot",
+ "errand": "kevin-04",
+ "query": "compact laptop charger usb c 65w",
+ "listing": {
+  "offer_id": "of-69496d37e6",
+  "title": "Belkin 25W Portable USB-C Wall Charger",
+  "store": "Office Depot",
+  "price_cents": 1499,
+  "url": "",
+  "rating": 3.6,
+  "review_count": 2300,
+  "sponsored": false,
+  "snippet": "Charges quickly (360 user reviews)"
+ },
+ "read_at": "2026-12-08T06:40:38.330924+00:00"
+}

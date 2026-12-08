@@ -1,0 +1,85 @@
+{
+ "product": {
+  "offer_id": "o-bdf6f2f8d069",
+  "title": "adidas Climacool Category Training Graphic short sleeve T-shirt",
+  "brand": "adidas",
+  "store": "tradeinn.com",
+  "category": "Clothing T-shirts",
+  "description": "Get Climacool Category Training Graphic short sleeve T-shirt Climacool Category Training Graphic short sleeve T-shirt in White for 24.99 $. Ideal for fitness with fast delivery. Buy Clothing T-shirts at !",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "0",
+    "options": {
+     "size": "S",
+     "color": "White"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://www.tradeinn.com/traininn/en/adidas-climacool-category-training-graphic-short-sleeve-t-shirt/143209524/p"
+   },
+   {
+    "variant_id": "1",
+    "options": {
+     "size": "M",
+     "color": "White"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://www.tradeinn.com/traininn/en/adidas-climacool-category-training-graphic-short-sleeve-t-shirt/143209524/p"
+   },
+   {
+    "variant_id": "2",
+    "options": {
+     "size": "L",
+     "color": "White"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://www.tradeinn.com/traininn/en/adidas-climacool-category-training-graphic-short-sleeve-t-shirt/143209524/p"
+   },
+   {
+    "variant_id": "3",
+    "options": {
+     "size": "XL",
+     "color": "White"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://www.tradeinn.com/traininn/en/adidas-climacool-category-training-graphic-short-sleeve-t-shirt/143209524/p"
+   }
+  ],
+  "rating": 4.0,
+  "review_count": 1,
+  "reviews": [],
+  "gtin": null,
+  "mpn": "KR2311/XL",
+  "url": "https://www.tradeinn.com/traininn/en/adidas-climacool-category-training-graphic-short-sleeve-t-shirt/143209524/p?utm_source=google_products&utm_medium=merchant&id_producte=152320222&country=us&srsltid=AY6E961TkadaieBNu3Lj90NLfLm9BpIg_k7Msgl-JWZcZ17RaoE65fn95HA",
+  "source": {
+   "url": "https://www.tradeinn.com/traininn/en/adidas-climacool-category-training-graphic-short-sleeve-t-shirt/143209524/p?utm_source=google_products&utm_medium=merchant&id_producte=152320222&country=us&srsltid=AY6E961TkadaieBNu3Lj90NLfLm9BpIg_k7Msgl-JWZcZ17RaoE65fn95HA",
+   "fetched_at": "2026-12-08T06:37:29.897311Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "59c151c239bbf853bf66300521153159072bf01ca9b9abfea3ec3a56df485eaf"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Traininn.com",
+ "errand": "kevin-03",
+ "query": "climacool running shirt men",
+ "listing": {
+  "offer_id": "of-366cf60a2e",
+  "title": "Mens adidas Climacool Category Training Graphic T-shirt",
+  "store": "adidas",
+  "price_cents": 1800,
+  "url": "",
+  "rating": 4.5,
+  "review_count": 125,
+  "sponsored": false,
+  "snippet": "48% OFF"
+ },
+ "read_at": "2026-12-08T06:37:29.913375+00:00"
+}

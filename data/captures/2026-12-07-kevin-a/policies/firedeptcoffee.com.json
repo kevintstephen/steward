@@ -1,0 +1,52 @@
+{
+ "policy": {
+  "store": "firedeptcoffee.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": null,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 14,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": []
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://www.firedeptcoffee.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:44:13.371968Z",
+   "raw_sha256": "c3b77e13bf58ec044b4a666ad5b87d55f96c62b7ea876f3e9f06b5fd7882e616"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://www.firedeptcoffee.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:44:13.372463Z",
+   "raw_sha256": "98885ca215a70db53c77a41293d0e5cc45f2fa09dbdadf8bb0b77f40fd300de3"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.free_over_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale",
+  "returns.final_sale_tags",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.window_days": "not obligated to provide any form of reimbursement, whether monetary or product, for any purchases through FireDeptCoffee.com, from a period of 14 calendar days after original purchase"
+ },
+ "notes": [],
+ "verified_at": null
+}

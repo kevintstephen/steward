@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-144107475f8a",
+  "title": "Tory Burch Merino Wool Ribbed Simone Cardigan Perfect Camel Sz S",
+  "brand": "Tory Burch",
+  "store": "poshmark.com",
+  "category": "Women&lt;Sweaters&lt;Cardigans",
+  "description": "Size S. Good condition. No flaws. Size S. 84% Merino Wool. Armpit to armpit 15.5\u201d Length 26\u201d.",
+  "specs": {
+   "color": "Brown"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "6b0851657d9057cc06253099",
+    "options": {},
+    "price_cents": 10000,
+    "available": true,
+    "url": "https://poshmark.com/listing/Tory-Burch-Merino-Wool-Ribbed-Simone-Cardigan-Perfect-Camel-Sz-S-6b0851657d9057cc06253099"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://poshmark.com/listing/Tory-Burch-Merino-Wool-Ribbed-Simone-Cardigan-Perfect-Camel-Sz-S-6b0851657d9057cc06253099?srsltid=AYCX9vLzSh_jIDbWjWKQtBevM5kM506mbiUejCGOWq-sTw3GS_en7aIbTgs#utm_source=gdm_unpaid",
+  "source": {
+   "url": "https://poshmark.com/listing/Tory-Burch-Merino-Wool-Ribbed-Simone-Cardigan-Perfect-Camel-Sz-S-6b0851657d9057cc06253099?srsltid=AYCX9vLzSh_jIDbWjWKQtBevM5kM506mbiUejCGOWq-sTw3GS_en7aIbTgs#utm_source=gdm_unpaid",
+   "fetched_at": "2026-12-08T06:32:39.590458Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "35562a21d6edcb4eb360f0188c2bd85563b4b2c28b15c767c821e87249cf9215"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Poshmark",
+ "errand": "kevin-02",
+ "query": "mens cotton quarter zip pullover",
+ "listing": {
+  "offer_id": "of-7de35c37e8",
+  "title": "Tory Burch Sweaters | Tory Burch Merino Wool Ribbed Simone Cardigan Perfect Camel Sz S | Color: Brown | Size: S | Kristina11111's Closet",
+  "store": "Poshmark",
+  "price_cents": 10000,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:32:39.618221+00:00"
+}

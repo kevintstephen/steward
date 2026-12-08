@@ -1,0 +1,73 @@
+{
+ "product": {
+  "offer_id": "o-5e1ebffcc446",
+  "title": "Shorts",
+  "brand": "Athleta",
+  "store": "athleta.thredup.com",
+  "category": "Shorts",
+  "description": "DESCRIPTION Solid Black Item #235598660 MATERIALS No Fabric Content MEASUREMENTS Size 12 Sizing Chart CONDITION This item is in excellent condition. You might mistake it for brand new! SHIPPING LOCATION Item ships from Suwanee, Georgia",
+  "specs": {},
+  "tags": [
+   "age - Adults",
+   "category - Shorts",
+   "category id - 367",
+   "color - Black",
+   "condition - Like-New",
+   "condition description - This item is in excellent condition. You might mistake it for brand new!",
+   "item number - Item #235598660",
+   "materials with percentage - No Fabric Content",
+   "measurements - Size 12",
+   "merch level 1 - Bottoms",
+   "new with tag - false",
+   "original price - 2374",
+   "pattern - solid",
+   "quality - Q1",
+   "search tags - women-shorts",
+   "search tags - women-shorts-casual",
+   "size - 12",
+   "sizing - 12",
+   "thredup gender - women",
+   "warehouse description - Suwanee; Georgia"
+  ],
+  "variants": [
+   {
+    "variant_id": "46980170088609",
+    "options": {},
+    "price_cents": 2474,
+    "available": true,
+    "url": "https://athleta.thredup.com/products/shorts-235598660?variant=46980170088609"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://athleta.thredup.com/collections/bottoms/products/shorts-235598660",
+  "source": {
+   "url": "https://athleta.thredup.com/products/shorts-235598660.js",
+   "fetched_at": "2026-12-08T06:30:44.590015Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "4910aa447df73ddd6d7662bcb6b13f53c4631ca6bc90765fada6298a5b7ffeec"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "ThredUp",
+ "errand": "kevin-01",
+ "query": "mens 5 inch running shorts with liner",
+ "listing": {
+  "offer_id": "of-e903046f43",
+  "title": "Shorts",
+  "store": "ThredUp",
+  "price_cents": 2474,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery; 52% OFF"
+ },
+ "read_at": "2026-12-08T06:30:44.591339+00:00"
+}

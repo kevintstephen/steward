@@ -1,0 +1,54 @@
+{
+ "policy": {
+  "store": "zappos.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": null,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 5
+  },
+  "returns": {
+   "window_days": 60,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": [
+    "final sale"
+   ]
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://www.zappos.com/c/shipping-and-returns",
+   "fetched_at": "2026-12-08T06:35:08.856999Z",
+   "raw_sha256": "14aebea40d3c8c12127194dfbd24bd6a660df795b9905078112aa3430dd19cd2"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://www.zappos.com/c/shipping-and-returns",
+   "fetched_at": "2026-12-08T06:35:08.857309Z",
+   "raw_sha256": "14aebea40d3c8c12127194dfbd24bd6a660df795b9905078112aa3430dd19cd2"
+  }
+ ],
+ "unknown": [
+  "shipping.free_over_cents",
+  "shipping.per_item_cents",
+  "returns.restocking_fee_pct",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "shipping.flat_cents": "FREE SHIPPING: ANYWHERE in the United States",
+  "shipping.days_min": "STANDARD SHIPPING: 3-5 business day shipping",
+  "shipping.days_max": "STANDARD SHIPPING: 3-5 business day shipping",
+  "returns.return_shipping_cents": "FREE RETURNS: ANYWHERE in the United States",
+  "returns.window_days": "Merchandise must be returned within 60 days in new condition.",
+  "returns.final_sale_tags": "Final Sale items are not eligible to be returned.",
+  "returns.final_sale": "Merchandise must be returned within 60 days in new condition."
+ },
+ "notes": [],
+ "verified_at": null
+}

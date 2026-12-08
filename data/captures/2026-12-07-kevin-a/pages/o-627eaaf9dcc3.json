@@ -1,0 +1,81 @@
+{
+ "product": {
+  "offer_id": "o-627eaaf9dcc3",
+  "title": "Men's 5\" Core Shorts",
+  "brand": "On",
+  "store": "on.com",
+  "category": "",
+  "description": "Lightweight running shorts with a secure inner brief, an elastic waist, and three pockets for all your essentials.",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "1MF10120553",
+    "options": {
+     "color": "Black"
+    },
+    "price_cents": 6000,
+    "available": true,
+    "url": "https://www.on.com/en-us/products/5-core-shorts-m-1mf1012/mens/black-apparel-1MF10120553"
+   },
+   {
+    "variant_id": "1MF10122912",
+    "options": {
+     "color": "Sandstone"
+    },
+    "price_cents": 6000,
+    "available": true,
+    "url": "https://www.on.com/en-us/products/5-core-shorts-m-1mf1012/mens/sandstone-apparel-1MF10122912"
+   },
+   {
+    "variant_id": "1MF10120153",
+    "options": {
+     "color": "Olive"
+    },
+    "price_cents": 6000,
+    "available": true,
+    "url": "https://www.on.com/en-us/products/5-core-shorts-m-1mf1012/mens/olive-apparel-1MF10120153"
+   },
+   {
+    "variant_id": "1MF10121573",
+    "options": {
+     "color": "Midnight"
+    },
+    "price_cents": 6000,
+    "available": true,
+    "url": "https://www.on.com/en-us/products/5-core-shorts-m-1mf1012/mens/midnight-apparel-1MF10121573"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.on.com/en-us/products/5-core-shorts-m-1mf1012/mens/black-apparel-1MF10120553?variant=L&srsltid=AYCX9vLCi-4fN_E5kXCaV69m3pbZQ0AMwOtV5V0XfUCB2sq5ekwFCDjW_mU",
+  "source": {
+   "url": "https://www.on.com/en-us/products/5-core-shorts-m-1mf1012/mens/black-apparel-1MF10120553?variant=L&srsltid=AYCX9vLCi-4fN_E5kXCaV69m3pbZQ0AMwOtV5V0XfUCB2sq5ekwFCDjW_mU",
+   "fetched_at": "2026-12-08T06:31:03.824538Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "0421cbc7f20802af591faef136785040d21ec23d16745bca0bd6f98d61ddfcfb"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "On",
+ "errand": "kevin-01",
+ "query": "on core shorts 5 inch",
+ "listing": {
+  "offer_id": "of-e8786b0395",
+  "title": "On Men's 5\" Core Shorts",
+  "store": "Fleet Feet",
+  "price_cents": 6000,
+  "url": "",
+  "rating": 4.7,
+  "review_count": 47,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:31:03.854030+00:00"
+}

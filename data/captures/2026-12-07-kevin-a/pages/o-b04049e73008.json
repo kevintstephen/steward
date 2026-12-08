@@ -1,0 +1,58 @@
+{
+ "product": {
+  "offer_id": "o-b04049e73008",
+  "title": "Fast charging 5V/2.4A US power delivery Travel Charger with Dual USB A Ports | SKU: M2RVD-TC012-8PWH02",
+  "brand": "Reiko",
+  "store": "reiko.com",
+  "category": "Charger",
+  "description": "Neat and lightweight design makes this Charger a perfect travel companion, fit right in for office, home or take it to power up on the way. Safe to use: Built-in short circuit protection/ over voltage protection/Overheating protection etc.",
+  "specs": {},
+  "tags": [
+   "Charger"
+  ],
+  "variants": [
+   {
+    "variant_id": "48550824050909",
+    "options": {
+     "compatible": "8 PIN",
+     "color": "White",
+     "size": "7.87 X 3.5 X 0.67 inches"
+    },
+    "price_cents": 1834,
+    "available": true,
+    "url": "https://reiko.com/products/m2rvd-tc012-8pwh02?variant=48550824050909"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": "5056594163954 ??",
+  "mpn": null,
+  "url": "https://reiko.com/products/m2rvd-tc012-8pwh02",
+  "source": {
+   "url": "https://reiko.com/products/m2rvd-tc012-8pwh02.js",
+   "fetched_at": "2026-12-08T06:40:11.877760Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "611a79025aa0047f253a05d7f1a3bbcd7d010860105e06f98658bec6e776472d"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Reiko",
+ "errand": "kevin-04",
+ "query": "gan charger 65w dual usb c",
+ "listing": {
+  "offer_id": "of-ad095b05fc",
+  "title": "Fast Charging 5V/2.4A US Power Delivery Travel Charger",
+  "store": "Reiko",
+  "price_cents": 1834,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:40:11.880912+00:00"
+}

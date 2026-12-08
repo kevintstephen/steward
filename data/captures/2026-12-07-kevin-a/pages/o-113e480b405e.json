@@ -1,0 +1,538 @@
+{
+ "product": {
+  "offer_id": "o-113e480b405e",
+  "title": "UA Left Chest Lockup",
+  "brand": "UnderArmour",
+  "store": "underarmour.com",
+  "category": "Men > Shirts & Tops",
+  "description": "Everyone makes graphic Ts...but Under Armour makes them better. The fabric we use is light, soft, and quick-drying.",
+  "specs": {
+   "material": "60% Cotton/40% Polyester"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "1370951-001-SM",
+    "options": {
+     "size": "SM",
+     "color": "Black"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-001-MD",
+    "options": {
+     "size": "MD",
+     "color": "Black"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-001-LG",
+    "options": {
+     "size": "LG",
+     "color": "Black"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-001-XL",
+    "options": {
+     "size": "XL",
+     "color": "Black"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-001-XXL",
+    "options": {
+     "size": "XXL",
+     "color": "Black"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-011-XS",
+    "options": {
+     "size": "XS",
+     "color": "Gray"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-011-SM",
+    "options": {
+     "size": "SM",
+     "color": "Gray"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-011-MD",
+    "options": {
+     "size": "MD",
+     "color": "Gray"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-011-LG",
+    "options": {
+     "size": "LG",
+     "color": "Gray"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-011-XL",
+    "options": {
+     "size": "XL",
+     "color": "Gray"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-011-XXL",
+    "options": {
+     "size": "XXL",
+     "color": "Gray"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-011-3XL",
+    "options": {
+     "size": "3XL",
+     "color": "Gray"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-246-SM",
+    "options": {
+     "size": "SM",
+     "color": "Brown"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-246-MD",
+    "options": {
+     "size": "MD",
+     "color": "Brown"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-246-LG",
+    "options": {
+     "size": "LG",
+     "color": "Brown"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-246-XL",
+    "options": {
+     "size": "XL",
+     "color": "Brown"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-246-XXL",
+    "options": {
+     "size": "XXL",
+     "color": "Brown"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-279-XS",
+    "options": {
+     "size": "XS",
+     "color": "Brown"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-279-SM",
+    "options": {
+     "size": "SM",
+     "color": "Brown"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-279-MD",
+    "options": {
+     "size": "MD",
+     "color": "Brown"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-279-LG",
+    "options": {
+     "size": "LG",
+     "color": "Brown"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-279-XL",
+    "options": {
+     "size": "XL",
+     "color": "Brown"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-279-XXL",
+    "options": {
+     "size": "XXL",
+     "color": "Brown"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-279-3XL",
+    "options": {
+     "size": "3XL",
+     "color": "Brown"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-323-SM",
+    "options": {
+     "size": "SM",
+     "color": "Green"
+    },
+    "price_cents": 1498,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-323-MD",
+    "options": {
+     "size": "MD",
+     "color": "Green"
+    },
+    "price_cents": 1498,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-323-LG",
+    "options": {
+     "size": "LG",
+     "color": "Green"
+    },
+    "price_cents": 1498,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-323-XL",
+    "options": {
+     "size": "XL",
+     "color": "Green"
+    },
+    "price_cents": 1498,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-323-XXL",
+    "options": {
+     "size": "XXL",
+     "color": "Green"
+    },
+    "price_cents": 1498,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-323-3XL",
+    "options": {
+     "size": "3XL",
+     "color": "Green"
+    },
+    "price_cents": 1498,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-391-SM",
+    "options": {
+     "size": "SM",
+     "color": "Green"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-391-MD",
+    "options": {
+     "size": "MD",
+     "color": "Green"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-391-LG",
+    "options": {
+     "size": "LG",
+     "color": "Green"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-391-XL",
+    "options": {
+     "size": "XL",
+     "color": "Green"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-391-XXL",
+    "options": {
+     "size": "XXL",
+     "color": "Green"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-391-3XL",
+    "options": {
+     "size": "3XL",
+     "color": "Green"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-411-SM",
+    "options": {
+     "size": "SM",
+     "color": "Blue"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-411-MD",
+    "options": {
+     "size": "MD",
+     "color": "Blue"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-411-LG",
+    "options": {
+     "size": "LG",
+     "color": "Blue"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-411-XL",
+    "options": {
+     "size": "XL",
+     "color": "Blue"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-411-XXL",
+    "options": {
+     "size": "XXL",
+     "color": "Blue"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-411-3XL",
+    "options": {
+     "size": "3XL",
+     "color": "Blue"
+    },
+    "price_cents": 1138,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-673-SM",
+    "options": {
+     "size": "SM",
+     "color": "Pink"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-673-MD",
+    "options": {
+     "size": "MD",
+     "color": "Pink"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-673-LG",
+    "options": {
+     "size": "LG",
+     "color": "Pink"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-673-XL",
+    "options": {
+     "size": "XL",
+     "color": "Pink"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   },
+   {
+    "variant_id": "1370951-673-XXL",
+    "options": {
+     "size": "XXL",
+     "color": "Pink"
+    },
+    "price_cents": 1138,
+    "available": false,
+    "url": ""
+   }
+  ],
+  "rating": 4.9,
+  "review_count": 1074,
+  "reviews": [
+   {
+    "rating": 5.0,
+    "text": "Love this shirt because it\u2019s such good quality."
+   },
+   {
+    "rating": 5.0,
+    "text": "It was excellent product. I like the colours and the build"
+   },
+   {
+    "rating": 5.0,
+    "text": "Love Under Armour outlet in Estero Miramar outlets visit quite often. They have great service great deals good quality products. Most of my shirts are under Armour. Will keep coming back. Love Under Armour."
+   },
+   {
+    "rating": 5.0,
+    "text": "Great-fitting shirt with a comfortable feel and quality construction. The material is soft, lightweight, and breathable without feeling cheap. The design looks sharp, and the fit is true to size. Perfect for everyday wear, whether working out or just keeping it casual. Definitely happy with this pur"
+   },
+   {
+    "rating": 5.0,
+    "text": "I bought this to use during an exercise and fast walking and running. With 50%off, this makes it a great value and good performance t-shirt. Will buy it again."
+   }
+  ],
+  "gtin": null,
+  "mpn": "1370951",
+  "url": "https://www.underarmour.com/en-us/p/ua_left_chest_lockup_mens_t-shirt/1370951.html?dwvar_1370951_color=391&dwvar_1370951_size=XXL&country=US&currency=USD&srsltid=AY6E960aGIVdbJJSrHiQuwKbx9UvBGdwNtofzSfYcXkUx9KNB255TRXGHmk",
+  "source": {
+   "url": "https://www.underarmour.com/en-us/p/ua_left_chest_lockup_mens_t-shirt/1370951.html?dwvar_1370951_color=391&dwvar_1370951_size=XXL&country=US&currency=USD&srsltid=AY6E960aGIVdbJJSrHiQuwKbx9UvBGdwNtofzSfYcXkUx9KNB255TRXGHmk",
+   "fetched_at": "2026-12-08T06:36:40.449009Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "76ded490e1bcb4266d3cab026df89464848913345e8c26512da252e0e8add02c"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Under Armour",
+ "errand": "kevin-03",
+ "query": "adidas adi365 running tee",
+ "listing": {
+  "offer_id": "of-eafcf7c112",
+  "title": "Men's Under Armour Left Chest Lockup T-Shirt",
+  "store": "Under Armour",
+  "price_cents": 1138,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 1500,
+  "sponsored": false,
+  "snippet": "Free delivery on $75+; 59% OFF"
+ },
+ "read_at": "2026-12-08T06:36:40.469078+00:00"
+}

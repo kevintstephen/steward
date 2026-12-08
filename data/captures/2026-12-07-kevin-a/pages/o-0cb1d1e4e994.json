@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-0cb1d1e4e994",
+  "title": "Deal Worthy Fast Dual Port Wall Charger 25W USB-C USB-A White Adapter 080080819",
+  "brand": "Deal Worthy",
+  "store": "poshmark.com",
+  "category": "Electronics&lt;Cell Phones &amp; Accessories&lt;Chargers",
+  "description": "Deal Worthy Fast Dual Port Wall Charger provides efficient power delivery in a compact white design. Equipped with both a USB-C port and a USB-A port, this 25W adapter allows for versatile charging of multiple devices simultaneously. The USB-C port supports PD25W or 18W, while the USB-A port delivers 15W, ensuring a quick charge for smartphones, tablets, and other electronics. Its sleek, minimalist build makes it an ideal travel companion or a reliable everyday power source for your home or office.",
+  "specs": {
+   "color": "White"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "6ac3ce9f36955ec7dbfa437a",
+    "options": {},
+    "price_cents": 2100,
+    "available": true,
+    "url": "https://poshmark.com/listing/Deal-Worthy-Fast-Dual-Port-Wall-Charger-25W-USBC-USBA-White-Adapter-080080819-6ac3ce9f36955ec7dbfa437a"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://poshmark.com/listing/Deal-Worthy-Fast-Dual-Port-Wall-Charger-25W-USBC-USBA-White-Adapter-080080819-6ac3ce9f36955ec7dbfa437a?srsltid=AYCX9vLAk2booCLMHNZxffy6v2BUJ3tqMYkOHZ7_J98rz1idUR0okD0ZIyY#utm_source=gdm_unpaid",
+  "source": {
+   "url": "https://poshmark.com/listing/Deal-Worthy-Fast-Dual-Port-Wall-Charger-25W-USBC-USBA-White-Adapter-080080819-6ac3ce9f36955ec7dbfa437a?srsltid=AYCX9vLAk2booCLMHNZxffy6v2BUJ3tqMYkOHZ7_J98rz1idUR0okD0ZIyY#utm_source=gdm_unpaid",
+   "fetched_at": "2026-12-08T06:39:52.000244Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "e1c7962b3230d68556b8e3ec222c8d4eee85ca2f6fd5dc1f095df74d44aa7b92"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Poshmark",
+ "errand": "kevin-04",
+ "query": "gan charger 65w dual usb c",
+ "listing": {
+  "offer_id": "of-e8f8d6ef1d",
+  "title": "Dealworthy Dual Port 25W USB-A and USB-C Wall Charger",
+  "store": "Target",
+  "price_cents": 999,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 137,
+  "sponsored": false,
+  "snippet": "Free delivery on $100+; Nearby, 9 mi"
+ },
+ "read_at": "2026-12-08T06:39:52.033316+00:00"
+}

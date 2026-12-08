@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-b28b0d5f8ab3",
+  "title": "HSTNN-LA12 HP 230-Watts 19.5V 11.8A Power Adapter for Laptop WorkStation Thin Client PC",
+  "brand": "HP",
+  "store": "compudevices.com",
+  "category": "Electronics > Electronics Accessories > Computer Components",
+  "description": "Buy HSTNN-LA12 - HP 230-Watts 19.5V 11.8A Power Adapter for Laptop WorkStation Thin Client PC",
+  "specs": {
+   "model": "HSTNN-LA12"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "HSTNN-LA12-Refurbished",
+    "options": {},
+    "price_cents": 59890,
+    "available": true,
+    "url": "https://www.compudevices.com/hstnn-la12-hp-230-watts-19-5v-11-8a-power-adapter-for-laptop-workstation-thin-client-pc"
+   }
+  ],
+  "rating": 5.0,
+  "review_count": 5,
+  "reviews": [],
+  "gtin": null,
+  "mpn": "HSTNN-LA12",
+  "url": "https://www.compudevices.com/hstnn-la12-hp-230-watts-19-5v-11-8a-power-adapter-for-laptop-workstation-thin-client-pc?srsltid=AY6E960HECPc1aR9xs0FJkzZKcfLSs1A1hSY_9ZrRTJ0n-VcNLViQHIVsk0",
+  "source": {
+   "url": "https://www.compudevices.com/hstnn-la12-hp-230-watts-19-5v-11-8a-power-adapter-for-laptop-workstation-thin-client-pc?srsltid=AY6E960HECPc1aR9xs0FJkzZKcfLSs1A1hSY_9ZrRTJ0n-VcNLViQHIVsk0",
+   "fetched_at": "2026-12-08T06:39:33.062596Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "f75f429fc04b05793d670d44b35a26cc104f0da4cd6ab6f62d77e9b369c415bc"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Compu Devices",
+ "errand": "kevin-04",
+ "query": "gan charger 65w dual usb c",
+ "listing": {
+  "offer_id": "of-b43f414041",
+  "title": "HP HSTNN-LA12 230Watt Smart Power Adapter for notebook",
+  "store": "eBay - dgdiscoveries",
+  "price_cents": 2299,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:39:33.078065+00:00"
+}

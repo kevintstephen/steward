@@ -1,0 +1,29 @@
+# DRAFT, NOT A REAL PURCHASE: an errand you might do, to cover coffee and pantry (D4).
+# Replace it with a real one if you have it, or keep it as a "would do" errand (no bought section).
+id: kevin-05
+author: kevin
+area: coffee-pantry
+
+request: >
+  Reorder whole-bean coffee: a medium roast, about a 12 oz bag, under $20.
+
+constraints:
+  stated:
+    - whole bean
+    - medium roast
+    - about 12 oz
+    - under $20
+  unstated:
+    - roasted recently (a roast date on the bag)
+    - free shipping, or enough in the cart to get it
+
+searches:
+  - whole bean coffee medium roast 12 oz
+  - fresh roasted coffee beans medium roast
+  - single origin coffee beans
+
+bought: null
+
+notes: >
+  Would do, not bought. Small roasters mostly run Shopify stores, so pages read well; bag sizes and
+  free-shipping thresholds vary, which suits "the usual has changed" (F3) and best-total (F2) tasks.

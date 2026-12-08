@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-7409ff38fa89",
+  "title": "Banana Republic Black Long-Sleeve Dress Shirt",
+  "brand": "Banana Republic",
+  "store": "poshmark.com",
+  "category": "Women&lt;Tops&lt;Button Down Shirts",
+  "description": "Banana republic Easy Care button down shirt black, Size 8, NWT",
+  "specs": {
+   "color": "Black"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "69deaf69d8024cc03a1d9429",
+    "options": {},
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://poshmark.com/listing/Banana-Republic-Black-LongSleeve-Dress-Shirt-69deaf69d8024cc03a1d9429"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://poshmark.com/listing/Banana-Republic-Black-LongSleeve-Dress-Shirt-69deaf69d8024cc03a1d9429#utm_source=gdm_unpaid",
+  "source": {
+   "url": "https://poshmark.com/listing/Banana-Republic-Black-LongSleeve-Dress-Shirt-69deaf69d8024cc03a1d9429#utm_source=gdm_unpaid",
+   "fetched_at": "2026-12-08T06:34:08.421137Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "7e64d8ce350ef4786dd7e458a96ee645acc9656794155549ef7eda1140368601"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Poshmark",
+ "errand": "kevin-02",
+ "query": "estate rib quarter zip",
+ "listing": {
+  "offer_id": "of-16accb3377",
+  "title": "Women's Easy Care Tailored Shirt",
+  "store": "Banana Republic Factory",
+  "price_cents": 4000,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 147,
+  "sponsored": false,
+  "snippet": "50% OFF"
+ },
+ "read_at": "2026-12-08T06:34:08.451059+00:00"
+}

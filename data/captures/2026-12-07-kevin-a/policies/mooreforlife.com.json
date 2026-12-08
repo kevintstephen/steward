@@ -1,0 +1,56 @@
+{
+ "policy": {
+  "store": "mooreforlife.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": null,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": [
+    "sale items"
+   ]
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://mooreforlife.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:44:37.484524Z",
+   "raw_sha256": "1b93c9d4b6cf58856407a7cb7ec156114c45b539dc61a8ec0cf34c8d1fc23166"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://mooreforlife.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:44:37.484821Z",
+   "raw_sha256": "65fb0b66a2e253a97bab8f0f22e2b2a2728c26442326b4696ff218d2a17b125a"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.free_over_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.window_days": "Our policy lasts 30 days.",
+  "returns.final_sale_tags": "Only regular priced items may be refunded, unfortunately sale items cannot be refunded.",
+  "returns.final_sale": "To be eligible for a return, your item must be unused and in the same condition that you received it."
+ },
+ "notes": [
+  "Couldn't use return_shipping='Customer pays; cost deducted from refund'; left as the default."
+ ],
+ "verified_at": null
+}

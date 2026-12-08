@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-260bba26be19",
+  "title": "Coffee",
+  "brand": "OMW",
+  "store": "fab.com",
+  "category": "",
+  "description": "",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "default",
+    "options": {},
+    "price_cents": 99,
+    "available": true,
+    "url": "https://www.fab.com/listings/ad18d486-eb31-4d98-9fce-9f179e57dde6"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.fab.com/listings/ad18d486-eb31-4d98-9fce-9f179e57dde6?lang=fr",
+  "source": {
+   "url": "https://www.fab.com/listings/ad18d486-eb31-4d98-9fce-9f179e57dde6?lang=fr",
+   "fetched_at": "2026-12-08T06:43:02.733462Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "9060a035c117be7cd291410c5058cf8c518f19d57fc5bb10b196f379a0fb0576"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "fab.com",
+ "errand": "kevin-05",
+ "query": "fresh roasted coffee beans medium roast",
+ "listing": {
+  "offer_id": "of-9fa8c05a3f",
+  "title": "Coffee",
+  "store": "fab.com",
+  "price_cents": 99,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:43:02.762507+00:00"
+}

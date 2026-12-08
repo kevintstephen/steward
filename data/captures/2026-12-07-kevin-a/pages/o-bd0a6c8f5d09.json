@@ -1,0 +1,543 @@
+{
+ "product": {
+  "offer_id": "o-bd0a6c8f5d09",
+  "title": "Ethiopia Single-Origin Coffee",
+  "brand": "NeoBean",
+  "store": "coffeebeanshoppe.com",
+  "category": "Single Origin Coffee",
+  "description": "Awaken Your Senses with Ethiopian Excellence. Experience the pinnacle of coffee craftsmanship with our Ethiopian Single-Origin Coffee. Sourced exclusively from traceable and fair-trade farms in Ethiopia, this coffee offers a vibrant flavor profile with notes of fruits and spices at the front of the cup, blueberry, boysenberry, dried apricot, Chai and Allspice, aromatic rue herb and floral accents. Why You'll Love It: Single-Origin: 100% Ethiopian beans for unmatched flavor authenticity. Roasted Fresh: Roasted to order by our roasting partners to ensure peak freshness. Exceptional Quality: Handpicked beans from high-altitude farms for superior taste. Ethically Sourced: Fair-trade practices to support sustainable farming communities.",
+  "specs": {},
+  "tags": [
+   "NeoBean",
+   "Shopify Collective"
+  ],
+  "variants": [
+   {
+    "variant_id": "68059353219345",
+    "options": {
+     "coffee roast": "Light",
+     "bag size": "6 oz Sample Bag (10-13 Servings)",
+     "grind size": "Coarse"
+    },
+    "price_cents": 1699,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353219345"
+   },
+   {
+    "variant_id": "68059353252113",
+    "options": {
+     "coffee roast": "Light",
+     "bag size": "6 oz Sample Bag (10-13 Servings)",
+     "grind size": "Medium"
+    },
+    "price_cents": 1699,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353252113"
+   },
+   {
+    "variant_id": "68059353284881",
+    "options": {
+     "coffee roast": "Light",
+     "bag size": "6 oz Sample Bag (10-13 Servings)",
+     "grind size": "Fine"
+    },
+    "price_cents": 1699,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353284881"
+   },
+   {
+    "variant_id": "68059353317649",
+    "options": {
+     "coffee roast": "Light",
+     "bag size": "6 oz Sample Bag (10-13 Servings)",
+     "grind size": "Espresso"
+    },
+    "price_cents": 1699,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353317649"
+   },
+   {
+    "variant_id": "68059353350417",
+    "options": {
+     "coffee roast": "Light",
+     "bag size": "6 oz Sample Bag (10-13 Servings)",
+     "grind size": "Whole Bean"
+    },
+    "price_cents": 1699,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353350417"
+   },
+   {
+    "variant_id": "68059353383185",
+    "options": {
+     "coffee roast": "Light",
+     "bag size": "12 oz Bag (18-22 Servings)",
+     "grind size": "Coarse"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353383185"
+   },
+   {
+    "variant_id": "68059353415953",
+    "options": {
+     "coffee roast": "Light",
+     "bag size": "12 oz Bag (18-22 Servings)",
+     "grind size": "Medium"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353415953"
+   },
+   {
+    "variant_id": "68059353448721",
+    "options": {
+     "coffee roast": "Light",
+     "bag size": "12 oz Bag (18-22 Servings)",
+     "grind size": "Fine"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353448721"
+   },
+   {
+    "variant_id": "68059353481489",
+    "options": {
+     "coffee roast": "Light",
+     "bag size": "12 oz Bag (18-22 Servings)",
+     "grind size": "Espresso"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353481489"
+   },
+   {
+    "variant_id": "68059353514257",
+    "options": {
+     "coffee roast": "Light",
+     "bag size": "12 oz Bag (18-22 Servings)",
+     "grind size": "Whole Bean"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353514257"
+   },
+   {
+    "variant_id": "68059353547025",
+    "options": {
+     "coffee roast": "Light",
+     "bag size": "16 oz Bag (29-35 Servings)",
+     "grind size": "Coarse"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353547025"
+   },
+   {
+    "variant_id": "68059353579793",
+    "options": {
+     "coffee roast": "Light",
+     "bag size": "16 oz Bag (29-35 Servings)",
+     "grind size": "Medium"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353579793"
+   },
+   {
+    "variant_id": "68059353612561",
+    "options": {
+     "coffee roast": "Light",
+     "bag size": "16 oz Bag (29-35 Servings)",
+     "grind size": "Fine"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353612561"
+   },
+   {
+    "variant_id": "68059353645329",
+    "options": {
+     "coffee roast": "Light",
+     "bag size": "16 oz Bag (29-35 Servings)",
+     "grind size": "Espresso"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353645329"
+   },
+   {
+    "variant_id": "68059353678097",
+    "options": {
+     "coffee roast": "Light",
+     "bag size": "16 oz Bag (29-35 Servings)",
+     "grind size": "Whole Bean"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353678097"
+   },
+   {
+    "variant_id": "68059353710865",
+    "options": {
+     "coffee roast": "Medium",
+     "bag size": "6 oz Sample Bag (10-13 Servings)",
+     "grind size": "Coarse"
+    },
+    "price_cents": 1699,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353710865"
+   },
+   {
+    "variant_id": "68059353743633",
+    "options": {
+     "coffee roast": "Medium",
+     "bag size": "6 oz Sample Bag (10-13 Servings)",
+     "grind size": "Medium"
+    },
+    "price_cents": 1699,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353743633"
+   },
+   {
+    "variant_id": "68059353776401",
+    "options": {
+     "coffee roast": "Medium",
+     "bag size": "6 oz Sample Bag (10-13 Servings)",
+     "grind size": "Fine"
+    },
+    "price_cents": 1699,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353776401"
+   },
+   {
+    "variant_id": "68059353809169",
+    "options": {
+     "coffee roast": "Medium",
+     "bag size": "6 oz Sample Bag (10-13 Servings)",
+     "grind size": "Espresso"
+    },
+    "price_cents": 1699,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353809169"
+   },
+   {
+    "variant_id": "68059353841937",
+    "options": {
+     "coffee roast": "Medium",
+     "bag size": "6 oz Sample Bag (10-13 Servings)",
+     "grind size": "Whole Bean"
+    },
+    "price_cents": 1699,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353841937"
+   },
+   {
+    "variant_id": "68059353874705",
+    "options": {
+     "coffee roast": "Medium",
+     "bag size": "12 oz Bag (18-22 Servings)",
+     "grind size": "Coarse"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353874705"
+   },
+   {
+    "variant_id": "68059353907473",
+    "options": {
+     "coffee roast": "Medium",
+     "bag size": "12 oz Bag (18-22 Servings)",
+     "grind size": "Medium"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353907473"
+   },
+   {
+    "variant_id": "68059353940241",
+    "options": {
+     "coffee roast": "Medium",
+     "bag size": "12 oz Bag (18-22 Servings)",
+     "grind size": "Fine"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353940241"
+   },
+   {
+    "variant_id": "68059353973009",
+    "options": {
+     "coffee roast": "Medium",
+     "bag size": "12 oz Bag (18-22 Servings)",
+     "grind size": "Espresso"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059353973009"
+   },
+   {
+    "variant_id": "68059354005777",
+    "options": {
+     "coffee roast": "Medium",
+     "bag size": "12 oz Bag (18-22 Servings)",
+     "grind size": "Whole Bean"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354005777"
+   },
+   {
+    "variant_id": "68059354038545",
+    "options": {
+     "coffee roast": "Medium",
+     "bag size": "16 oz Bag (29-35 Servings)",
+     "grind size": "Coarse"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354038545"
+   },
+   {
+    "variant_id": "68059354071313",
+    "options": {
+     "coffee roast": "Medium",
+     "bag size": "16 oz Bag (29-35 Servings)",
+     "grind size": "Medium"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354071313"
+   },
+   {
+    "variant_id": "68059354104081",
+    "options": {
+     "coffee roast": "Medium",
+     "bag size": "16 oz Bag (29-35 Servings)",
+     "grind size": "Fine"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354104081"
+   },
+   {
+    "variant_id": "68059354136849",
+    "options": {
+     "coffee roast": "Medium",
+     "bag size": "16 oz Bag (29-35 Servings)",
+     "grind size": "Espresso"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354136849"
+   },
+   {
+    "variant_id": "68059354169617",
+    "options": {
+     "coffee roast": "Medium",
+     "bag size": "16 oz Bag (29-35 Servings)",
+     "grind size": "Whole Bean"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354169617"
+   },
+   {
+    "variant_id": "68059354202385",
+    "options": {
+     "coffee roast": "Dark",
+     "bag size": "6 oz Sample Bag (10-13 Servings)",
+     "grind size": "Coarse"
+    },
+    "price_cents": 1699,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354202385"
+   },
+   {
+    "variant_id": "68059354235153",
+    "options": {
+     "coffee roast": "Dark",
+     "bag size": "6 oz Sample Bag (10-13 Servings)",
+     "grind size": "Medium"
+    },
+    "price_cents": 1699,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354235153"
+   },
+   {
+    "variant_id": "68059354267921",
+    "options": {
+     "coffee roast": "Dark",
+     "bag size": "6 oz Sample Bag (10-13 Servings)",
+     "grind size": "Fine"
+    },
+    "price_cents": 1699,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354267921"
+   },
+   {
+    "variant_id": "68059354300689",
+    "options": {
+     "coffee roast": "Dark",
+     "bag size": "6 oz Sample Bag (10-13 Servings)",
+     "grind size": "Espresso"
+    },
+    "price_cents": 1699,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354300689"
+   },
+   {
+    "variant_id": "68059354333457",
+    "options": {
+     "coffee roast": "Dark",
+     "bag size": "6 oz Sample Bag (10-13 Servings)",
+     "grind size": "Whole Bean"
+    },
+    "price_cents": 1699,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354333457"
+   },
+   {
+    "variant_id": "68059354366225",
+    "options": {
+     "coffee roast": "Dark",
+     "bag size": "12 oz Bag (18-22 Servings)",
+     "grind size": "Coarse"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354366225"
+   },
+   {
+    "variant_id": "68059354398993",
+    "options": {
+     "coffee roast": "Dark",
+     "bag size": "12 oz Bag (18-22 Servings)",
+     "grind size": "Medium"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354398993"
+   },
+   {
+    "variant_id": "68059354431761",
+    "options": {
+     "coffee roast": "Dark",
+     "bag size": "12 oz Bag (18-22 Servings)",
+     "grind size": "Fine"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354431761"
+   },
+   {
+    "variant_id": "68059354464529",
+    "options": {
+     "coffee roast": "Dark",
+     "bag size": "12 oz Bag (18-22 Servings)",
+     "grind size": "Espresso"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354464529"
+   },
+   {
+    "variant_id": "68059354497297",
+    "options": {
+     "coffee roast": "Dark",
+     "bag size": "12 oz Bag (18-22 Servings)",
+     "grind size": "Whole Bean"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354497297"
+   },
+   {
+    "variant_id": "68059354530065",
+    "options": {
+     "coffee roast": "Dark",
+     "bag size": "16 oz Bag (29-35 Servings)",
+     "grind size": "Coarse"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354530065"
+   },
+   {
+    "variant_id": "68059354562833",
+    "options": {
+     "coffee roast": "Dark",
+     "bag size": "16 oz Bag (29-35 Servings)",
+     "grind size": "Medium"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354562833"
+   },
+   {
+    "variant_id": "68059354595601",
+    "options": {
+     "coffee roast": "Dark",
+     "bag size": "16 oz Bag (29-35 Servings)",
+     "grind size": "Fine"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354595601"
+   },
+   {
+    "variant_id": "68059354628369",
+    "options": {
+     "coffee roast": "Dark",
+     "bag size": "16 oz Bag (29-35 Servings)",
+     "grind size": "Espresso"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354628369"
+   },
+   {
+    "variant_id": "68059354661137",
+    "options": {
+     "coffee roast": "Dark",
+     "bag size": "16 oz Bag (29-35 Servings)",
+     "grind size": "Whole Bean"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354661137"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee?variant=68059354595601",
+  "source": {
+   "url": "https://coffeebeanshoppe.com/products/ethiopia-single-origin-coffee.js",
+   "fetched_at": "2026-12-08T06:43:42.879849Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "c9dd1a797d0a788d733c68d422fb134b7352225bd7d99603568d03a1057a4f89"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Coffee Bean Shoppe",
+ "errand": "kevin-05",
+ "query": "single origin coffee beans",
+ "listing": {
+  "offer_id": "of-90345d2e1d",
+  "title": "Ethiopia Single-Origin Coffee - Dark / 16 oz Bag (29-35 Servings) / Fine",
+  "store": "Coffee Bean Shoppe",
+  "price_cents": 2999,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery on $70+"
+ },
+ "read_at": "2026-12-08T06:43:42.884418+00:00"
+}

@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-19a70d0deb3d",
+  "title": "Folgers Classic Decaf",
+  "brand": "Gsquare",
+  "store": "gingerfresh.com",
+  "category": "coffee",
+  "description": "",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "46505128919269",
+    "options": {
+     "size": "226 g"
+    },
+    "price_cents": 1249,
+    "available": true,
+    "url": "https://gingerfresh.com/products/folgers-classic-decaf?variant=46505128919269"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": "025500000886",
+  "mpn": null,
+  "url": "https://gingerfresh.com/products/folgers-classic-decaf",
+  "source": {
+   "url": "https://gingerfresh.com/products/folgers-classic-decaf.js",
+   "fetched_at": "2026-12-08T06:43:12.453697Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "0c3b3fa3f4b110ebfe862c208b6c03c41b3199548285fb914a1d4c5f584bf9e4"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Ginger Fresh",
+ "errand": "kevin-05",
+ "query": "fresh roasted coffee beans medium roast",
+ "listing": {
+  "offer_id": "of-b2ab2e5f4a",
+  "title": "Folgers Classic Decaf Instant Coffee Crystals",
+  "store": "Brookshire's",
+  "price_cents": 1099,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 1300,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:43:12.455525+00:00"
+}

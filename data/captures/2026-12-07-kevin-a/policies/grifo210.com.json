@@ -1,0 +1,57 @@
+{
+ "policy": {
+  "store": "grifo210.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": null,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 14,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": [
+    "intimo",
+    "gioielli"
+   ]
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://www.grifo210.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:34:49.880442Z",
+   "raw_sha256": "4c0b432c2f43d79bd27b716ce6d5b25e8cff290f368b85e084799c8faea75809"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://www.grifo210.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:34:49.880834Z",
+   "raw_sha256": "7ea438ad72de97d8cfd8e9709fac1104dc5298c441f0c0d59c5ba79480aab11f"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.free_over_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.window_days": "La richiesta deve avvenire entro 14 giorni dalla data dell\u2019ordine.",
+  "returns.final_sale_tags": "Intimo e gioielli non possono essere resi per motivi di igiene."
+ },
+ "notes": [
+  "Couldn't use return_shipping='30\u20ac (deducted from refund)'; left as the default."
+ ],
+ "verified_at": null
+}

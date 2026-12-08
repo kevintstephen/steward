@@ -1,0 +1,119 @@
+{
+ "product": {
+  "offer_id": "o-2b26af4f8128",
+  "title": "Running Elite T-Shirt",
+  "brand": "Gymshark | We Do Gym",
+  "store": "gymshark.com",
+  "category": "ss tops",
+  "description": "LOOK SICK. RUN FAST.The kit that makes every run feel like race day, with premium materials that look good and perform even better. Sweat-wicking tech keeps you cool &amp;amp; dry Ultra-lightweight for zero distractions Perforated holes for ventilation Reflective trims &amp;amp; logos for increased visibility in the dark Distraction-free seams to keep your focus where you need it SIZE &amp;amp; FIT Regular fit Model is 5&apos;10&quot; and wears size M MATERIALS &amp;amp; CARE90% Recycled Polyester, 10% ElastaneSKU: A5C2J-NC0S",
+  "specs": {
+   "color": "brown"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "A5C2J-NC0S",
+    "options": {
+     "size": "xs"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-elite-reg-fit-t-shirt-ss-tops-brown-aw26?srsltid=AYCX9vL2YZLLLy0fCPIZqs2bGmznZ4sTlg9-nxJjS0imafAl5yQNPXsT9kQ"
+   },
+   {
+    "variant_id": "A5C2J-NC0S-2",
+    "options": {
+     "size": "s"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-elite-reg-fit-t-shirt-ss-tops-brown-aw26?srsltid=AYCX9vL2YZLLLy0fCPIZqs2bGmznZ4sTlg9-nxJjS0imafAl5yQNPXsT9kQ"
+   },
+   {
+    "variant_id": "A5C2J-NC0S-3",
+    "options": {
+     "size": "m"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-elite-reg-fit-t-shirt-ss-tops-brown-aw26?srsltid=AYCX9vL2YZLLLy0fCPIZqs2bGmznZ4sTlg9-nxJjS0imafAl5yQNPXsT9kQ"
+   },
+   {
+    "variant_id": "A5C2J-NC0S-4",
+    "options": {
+     "size": "l"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-elite-reg-fit-t-shirt-ss-tops-brown-aw26?srsltid=AYCX9vL2YZLLLy0fCPIZqs2bGmznZ4sTlg9-nxJjS0imafAl5yQNPXsT9kQ"
+   },
+   {
+    "variant_id": "A5C2J-NC0S-5",
+    "options": {
+     "size": "xl"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-elite-reg-fit-t-shirt-ss-tops-brown-aw26?srsltid=AYCX9vL2YZLLLy0fCPIZqs2bGmznZ4sTlg9-nxJjS0imafAl5yQNPXsT9kQ"
+   },
+   {
+    "variant_id": "A5C2J-NC0S-6",
+    "options": {
+     "size": "xxl"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-elite-reg-fit-t-shirt-ss-tops-brown-aw26?srsltid=AYCX9vL2YZLLLy0fCPIZqs2bGmznZ4sTlg9-nxJjS0imafAl5yQNPXsT9kQ"
+   },
+   {
+    "variant_id": "A5C2J-NC0S-7",
+    "options": {
+     "size": "3xl"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-elite-reg-fit-t-shirt-ss-tops-brown-aw26?srsltid=AYCX9vL2YZLLLy0fCPIZqs2bGmznZ4sTlg9-nxJjS0imafAl5yQNPXsT9kQ"
+   }
+  ],
+  "rating": 4.0,
+  "review_count": 4,
+  "reviews": [
+   {
+    "rating": 5.0,
+    "text": "Lovely top and colour, brought for my boyfriend and he says it\u2019s great for running!"
+   },
+   {
+    "rating": 5.0,
+    "text": "the fit was amazing. It looks so aesthetically pleasing whilst working out"
+   }
+  ],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.gymshark.com/products/gymshark-running-elite-reg-fit-t-shirt-ss-tops-brown-aw26?srsltid=AYCX9vL2YZLLLy0fCPIZqs2bGmznZ4sTlg9-nxJjS0imafAl5yQNPXsT9kQ",
+  "source": {
+   "url": "https://www.gymshark.com/products/gymshark-running-elite-reg-fit-t-shirt-ss-tops-brown-aw26?srsltid=AYCX9vL2YZLLLy0fCPIZqs2bGmznZ4sTlg9-nxJjS0imafAl5yQNPXsT9kQ",
+   "fetched_at": "2026-12-08T06:36:08.767836Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "f08775a4f104be5624c756c49e46e5780117a7872cc0598791e38c9003f4da4e"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Gymshark",
+ "errand": "kevin-03",
+ "query": "mens running t shirt breathable",
+ "listing": {
+  "offer_id": "of-1db3e772ca",
+  "title": "Mens Gymshark Running Elite T-Shirt",
+  "store": "Gymshark",
+  "price_cents": 7000,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery on $75+"
+ },
+ "read_at": "2026-12-08T06:36:08.803743+00:00"
+}

@@ -1,0 +1,654 @@
+{
+ "product": {
+  "offer_id": "o-0eb8cf755a1b",
+  "title": "M's Run All Day Tee",
+  "brand": "Janji",
+  "store": "janji.com",
+  "category": "Tees",
+  "description": "Optimal for high-sweat efforts, the superlight Run All Day Tee dries exceptionally fast to ensure cling-free comfort during high-output movement. Three-point reflective details keep you visible at night and won\u2019t be obstructed by a pack or vest. Features High-speed drying for maximal comfort Ultra fast-drying, moisture-wicking fabric keeps you dry and comfortable, even when the weather is anything but Cling-resistant fit Designed to resist cling even when soaked with sweat Quick-dry to its core Excellent moisture dispersal for sweat-wicking performance Unhindered movement Flatlock seaming and minimal neckline prevent chafing for comfort through high-output movement Stink-free bliss HeiQ\u00ae Fresh odor control treatment keeps you smelling fresh through all-day adventures Sun protection UPF 25 sun protection Stay seen Janji signature reflective logo on front hem + \u201cwatermark\u201d reflectivity on back increase visibility in low light",
+  "specs": {},
+  "tags": [
+   "active",
+   "COLLECTION-FW26",
+   "fall-2026",
+   "filter-men",
+   "hi-vis-26",
+   "nu-order",
+   "summer-restock",
+   "Tops"
+  ],
+  "variants": [
+   {
+    "variant_id": "52881840210283",
+    "options": {
+     "color": "Midnight",
+     "size": "XS"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52881840210283"
+   },
+   {
+    "variant_id": "40998882246739",
+    "options": {
+     "color": "Midnight",
+     "size": "S"
+    },
+    "price_cents": 6400,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=40998882246739"
+   },
+   {
+    "variant_id": "40998882279507",
+    "options": {
+     "color": "Midnight",
+     "size": "M"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=40998882279507"
+   },
+   {
+    "variant_id": "40998882312275",
+    "options": {
+     "color": "Midnight",
+     "size": "L"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=40998882312275"
+   },
+   {
+    "variant_id": "40998882345043",
+    "options": {
+     "color": "Midnight",
+     "size": "XL"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=40998882345043"
+   },
+   {
+    "variant_id": "52881840243051",
+    "options": {
+     "color": "Midnight",
+     "size": "XXL"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52881840243051"
+   },
+   {
+    "variant_id": "52929167950187",
+    "options": {
+     "color": "Mist",
+     "size": "XS"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929167950187"
+   },
+   {
+    "variant_id": "52929167982955",
+    "options": {
+     "color": "Mist",
+     "size": "S"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929167982955"
+   },
+   {
+    "variant_id": "52929168015723",
+    "options": {
+     "color": "Mist",
+     "size": "M"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929168015723"
+   },
+   {
+    "variant_id": "52929168048491",
+    "options": {
+     "color": "Mist",
+     "size": "L"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929168048491"
+   },
+   {
+    "variant_id": "52929168081259",
+    "options": {
+     "color": "Mist",
+     "size": "XL"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929168081259"
+   },
+   {
+    "variant_id": "52929168114027",
+    "options": {
+     "color": "Mist",
+     "size": "XXL"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929168114027"
+   },
+   {
+    "variant_id": "52929167360363",
+    "options": {
+     "color": "Tidal",
+     "size": "XS"
+    },
+    "price_cents": 6400,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929167360363"
+   },
+   {
+    "variant_id": "52929167393131",
+    "options": {
+     "color": "Tidal",
+     "size": "S"
+    },
+    "price_cents": 6400,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929167393131"
+   },
+   {
+    "variant_id": "52929167425899",
+    "options": {
+     "color": "Tidal",
+     "size": "M"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929167425899"
+   },
+   {
+    "variant_id": "52929167458667",
+    "options": {
+     "color": "Tidal",
+     "size": "L"
+    },
+    "price_cents": 6400,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929167458667"
+   },
+   {
+    "variant_id": "52929167491435",
+    "options": {
+     "color": "Tidal",
+     "size": "XL"
+    },
+    "price_cents": 6400,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929167491435"
+   },
+   {
+    "variant_id": "52929167524203",
+    "options": {
+     "color": "Tidal",
+     "size": "XXL"
+    },
+    "price_cents": 6400,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929167524203"
+   },
+   {
+    "variant_id": "52929167753579",
+    "options": {
+     "color": "Andromeda",
+     "size": "XS"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929167753579"
+   },
+   {
+    "variant_id": "52929167786347",
+    "options": {
+     "color": "Andromeda",
+     "size": "S"
+    },
+    "price_cents": 6400,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929167786347"
+   },
+   {
+    "variant_id": "52929167819115",
+    "options": {
+     "color": "Andromeda",
+     "size": "M"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929167819115"
+   },
+   {
+    "variant_id": "52929167851883",
+    "options": {
+     "color": "Andromeda",
+     "size": "L"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929167851883"
+   },
+   {
+    "variant_id": "52929167884651",
+    "options": {
+     "color": "Andromeda",
+     "size": "XL"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929167884651"
+   },
+   {
+    "variant_id": "52929167917419",
+    "options": {
+     "color": "Andromeda",
+     "size": "XXL"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=52929167917419"
+   },
+   {
+    "variant_id": "53678637678955",
+    "options": {
+     "color": "Leaf",
+     "size": "XS"
+    },
+    "price_cents": 6400,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678637678955"
+   },
+   {
+    "variant_id": "53678637711723",
+    "options": {
+     "color": "Leaf",
+     "size": "S"
+    },
+    "price_cents": 6400,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678637711723"
+   },
+   {
+    "variant_id": "53678637744491",
+    "options": {
+     "color": "Leaf",
+     "size": "M"
+    },
+    "price_cents": 6400,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678637744491"
+   },
+   {
+    "variant_id": "53678637777259",
+    "options": {
+     "color": "Leaf",
+     "size": "L"
+    },
+    "price_cents": 6400,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678637777259"
+   },
+   {
+    "variant_id": "53678637810027",
+    "options": {
+     "color": "Leaf",
+     "size": "XL"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678637810027"
+   },
+   {
+    "variant_id": "53678637842795",
+    "options": {
+     "color": "Leaf",
+     "size": "XXL"
+    },
+    "price_cents": 6400,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678637842795"
+   },
+   {
+    "variant_id": "53833108947307",
+    "options": {
+     "color": "Ruins Hi-Vis Midnight",
+     "size": "XS"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53833108947307"
+   },
+   {
+    "variant_id": "53833108980075",
+    "options": {
+     "color": "Ruins Hi-Vis Midnight",
+     "size": "S"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53833108980075"
+   },
+   {
+    "variant_id": "53833109012843",
+    "options": {
+     "color": "Ruins Hi-Vis Midnight",
+     "size": "M"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53833109012843"
+   },
+   {
+    "variant_id": "53833109045611",
+    "options": {
+     "color": "Ruins Hi-Vis Midnight",
+     "size": "L"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53833109045611"
+   },
+   {
+    "variant_id": "53833109078379",
+    "options": {
+     "color": "Ruins Hi-Vis Midnight",
+     "size": "XL"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53833109078379"
+   },
+   {
+    "variant_id": "53833109111147",
+    "options": {
+     "color": "Ruins Hi-Vis Midnight",
+     "size": "XXL"
+    },
+    "price_cents": 7000,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53833109111147"
+   },
+   {
+    "variant_id": "53833105473899",
+    "options": {
+     "color": "Shadow Runner Hi-Vis Mist",
+     "size": "XS"
+    },
+    "price_cents": 7000,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53833105473899"
+   },
+   {
+    "variant_id": "53833105506667",
+    "options": {
+     "color": "Shadow Runner Hi-Vis Mist",
+     "size": "S"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53833105506667"
+   },
+   {
+    "variant_id": "53833105539435",
+    "options": {
+     "color": "Shadow Runner Hi-Vis Mist",
+     "size": "M"
+    },
+    "price_cents": 7000,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53833105539435"
+   },
+   {
+    "variant_id": "53833105572203",
+    "options": {
+     "color": "Shadow Runner Hi-Vis Mist",
+     "size": "L"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53833105572203"
+   },
+   {
+    "variant_id": "53833105604971",
+    "options": {
+     "color": "Shadow Runner Hi-Vis Mist",
+     "size": "XL"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53833105604971"
+   },
+   {
+    "variant_id": "53833105637739",
+    "options": {
+     "color": "Shadow Runner Hi-Vis Mist",
+     "size": "XXL"
+    },
+    "price_cents": 7000,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53833105637739"
+   },
+   {
+    "variant_id": "53678652850539",
+    "options": {
+     "color": "Ruins Tidal",
+     "size": "XS"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678652850539"
+   },
+   {
+    "variant_id": "53678652883307",
+    "options": {
+     "color": "Ruins Tidal",
+     "size": "S"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678652883307"
+   },
+   {
+    "variant_id": "53678652916075",
+    "options": {
+     "color": "Ruins Tidal",
+     "size": "M"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678652916075"
+   },
+   {
+    "variant_id": "53678652948843",
+    "options": {
+     "color": "Ruins Tidal",
+     "size": "L"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678652948843"
+   },
+   {
+    "variant_id": "53678652981611",
+    "options": {
+     "color": "Ruins Tidal",
+     "size": "XL"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678652981611"
+   },
+   {
+    "variant_id": "53678653014379",
+    "options": {
+     "color": "Ruins Tidal",
+     "size": "XXL"
+    },
+    "price_cents": 7000,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678653014379"
+   },
+   {
+    "variant_id": "53678653047147",
+    "options": {
+     "color": "Shadow Runner Andromeda",
+     "size": "XS"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678653047147"
+   },
+   {
+    "variant_id": "53893043552619",
+    "options": {
+     "color": "Fells",
+     "size": "XS"
+    },
+    "price_cents": 3500,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53893043552619"
+   },
+   {
+    "variant_id": "53678653079915",
+    "options": {
+     "color": "Shadow Runner Andromeda",
+     "size": "S"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678653079915"
+   },
+   {
+    "variant_id": "53893043585387",
+    "options": {
+     "color": "Fells",
+     "size": "S"
+    },
+    "price_cents": 3500,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53893043585387"
+   },
+   {
+    "variant_id": "53678653112683",
+    "options": {
+     "color": "Shadow Runner Andromeda",
+     "size": "M"
+    },
+    "price_cents": 7000,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678653112683"
+   },
+   {
+    "variant_id": "53893043618155",
+    "options": {
+     "color": "Fells",
+     "size": "M"
+    },
+    "price_cents": 3500,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53893043618155"
+   },
+   {
+    "variant_id": "53678653145451",
+    "options": {
+     "color": "Shadow Runner Andromeda",
+     "size": "L"
+    },
+    "price_cents": 7000,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678653145451"
+   },
+   {
+    "variant_id": "53893043650923",
+    "options": {
+     "color": "Fells",
+     "size": "L"
+    },
+    "price_cents": 3500,
+    "available": true,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53893043650923"
+   },
+   {
+    "variant_id": "53678653178219",
+    "options": {
+     "color": "Shadow Runner Andromeda",
+     "size": "XL"
+    },
+    "price_cents": 7000,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678653178219"
+   },
+   {
+    "variant_id": "53893043683691",
+    "options": {
+     "color": "Fells",
+     "size": "XL"
+    },
+    "price_cents": 3500,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53893043683691"
+   },
+   {
+    "variant_id": "53678653210987",
+    "options": {
+     "color": "Shadow Runner Andromeda",
+     "size": "XXL"
+    },
+    "price_cents": 7000,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53678653210987"
+   },
+   {
+    "variant_id": "53893043716459",
+    "options": {
+     "color": "Fells",
+     "size": "XXL"
+    },
+    "price_cents": 3500,
+    "available": false,
+    "url": "https://janji.com/products/ms-run-all-day-tee?variant=53893043716459"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://janji.com/products/ms-run-all-day-tee?currency=USD&country=US&variant=52929167393131&stkn=d384b7fb9480&srsltid=AY6E960sux7oACig7J7QoUEBYA98PhzVgcHRlF4bKnHeu9Y_brgN2SFXLak",
+  "source": {
+   "url": "https://janji.com/products/ms-run-all-day-tee.js",
+   "fetched_at": "2026-12-08T06:35:19.371397Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "9624cd120f4a1cf80597e70e86208691d486786f9463f65cf28af46e2e431634"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Janji",
+ "errand": "kevin-03",
+ "query": "mens running t shirt breathable",
+ "listing": {
+  "offer_id": "of-fec71e260a",
+  "title": "Janji Men's Run All Day Tee",
+  "store": "Janji",
+  "price_cents": 6400,
+  "url": "",
+  "rating": 4.6,
+  "review_count": 153,
+  "sponsored": false,
+  "snippet": "Free delivery on $100+"
+ },
+ "read_at": "2026-12-08T06:35:19.377511+00:00"
+}

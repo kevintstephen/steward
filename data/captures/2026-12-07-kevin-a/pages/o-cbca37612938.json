@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-cbca37612938",
+  "title": "Adizero Archive Running Tee",
+  "brand": "adidas",
+  "store": "zappos.com",
+  "category": "Shirts &amp; Tops",
+  "description": "&lt;strong&gt;The primary materials that compose this product contain a minimum of 20 percent recycled content.&lt;/strong&gt;",
+  "specs": {
+   "color": "Black/Bold Green"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "10047587",
+    "options": {},
+    "price_cents": 3500,
+    "available": true,
+    "url": "https://www.zappos.com/p/mens-adidas-adizero-archive-running-tee-black-bold-green/product/10047587/color/815444"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.zappos.com/p/mens-adidas-adizero-archive-running-tee-black-bold-green/product/10047587/color/815444?utm_medium=fpa&utm_campaign=free_listings",
+  "source": {
+   "url": "https://www.zappos.com/p/mens-adidas-adizero-archive-running-tee-black-bold-green/product/10047587/color/815444?utm_medium=fpa&utm_campaign=free_listings",
+   "fetched_at": "2026-12-08T06:37:16.808323Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "8e1d586268d24ea1766ceae2c00d613dd45ad8789a5ff1ca524c99129e339399"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Zappos.com",
+ "errand": "kevin-03",
+ "query": "climacool running shirt men",
+ "listing": {
+  "offer_id": "of-ad34ef672b",
+  "title": "adidas Mens Adizero Archive Running T-shirt",
+  "store": "Zappos.com",
+  "price_cents": 3500,
+  "url": "",
+  "rating": 4.7,
+  "review_count": 25,
+  "sponsored": false,
+  "snippet": "Free delivery by Thu; 30% OFF"
+ },
+ "read_at": "2026-12-08T06:37:16.830937+00:00"
+}

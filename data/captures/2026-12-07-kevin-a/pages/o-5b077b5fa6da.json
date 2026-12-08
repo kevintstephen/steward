@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-5b077b5fa6da",
+  "title": "Coffee",
+  "brand": "",
+  "store": "south-street-souvlaki.com",
+  "category": "Beverages",
+  "description": "",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "default",
+    "options": {},
+    "price_cents": 200,
+    "available": true,
+    "url": "https://south-street-souvlaki.com/coffee/"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://south-street-souvlaki.com/coffee/",
+  "source": {
+   "url": "https://south-street-souvlaki.com/coffee/",
+   "fetched_at": "2026-12-08T06:42:33.462507Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "481ac2a67a54636e2484e5457ab0ce8d56486460d88c67434ff4afdb2992cacd"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "South Street Souvlaki",
+ "errand": "kevin-05",
+ "query": "fresh roasted coffee beans medium roast",
+ "listing": {
+  "offer_id": "of-24cbfd64b9",
+  "title": "Coffee",
+  "store": "South Street Souvlaki",
+  "price_cents": 200,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:42:33.465490+00:00"
+}

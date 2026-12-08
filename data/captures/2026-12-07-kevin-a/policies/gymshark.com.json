@@ -1,0 +1,46 @@
+{
+ "policy": {
+  "store": "gymshark.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": 7500,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": []
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "shipping",
+   "url": "https://www.gymshark.com/pages/gifting",
+   "fetched_at": "2026-12-08T06:37:49.257832Z",
+   "raw_sha256": "a99c520cdbe455816a73d589faa6d4a03541df5b277722d3d2381233639c6241"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.window_days",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale",
+  "returns.final_sale_tags",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "shipping.free_over_cents": "Free standard shipping on orders over $75"
+ },
+ "notes": [],
+ "verified_at": null
+}

@@ -1,0 +1,89 @@
+{
+ "product": {
+  "offer_id": "o-da72f27ffb55",
+  "title": "Kids Relaxed Easy Shorts",
+  "brand": "Gap",
+  "store": "gap.com",
+  "category": "",
+  "description": "Stretch twill cotton easy-on shorts in a relaxed fit. Elasticized waist with drawcords. Side slant pockets, back patch pockets. Made with 98% regenerative cotton which is grown using holistic agricultural practices that improve soil health, climate resilience, water retention, and local biodiversity. This product was made in a factory that invests in gender equity and women\u2019s empowerment through RISE. Learn more at gapinc.com/equity. Product #887319",
+  "specs": {
+   "color": "Iconic khaki"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "8873190321104",
+    "options": {},
+    "price_cents": 2600,
+    "available": true,
+    "url": "https://www.gap.com/browse/product.do?pid=8873190321104"
+   },
+   {
+    "variant_id": "8873190321108",
+    "options": {},
+    "price_cents": 2600,
+    "available": true,
+    "url": "https://www.gap.com/browse/product.do?pid=8873190321108"
+   },
+   {
+    "variant_id": "8873190321107",
+    "options": {},
+    "price_cents": 2600,
+    "available": true,
+    "url": "https://www.gap.com/browse/product.do?pid=8873190321107"
+   },
+   {
+    "variant_id": "8873190321106",
+    "options": {},
+    "price_cents": 2600,
+    "available": true,
+    "url": "https://www.gap.com/browse/product.do?pid=8873190321106"
+   },
+   {
+    "variant_id": "8873190321105",
+    "options": {},
+    "price_cents": 2600,
+    "available": true,
+    "url": "https://www.gap.com/browse/product.do?pid=8873190321105"
+   },
+   {
+    "variant_id": "8873190321109",
+    "options": {},
+    "price_cents": 2600,
+    "available": true,
+    "url": "https://www.gap.com/browse/product.do?pid=8873190321109"
+   }
+  ],
+  "rating": 4.65,
+  "review_count": 31,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.gap.com/browse/product.do?pid=887319032&vid=1&tid=gpns000044",
+  "source": {
+   "url": "https://www.gap.com/browse/product.do?pid=887319032&vid=1&tid=gpns000044",
+   "fetched_at": "2026-12-08T06:30:40.277170Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "1e2043e35aa1a22c937c3705eacfaa7438647d8b2cb96b23d4d11b9743471c53"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Gap",
+ "errand": "kevin-01",
+ "query": "mens 5 inch running shorts with liner",
+ "listing": {
+  "offer_id": "of-ce74378b7e",
+  "title": "Boys' Relaxed Easy Shorts by Gap",
+  "store": "Gap",
+  "price_cents": 2600,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 98,
+  "sponsored": false,
+  "snippet": "13% OFF"
+ },
+ "read_at": "2026-12-08T06:30:40.312473+00:00"
+}

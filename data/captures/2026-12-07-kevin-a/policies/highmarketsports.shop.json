@@ -1,0 +1,55 @@
+{
+ "policy": {
+  "store": "highmarketsports.shop",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": null,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": [
+    "sale items",
+    "gift cards"
+   ]
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://highmarketsports.shop/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:44:29.883958Z",
+   "raw_sha256": "a2fa329dced15e7f73a5de94e95213b58c00b6258e72e8ff591efcc41e8fe700"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://highmarketsports.shop/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:44:29.884559Z",
+   "raw_sha256": "5e00d7eaae06032ac1eb4384184bc1c058717d885c47c9a72063da65d0870bbf"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.free_over_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.window_days": "We have a 30-day return policy, which means you have 30 days after receiving your item to request a return.",
+  "returns.final_sale_tags": "Unfortunately, we cannot accept returns on sale items or gift cards."
+ },
+ "notes": [],
+ "verified_at": null
+}

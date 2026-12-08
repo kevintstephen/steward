@@ -1,0 +1,52 @@
+{
+ "policy": {
+  "store": "ninjatransfers.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": 7500,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": []
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://www.ninjatransfers.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:38:01.266136Z",
+   "raw_sha256": "dac585e67794077b713fd91454f006c762d29818f6bc42a5e9f0c51201daa104"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://www.ninjatransfers.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:38:01.267006Z",
+   "raw_sha256": "7a311e2ad66d831ff8838499bbf8bddcdef0bd4ba675e2d67d08da39aab3b6bf"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.window_days",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale",
+  "returns.final_sale_tags",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "shipping.free_over_cents": "Free Shipping on orders over $75"
+ },
+ "notes": [],
+ "verified_at": null
+}

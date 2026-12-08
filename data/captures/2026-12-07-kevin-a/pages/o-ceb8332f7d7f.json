@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-ceb8332f7d7f",
+  "title": "NWT Columbia Polo Shirt Black 30UPF Rated Omni Wick Mens Sz S Old Money Preppy",
+  "brand": "Columbia",
+  "store": "poshmark.com",
+  "category": "Men&lt;Shirts&lt;Polos",
+  "description": "NWT Columbia Polo Shirt Black 30UPF Rated Omni Wick Mens Sz S Old Money Preppy columbia black polo shirt. textured weave, knit collar. columbia logo embroidered on left breast. short sleeves and small side slits/vents. poly, machine wash and dry. new with tags, no found flaws. mens size s/small. chest 42&quot; sleeve 9&quot; length 28&quot; shoulders 17.5&quot; shirt fits in with gorpcore, old money, whimsigoth, preppy, streetwear, quiet luxury, clean boy, minimalist, eclectic grandpa and dark academia.",
+  "specs": {
+   "color": "Black"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "6aec8fc8f314c23fb2c76ada",
+    "options": {},
+    "price_cents": 2000,
+    "available": true,
+    "url": "https://poshmark.com/listing/NWT-Columbia-Polo-Shirt-Black-30UPF-Rated-Omni-Wick-Mens-Sz-S-Old-Money-Preppy-6aec8fc8f314c23fb2c76ada"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://poshmark.com/listing/NWT-Columbia-Polo-Shirt-Black-30UPF-Rated-Omni-Wick-Mens-Sz-S-Old-Money-Preppy-6aec8fc8f314c23fb2c76ada?srsltid=AYCX9vIAfhpVswTTc3ywomJuztBTfjUR_VG7EUUsTfk1dqZps7qKD95TIUA#utm_source=gdm_unpaid",
+  "source": {
+   "url": "https://poshmark.com/listing/NWT-Columbia-Polo-Shirt-Black-30UPF-Rated-Omni-Wick-Mens-Sz-S-Old-Money-Preppy-6aec8fc8f314c23fb2c76ada?srsltid=AYCX9vIAfhpVswTTc3ywomJuztBTfjUR_VG7EUUsTfk1dqZps7qKD95TIUA#utm_source=gdm_unpaid",
+   "fetched_at": "2026-12-08T06:33:51.720731Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "83446f77ad61c2e6bea274d68131d169890c350db6119f41b65d329cff2c51d6"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Poshmark",
+ "errand": "kevin-02",
+ "query": "estate rib quarter zip",
+ "listing": {
+  "offer_id": "of-8112d662e4",
+  "title": "Columbia Men's Utilizer Polo",
+  "store": "Zappos.com",
+  "price_cents": 4500,
+  "url": "",
+  "rating": 3.1,
+  "review_count": 881,
+  "sponsored": false,
+  "snippet": "Free delivery by Thu; 10% OFF"
+ },
+ "read_at": "2026-12-08T06:33:51.749041+00:00"
+}

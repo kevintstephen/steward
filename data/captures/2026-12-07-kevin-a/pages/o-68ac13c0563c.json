@@ -1,0 +1,228 @@
+{
+ "product": {
+  "offer_id": "o-68ac13c0563c",
+  "title": "Brooks Atmosphere Short Sleeve 3.0",
+  "brand": "Brooks",
+  "store": "fit2run.com",
+  "category": "Apparel",
+  "description": "Brooks Atmosphere Short Sleeve 3.0",
+  "specs": {},
+  "tags": [
+   "in-stock",
+   "WB26"
+  ],
+  "variants": [
+   {
+    "variant_id": "49990288769333",
+    "options": {
+     "color": "Setting Stripe",
+     "size": "Small"
+    },
+    "price_cents": 2498,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=49990288769333"
+   },
+   {
+    "variant_id": "49990288802101",
+    "options": {
+     "color": "Setting Stripe",
+     "size": "Medium"
+    },
+    "price_cents": 2498,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=49990288802101"
+   },
+   {
+    "variant_id": "49990288834869",
+    "options": {
+     "color": "Setting Stripe",
+     "size": "Large"
+    },
+    "price_cents": 2498,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=49990288834869"
+   },
+   {
+    "variant_id": "49990288867637",
+    "options": {
+     "color": "Setting Stripe",
+     "size": "XLarge"
+    },
+    "price_cents": 2498,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=49990288867637"
+   },
+   {
+    "variant_id": "50222957461813",
+    "options": {
+     "color": "Black",
+     "size": "Large"
+    },
+    "price_cents": 2498,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=50222957461813"
+   },
+   {
+    "variant_id": "50222957429045",
+    "options": {
+     "color": "Black",
+     "size": "Medium"
+    },
+    "price_cents": 2498,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=50222957429045"
+   },
+   {
+    "variant_id": "50222957396277",
+    "options": {
+     "color": "Black",
+     "size": "Small"
+    },
+    "price_cents": 2498,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=50222957396277"
+   },
+   {
+    "variant_id": "50222957494581",
+    "options": {
+     "color": "Black",
+     "size": "XLarge"
+    },
+    "price_cents": 2498,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=50222957494581"
+   },
+   {
+    "variant_id": "50368389185845",
+    "options": {
+     "color": "Black",
+     "size": "XXLarge"
+    },
+    "price_cents": 2498,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=50368389185845"
+   },
+   {
+    "variant_id": "50368389218613",
+    "options": {
+     "color": "Smoke - Shadow Stripe",
+     "size": "Small"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=50368389218613"
+   },
+   {
+    "variant_id": "50368389251381",
+    "options": {
+     "color": "Smoke - Shadow Stripe",
+     "size": "Medium"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=50368389251381"
+   },
+   {
+    "variant_id": "50368389284149",
+    "options": {
+     "color": "Smoke - Shadow Stripe",
+     "size": "Large"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=50368389284149"
+   },
+   {
+    "variant_id": "50368389316917",
+    "options": {
+     "color": "Smoke - Shadow Stripe",
+     "size": "XLarge"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=50368389316917"
+   },
+   {
+    "variant_id": "50368389611829",
+    "options": {
+     "color": "Neo Blue",
+     "size": "Small"
+    },
+    "price_cents": 3498,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=50368389611829"
+   },
+   {
+    "variant_id": "50368389644597",
+    "options": {
+     "color": "Neo Blue",
+     "size": "Medium"
+    },
+    "price_cents": 3498,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=50368389644597"
+   },
+   {
+    "variant_id": "50368389677365",
+    "options": {
+     "color": "Neo Blue",
+     "size": "Large"
+    },
+    "price_cents": 3498,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=50368389677365"
+   },
+   {
+    "variant_id": "50368389710133",
+    "options": {
+     "color": "Neo Blue",
+     "size": "XLarge"
+    },
+    "price_cents": 3498,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=50368389710133"
+   },
+   {
+    "variant_id": "50368389775669",
+    "options": {
+     "color": "Neo Blue",
+     "size": "XXLarge"
+    },
+    "price_cents": 3498,
+    "available": false,
+    "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=50368389775669"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens?variant=50368389251381&srsltid=AYCX9vKzWGKvKq12ZPv1VN8s8-PFgrNBVrnRw1ne3FGDtCPMYsqHJL892QQ",
+  "source": {
+   "url": "https://www.fit2run.com/products/brooks-atmosphere-short-sleeve-3-0-mens.js",
+   "fetched_at": "2026-12-08T06:35:35.508427Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "738564aae623eb33f03c96ba5fdb85429e7d3ba1d332071621ba82adbbc523d8"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Fit2Run, The Runner's Superstore",
+ "errand": "kevin-03",
+ "query": "mens running t shirt breathable",
+ "listing": {
+  "offer_id": "of-ebc180d771",
+  "title": "Brooks Men's Atmosphere Short Sleeve 3.0",
+  "store": "RunUnited",
+  "price_cents": 3000,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 11,
+  "sponsored": false,
+  "snippet": "Free delivery; 40% OFF"
+ },
+ "read_at": "2026-12-08T06:35:35.511203+00:00"
+}

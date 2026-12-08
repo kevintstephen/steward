@@ -1,0 +1,651 @@
+{
+ "product": {
+  "offer_id": "o-5a151805fca6",
+  "title": "Core Ultra-Soft Everyday Athletic Tee",
+  "brand": "Gohaus",
+  "store": "gohaus.com",
+  "category": "",
+  "description": "Your new daily essential tee for the gym, casual wear, or a date. Basically for whatever you need. Engineered with our custom soft hybrid performance fabric, this tee feels like your pillowcase after you flip it over, but it's built for performance. The slim-standard fit flatters without clinging, while sweat-wicking and anti-odor tech keeps you cool and fresh from gym floor to street. Model is 5\u201811, 170lbs and wears size Medium. Fabric 45% Rayon/35% Nylon/18% Spandex, 185gsm, Anti-Odor. Care Instructions Machine wash cold with like colors. Tumble dry low. Items purchased with Wait & Save are made to order, paid for today, with shipping estimated on the listed date. You may cancel or change a pre-order within 7 days of placing your order through the HAUS Support Hub. After that, factory production on your order has begun and cannot be canceled or changed.",
+  "specs": {},
+  "tags": [
+   "bundle_product",
+   "HAUS_CORE_VOLUME1",
+   "Split-Colors",
+   "TryNowAutomated"
+  ],
+  "variants": [
+   {
+    "variant_id": "44776782594221",
+    "options": {
+     "color": "Black",
+     "size": "Small"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776782594221"
+   },
+   {
+    "variant_id": "44776782626989",
+    "options": {
+     "color": "Black",
+     "size": "Medium"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776782626989"
+   },
+   {
+    "variant_id": "44776782659757",
+    "options": {
+     "color": "Black",
+     "size": "Large"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776782659757"
+   },
+   {
+    "variant_id": "44776782692525",
+    "options": {
+     "color": "Black",
+     "size": "XL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776782692525"
+   },
+   {
+    "variant_id": "44776782725293",
+    "options": {
+     "color": "Black",
+     "size": "XXL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776782725293"
+   },
+   {
+    "variant_id": "44776787542189",
+    "options": {
+     "color": "White",
+     "size": "Small"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787542189"
+   },
+   {
+    "variant_id": "44776787574957",
+    "options": {
+     "color": "White",
+     "size": "Medium"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787574957"
+   },
+   {
+    "variant_id": "44776787607725",
+    "options": {
+     "color": "White",
+     "size": "Large"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787607725"
+   },
+   {
+    "variant_id": "44776787640493",
+    "options": {
+     "color": "White",
+     "size": "XL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787640493"
+   },
+   {
+    "variant_id": "44776787673261",
+    "options": {
+     "color": "White",
+     "size": "XXL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787673261"
+   },
+   {
+    "variant_id": "44776782758061",
+    "options": {
+     "color": "Charcoal Grey",
+     "size": "Small"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776782758061"
+   },
+   {
+    "variant_id": "44776782790829",
+    "options": {
+     "color": "Charcoal Grey",
+     "size": "Medium"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776782790829"
+   },
+   {
+    "variant_id": "44776782823597",
+    "options": {
+     "color": "Charcoal Grey",
+     "size": "Large"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776782823597"
+   },
+   {
+    "variant_id": "44776782856365",
+    "options": {
+     "color": "Charcoal Grey",
+     "size": "XL"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776782856365"
+   },
+   {
+    "variant_id": "44776782889133",
+    "options": {
+     "color": "Charcoal Grey",
+     "size": "XXL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776782889133"
+   },
+   {
+    "variant_id": "44776786886829",
+    "options": {
+     "color": "Light Blue",
+     "size": "Small"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776786886829"
+   },
+   {
+    "variant_id": "44776786919597",
+    "options": {
+     "color": "Light Blue",
+     "size": "Medium"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776786919597"
+   },
+   {
+    "variant_id": "44776786952365",
+    "options": {
+     "color": "Light Blue",
+     "size": "Large"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776786952365"
+   },
+   {
+    "variant_id": "44776786985133",
+    "options": {
+     "color": "Light Blue",
+     "size": "XL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776786985133"
+   },
+   {
+    "variant_id": "44776787017901",
+    "options": {
+     "color": "Light Blue",
+     "size": "XXL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787017901"
+   },
+   {
+    "variant_id": "44776787050669",
+    "options": {
+     "color": "Moss",
+     "size": "Small"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787050669"
+   },
+   {
+    "variant_id": "44776787083437",
+    "options": {
+     "color": "Moss",
+     "size": "Medium"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787083437"
+   },
+   {
+    "variant_id": "44776787116205",
+    "options": {
+     "color": "Moss",
+     "size": "Large"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787116205"
+   },
+   {
+    "variant_id": "44776787148973",
+    "options": {
+     "color": "Moss",
+     "size": "XL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787148973"
+   },
+   {
+    "variant_id": "44776787181741",
+    "options": {
+     "color": "Moss",
+     "size": "XXL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787181741"
+   },
+   {
+    "variant_id": "44776787214509",
+    "options": {
+     "color": "Sand",
+     "size": "Small"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787214509"
+   },
+   {
+    "variant_id": "44776787247277",
+    "options": {
+     "color": "Sand",
+     "size": "Medium"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787247277"
+   },
+   {
+    "variant_id": "44776787280045",
+    "options": {
+     "color": "Sand",
+     "size": "Large"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787280045"
+   },
+   {
+    "variant_id": "44776787312813",
+    "options": {
+     "color": "Sand",
+     "size": "XL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787312813"
+   },
+   {
+    "variant_id": "44776787345581",
+    "options": {
+     "color": "Sand",
+     "size": "XXL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787345581"
+   },
+   {
+    "variant_id": "44776783085741",
+    "options": {
+     "color": "Dark Purple",
+     "size": "Small"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776783085741"
+   },
+   {
+    "variant_id": "44776783118509",
+    "options": {
+     "color": "Dark Purple",
+     "size": "Medium"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776783118509"
+   },
+   {
+    "variant_id": "44776783151277",
+    "options": {
+     "color": "Dark Purple",
+     "size": "Large"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776783151277"
+   },
+   {
+    "variant_id": "44776783184045",
+    "options": {
+     "color": "Dark Purple",
+     "size": "XL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776783184045"
+   },
+   {
+    "variant_id": "44776783216813",
+    "options": {
+     "color": "Dark Purple",
+     "size": "XXL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776783216813"
+   },
+   {
+    "variant_id": "44776787378349",
+    "options": {
+     "color": "Atmos Grey",
+     "size": "Small"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787378349"
+   },
+   {
+    "variant_id": "44776787411117",
+    "options": {
+     "color": "Atmos Grey",
+     "size": "Medium"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787411117"
+   },
+   {
+    "variant_id": "44776787443885",
+    "options": {
+     "color": "Atmos Grey",
+     "size": "Large"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787443885"
+   },
+   {
+    "variant_id": "44776787476653",
+    "options": {
+     "color": "Atmos Grey",
+     "size": "XL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787476653"
+   },
+   {
+    "variant_id": "44776787509421",
+    "options": {
+     "color": "Atmos Grey",
+     "size": "XXL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787509421"
+   },
+   {
+    "variant_id": "45917663953069",
+    "options": {
+     "color": "Teal",
+     "size": "Small"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=45917663953069"
+   },
+   {
+    "variant_id": "45917663985837",
+    "options": {
+     "color": "Teal",
+     "size": "Medium"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=45917663985837"
+   },
+   {
+    "variant_id": "45917664018605",
+    "options": {
+     "color": "Teal",
+     "size": "Large"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=45917664018605"
+   },
+   {
+    "variant_id": "45917664051373",
+    "options": {
+     "color": "Teal",
+     "size": "XL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=45917664051373"
+   },
+   {
+    "variant_id": "45917664084141",
+    "options": {
+     "color": "Teal",
+     "size": "XXL"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=45917664084141"
+   },
+   {
+    "variant_id": "46429766647981",
+    "options": {
+     "color": "Dark Navy",
+     "size": "Small"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=46429766647981"
+   },
+   {
+    "variant_id": "46429766680749",
+    "options": {
+     "color": "Dark Navy",
+     "size": "Medium"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=46429766680749"
+   },
+   {
+    "variant_id": "46429766713517",
+    "options": {
+     "color": "Dark Navy",
+     "size": "Large"
+    },
+    "price_cents": 5000,
+    "available": true,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=46429766713517"
+   },
+   {
+    "variant_id": "46429766746285",
+    "options": {
+     "color": "Dark Navy",
+     "size": "XL"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=46429766746285"
+   },
+   {
+    "variant_id": "46429766779053",
+    "options": {
+     "color": "Dark Navy",
+     "size": "XXL"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=46429766779053"
+   },
+   {
+    "variant_id": "67081654501549",
+    "options": {
+     "color": "Maroon",
+     "size": "Small"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=67081654501549"
+   },
+   {
+    "variant_id": "67081654534317",
+    "options": {
+     "color": "Maroon",
+     "size": "Medium"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=67081654534317"
+   },
+   {
+    "variant_id": "67081654567085",
+    "options": {
+     "color": "Maroon",
+     "size": "Large"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=67081654567085"
+   },
+   {
+    "variant_id": "67081654599853",
+    "options": {
+     "color": "Maroon",
+     "size": "XL"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=67081654599853"
+   },
+   {
+    "variant_id": "67081654632621",
+    "options": {
+     "color": "Maroon",
+     "size": "XXL"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=67081654632621"
+   },
+   {
+    "variant_id": "67081654665389",
+    "options": {
+     "color": "Energy Blue",
+     "size": "Small"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=67081654665389"
+   },
+   {
+    "variant_id": "67081654698157",
+    "options": {
+     "color": "Energy Blue",
+     "size": "Medium"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=67081654698157"
+   },
+   {
+    "variant_id": "67081654730925",
+    "options": {
+     "color": "Energy Blue",
+     "size": "Large"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=67081654730925"
+   },
+   {
+    "variant_id": "67081654763693",
+    "options": {
+     "color": "Energy Blue",
+     "size": "XL"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=67081654763693"
+   },
+   {
+    "variant_id": "67081654796461",
+    "options": {
+     "color": "Energy Blue",
+     "size": "XXL"
+    },
+    "price_cents": 5000,
+    "available": false,
+    "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=67081654796461"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee?variant=44776787050669&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AY6E9609sXQQv8tlGP7IzRaZNyHUk1r8PvLqzQmNugR_Idb_2x2tKL09IKg",
+  "source": {
+   "url": "https://gohaus.com/products/haus-core-everyday-athletic-tee.js",
+   "fetched_at": "2026-12-08T06:36:24.934430Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "7a436fc4871bf6150941e434d9646404b3c44d5ed3ae94f78fd2d7da31f297f4"
+  }
+ },
+ "notes": [
+  "Showing the first 60 of 80 variants.",
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Haus",
+ "errand": "kevin-03",
+ "query": "adidas adi365 running tee",
+ "listing": {
+  "offer_id": "of-fe2c9c652b",
+  "title": "The Core Ultra-Soft Everyday Athletic Tee | HAUS Moss / Small",
+  "store": "Haus",
+  "price_cents": 5000,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery on $99+; 44% OFF"
+ },
+ "read_at": "2026-12-08T06:36:24.941196+00:00"
+}

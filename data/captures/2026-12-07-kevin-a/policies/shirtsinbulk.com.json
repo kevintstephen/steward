@@ -1,0 +1,52 @@
+{
+ "policy": {
+  "store": "shirtsinbulk.com",
+  "shipping": {
+   "flat_cents": 999,
+   "free_over_cents": 10000,
+   "per_item_cents": 0,
+   "days_min": 1,
+   "days_max": 3
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": []
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://www.shirtsinbulk.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:38:11.938306Z",
+   "raw_sha256": "a3f03d537dcbeabf03788c5a7349b9fa2cda2cbf0a155d55558f16217e3b3d40"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://www.shirtsinbulk.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:38:11.938640Z",
+   "raw_sha256": "d5b2a784a8ea863598421f4802d33d834c4377c7e4646cf1d36803a5e9951b03"
+  }
+ ],
+ "unknown": [
+  "shipping.per_item_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale_tags",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.final_sale": "gladly accepts returns for unwashed and undecorated items for any reason",
+  "returns.window_days": "within 30 days from your order date",
+  "returns.return_shipping_cents": "FREE RETURN SHIPPING",
+  "shipping.flat_cents": "Any orders less than $100.00 will ship for only $9.99!",
+  "shipping.free_over_cents": "Shipping is free on all orders over $100.00.",
+  "shipping.days_min": "arrive at their destination within 1-3 business days",
+  "shipping.days_max": "arrive at their destination within 1-3 business days"
+ },
+ "notes": [],
+ "verified_at": null
+}

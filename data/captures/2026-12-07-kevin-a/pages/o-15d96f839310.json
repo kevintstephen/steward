@@ -1,0 +1,247 @@
+{
+ "product": {
+  "offer_id": "o-15d96f839310",
+  "title": "Peru",
+  "brand": "Mercy At Dawn Coffee ",
+  "store": "mercyatdawncoffee.com",
+  "category": "",
+  "description": "Peruvian coffee is prized for its smooth balance and gentle brightness. Grown high in the Andes, it produces a cup that is refined, approachable, and quietly complex. Roast: Medium Tasting Profile: Salted caramel, silky sweet, citrus Grower: Cooperativa Agricola de Servicisios Norandino Variety: Caturra, Bourpon, Catuai, Pache, & Catimor Region: Piura, Amazonas, Peru Altitude: 1100-1700 M Soil Type: Clay Minerals Process: Gully washed and dried in the sun.",
+  "specs": {},
+  "tags": [
+   "single origin"
+  ],
+  "variants": [
+   {
+    "variant_id": "44512257376438",
+    "options": {
+     "grind": "Coarse",
+     "size": "12oz"
+    },
+    "price_cents": 2699,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257376438"
+   },
+   {
+    "variant_id": "44512257409206",
+    "options": {
+     "grind": "Coarse",
+     "size": "1 LB"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257409206"
+   },
+   {
+    "variant_id": "44512257441974",
+    "options": {
+     "grind": "Coarse",
+     "size": "2 LB"
+    },
+    "price_cents": 4499,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257441974"
+   },
+   {
+    "variant_id": "44512257474742",
+    "options": {
+     "grind": "Coarse",
+     "size": "5 LB"
+    },
+    "price_cents": 8499,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257474742"
+   },
+   {
+    "variant_id": "44512257507510",
+    "options": {
+     "grind": "Coarse",
+     "size": "12 LB"
+    },
+    "price_cents": 16999,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257507510"
+   },
+   {
+    "variant_id": "44512257540278",
+    "options": {
+     "grind": "Espresso",
+     "size": "12oz"
+    },
+    "price_cents": 2699,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257540278"
+   },
+   {
+    "variant_id": "44512257573046",
+    "options": {
+     "grind": "Espresso",
+     "size": "1 LB"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257573046"
+   },
+   {
+    "variant_id": "44512257605814",
+    "options": {
+     "grind": "Espresso",
+     "size": "2 LB"
+    },
+    "price_cents": 4499,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257605814"
+   },
+   {
+    "variant_id": "44512257638582",
+    "options": {
+     "grind": "Espresso",
+     "size": "5 LB"
+    },
+    "price_cents": 8499,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257638582"
+   },
+   {
+    "variant_id": "44512257671350",
+    "options": {
+     "grind": "Espresso",
+     "size": "12 LB"
+    },
+    "price_cents": 16999,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257671350"
+   },
+   {
+    "variant_id": "44512257704118",
+    "options": {
+     "grind": "Standard",
+     "size": "12oz"
+    },
+    "price_cents": 2699,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257704118"
+   },
+   {
+    "variant_id": "44512257736886",
+    "options": {
+     "grind": "Standard",
+     "size": "1 LB"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257736886"
+   },
+   {
+    "variant_id": "44512257769654",
+    "options": {
+     "grind": "Standard",
+     "size": "2 LB"
+    },
+    "price_cents": 4499,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257769654"
+   },
+   {
+    "variant_id": "44512257802422",
+    "options": {
+     "grind": "Standard",
+     "size": "5 LB"
+    },
+    "price_cents": 8499,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257802422"
+   },
+   {
+    "variant_id": "44512257835190",
+    "options": {
+     "grind": "Standard",
+     "size": "12 LB"
+    },
+    "price_cents": 16999,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257835190"
+   },
+   {
+    "variant_id": "44512257867958",
+    "options": {
+     "grind": "Whole Bean",
+     "size": "12oz"
+    },
+    "price_cents": 2699,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257867958"
+   },
+   {
+    "variant_id": "44512257900726",
+    "options": {
+     "grind": "Whole Bean",
+     "size": "1 LB"
+    },
+    "price_cents": 2999,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257900726"
+   },
+   {
+    "variant_id": "44512257933494",
+    "options": {
+     "grind": "Whole Bean",
+     "size": "2 LB"
+    },
+    "price_cents": 4499,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257933494"
+   },
+   {
+    "variant_id": "44512257966262",
+    "options": {
+     "grind": "Whole Bean",
+     "size": "5 LB"
+    },
+    "price_cents": 8499,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257966262"
+   },
+   {
+    "variant_id": "44512257999030",
+    "options": {
+     "grind": "Whole Bean",
+     "size": "12 LB"
+    },
+    "price_cents": 16999,
+    "available": true,
+    "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257999030"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://mercyatdawncoffee.com/products/peru?variant=44512257900726&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AYCX9vIqDaOlzqtNnkRiJwy1gxRD-CmKjOiNJ3CWRiYy0UOL1hU4osxWhQY",
+  "source": {
+   "url": "https://mercyatdawncoffee.com/products/peru.js",
+   "fetched_at": "2026-12-08T06:43:23.010765Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "2797392871e5626b92e4928a242900f4808971a06ebcfff7a1ac84ad0a3ed13e"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Mercy At Dawn Coffee",
+ "errand": "kevin-05",
+ "query": "single origin coffee beans",
+ "listing": {
+  "offer_id": "of-2be61f5f0d",
+  "title": "Peru Single Origin Coffee | Mercy At Dawn Coffee Whole Bean / 1 LB",
+  "store": "Mercy At Dawn Coffee",
+  "price_cents": 2999,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:43:23.013261+00:00"
+}

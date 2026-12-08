@@ -1,0 +1,30 @@
+# DRAFT, NOT A REAL PURCHASE: an errand you might do, to cover electronics accessories (D4).
+# Replace it with a real one if you have it, or keep it as a "would do" errand (no bought section).
+id: kevin-04
+author: kevin
+area: electronics-accessories
+
+request: >
+  Get me a USB-C charger for my laptop: at least 65W, two ports, small enough to travel with,
+  under $40.
+
+constraints:
+  stated:
+    - 65W or more
+    - two USB-C ports
+    - under $40
+  unstated:
+    - small and light (GaN)
+    - a brand with a real warranty
+    - ships within a week
+
+searches:
+  - 65w usb c charger 2 port
+  - gan charger 65w dual usb c
+  - compact laptop charger usb c 65w
+
+bought: null
+
+notes: >
+  Would do, not bought. Specs live in descriptions and near-miss chargers (60W, one port) are common,
+  which suits right-product tasks (F1).

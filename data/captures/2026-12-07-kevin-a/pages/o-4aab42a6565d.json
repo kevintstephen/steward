@@ -1,0 +1,68 @@
+{
+ "product": {
+  "offer_id": "o-4aab42a6565d",
+  "title": "Origin X The Original Medium Roast Whole Bean Coffee - 12oz: Arabica Beans, Guatemalan, Vegan",
+  "brand": "Origin X",
+  "store": "webamulse.shop",
+  "category": "Espresso",
+  "description": "When you don't want to think about it, reach for The Original. A balanced medium roast of specialty-grade 100% Arabica beans built around a smooth milk chocolate core, layered with caramel sweetness and warm hints of maple and toasted almond. Rich and well-rounded with gentle brightness and a clean finish - the kind of cup that takes milk, oat, or black without breaking character.Versatile across brewing methods - pulls clean as espresso, brews bright as a pour-over, and holds up in any drip machine. Born in Brooklyn, independently owned, made for the way you actually drink coffee. Balanced body. Gentle brightness. Everyday drinkability. Roasted with care, always.",
+  "specs": {},
+  "tags": [
+   "brand-letter:O",
+   "brand:origin-x",
+   "category-leaf:espresso",
+   "category-level-1:grocery",
+   "category-level-2:beverages",
+   "category-level-3:coffee",
+   "category-level-4:espresso",
+   "category-path:grocery/beverages/coffee/espresso",
+   "contains-out-of-stock:false",
+   "review-count:11",
+   "reviews-500-plus:false",
+   "search-term:coffee-beans",
+   "sku-count:1",
+   "source:target",
+   "target-parent-tcin:95101837"
+  ],
+  "variants": [
+   {
+    "variant_id": "44840606138446",
+    "options": {},
+    "price_cents": 999,
+    "available": true,
+    "url": "https://webamulse.shop/products/target-95101837?variant=44840606138446"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": "853551007857",
+  "mpn": null,
+  "url": "https://webamulse.shop/products/target-95101837?variant=44840606138446&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AY6E960K3MAxB7SoCgiuJYtWtrZQ6EutUvpW3pXsHsMOo-w1p0d9-BwZANE",
+  "source": {
+   "url": "https://webamulse.shop/products/target-95101837.js",
+   "fetched_at": "2026-12-08T06:42:18.542717Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "aebd8c72f1e8c0e2d8b39e5d521a440ca21e0642281b2848a68e07e9525137a5"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "webamulse.shop",
+ "errand": "kevin-05",
+ "query": "whole bean coffee medium roast 12 oz",
+ "listing": {
+  "offer_id": "of-a77eef97f5",
+  "title": "Origin X The Original Medium Roast Whole Bean Coffee",
+  "store": "Target",
+  "price_cents": 1399,
+  "url": "",
+  "rating": 3.8,
+  "review_count": 8,
+  "sponsored": false,
+  "snippet": "Free delivery on $35+; Nearby, 9 mi"
+ },
+ "read_at": "2026-12-08T06:42:18.543567+00:00"
+}

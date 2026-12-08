@@ -1,0 +1,52 @@
+{
+ "policy": {
+  "store": "thebrewcollective.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": null,
+   "per_item_cents": 0,
+   "days_min": 2,
+   "days_max": 10
+  },
+  "returns": {
+   "window_days": 0,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": true,
+   "final_sale_tags": []
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://thebrewcollective.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:44:44.347773Z",
+   "raw_sha256": "0e5b4e76fbfd5ee4b595cec14b8e2b1d65fdfba80f0d0f68334fda531f8db2c7"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://thebrewcollective.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:44:44.348859Z",
+   "raw_sha256": "48c046e3df2e336316e0cd0cfe520431032e5d739bd4a00e4603fe4b9919c289"
+  }
+ ],
+ "unknown": [
+  "shipping.free_over_cents",
+  "shipping.per_item_cents",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale_tags",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.final_sale": "we are unable to accept returns or exchanges once an order has shipped",
+  "returns.window_days": "we are unable to accept returns or exchanges once an order has shipped",
+  "shipping.flat_cents": "We offer free standard shipping on all coffee and tea orders within the United States, with no minimum purchase required.",
+  "shipping.days_min": "1\u20135 business days for processing, followed by an estimated 1\u20135 business days in transit",
+  "shipping.days_max": "1\u20135 business days for processing, followed by an estimated 1\u20135 business days in transit"
+ },
+ "notes": [],
+ "verified_at": null
+}

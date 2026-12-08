@@ -1,0 +1,121 @@
+{
+ "product": {
+  "offer_id": "o-ea77ea634997",
+  "title": "Climacool Category Training Graphic T-Shirt",
+  "brand": "adidas",
+  "store": "shoebacca.com",
+  "category": "T-Shirts",
+  "description": "Embrace your training session with the Climacool Category Training Graphic T-Shirt, designed to celebrate your passion for movement. This tee is part of the All Gym Graphics collection, bringing bold energy and style to your workout.The loose fit lets you move freely, whether you're powering through reps or stretching out after a tough session. The single-jersey knit feels soft against your skin, making this tee an easy choice for everyday wear.Cool. Dry. Ready. Climacool technology wicks and disperses sweat for a cool, dry, and distraction-free performance. Faster sweat release and absorbency aid cooling.A standout graphic print adds a rebellious edge, making this tee as expressive as your training routine. adidas performance is woven into each detail, so you can focus on what matters most\u2014your next move.",
+  "specs": {},
+  "tags": [
+   "adidas",
+   "adidas VSR",
+   "adidas-PUMA-diadora",
+   "Adult",
+   "Buy Type: VSR",
+   "Casual",
+   "Clothes",
+   "FB_Published",
+   "Mens",
+   "SAPG::WX823 ~ Color::White",
+   "SHOP_Published",
+   "T-Shirts"
+  ],
+  "variants": [
+   {
+    "variant_id": "53587321815322",
+    "options": {
+     "size": "XS"
+    },
+    "price_cents": 1995,
+    "available": false,
+    "url": "https://www.shoebacca.com/products/climacool-category-training-graphic-t-shirt-sb1158-kr2311?variant=53587321815322"
+   },
+   {
+    "variant_id": "53240728912154",
+    "options": {
+     "size": "S"
+    },
+    "price_cents": 1995,
+    "available": false,
+    "url": "https://www.shoebacca.com/products/climacool-category-training-graphic-t-shirt-sb1158-kr2311?variant=53240728912154"
+   },
+   {
+    "variant_id": "52774786859290",
+    "options": {
+     "size": "M"
+    },
+    "price_cents": 1995,
+    "available": false,
+    "url": "https://www.shoebacca.com/products/climacool-category-training-graphic-t-shirt-sb1158-kr2311?variant=52774786859290"
+   },
+   {
+    "variant_id": "52864528417050",
+    "options": {
+     "size": "L"
+    },
+    "price_cents": 1995,
+    "available": false,
+    "url": "https://www.shoebacca.com/products/climacool-category-training-graphic-t-shirt-sb1158-kr2311?variant=52864528417050"
+   },
+   {
+    "variant_id": "52732117582106",
+    "options": {
+     "size": "XL"
+    },
+    "price_cents": 1995,
+    "available": false,
+    "url": "https://www.shoebacca.com/products/climacool-category-training-graphic-t-shirt-sb1158-kr2311?variant=52732117582106"
+   },
+   {
+    "variant_id": "52774786826522",
+    "options": {
+     "size": "2XL"
+    },
+    "price_cents": 1995,
+    "available": false,
+    "url": "https://www.shoebacca.com/products/climacool-category-training-graphic-t-shirt-sb1158-kr2311?variant=52774786826522"
+   },
+   {
+    "variant_id": "53368839667994",
+    "options": {
+     "size": "3XL"
+    },
+    "price_cents": 1995,
+    "available": false,
+    "url": "https://www.shoebacca.com/products/climacool-category-training-graphic-t-shirt-sb1158-kr2311?variant=53368839667994"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.shoebacca.com/products/climacool-category-training-graphic-t-shirt-sb1158-kr2311?CAWELAID=120280160005747360&srsltid=AY6E961vgAi1pZxSS3-WaDM3ygO3slIzNX7aDe6CkCfbQSiA5-Utop0siGk",
+  "source": {
+   "url": "https://www.shoebacca.com/products/climacool-category-training-graphic-t-shirt-sb1158-kr2311.js",
+   "fetched_at": "2026-12-08T06:37:31.098627Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "0cbee50a7620556c337a593cfe1d822f0a83b9bf1313faa43d9e60c069d4f43f"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "shoebacca.com",
+ "errand": "kevin-03",
+ "query": "climacool running shirt men",
+ "listing": {
+  "offer_id": "of-366cf60a2e",
+  "title": "Mens adidas Climacool Category Training Graphic T-shirt",
+  "store": "adidas",
+  "price_cents": 1800,
+  "url": "",
+  "rating": 4.5,
+  "review_count": 125,
+  "sponsored": false,
+  "snippet": "48% OFF"
+ },
+ "read_at": "2026-12-08T06:37:31.100691+00:00"
+}

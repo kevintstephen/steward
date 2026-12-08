@@ -1,0 +1,37 @@
+# Drafted by Claude from your purchase link. Lines marked "check" are guesses: fix them before capturing.
+id: kevin-02
+author: kevin
+area: apparel
+
+request: >
+  Find me a cotton quarter-zip pullover I can wear to class or work, men's medium, under $100.
+
+constraints:
+  stated:
+    - quarter-zip pullover
+    - cotton
+    - men's size M                 # check
+    - under $100 total             # check
+  unstated:
+    - a classic look, not athletic
+    - a neutral color               # check: which color did you get?
+    - worth waiting for a sale; this brand discounts often
+
+searches:
+  - mens cotton quarter zip pullover
+  - ralph lauren quarter zip pullover
+  - estate rib quarter zip
+
+bought:
+  product: Ralph Lauren Estate-Rib Quarter-Zip Pullover
+  variant: {size: M}                # check: size and color
+  store: ralphlauren.com
+  url: https://www.ralphlauren.com/men-clothing-sweatshirts/estate-rib-quarter-zip-pullover/0081204786.html
+  total_cents: null                 # check: what you paid
+  date: null                        # check
+  why: >                            # check: replace with your own reason
+    A classic quarter-zip from a brand I trust, at a sale price.
+
+notes: >
+  List price is $135 and it's often discounted (Zappos showed $89.99), so it suits buy-now-or-wait and
+  price-drop tasks (F5). Also sold at Macy's and Zappos.

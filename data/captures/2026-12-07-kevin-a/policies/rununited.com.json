@@ -1,0 +1,54 @@
+{
+ "policy": {
+  "store": "rununited.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": null,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 15,
+   "final_sale": false,
+   "final_sale_tags": [
+    "all sales on clearance items are final"
+   ]
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://rununited.com/returns-refunds/",
+   "fetched_at": "2026-12-08T06:38:08.293896Z",
+   "raw_sha256": "46255b11a0030214b22ec893c357a599784e6b283f73bd1aef56bf37c834de58"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://rununited.com/shoes-for-delivery-and-field-workers/",
+   "fetched_at": "2026-12-08T06:38:08.294016Z",
+   "raw_sha256": "ae149e8b395cdd7a150399ca35246cbe00192be1b139e2e1a55b7df8f362b744"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.free_over_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.return_shipping_cents",
+  "returns.final_sale",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.window_days": "You have 30 days from the day of delivery (as indicated by the delivery confirmation) to return the product to us for any reason",
+  "returns.restocking_fee_pct": "A 15% restocking fee will be charged",
+  "returns.final_sale_tags": "All sales on clearance items are final. No refunds, replacements or returns allowed."
+ },
+ "notes": [],
+ "verified_at": null
+}

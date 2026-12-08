@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-c16304a29525",
+  "title": "Men's | On 5\" Core Shorts",
+  "brand": "On",
+  "store": "fleetfeet.com",
+  "category": "",
+  "description": "The On Core Shorts 5\" are built for runners who want to focus on the run, not their gear. Lightweight recycled fabric moves with you without restriction, an integrated inner brief keeps things comfortable and secure and side slits at the hem add extra mobility when you need it most. Three pockets&mdash;two drop-in front and one concealed zip at the back&mdash;mean your phone and gels are always within reach. Details: Integrated inner brief for coverage and chafe-free comfort Lightweight, stretchy fabric for distraction-free movement Side slits at the hem for added mobility Elastic waistband with drawcord for a personalized fit Two drop-in front pockets fit a phone Concealed zippered back pocket for essentials Regular fit Made with recycled materials",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "6325536",
+    "options": {},
+    "price_cents": 6000,
+    "available": true,
+    "url": "https://www.fleetfeet.com/products/mens-on-5-inch-core-shorts"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.fleetfeet.com/products/mens-on-5-inch-core-shorts?upc=7615537262215&srsltid=AYCX9vJICxjkye2n7qigluJBNTYuDB-JoWJ0eauenaMYoPx5Yxp3fiAfVQE",
+  "source": {
+   "url": "https://www.fleetfeet.com/products/mens-on-5-inch-core-shorts?upc=7615537262215&srsltid=AYCX9vJICxjkye2n7qigluJBNTYuDB-JoWJ0eauenaMYoPx5Yxp3fiAfVQE",
+   "fetched_at": "2026-12-08T06:30:57.691526Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "ba6f1ed0cd572e3a8d67b600fb75c66ad965854dcf19033c919119e80bc2666b"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Fleet Feet",
+ "errand": "kevin-01",
+ "query": "on core shorts 5 inch",
+ "listing": {
+  "offer_id": "of-e8786b0395",
+  "title": "On Men's 5\" Core Shorts",
+  "store": "Fleet Feet",
+  "price_cents": 6000,
+  "url": "",
+  "rating": 4.7,
+  "review_count": 47,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:30:57.703676+00:00"
+}

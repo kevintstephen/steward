@@ -1,0 +1,54 @@
+{
+ "policy": {
+  "store": "cryspdenim.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": null,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 14,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": []
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://cryspdenim.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:31:49.763445Z",
+   "raw_sha256": "c7e004739383bd688fc79b25fe9a9871efaf62fbf8df22776029b7325684ecd4"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://cryspdenim.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:31:49.764536Z",
+   "raw_sha256": "0070377f4523ce364af35673e86c4985ffe6bfb163474b345dec96e21d777a9a"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.free_over_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale_tags",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.window_days": "Merchandise must be returned within 14 calendar days of the delivery date to receive a refund or store credit.",
+  "returns.final_sale": "Merchandise returned after 14 days and before 30 days of received date are only eligible for store credit."
+ },
+ "notes": [
+  "Couldn't use return_shipping=\"Customer's expense\"; left as the default."
+ ],
+ "verified_at": null
+}

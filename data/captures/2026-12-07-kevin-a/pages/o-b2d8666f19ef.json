@@ -1,0 +1,119 @@
+{
+ "product": {
+  "offer_id": "o-b2d8666f19ef",
+  "title": "Training T-Shirt",
+  "brand": "Gymshark | We Do Gym",
+  "store": "gymshark.com",
+  "category": "ss tops",
+  "description": "IN YOUR LOCKER Pull on and work out in the Training T-Shirt. In a regular fit with a freshly designed straight hem to match all your workout wear, keep this trusty sweat-wicking tee in your gym bag to support you through any exercise you choose. It&apos;s the classic piece that you know you can throw on with anything, and it won&apos;t let you down. - Regular fit- Straight hem- Logo to left chest- Sweat-wicking fabric- 100% Polyester- Model is 5&apos;8&quot; and wears a size XS- SKU: B2A5Z-BBBB",
+  "specs": {
+   "color": "black"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "B2A5Z-BBBB",
+    "options": {
+     "size": "xxs"
+    },
+    "price_cents": 2600,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-training-t-shirt-black-ss22?srsltid=AYCX9vKR523R5oyG6wDhpIR39mcqG2x-KuDBo5J7aOigcFfh86Kmqy8ttsk"
+   },
+   {
+    "variant_id": "B2A5Z-BBBB-2",
+    "options": {
+     "size": "xs"
+    },
+    "price_cents": 2600,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-training-t-shirt-black-ss22?srsltid=AYCX9vKR523R5oyG6wDhpIR39mcqG2x-KuDBo5J7aOigcFfh86Kmqy8ttsk"
+   },
+   {
+    "variant_id": "B2A5Z-BBBB-3",
+    "options": {
+     "size": "s"
+    },
+    "price_cents": 2600,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-training-t-shirt-black-ss22?srsltid=AYCX9vKR523R5oyG6wDhpIR39mcqG2x-KuDBo5J7aOigcFfh86Kmqy8ttsk"
+   },
+   {
+    "variant_id": "B2A5Z-BBBB-4",
+    "options": {
+     "size": "m"
+    },
+    "price_cents": 2600,
+    "available": false,
+    "url": "https://www.gymshark.com/products/gymshark-training-t-shirt-black-ss22?srsltid=AYCX9vKR523R5oyG6wDhpIR39mcqG2x-KuDBo5J7aOigcFfh86Kmqy8ttsk"
+   },
+   {
+    "variant_id": "B2A5Z-BBBB-5",
+    "options": {
+     "size": "l"
+    },
+    "price_cents": 2600,
+    "available": false,
+    "url": "https://www.gymshark.com/products/gymshark-training-t-shirt-black-ss22?srsltid=AYCX9vKR523R5oyG6wDhpIR39mcqG2x-KuDBo5J7aOigcFfh86Kmqy8ttsk"
+   },
+   {
+    "variant_id": "B2A5Z-BBBB-6",
+    "options": {
+     "size": "xl"
+    },
+    "price_cents": 2600,
+    "available": false,
+    "url": "https://www.gymshark.com/products/gymshark-training-t-shirt-black-ss22?srsltid=AYCX9vKR523R5oyG6wDhpIR39mcqG2x-KuDBo5J7aOigcFfh86Kmqy8ttsk"
+   },
+   {
+    "variant_id": "B2A5Z-BBBB-7",
+    "options": {
+     "size": "xxl"
+    },
+    "price_cents": 2600,
+    "available": false,
+    "url": "https://www.gymshark.com/products/gymshark-training-t-shirt-black-ss22?srsltid=AYCX9vKR523R5oyG6wDhpIR39mcqG2x-KuDBo5J7aOigcFfh86Kmqy8ttsk"
+   }
+  ],
+  "rating": 4.1,
+  "review_count": 263,
+  "reviews": [
+   {
+    "rating": 5.0,
+    "text": "I love this t-shirt It fits me perfectly, the quality of the t-shirts is incredible"
+   },
+   {
+    "rating": 5.0,
+    "text": "Love the fit, true to size and very breathable. It\u2019s doesn\u2019t feel tight around the shoulders and arms and has good stretch but isn\u2019t too stretchy. Perfect for a chill workout day."
+   }
+  ],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.gymshark.com/products/gymshark-training-t-shirt-black-ss22?srsltid=AYCX9vKR523R5oyG6wDhpIR39mcqG2x-KuDBo5J7aOigcFfh86Kmqy8ttsk",
+  "source": {
+   "url": "https://www.gymshark.com/products/gymshark-training-t-shirt-black-ss22?srsltid=AYCX9vKR523R5oyG6wDhpIR39mcqG2x-KuDBo5J7aOigcFfh86Kmqy8ttsk",
+   "fetched_at": "2026-12-08T06:36:46.259690Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "2fa5f5a64d7e902c98c8af543b3c3be9963c3d3adfbc4447f8ba8ccb3d05e1e9"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Gymshark",
+ "errand": "kevin-03",
+ "query": "adidas adi365 running tee",
+ "listing": {
+  "offer_id": "of-f2391d70d0",
+  "title": "Gymshark Training T-Shirt - Black | Womens, Size S",
+  "store": "Gymshark",
+  "price_cents": 2600,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery on $75+"
+ },
+ "read_at": "2026-12-08T06:36:46.291795+00:00"
+}

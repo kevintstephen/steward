@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-7ad9f3ed7d9a",
+  "title": "Ryker Stripe Crew Neck Jumper",
+  "brand": "Weird Fish",
+  "store": "debenhams.us",
+  "category": "",
+  "description": "The Ryker Stripe Crew Neck Jumper is made from a fine-gauge knit, which gives it a smarter edge, while the soft texture and colour mix help keep it casual-feeling too. Looks great with jeans or shorts.",
+  "specs": {
+   "color": "white"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "M5063667100006",
+    "options": {},
+    "price_cents": 10800,
+    "available": true,
+    "url": "https://www.debenhams.us/product/weird-fish-ryker-stripe-crew-neck-jumper_p-973f036b-cf94-4033-abcb-4dd3b20b9636"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": "M5063667100006",
+  "url": "https://www.debenhams.us/product/weird-fish-ryker-stripe-crew-neck-jumper_p-973f036b-cf94-4033-abcb-4dd3b20b9636?colour=Nude&size=S",
+  "source": {
+   "url": "https://www.debenhams.us/product/weird-fish-ryker-stripe-crew-neck-jumper_p-973f036b-cf94-4033-abcb-4dd3b20b9636?colour=Nude&size=S",
+   "fetched_at": "2026-12-08T06:32:24.368742Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "4e1174d8e9dca748da069fd642d9364fc031ec790e632d861eb04d413d882c9a"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Debenhams.us",
+ "errand": "kevin-02",
+ "query": "mens cotton quarter zip pullover",
+ "listing": {
+  "offer_id": "of-dfe423d1ff",
+  "title": "Mens Weird Fish Ryker Stripe Crew Neck Sweater",
+  "store": "Editorialist",
+  "price_cents": 10800,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery by Thu"
+ },
+ "read_at": "2026-12-08T06:32:24.386976+00:00"
+}

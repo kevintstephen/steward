@@ -1,0 +1,139 @@
+{
+ "product": {
+  "offer_id": "o-4aae765c87e2",
+  "title": "BELLA + CANVAS 3501CVC Heather CVC Long Sleeve Tee",
+  "brand": "Bella + Canvas",
+  "store": "shirtsinbulk.com",
+  "category": "T-Shirts: Long Sleeve",
+  "description": "Get ready to elevate your wardrobe with a tee that\u2019s equal parts comfy and stylish! Meet the Bella+Canvas classic\u2014a lightweight marvel that\u2019s practically begging to be your new go-to shirt. Weighing in at just 4.2 oz and crafted from 32 singles, it\u2019s like wearing a cloud made of buttery-soft goodness. This fabulous tee consists of a delightful blend of 52% airlume combed and ringspun cotton and 48% polyester, balancing comfort and durability like a pro! And for our sporty friends out there, don\u2019t miss the Athletic Heather and Black Heather options, which amp up the softness with a plush mix of 90% Airlume combed ringspun cotton and 10% polyester. Worried about fit? Don't be! With a chic retail fit, ribbed cuffs, and side-seamed construction, this top is all about looking good and feeling great. Plus, those pesky tags are a thing of the past with our tear-away label\u2014goodbye irritation, hello bliss! But hang on, there\u2019s an eco-friendly twist! This tee isn\u2019t just a treat for your closet; it\u2019s a win for Mother Earth too. Sustainably produced and WRAP certified, Bella+Canvas takes pride in being green, using bluesign certified dyes and running facilities that soak in the power of the sun. Whether you\u2019re kicking back at home, crushing it at the gym, or brunching with friends, this tee is your ultimate sidekick. Scoop yours up and strut your sustainable style with confidence!",
+  "specs": {},
+  "tags": [
+   "Colors_Black",
+   "Colors_Blue",
+   "Colors_Brown",
+   "Colors_Gray",
+   "Colors_Green",
+   "Colors_Pink",
+   "Colors_Purple",
+   "Colors_Red",
+   "Colors_Tan",
+   "Colors_White",
+   "Colors_Yellow",
+   "Earth-Friendly_No",
+   "Fabric_Cotton-Poly",
+   "Fabric_CVC",
+   "Fashion_Yes",
+   "Fit_Trim Fashion Cut",
+   "Gender-Age_Men's",
+   "google-sync",
+   "Moisture Wicking_No",
+   "Multicolored_No",
+   "Neckline_Crew",
+   "Performance_No",
+   "Pocket_No",
+   "primeplus | prime_primeplus",
+   "Ringspun_Yes",
+   "Side Seamed_Yes",
+   "Sleeve Length_Long",
+   "Sleeve Style_Set-In",
+   "Tag_Tearaway",
+   "Type_Fashion"
+  ],
+  "variants": [
+   {
+    "variant_id": "45012736934065",
+    "options": {
+     "size": "XS"
+    },
+    "price_cents": 1057,
+    "available": true,
+    "url": "https://www.shirtsinbulk.com/products/bella-canvas-3501cvc-heather-brown?variant=45012736934065"
+   },
+   {
+    "variant_id": "45012736966833",
+    "options": {
+     "size": "S"
+    },
+    "price_cents": 1057,
+    "available": true,
+    "url": "https://www.shirtsinbulk.com/products/bella-canvas-3501cvc-heather-brown?variant=45012736966833"
+   },
+   {
+    "variant_id": "45012736999601",
+    "options": {
+     "size": "M"
+    },
+    "price_cents": 1057,
+    "available": true,
+    "url": "https://www.shirtsinbulk.com/products/bella-canvas-3501cvc-heather-brown?variant=45012736999601"
+   },
+   {
+    "variant_id": "45012737032369",
+    "options": {
+     "size": "L"
+    },
+    "price_cents": 1057,
+    "available": true,
+    "url": "https://www.shirtsinbulk.com/products/bella-canvas-3501cvc-heather-brown?variant=45012737032369"
+   },
+   {
+    "variant_id": "45012737065137",
+    "options": {
+     "size": "XL"
+    },
+    "price_cents": 1057,
+    "available": false,
+    "url": "https://www.shirtsinbulk.com/products/bella-canvas-3501cvc-heather-brown?variant=45012737065137"
+   },
+   {
+    "variant_id": "45012737097905",
+    "options": {
+     "size": "2XL"
+    },
+    "price_cents": 1421,
+    "available": true,
+    "url": "https://www.shirtsinbulk.com/products/bella-canvas-3501cvc-heather-brown?variant=45012737097905"
+   },
+   {
+    "variant_id": "45012737130673",
+    "options": {
+     "size": "3XL"
+    },
+    "price_cents": 1701,
+    "available": true,
+    "url": "https://www.shirtsinbulk.com/products/bella-canvas-3501cvc-heather-brown?variant=45012737130673"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.shirtsinbulk.com/products/bella-canvas-3501cvc-heather-brown?currency=USD&country=US&variant=45012736999601&utm_source=google&utm_medium=cpc&utm_campaign=Google%20Shopping&stkn=d4f0da5596b2&srsltid=AY6E962WGOJf3wos7l_mONgzMa9THPAB7abkZT11yYKNm26Cj1T8nBTEfJE",
+  "source": {
+   "url": "https://www.shirtsinbulk.com/products/bella-canvas-3501cvc-heather-brown.js",
+   "fetched_at": "2026-12-08T06:37:01.464882Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "dddcafc6674852760b9b11d6664f2d4776776a1fb2040aeacbe5ca5d6c8c5775"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Shirts In Bulk",
+ "errand": "kevin-03",
+ "query": "adidas adi365 running tee",
+ "listing": {
+  "offer_id": "of-82d82d060c",
+  "title": "Bella + Canvas BC3501CVC Unisex Heather CVC Long Sleeve Tee",
+  "store": "Walmart - US Trade Ent",
+  "price_cents": 1402,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 9500,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:37:01.468274+00:00"
+}

@@ -1,0 +1,52 @@
+{
+ "policy": {
+  "store": "upgrade-my-laptop.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": null,
+   "per_item_cents": 0,
+   "days_min": 7,
+   "days_max": 12
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": []
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://www.upgrade-my-laptop.com/content/4-return-and-refund",
+   "fetched_at": "2026-12-08T06:41:30.607645Z",
+   "raw_sha256": "087d0e1b39b0647e0b67095b7a58e17933029e660aeda90fc5162bb3327885cc"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://www.upgrade-my-laptop.com/content/1-shipping-policy",
+   "fetched_at": "2026-12-08T06:41:30.607693Z",
+   "raw_sha256": "51155ee4166b4cd8dd50d7ca7e4682c9ce5aca7521ae716124e8064ab9275eb9"
+  }
+ ],
+ "unknown": [
+  "shipping.free_over_cents",
+  "shipping.per_item_cents",
+  "returns.final_sale_tags",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.window_days": "You may request a return within 30 days of receiving your item",
+  "returns.return_shipping_cents": "Free Return Shipping: We cover all return shipping costs.",
+  "returns.restocking_fee_pct": "No Restocking Fees: There are no additional charges for restocking returned items.",
+  "shipping.flat_cents": "Free on all orders to US",
+  "shipping.days_min": "Generally you will get the order in 7-12 days after the order day.",
+  "shipping.days_max": "Generally you will get the order in 7-12 days after the order day.",
+  "returns.final_sale": "We accept returns for: Change of mind."
+ },
+ "notes": [],
+ "verified_at": null
+}

@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-2968894f8232",
+  "title": "Utilizer\u2122 Polo",
+  "brand": "Columbia",
+  "store": "zappos.com",
+  "category": "Shirts &amp; Tops",
+  "description": "Stay cool, look polished, and take on every adventure wearing the Columbia\u00ae Utilizer\u2122 Polo. Designed with a timeless regular fit, this versatile polo features a classic collared neck, a three-button placket, short sleeves, and an easy pull-on design for effortless everyday wear. The straight hem creates a clean, refined finish that pairs perfectly with jeans, shorts, or chinos. Whether you&apos;re spending the day outdoors or heading to a casual gathering, Omni-Shade\u2122 technology helps protect your skin by blocking harmful ultraviolet A (UVA) and ultraviolet B (UVB) rays, providing dependable coverage from mild to intense sun exposure. Omni-Wick\u2122 moisture-wicking technology quickly moves sweat away from your skin, helping it dry faster for lasting comfort during active days. With its classic silhouette, breathable feel, and reliable performance, this polo is the perfect combination of outdoor performance and everyday style.",
+  "specs": {
+   "color": "Teak Brown"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "9468790",
+    "options": {},
+    "price_cents": 4500,
+    "available": true,
+    "url": "https://www.zappos.com/p/mens-columbia-utilizer-polo-teak-brown/product/9468790/color/47385"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.zappos.com/p/mens-columbia-utilizer-polo-teak-brown/product/9468790/color/47385?utm_medium=fpa&utm_campaign=free_listings",
+  "source": {
+   "url": "https://www.zappos.com/p/mens-columbia-utilizer-polo-teak-brown/product/9468790/color/47385?utm_medium=fpa&utm_campaign=free_listings",
+   "fetched_at": "2026-12-08T06:33:49.960211Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "fc3b70f2d69befe968f2f4427d6b20c79b0d4b9bd3e227e113f6d53c66f0183c"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Zappos.com",
+ "errand": "kevin-02",
+ "query": "estate rib quarter zip",
+ "listing": {
+  "offer_id": "of-8112d662e4",
+  "title": "Columbia Men's Utilizer Polo",
+  "store": "Zappos.com",
+  "price_cents": 4500,
+  "url": "",
+  "rating": 3.1,
+  "review_count": 881,
+  "sponsored": false,
+  "snippet": "Free delivery by Thu; 10% OFF"
+ },
+ "read_at": "2026-12-08T06:33:49.974763+00:00"
+}

@@ -1,0 +1,248 @@
+{
+ "product": {
+  "offer_id": "o-372a298ea995",
+  "title": "Guatemala Single Origin Coffee",
+  "brand": "The Brew Collective",
+  "store": "thebrewcollective.com",
+  "category": "Single Origin Coffee",
+  "description": "Discover the distinctive character of Guatemala Single Origin Coffee from The Brew Collective. Sourced from Guatemala, this coffee offers an opportunity to explore a respected Central American coffee origin while adding variety to your everyday brewing routine. Whether you enjoy a fresh cup in the morning, take a coffee break during the day, or relax with coffee at home, Guatemala Coffee is a great choice for coffee lovers who enjoy exploring different origins. Guatemala has a long-established coffee-growing tradition, with coffee cultivated in several regions across the country. Its varied growing environments make Guatemalan coffee an interesting choice for people who enjoy learning about the origins behind their coffee. Single origin coffee also provides an opportunity to appreciate how geographic location, growing conditions, processing methods, and roasting can influence the character of the final cup. Guatemala Coffee is versatile enough for a variety of brewing methods. Prepare it with a pour-over brewer, French press, drip coffee maker, or your preferred home brewing equipment. You can experiment with different grind sizes and brewing techniques to discover the preparation style that best suits your taste. At The Brew Collective, our coffee collection is designed for people who enjoy discovering coffee from different parts of the world. Guatemala Single Origin Coffee is a great addition to a home coffee collection and can also be a thoughtful choice for someone intere",
+  "specs": {},
+  "tags": [
+   "shoptok",
+   "single origin"
+  ],
+  "variants": [
+   {
+    "variant_id": "48210563006700",
+    "options": {
+     "grind": "Coarse",
+     "size": "12oz"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563006700"
+   },
+   {
+    "variant_id": "48210563039468",
+    "options": {
+     "grind": "Coarse",
+     "size": "1 LB"
+    },
+    "price_cents": 3199,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563039468"
+   },
+   {
+    "variant_id": "48210563072236",
+    "options": {
+     "grind": "Coarse",
+     "size": "2 LB"
+    },
+    "price_cents": 5599,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563072236"
+   },
+   {
+    "variant_id": "48210563105004",
+    "options": {
+     "grind": "Coarse",
+     "size": "5 LB"
+    },
+    "price_cents": 10699,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563105004"
+   },
+   {
+    "variant_id": "48210563137772",
+    "options": {
+     "grind": "Coarse",
+     "size": "12 LB"
+    },
+    "price_cents": 21599,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563137772"
+   },
+   {
+    "variant_id": "48210563170540",
+    "options": {
+     "grind": "Espresso",
+     "size": "12oz"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563170540"
+   },
+   {
+    "variant_id": "48210563203308",
+    "options": {
+     "grind": "Espresso",
+     "size": "1 LB"
+    },
+    "price_cents": 3199,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563203308"
+   },
+   {
+    "variant_id": "48210563236076",
+    "options": {
+     "grind": "Espresso",
+     "size": "2 LB"
+    },
+    "price_cents": 5599,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563236076"
+   },
+   {
+    "variant_id": "48210563268844",
+    "options": {
+     "grind": "Espresso",
+     "size": "5 LB"
+    },
+    "price_cents": 10699,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563268844"
+   },
+   {
+    "variant_id": "48210563301612",
+    "options": {
+     "grind": "Espresso",
+     "size": "12 LB"
+    },
+    "price_cents": 21599,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563301612"
+   },
+   {
+    "variant_id": "48210563334380",
+    "options": {
+     "grind": "Standard",
+     "size": "12oz"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563334380"
+   },
+   {
+    "variant_id": "48210563367148",
+    "options": {
+     "grind": "Standard",
+     "size": "1 LB"
+    },
+    "price_cents": 3199,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563367148"
+   },
+   {
+    "variant_id": "48210563399916",
+    "options": {
+     "grind": "Standard",
+     "size": "2 LB"
+    },
+    "price_cents": 5599,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563399916"
+   },
+   {
+    "variant_id": "48210563432684",
+    "options": {
+     "grind": "Standard",
+     "size": "5 LB"
+    },
+    "price_cents": 10699,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563432684"
+   },
+   {
+    "variant_id": "48210563465452",
+    "options": {
+     "grind": "Standard",
+     "size": "12 LB"
+    },
+    "price_cents": 21599,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563465452"
+   },
+   {
+    "variant_id": "48210563498220",
+    "options": {
+     "grind": "Whole Bean",
+     "size": "12oz"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563498220"
+   },
+   {
+    "variant_id": "48210563530988",
+    "options": {
+     "grind": "Whole Bean",
+     "size": "1 LB"
+    },
+    "price_cents": 3199,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563530988"
+   },
+   {
+    "variant_id": "48210563563756",
+    "options": {
+     "grind": "Whole Bean",
+     "size": "2 LB"
+    },
+    "price_cents": 5599,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563563756"
+   },
+   {
+    "variant_id": "48210563596524",
+    "options": {
+     "grind": "Whole Bean",
+     "size": "5 LB"
+    },
+    "price_cents": 10699,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563596524"
+   },
+   {
+    "variant_id": "48210563629292",
+    "options": {
+     "grind": "Whole Bean",
+     "size": "12 LB"
+    },
+    "price_cents": 21599,
+    "available": true,
+    "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee?variant=48210563629292"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://thebrewcollective.com/es/products/guatemala-single-origin-coffee?variant=48210563563756&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AYCX9vL5qa8rUO9lFoOYfOb338AyOw18W4ygEgs4OyrQKbWQtxuI0j-vXDE",
+  "source": {
+   "url": "https://thebrewcollective.com/products/guatemala-single-origin-coffee.js",
+   "fetched_at": "2026-12-08T06:43:34.764433Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "8cede4e6c3faf1ac5863b35dceb95d2b05306b34b555104831d24f9a78a33867"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "The Brew Collective",
+ "errand": "kevin-05",
+ "query": "single origin coffee beans",
+ "listing": {
+  "offer_id": "of-5ebc8090fd",
+  "title": "Guatemala Single Origin Coffee | The Brew Collective Whole Bean / 2 LB",
+  "store": "The Brew Collective",
+  "price_cents": 5599,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:43:34.768031+00:00"
+}

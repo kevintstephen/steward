@@ -1,0 +1,119 @@
+{
+ "product": {
+  "offer_id": "o-1262c72cdf43",
+  "title": "Super Soft Running T-Shirt",
+  "brand": "Gymshark | We Do Gym",
+  "store": "gymshark.com",
+  "category": "ss tops",
+  "description": "LOOK SICK. RUN FAST.The kit that makes every run feel like race day. Lightweight fabric for zero distractions Sweat-wicking fabric to keep you cool &amp;amp; dry Reflective trims &amp;amp; logos for increased visibility in the dark A cooling finish to keep your temperature regulated SIZE &amp;amp; FIT Regular length, boxy fit Model is 5&apos;10&quot; and wears size M MATERIALS &amp;amp; CARE73% Recycled Polyester, 18% Lyocell, 9% ElastaneSKU: A5C2L-EDJV",
+  "specs": {
+   "color": "green"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "A5C2L-EDJV",
+    "options": {
+     "size": "xs"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-boxy-t-shirt-ss-tops-green-aw26?srsltid=AY6E9614Ea_VqZ2Ov9u-CnNeTw0O_HBrBsZ-ScqU4E5Rr6ROiibJyCD5E4g"
+   },
+   {
+    "variant_id": "A5C2L-EDJV-2",
+    "options": {
+     "size": "s"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-boxy-t-shirt-ss-tops-green-aw26?srsltid=AY6E9614Ea_VqZ2Ov9u-CnNeTw0O_HBrBsZ-ScqU4E5Rr6ROiibJyCD5E4g"
+   },
+   {
+    "variant_id": "A5C2L-EDJV-3",
+    "options": {
+     "size": "m"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-boxy-t-shirt-ss-tops-green-aw26?srsltid=AY6E9614Ea_VqZ2Ov9u-CnNeTw0O_HBrBsZ-ScqU4E5Rr6ROiibJyCD5E4g"
+   },
+   {
+    "variant_id": "A5C2L-EDJV-4",
+    "options": {
+     "size": "l"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-boxy-t-shirt-ss-tops-green-aw26?srsltid=AY6E9614Ea_VqZ2Ov9u-CnNeTw0O_HBrBsZ-ScqU4E5Rr6ROiibJyCD5E4g"
+   },
+   {
+    "variant_id": "A5C2L-EDJV-5",
+    "options": {
+     "size": "xl"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-boxy-t-shirt-ss-tops-green-aw26?srsltid=AY6E9614Ea_VqZ2Ov9u-CnNeTw0O_HBrBsZ-ScqU4E5Rr6ROiibJyCD5E4g"
+   },
+   {
+    "variant_id": "A5C2L-EDJV-6",
+    "options": {
+     "size": "xxl"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-boxy-t-shirt-ss-tops-green-aw26?srsltid=AY6E9614Ea_VqZ2Ov9u-CnNeTw0O_HBrBsZ-ScqU4E5Rr6ROiibJyCD5E4g"
+   },
+   {
+    "variant_id": "A5C2L-EDJV-7",
+    "options": {
+     "size": "3xl"
+    },
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://www.gymshark.com/products/gymshark-running-boxy-t-shirt-ss-tops-green-aw26?srsltid=AY6E9614Ea_VqZ2Ov9u-CnNeTw0O_HBrBsZ-ScqU4E5Rr6ROiibJyCD5E4g"
+   }
+  ],
+  "rating": 4.6,
+  "review_count": 5,
+  "reviews": [
+   {
+    "rating": 5.0,
+    "text": "Didn&apos;t like the design of the lines near the armpit, on front of T-shirt"
+   },
+   {
+    "rating": 5.0,
+    "text": "Lovely quality and fit, nice style and colour is spot on"
+   }
+  ],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.gymshark.com/products/gymshark-running-boxy-t-shirt-ss-tops-green-aw26?srsltid=AY6E9614Ea_VqZ2Ov9u-CnNeTw0O_HBrBsZ-ScqU4E5Rr6ROiibJyCD5E4g",
+  "source": {
+   "url": "https://www.gymshark.com/products/gymshark-running-boxy-t-shirt-ss-tops-green-aw26?srsltid=AY6E9614Ea_VqZ2Ov9u-CnNeTw0O_HBrBsZ-ScqU4E5Rr6ROiibJyCD5E4g",
+   "fetched_at": "2026-12-08T06:35:45.703619Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "6dbf10af2d81b5901cfe5529273e21f27b16962911658b34166ca182a8690bac"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Gymshark",
+ "errand": "kevin-03",
+ "query": "mens running t shirt breathable",
+ "listing": {
+  "offer_id": "of-d614382f40",
+  "title": "Mens Gymshark Super Soft Running T-Shirt",
+  "store": "Gymshark",
+  "price_cents": 4000,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery on $75+"
+ },
+ "read_at": "2026-12-08T06:35:45.739782+00:00"
+}

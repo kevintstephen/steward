@@ -1,0 +1,60 @@
+{
+ "product": {
+  "offer_id": "o-a934b540bf72",
+  "title": "On Running 5 Inch Core Shorts 'Blue' 1MF10120018",
+  "brand": "On Running",
+  "store": "kickscrew.com",
+  "category": "Shorts",
+  "description": "",
+  "specs": {
+   "collection": "On Running 5 Inch Core Shorts 'Blue' 1MF10120018"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "1MF10120018-S",
+    "options": {
+     "size": "",
+     "color": "Blue"
+    },
+    "price_cents": 18603,
+    "available": true,
+    "url": ""
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": "1MF10120018",
+  "url": "https://www.kickscrew.com/en-US/products/on-running-5-inch-core-shorts-blue-1mf10120018?variant=44464700457155&srsltid=AYCX9vKFJQDUjEul0t9nbxhGM8YYsoucs2fmUX9cU3ihImnRhhi08WHTG-0",
+  "source": {
+   "url": "https://www.kickscrew.com/en-US/products/on-running-5-inch-core-shorts-blue-1mf10120018?variant=44464700457155&srsltid=AYCX9vKFJQDUjEul0t9nbxhGM8YYsoucs2fmUX9cU3ihImnRhhi08WHTG-0",
+   "fetched_at": "2026-12-08T06:31:23.544688Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "37bc33c2c49db2ef2a97ddac869cb92554b0cbdb4ccf8c9331d7aada89cee5a3"
+  }
+ },
+ "notes": [
+  "Some variants show no price of their own; they're shown at the product's.",
+  "The page doesn't show stock; the checkout will.",
+  "The store's return and shipping policy hasn't been read: assume none.",
+  "Stock wasn't shown on the page; marked available in the capture."
+ ],
+ "store_name": "KICKSCREW",
+ "errand": "kevin-01",
+ "query": "on core shorts 5 inch",
+ "listing": {
+  "offer_id": "of-0786b1bd48",
+  "title": "On Running 5 Inch Core Shorts 'Blue' 1MF10120018 US S",
+  "store": "KICKSCREW",
+  "price_cents": 18603,
+  "url": "",
+  "rating": 4.7,
+  "review_count": 47,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:31:23.557818+00:00"
+}

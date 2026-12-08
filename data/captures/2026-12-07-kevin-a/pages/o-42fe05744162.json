@@ -1,0 +1,57 @@
+{
+ "product": {
+  "offer_id": "o-42fe05744162",
+  "title": "Women's | On 5\" Core Shorts",
+  "brand": "On",
+  "store": "fleetfeet.com",
+  "category": "",
+  "description": "The On 5&acirc;&#128;&#157; Core Shorts have everything you need, and nothing you don't. These lightweight running shorts are built for distraction-free miles, with flexible fabric and side hem slits that give you the mobility to push your stride. The built-in inner brief adds coverage and support, while an elastic waistband and adjustable drawcord let you customize your fit. When it comes to storage, a concealed zippered back pocket locks up your valuables and two drop-in front pockets are roomy enough for your phone. Details: Inner brief Side slits at hem Stretchy Lightweight Internal drawcord Two drop-in pockets",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "6414324",
+    "options": {},
+    "price_cents": 6000,
+    "available": true,
+    "url": "https://www.fleetfeet.com/products/womens-on-running-5-core-shorts"
+   }
+  ],
+  "rating": 5.0,
+  "review_count": 1,
+  "reviews": [
+   {
+    "rating": 5.0,
+    "text": "I love them as a matter of fact I'm thinking of getting another pair."
+   }
+  ],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.fleetfeet.com/products/womens-on-running-5-core-shorts?upc=7615537267012&srsltid=AYCX9vICZ7206x9-c7M0ffHrwipwHdpCMjo6bFyZVPGCjVIqN1AJob9qmVo",
+  "source": {
+   "url": "https://www.fleetfeet.com/products/womens-on-running-5-core-shorts?upc=7615537267012&srsltid=AYCX9vICZ7206x9-c7M0ffHrwipwHdpCMjo6bFyZVPGCjVIqN1AJob9qmVo",
+   "fetched_at": "2026-12-08T06:31:09.052699Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "2632997d624367abb1fc0a7723c1528b80e3b4d2d01313afbda161210df3677b"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Fleet Feet",
+ "errand": "kevin-01",
+ "query": "on core shorts 5 inch",
+ "listing": {
+  "offer_id": "of-1aac16c582",
+  "title": "On Women's Core Shorts",
+  "store": "Fleet Feet",
+  "price_cents": 6000,
+  "url": "",
+  "rating": 4.5,
+  "review_count": 34,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:31:09.065743+00:00"
+}

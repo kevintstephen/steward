@@ -1,0 +1,207 @@
+{
+ "product": {
+  "offer_id": "o-0550dbcc36ec",
+  "title": "Cozy Touches Long Sleeve Pullover Sweater",
+  "brand": "Fashion Nova",
+  "store": "fashionnova.com",
+  "category": "Sweaters",
+  "description": "Buy Cozy Touches Long Sleeve Pullover Sweater from Fashion Nova. These Sweaters are available in most sizes. Receive free US shipping on orders over $75.",
+  "specs": {
+   "material": "65% Polyester 13% Acrylic 13% Nylon 6% Wool 3% Spandex"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "HF26F179D_Pink_XS",
+    "options": {
+     "size": "XS",
+     "color": "Pink"
+    },
+    "price_cents": 2099,
+    "available": false,
+    "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=pink&variant=39315520553084"
+   },
+   {
+    "variant_id": "HF26F179D_Pink_S",
+    "options": {
+     "size": "S",
+     "color": "Pink"
+    },
+    "price_cents": 2099,
+    "available": false,
+    "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=pink&variant=39315518718076"
+   },
+   {
+    "variant_id": "HF26F179D_Pink_M",
+    "options": {
+     "size": "M",
+     "color": "Pink"
+    },
+    "price_cents": 2099,
+    "available": false,
+    "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=pink&variant=39315517571196"
+   },
+   {
+    "variant_id": "HF26F179D_Pink_L",
+    "options": {
+     "size": "L",
+     "color": "Pink"
+    },
+    "price_cents": 2099,
+    "available": true,
+    "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=pink&variant=39315517538428"
+   },
+   {
+    "variant_id": "HF26F179D_Pink_XL",
+    "options": {
+     "size": "XL",
+     "color": "Pink"
+    },
+    "price_cents": 2099,
+    "available": false,
+    "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=pink&variant=39315519242364"
+   },
+   {
+    "variant_id": "HF26F179D_Pink_1X",
+    "options": {
+     "size": "1X",
+     "color": "Pink"
+    },
+    "price_cents": 2099,
+    "available": true,
+    "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=pink&variant=39315520913532"
+   },
+   {
+    "variant_id": "HF26F179D_Pink_2X",
+    "options": {
+     "size": "2X",
+     "color": "Pink"
+    },
+    "price_cents": 2099,
+    "available": false,
+    "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=pink&variant=39315522322556"
+   },
+   {
+    "variant_id": "HF26F179D_Pink_3X",
+    "options": {
+     "size": "3X",
+     "color": "Pink"
+    },
+    "price_cents": 2099,
+    "available": false,
+    "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=pink&variant=39315522715772"
+   },
+   {
+    "variant_id": "HF26F179D_Red_XS",
+    "options": {
+     "size": "XS",
+     "color": "Red"
+    },
+    "price_cents": 2099,
+    "available": true,
+    "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=red&variant=39315524452476"
+   },
+   {
+    "variant_id": "HF26F179D_Red_S",
+    "options": {
+     "size": "S",
+     "color": "Red"
+    },
+    "price_cents": 2099,
+    "available": true,
+    "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=red&variant=39315523731580"
+   },
+   {
+    "variant_id": "HF26F179D_Red_M",
+    "options": {
+     "size": "M",
+     "color": "Red"
+    },
+    "price_cents": 2099,
+    "available": true,
+    "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=red&variant=39315523371132"
+   },
+   {
+    "variant_id": "HF26F179D_Red_L",
+    "options": {
+     "size": "L",
+     "color": "Red"
+    },
+    "price_cents": 2099,
+    "available": true,
+    "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=red&variant=39315522388092"
+   },
+   {
+    "variant_id": "HF26F179D_Red_XL",
+    "options": {
+     "size": "XL",
+     "color": "Red"
+    },
+    "price_cents": 2099,
+    "available": true,
+    "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=red&variant=39315524419708"
+   },
+   {
+    "variant_id": "HF26F179D_Red_1X",
+    "options": {
+     "size": "1X",
+     "color": "Red"
+    },
+    "price_cents": 2099,
+    "available": true,
+    "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=red&variant=39315528548476"
+   },
+   {
+    "variant_id": "HF26F179D_Red_2X",
+    "options": {
+     "size": "2X",
+     "color": "Red"
+    },
+    "price_cents": 2099,
+    "available": true,
+    "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=red&variant=39315528581244"
+   },
+   {
+    "variant_id": "HF26F179D_Red_3X",
+    "options": {
+     "size": "3X",
+     "color": "Red"
+    },
+    "price_cents": 2099,
+    "available": true,
+    "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=red&variant=39315528614012"
+   }
+  ],
+  "rating": 5.0,
+  "review_count": 1,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=red&variant=39315522388092&currency=USD",
+  "source": {
+   "url": "https://www.fashionnova.com/products/cozy-touches-long-sleeve-pullover-sweater?color=red&variant=39315522388092&currency=USD",
+   "fetched_at": "2026-12-08T06:32:47.345400Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "de08cf288697251c8b57eb5987787933d365a8b092195ef0356f582a2fe85c23"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Fashion Nova",
+ "errand": "kevin-02",
+ "query": "mens cotton quarter zip pullover",
+ "listing": {
+  "offer_id": "of-0ec2241a66",
+  "title": "Women's Fashion Nova Cozy Touches Long Sleeve Pullover Sweater",
+  "store": "Fashion Nova",
+  "price_cents": 2099,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery on $75+; 30% OFF"
+ },
+ "read_at": "2026-12-08T06:32:47.392544+00:00"
+}

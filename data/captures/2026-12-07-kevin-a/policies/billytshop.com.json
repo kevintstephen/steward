@@ -1,0 +1,54 @@
+{
+ "policy": {
+  "store": "billytshop.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": 3000,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": [
+    "final sale"
+   ]
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://billytshop.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:34:21.787208Z",
+   "raw_sha256": "7bb1e13dd8b7956d96582000ff70fc41a382a9ca9003008229e1cf721c27dbfa"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://billytshop.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:34:21.787380Z",
+   "raw_sha256": "8a4091bc4416b17af2e74b5c97db5ddf12ca28617fe625c275500073fc25e16e"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.restocking_fee_pct",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.final_sale": "Your original form of payment will be refunded for items returned to Billy T within 30 days of purchase.",
+  "returns.final_sale_tags": "Items marked Final Sale are not eligible for a refund, exchange, or credit.",
+  "shipping.free_over_cents": "FREE Shipping & Returns on orders over $30",
+  "returns.window_days": "No returns will be accepted after 30 days.",
+  "returns.return_shipping_cents": "Free Shipping and Returns are available to delivery addresses in the contiguous 48 states of the United States only."
+ },
+ "notes": [],
+ "verified_at": null
+}

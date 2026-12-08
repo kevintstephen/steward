@@ -1,0 +1,171 @@
+{
+ "product": {
+  "offer_id": "o-ac9fdc8d0a50",
+  "title": "House Blend",
+  "brand": "Dials Coffee Company",
+  "store": "dialscoffee.com",
+  "category": "Coffee Blend",
+  "description": "A smooth, clean medium roast designed for everyday drinking. Balanced and approachable, House Blend is the dependable coffee that earns a permanent place in the kitchen. Coffee Details Roast: Medium Cup profile: Smooth, clean, and balanced Best for: Drip coffee, pour-over, French press, or espresso Choose Your Grind Whole Bean: Best for grinding fresh at home Standard: Designed for most automatic drip brewers Coarse: Best for French press and cold brew Espresso: Finely ground for espresso preparation Freshly prepared for your order. Fulfilled through our dedicated coffee production partner. Available sizes and inventory are maintained through our Dripshipper integration.",
+  "specs": {},
+  "tags": [
+   "coffee",
+   "coffee blend",
+   "everyday coffee",
+   "house blend",
+   "medium roast"
+  ],
+  "variants": [
+   {
+    "variant_id": "40568080695370",
+    "options": {
+     "size": "12oz",
+     "grind": "Whole Bean"
+    },
+    "price_cents": 1899,
+    "available": true,
+    "url": "https://dialscoffee.com/products/house-blend?variant=40568080695370"
+   },
+   {
+    "variant_id": "40568080728138",
+    "options": {
+     "size": "2 LB",
+     "grind": "Whole Bean"
+    },
+    "price_cents": 3999,
+    "available": true,
+    "url": "https://dialscoffee.com/products/house-blend?variant=40568080728138"
+   },
+   {
+    "variant_id": "40568080760906",
+    "options": {
+     "size": "1 LB",
+     "grind": "Whole Bean"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://dialscoffee.com/products/house-blend?variant=40568080760906"
+   },
+   {
+    "variant_id": "40568080793674",
+    "options": {
+     "size": "1 LB",
+     "grind": "Espresso"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://dialscoffee.com/products/house-blend?variant=40568080793674"
+   },
+   {
+    "variant_id": "40568080826442",
+    "options": {
+     "size": "12oz",
+     "grind": "Espresso"
+    },
+    "price_cents": 1899,
+    "available": true,
+    "url": "https://dialscoffee.com/products/house-blend?variant=40568080826442"
+   },
+   {
+    "variant_id": "40568080859210",
+    "options": {
+     "size": "12oz",
+     "grind": "Standard"
+    },
+    "price_cents": 1899,
+    "available": true,
+    "url": "https://dialscoffee.com/products/house-blend?variant=40568080859210"
+   },
+   {
+    "variant_id": "40568080891978",
+    "options": {
+     "size": "1 LB",
+     "grind": "Standard"
+    },
+    "price_cents": 2499,
+    "available": true,
+    "url": "https://dialscoffee.com/products/house-blend?variant=40568080891978"
+   },
+   {
+    "variant_id": "40568080924746",
+    "options": {
+     "size": "5 LB",
+     "grind": "Whole Bean"
+    },
+    "price_cents": 7999,
+    "available": true,
+    "url": "https://dialscoffee.com/products/house-blend?variant=40568080924746"
+   },
+   {
+    "variant_id": "40568080957514",
+    "options": {
+     "size": "2 LB",
+     "grind": "Standard"
+    },
+    "price_cents": 3999,
+    "available": true,
+    "url": "https://dialscoffee.com/products/house-blend?variant=40568080957514"
+   },
+   {
+    "variant_id": "40568080990282",
+    "options": {
+     "size": "5 LB",
+     "grind": "Standard"
+    },
+    "price_cents": 7999,
+    "available": true,
+    "url": "https://dialscoffee.com/products/house-blend?variant=40568080990282"
+   },
+   {
+    "variant_id": "40568081023050",
+    "options": {
+     "size": "5 LB",
+     "grind": "Espresso"
+    },
+    "price_cents": 7999,
+    "available": true,
+    "url": "https://dialscoffee.com/products/house-blend?variant=40568081023050"
+   },
+   {
+    "variant_id": "40568081055818",
+    "options": {
+     "size": "2 LB",
+     "grind": "Espresso"
+    },
+    "price_cents": 3999,
+    "available": true,
+    "url": "https://dialscoffee.com/products/house-blend?variant=40568081055818"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://dialscoffee.com/products/house-blend?variant=40568080695370&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AYCX9vKeeH58Ioat4dIUBWQqegQ5l6EswJ147ExPktLtgfO4Wn3EtbY-IJU",
+  "source": {
+   "url": "https://dialscoffee.com/products/house-blend.js",
+   "fetched_at": "2026-12-08T06:42:10.222269Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "e7161ab886a3ae92dfe2bdf401b7d8f12d66332f7b3a9099550ca37df7791aec"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Dials Coffee Company",
+ "errand": "kevin-05",
+ "query": "whole bean coffee medium roast 12 oz",
+ "listing": {
+  "offer_id": "of-70fc8abdee",
+  "title": "House Blend Medium-Roast Coffee",
+  "store": "Dials Coffee Company",
+  "price_cents": 1899,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery on $50+"
+ },
+ "read_at": "2026-12-08T06:42:10.223662+00:00"
+}

@@ -1,0 +1,198 @@
+{
+ "product": {
+  "offer_id": "o-a70862db38f5",
+  "title": "Single Origins Subscription",
+  "brand": "DEK\u00c1F",
+  "store": "dekaf.com",
+  "category": "Decaf Coffee",
+  "description": "Explore the diversity of decaf. With each delivery, you\u2019ll receive a different Single Origin coffee from the Dek\u00e1f collection - each one small-batch roasted and crafted to highlight the unique terroir of its region. Whether you prefer fruity and floral or chocolatey and rich, this subscription brings variety without compromising on caffeine content.",
+  "specs": {},
+  "tags": [
+   "single origin",
+   "subscription"
+  ],
+  "variants": [
+   {
+    "variant_id": "48902645449012",
+    "options": {
+     "weight": "12 oz.",
+     "coffee grind": "Whole Bean"
+    },
+    "price_cents": 2195,
+    "available": true,
+    "url": "https://dekaf.com/products/single-origins-subscription?variant=48902645449012"
+   },
+   {
+    "variant_id": "48902645481780",
+    "options": {
+     "weight": "12 oz.",
+     "coffee grind": "Fine (Espresso)"
+    },
+    "price_cents": 2195,
+    "available": true,
+    "url": "https://dekaf.com/products/single-origins-subscription?variant=48902645481780"
+   },
+   {
+    "variant_id": "49330616992052",
+    "options": {
+     "weight": "12 oz.",
+     "coffee grind": "Medium-Fine (Moka Pot)"
+    },
+    "price_cents": 2195,
+    "available": true,
+    "url": "https://dekaf.com/products/single-origins-subscription?variant=49330616992052"
+   },
+   {
+    "variant_id": "48902645514548",
+    "options": {
+     "weight": "12 oz.",
+     "coffee grind": "Medium (Drip)"
+    },
+    "price_cents": 2195,
+    "available": true,
+    "url": "https://dekaf.com/products/single-origins-subscription?variant=48902645514548"
+   },
+   {
+    "variant_id": "48902645547316",
+    "options": {
+     "weight": "12 oz.",
+     "coffee grind": "Coarse (French Press)"
+    },
+    "price_cents": 2195,
+    "available": true,
+    "url": "https://dekaf.com/products/single-origins-subscription?variant=48902645547316"
+   },
+   {
+    "variant_id": "48902645580084",
+    "options": {
+     "weight": "1 lb.",
+     "coffee grind": "Whole Bean"
+    },
+    "price_cents": 2895,
+    "available": true,
+    "url": "https://dekaf.com/products/single-origins-subscription?variant=48902645580084"
+   },
+   {
+    "variant_id": "48902645612852",
+    "options": {
+     "weight": "1 lb.",
+     "coffee grind": "Fine (Espresso)"
+    },
+    "price_cents": 2895,
+    "available": true,
+    "url": "https://dekaf.com/products/single-origins-subscription?variant=48902645612852"
+   },
+   {
+    "variant_id": "49330617024820",
+    "options": {
+     "weight": "1 lb.",
+     "coffee grind": "Medium-Fine (Moka Pot)"
+    },
+    "price_cents": 2895,
+    "available": true,
+    "url": "https://dekaf.com/products/single-origins-subscription?variant=49330617024820"
+   },
+   {
+    "variant_id": "48902645645620",
+    "options": {
+     "weight": "1 lb.",
+     "coffee grind": "Medium (Drip)"
+    },
+    "price_cents": 2895,
+    "available": true,
+    "url": "https://dekaf.com/products/single-origins-subscription?variant=48902645645620"
+   },
+   {
+    "variant_id": "48902645678388",
+    "options": {
+     "weight": "1 lb.",
+     "coffee grind": "Coarse (French Press)"
+    },
+    "price_cents": 2895,
+    "available": true,
+    "url": "https://dekaf.com/products/single-origins-subscription?variant=48902645678388"
+   },
+   {
+    "variant_id": "48902645711156",
+    "options": {
+     "weight": "5 lb.",
+     "coffee grind": "Whole Bean"
+    },
+    "price_cents": 12995,
+    "available": true,
+    "url": "https://dekaf.com/products/single-origins-subscription?variant=48902645711156"
+   },
+   {
+    "variant_id": "48902645743924",
+    "options": {
+     "weight": "5 lb.",
+     "coffee grind": "Fine (Espresso)"
+    },
+    "price_cents": 12995,
+    "available": true,
+    "url": "https://dekaf.com/products/single-origins-subscription?variant=48902645743924"
+   },
+   {
+    "variant_id": "49330617057588",
+    "options": {
+     "weight": "5 lb.",
+     "coffee grind": "Medium-Fine (Moka Pot)"
+    },
+    "price_cents": 12995,
+    "available": true,
+    "url": "https://dekaf.com/products/single-origins-subscription?variant=49330617057588"
+   },
+   {
+    "variant_id": "48902645776692",
+    "options": {
+     "weight": "5 lb.",
+     "coffee grind": "Medium (Drip)"
+    },
+    "price_cents": 12995,
+    "available": true,
+    "url": "https://dekaf.com/products/single-origins-subscription?variant=48902645776692"
+   },
+   {
+    "variant_id": "48902645809460",
+    "options": {
+     "weight": "5 lb.",
+     "coffee grind": "Coarse (French Press)"
+    },
+    "price_cents": 12995,
+    "available": true,
+    "url": "https://dekaf.com/products/single-origins-subscription?variant=48902645809460"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://dekaf.com/products/single-origins-subscription?variant=48902645645620&srsltid=AYCX9vLFgDfXW5EctGh_al6sulRoeJp-TlxDS99MOVkeGdfsfbXT5Sx3k2o",
+  "source": {
+   "url": "https://dekaf.com/products/single-origins-subscription.js",
+   "fetched_at": "2026-12-08T06:43:20.389136Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "876d4ba595876c79236b2b8328dcb9fe7e52bf85c85e971a7ce67c87f6dc516d"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "DEK\u00c1F",
+ "errand": "kevin-05",
+ "query": "single origin coffee beans",
+ "listing": {
+  "offer_id": "of-bfda7824f6",
+  "title": "Single Origins Subscription",
+  "store": "DEK\u00c1F",
+  "price_cents": 2895,
+  "url": "",
+  "rating": 4.8,
+  "review_count": 20,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:43:20.391090+00:00"
+}

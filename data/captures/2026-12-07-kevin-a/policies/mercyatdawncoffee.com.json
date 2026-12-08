@@ -1,0 +1,61 @@
+{
+ "policy": {
+  "store": "mercyatdawncoffee.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": 7500,
+   "per_item_cents": 0,
+   "days_min": 7,
+   "days_max": 10
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": [
+    "perishable goods",
+    "custom products",
+    "sample packs",
+    "personal care goods",
+    "sale items",
+    "gift cards"
+   ]
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://mercyatdawncoffee.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:44:34.368885Z",
+   "raw_sha256": "c0506e45a5399755df2550f3fcbc78a8eb631655d1a65d60855849058cbec927"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://mercyatdawncoffee.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:44:34.369350Z",
+   "raw_sha256": "f88e2efee65d38c67a66aed7abc8a40b01bce7727f1812c32e507cf5dfd5cbd8"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.per_item_cents",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.window_days": "We have a 30-day return policy, which means you have 30 days after receiving your item to request a return.",
+  "shipping.free_over_cents": "Free Shipping on Orders Over $75",
+  "shipping.days_min": "Standard Shipping: 7\u201310 business days",
+  "shipping.days_max": "Standard Shipping: 7\u201310 business days",
+  "returns.final_sale_tags": "Certain types of items cannot be returned, like perishable goods (such as food, flowers, or plants), custom products (such as special orders or personalized items), sample packs, and personal care goods (such as beauty products). Unfortunat"
+ },
+ "notes": [
+  "Couldn't use return_shipping='Paid by customer (free if damaged or wrong product shipped)'; left as the default."
+ ],
+ "verified_at": null
+}

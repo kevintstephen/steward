@@ -1,0 +1,138 @@
+{
+ "product": {
+  "offer_id": "o-d54ed83309d4",
+  "title": "Irish Patchwork Shawl Neck Cardigan",
+  "brand": "GaelSong",
+  "store": "gaelsong.com",
+  "category": "",
+  "description": "Wrap yourself in a piece of Ireland! Our Irish Patchwork Shawl Neck Cardigan is perfect for any woman looking for premium quality and authentic Irish style. Made in Ireland from 100% Merino wool, it offers exceptional softness, natural warmth, and a lifetime of comfort. A true customer favorite, our Irish wool cardigan is a timeless piece to treasure for years to come. What makes this Irish cardigan so special? Rooted in traditional Irish fisherman sweaters, its distinctive Aran patchwork stitching brings together rich textures and century-old Irish heritage through unique variations of cable stitches. Traditionally hand-knit, Aran stitches were believed to carry special meanings, associated with safety and protection. The iconic cable stitch mirrors the ropes used by Irish fishermen, connecting the intricate patterns of Aran knitting with Ireland\u2019s coastal traditions. Love Irish style? Explore our full Irish Sweaters for Women collection to discover more favorites!",
+  "specs": {},
+  "tags": [
+   "Knitwear",
+   "Women's Clothing"
+  ],
+  "variants": [
+   {
+    "variant_id": "48095746162855",
+    "options": {
+     "color": "Connemara Green",
+     "size": "Medium"
+    },
+    "price_cents": 15700,
+    "available": true,
+    "url": "https://www.gaelsong.com/products/womens-open-front-cardigan?variant=48095746162855"
+   },
+   {
+    "variant_id": "48095746195623",
+    "options": {
+     "color": "Connemara Green",
+     "size": "Large"
+    },
+    "price_cents": 15700,
+    "available": true,
+    "url": "https://www.gaelsong.com/products/womens-open-front-cardigan?variant=48095746195623"
+   },
+   {
+    "variant_id": "48095746228391",
+    "options": {
+     "color": "Connemara Green",
+     "size": "X-Large"
+    },
+    "price_cents": 15700,
+    "available": false,
+    "url": "https://www.gaelsong.com/products/womens-open-front-cardigan?variant=48095746228391"
+   },
+   {
+    "variant_id": "48095745966247",
+    "options": {
+     "color": "Beige",
+     "size": "Medium"
+    },
+    "price_cents": 15700,
+    "available": true,
+    "url": "https://www.gaelsong.com/products/womens-open-front-cardigan?variant=48095745966247"
+   },
+   {
+    "variant_id": "48095745999015",
+    "options": {
+     "color": "Beige",
+     "size": "Large"
+    },
+    "price_cents": 15700,
+    "available": true,
+    "url": "https://www.gaelsong.com/products/womens-open-front-cardigan?variant=48095745999015"
+   },
+   {
+    "variant_id": "48095746031783",
+    "options": {
+     "color": "Beige",
+     "size": "X-Large"
+    },
+    "price_cents": 15700,
+    "available": false,
+    "url": "https://www.gaelsong.com/products/womens-open-front-cardigan?variant=48095746031783"
+   },
+   {
+    "variant_id": "48095746064551",
+    "options": {
+     "color": "White",
+     "size": "Medium"
+    },
+    "price_cents": 15700,
+    "available": true,
+    "url": "https://www.gaelsong.com/products/womens-open-front-cardigan?variant=48095746064551"
+   },
+   {
+    "variant_id": "48095746097319",
+    "options": {
+     "color": "White",
+     "size": "Large"
+    },
+    "price_cents": 15700,
+    "available": true,
+    "url": "https://www.gaelsong.com/products/womens-open-front-cardigan?variant=48095746097319"
+   },
+   {
+    "variant_id": "48095746130087",
+    "options": {
+     "color": "White",
+     "size": "X-Large"
+    },
+    "price_cents": 15700,
+    "available": true,
+    "url": "https://www.gaelsong.com/products/womens-open-front-cardigan?variant=48095746130087"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.gaelsong.com/products/womens-open-front-cardigan?variant=48095746097319&srsltid=AYCX9vL4T9I2GnDOm9E_ehhNGM28Xr0EcNAW69U2Tta1doRBEWYqNFQaqBs",
+  "source": {
+   "url": "https://www.gaelsong.com/products/womens-open-front-cardigan.js",
+   "fetched_at": "2026-12-08T06:32:32.631245Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "09377c262ecf561d9497e88b6af20cfb6f1231792215c18f59912c4ff0e47c7e"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "GaelSong",
+ "errand": "kevin-02",
+ "query": "mens cotton quarter zip pullover",
+ "listing": {
+  "offer_id": "of-5a7d6744d4",
+  "title": "Irish Patchwork Shawl Neck Cardigan",
+  "store": "GaelSong",
+  "price_cents": 15700,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery by Mon"
+ },
+ "read_at": "2026-12-08T06:32:32.634119+00:00"
+}

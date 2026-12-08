@@ -1,0 +1,124 @@
+{
+ "product": {
+  "offer_id": "o-0d7ee64bfd68",
+  "title": "Easy Care Tailored Shirt",
+  "brand": "Banana Republic Factory",
+  "store": "bananarepublicfactory.gapfactory.com",
+  "category": "",
+  "description": "Stand collar. Long sleeves with buttoned cuffs. Hidden button placket. Back yoke. Back waist darts. Shirttail hem. Made exclusively for Banana Republic Factory. Product #872406",
+  "specs": {
+   "color": "Black"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "8724060310006",
+    "options": {},
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://bananarepublicfactory.gapfactory.com/browse/product.do?pid=8724060310006"
+   },
+   {
+    "variant_id": "8724060310004",
+    "options": {},
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://bananarepublicfactory.gapfactory.com/browse/product.do?pid=8724060310004"
+   },
+   {
+    "variant_id": "8724060310002",
+    "options": {},
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://bananarepublicfactory.gapfactory.com/browse/product.do?pid=8724060310002"
+   },
+   {
+    "variant_id": "8724060310014",
+    "options": {},
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://bananarepublicfactory.gapfactory.com/browse/product.do?pid=8724060310014"
+   },
+   {
+    "variant_id": "8724060310008",
+    "options": {},
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://bananarepublicfactory.gapfactory.com/browse/product.do?pid=8724060310008"
+   },
+   {
+    "variant_id": "8724060310012",
+    "options": {},
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://bananarepublicfactory.gapfactory.com/browse/product.do?pid=8724060310012"
+   },
+   {
+    "variant_id": "8724060310018",
+    "options": {},
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://bananarepublicfactory.gapfactory.com/browse/product.do?pid=8724060310018"
+   },
+   {
+    "variant_id": "8724060310016",
+    "options": {},
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://bananarepublicfactory.gapfactory.com/browse/product.do?pid=8724060310016"
+   },
+   {
+    "variant_id": "8724060310010",
+    "options": {},
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://bananarepublicfactory.gapfactory.com/browse/product.do?pid=8724060310010"
+   },
+   {
+    "variant_id": "8724060310000",
+    "options": {},
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://bananarepublicfactory.gapfactory.com/browse/product.do?pid=8724060310000"
+   },
+   {
+    "variant_id": "8724060310020",
+    "options": {},
+    "price_cents": 4000,
+    "available": true,
+    "url": "https://bananarepublicfactory.gapfactory.com/browse/product.do?pid=8724060310020"
+   }
+  ],
+  "rating": 4.28,
+  "review_count": 187,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://bananarepublicfactory.gapfactory.com/browse/product.do?pid=872406031&vid=1&tid=bfns000001",
+  "source": {
+   "url": "https://bananarepublicfactory.gapfactory.com/browse/product.do?pid=872406031&vid=1&tid=bfns000001",
+   "fetched_at": "2026-12-08T06:34:07.565865Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "21fd0de3977bf14a487bda8d218f6b18e8450a3e714d6703dbe6c6980b68d53d"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Banana Republic Factory",
+ "errand": "kevin-02",
+ "query": "estate rib quarter zip",
+ "listing": {
+  "offer_id": "of-16accb3377",
+  "title": "Women's Easy Care Tailored Shirt",
+  "store": "Banana Republic Factory",
+  "price_cents": 4000,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 147,
+  "sponsored": false,
+  "snippet": "50% OFF"
+ },
+ "read_at": "2026-12-08T06:34:07.602140+00:00"
+}

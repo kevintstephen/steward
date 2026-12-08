@@ -1,0 +1,127 @@
+{
+ "product": {
+  "offer_id": "o-c2e907023d02",
+  "title": "Pullover a maglia doppia con cerniera",
+  "brand": "POLO RALPH LAUREN",
+  "store": "grifo210.com",
+  "category": "Felpe",
+  "description": "Collo a lupetto Chiusura con un quarto di cerniera Esclusivo cursore della cerniera con logo \"Polo\" Maniche lunghe con polsini a coste Orlo a coste Esclusivo pony ricamato sul lato sinistro del torace Il modello indossa la taglia M 66% cotone, 34% poliestere Made in Cambodia",
+  "specs": {},
+  "tags": [
+   "Abbigliamento",
+   "Autunno/Inverno",
+   "AW26",
+   "Felpe",
+   "Men",
+   "new",
+   "POLO RALPH LAUREN",
+   "Promo EU",
+   "Promo WW"
+  ],
+  "variants": [
+   {
+    "variant_id": "48197108138214",
+    "options": {
+     "size": "XXS"
+    },
+    "price_cents": 19500,
+    "available": false,
+    "url": "https://www.grifo210.com/products/polo-ralph-lauren-double-knit-quarter-zip-pullover-710p06234-001?variant=48197108138214"
+   },
+   {
+    "variant_id": "48197108170982",
+    "options": {
+     "size": "XS"
+    },
+    "price_cents": 19500,
+    "available": false,
+    "url": "https://www.grifo210.com/products/polo-ralph-lauren-double-knit-quarter-zip-pullover-710p06234-001?variant=48197108170982"
+   },
+   {
+    "variant_id": "48197108203750",
+    "options": {
+     "size": "S"
+    },
+    "price_cents": 19500,
+    "available": true,
+    "url": "https://www.grifo210.com/products/polo-ralph-lauren-double-knit-quarter-zip-pullover-710p06234-001?variant=48197108203750"
+   },
+   {
+    "variant_id": "48197108236518",
+    "options": {
+     "size": "M"
+    },
+    "price_cents": 19500,
+    "available": false,
+    "url": "https://www.grifo210.com/products/polo-ralph-lauren-double-knit-quarter-zip-pullover-710p06234-001?variant=48197108236518"
+   },
+   {
+    "variant_id": "48197108269286",
+    "options": {
+     "size": "L"
+    },
+    "price_cents": 19500,
+    "available": false,
+    "url": "https://www.grifo210.com/products/polo-ralph-lauren-double-knit-quarter-zip-pullover-710p06234-001?variant=48197108269286"
+   },
+   {
+    "variant_id": "48197108302054",
+    "options": {
+     "size": "XL"
+    },
+    "price_cents": 19500,
+    "available": false,
+    "url": "https://www.grifo210.com/products/polo-ralph-lauren-double-knit-quarter-zip-pullover-710p06234-001?variant=48197108302054"
+   },
+   {
+    "variant_id": "48197108334822",
+    "options": {
+     "size": "XXL"
+    },
+    "price_cents": 19500,
+    "available": false,
+    "url": "https://www.grifo210.com/products/polo-ralph-lauren-double-knit-quarter-zip-pullover-710p06234-001?variant=48197108334822"
+   },
+   {
+    "variant_id": "48197108367590",
+    "options": {
+     "size": "XXXL"
+    },
+    "price_cents": 19500,
+    "available": false,
+    "url": "https://www.grifo210.com/products/polo-ralph-lauren-double-knit-quarter-zip-pullover-710p06234-001?variant=48197108367590"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.grifo210.com/en-us/products/polo-ralph-lauren-double-knit-quarter-zip-pullover-710p06234-001?variant=48197108203750&country=US&currency=USD&utm_medium=product_sync&utm_source=google&utm_content=sag_organic&utm_campaign=sag_organic&srsltid=AYCX9vK4uuHvFXa_EpTXdWcYF8qogdp7bXXO3vukYLDyDtaPSqCQZZM6pu4",
+  "source": {
+   "url": "https://www.grifo210.com/products/polo-ralph-lauren-double-knit-quarter-zip-pullover-710p06234-001.js",
+   "fetched_at": "2026-12-08T06:33:21.401948Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "b0c7df1302b8a7d8768b0f4d4f4a6ac99616299af71d9193802449d9864e106f"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "grifo210",
+ "errand": "kevin-02",
+ "query": "ralph lauren quarter zip pullover",
+ "listing": {
+  "offer_id": "of-bb0f3871cf",
+  "title": "Polo Ralph Lauren Mens Quarter-Zip Sweatshirt",
+  "store": "Dillard's",
+  "price_cents": 9450,
+  "url": "",
+  "rating": 4.6,
+  "review_count": 184,
+  "sponsored": false,
+  "snippet": "30% OFF"
+ },
+ "read_at": "2026-12-08T06:33:21.403655+00:00"
+}

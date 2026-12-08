@@ -1,0 +1,350 @@
+{
+ "product": {
+  "offer_id": "o-6362ad320110",
+  "title": "Everyday Shirt",
+  "brand": "Bonobos",
+  "store": "bonobos.com",
+  "category": "tops",
+  "description": "A soft cotton button-down updated with added stretch for flexing literally & figuratively.",
+  "specs": {},
+  "tags": [
+   "Casual Shirts",
+   "catalog_fix_draft",
+   "color_Pinecone Gingham",
+   "cyber26-sitewide-30",
+   "Dress Casual Shirts",
+   "Early Access",
+   "festive-fits-25",
+   "Gifts Under $100",
+   "Hawaiian & Floral Shirts",
+   "Last Chance",
+   "oct26-eligibletops40",
+   "Prints & Patterns",
+   "programid:CSHRT00586",
+   "Shirts",
+   "singles-day-30",
+   "Slim Fit Casual Shirts",
+   "STALE",
+   "Tops"
+  ],
+  "variants": [
+   {
+    "variant_id": "48620577226993",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "XS",
+     "shirt-fit": "Standard"
+    },
+    "price_cents": 8900,
+    "available": true,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620577226993"
+   },
+   {
+    "variant_id": "48620577259761",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "XS",
+     "shirt-fit": "Slim"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620577259761"
+   },
+   {
+    "variant_id": "48620577292529",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "XS",
+     "shirt-fit": "Slim"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620577292529"
+   },
+   {
+    "variant_id": "48620577095921",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "S",
+     "shirt-fit": "Standard"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620577095921"
+   },
+   {
+    "variant_id": "48620577128689",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "S",
+     "shirt-fit": "Standard"
+    },
+    "price_cents": 8900,
+    "available": true,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620577128689"
+   },
+   {
+    "variant_id": "48620577161457",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "S",
+     "shirt-fit": "Slim"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620577161457"
+   },
+   {
+    "variant_id": "48620577194225",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "S",
+     "shirt-fit": "Slim"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620577194225"
+   },
+   {
+    "variant_id": "48620576932081",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "M",
+     "shirt-fit": "Standard"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576932081"
+   },
+   {
+    "variant_id": "48620576964849",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "M",
+     "shirt-fit": "Standard"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576964849"
+   },
+   {
+    "variant_id": "48620576997617",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "M",
+     "shirt-fit": "Slim"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576997617"
+   },
+   {
+    "variant_id": "48620577030385",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "M",
+     "shirt-fit": "Slim"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620577030385"
+   },
+   {
+    "variant_id": "48620577063153",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "M",
+     "shirt-fit": "Slim"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620577063153"
+   },
+   {
+    "variant_id": "48620576768241",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "L",
+     "shirt-fit": "Standard"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576768241"
+   },
+   {
+    "variant_id": "48620576801009",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "L",
+     "shirt-fit": "Standard"
+    },
+    "price_cents": 8900,
+    "available": true,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576801009"
+   },
+   {
+    "variant_id": "48620576833777",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "L",
+     "shirt-fit": "Slim"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576833777"
+   },
+   {
+    "variant_id": "48620576866545",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "L",
+     "shirt-fit": "Slim"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576866545"
+   },
+   {
+    "variant_id": "48620576899313",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "L",
+     "shirt-fit": "Slim"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576899313"
+   },
+   {
+    "variant_id": "48620576473329",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "XL",
+     "shirt-fit": "Standard"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576473329"
+   },
+   {
+    "variant_id": "48620576506097",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "XL",
+     "shirt-fit": "Standard"
+    },
+    "price_cents": 8900,
+    "available": true,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576506097"
+   },
+   {
+    "variant_id": "48620576538865",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "XL",
+     "shirt-fit": "Slim"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576538865"
+   },
+   {
+    "variant_id": "48620576571633",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "XL",
+     "shirt-fit": "Slim"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576571633"
+   },
+   {
+    "variant_id": "48620576604401",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "XL",
+     "shirt-fit": "Slim"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576604401"
+   },
+   {
+    "variant_id": "48620576637169",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "XXL",
+     "shirt-fit": "Standard"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576637169"
+   },
+   {
+    "variant_id": "48620576669937",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "XXL",
+     "shirt-fit": "Slim"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576669937"
+   },
+   {
+    "variant_id": "48620576702705",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "XXL",
+     "shirt-fit": "Slim"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576702705"
+   },
+   {
+    "variant_id": "48620576735473",
+    "options": {
+     "color": "Pinecone Gingham",
+     "shirt-size": "XXL",
+     "shirt-fit": "Slim"
+    },
+    "price_cents": 8900,
+    "available": false,
+    "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?variant=48620576735473"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0?color=Pinecone+Gingham&shirt-size=M&shirt-fit=Slim&shirt-length=Short",
+  "source": {
+   "url": "https://bonobos.com/products/stretch-washed-button-down-shirt-pinecone-gingham-0.js",
+   "fetched_at": "2026-12-08T06:33:58.754730Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "c4e1d75582762c96dbed5fd5d4c0f7848143f3692179f6c257862fa80335b3aa"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Bonobos",
+ "errand": "kevin-02",
+ "query": "estate rib quarter zip",
+ "listing": {
+  "offer_id": "of-9c5abb75b0",
+  "title": "Men Bonobos Everyday Shirt",
+  "store": "Bonobos",
+  "price_cents": 8900,
+  "url": "",
+  "rating": 4.6,
+  "review_count": 128,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:33:58.757915+00:00"
+}

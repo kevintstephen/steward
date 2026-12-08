@@ -1,0 +1,54 @@
+{
+ "policy": {
+  "store": "flipcoffee.com",
+  "shipping": {
+   "flat_cents": 899,
+   "free_over_cents": 4900,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": []
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://flipcoffee.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:44:20.456962Z",
+   "raw_sha256": "52bfda4ca522b20c0698e5849e02f3a33360436788e76afc023da6c5f5cef6fa"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://flipcoffee.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:44:20.457375Z",
+   "raw_sha256": "ab16cfdf35cd0884eea05574425839b46acd7809902a957f236dd2b8c8149b4e"
+  }
+ ],
+ "unknown": [
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "returns.final_sale_tags",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "shipping.flat_cents": "All orders under $49 are $8.99.",
+  "shipping.free_over_cents": "For all orders over $49 before tax, shipping is free",
+  "returns.window_days": "Our policy covers 30 days.",
+  "returns.final_sale": "Absolutely! Our return/exchange policy is below:"
+ },
+ "notes": [
+  "Couldn't use return_shipping='Customer pays'; left as the default."
+ ],
+ "verified_at": null
+}

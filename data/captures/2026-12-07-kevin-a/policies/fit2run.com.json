@@ -1,0 +1,62 @@
+{
+ "policy": {
+  "store": "fit2run.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": 7500,
+   "per_item_cents": 0,
+   "days_min": 2,
+   "days_max": 6
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": [
+    "final sale",
+    "carbon fiber plate",
+    "nutrition",
+    "food",
+    "bikes",
+    "strollers",
+    "tent sale",
+    "refresh products",
+    "sale apparel"
+   ]
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://www.fit2run.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T06:37:42.752404Z",
+   "raw_sha256": "d8f4853bbd7f358d278a2c5a7c057d4ef01f8cd86cec12c898da647879040e05"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://www.fit2run.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T06:37:42.752991Z",
+   "raw_sha256": "81d06f801b88718e8e9fcf7ce04153a2c4581a9f581a367db1b3977dfcb99d90"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.per_item_cents",
+  "returns.return_shipping_cents",
+  "returns.restocking_fee_pct",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.final_sale": "within 30 days of your purchase date to receive a refund",
+  "returns.window_days": "within 30 days of your purchase date to receive a refund",
+  "shipping.free_over_cents": "Orders over $75: Free",
+  "shipping.days_min": "Standard Shipping 2-6 Business Days",
+  "shipping.days_max": "Standard Shipping 2-6 Business Days",
+  "returns.final_sale_tags": "All footwear with a carbon fiber plate, nutrition, food, bikes and strollers all final sale can not be returned or exchanged."
+ },
+ "notes": [],
+ "verified_at": null
+}

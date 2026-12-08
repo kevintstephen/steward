@@ -1,0 +1,52 @@
+{
+ "policy": {
+  "store": "underarmour.com",
+  "shipping": {
+   "flat_cents": 800,
+   "free_over_cents": 7500,
+   "per_item_cents": 0,
+   "days_min": 5,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 30,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": []
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://www.underarmour.com/en-us/t/shipping.html",
+   "fetched_at": "2026-12-08T06:32:06.573048Z",
+   "raw_sha256": "7c21d86b8d02f512e3f83e4d05cf3f334524c09082286b1aa9ee8d17faf30448"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://www.underarmour.com/en-us/t/shipping.html",
+   "fetched_at": "2026-12-08T06:32:06.573547Z",
+   "raw_sha256": "7c21d86b8d02f512e3f83e4d05cf3f334524c09082286b1aa9ee8d17faf30448"
+  }
+ ],
+ "unknown": [
+  "shipping.per_item_cents",
+  "returns.window_days",
+  "returns.restocking_fee_pct",
+  "returns.final_sale",
+  "returns.final_sale_tags",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "shipping.flat_cents": "STANDARD5 to 7 business days$8FREE shipping orders $75+",
+  "shipping.free_over_cents": "FREE Standard Shipping on orders $75+",
+  "shipping.days_min": "STANDARD5 to 7 business days",
+  "shipping.days_max": "STANDARD5 to 7 business days",
+  "returns.return_shipping_cents": "as always, Returns are FREE"
+ },
+ "notes": [],
+ "verified_at": null
+}

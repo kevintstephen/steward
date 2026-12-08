@@ -1,0 +1,137 @@
+{
+ "product": {
+  "offer_id": "o-5238b060c02a",
+  "title": "Diamond Shorts (Black)",
+  "brand": "Crysp Denim",
+  "store": "cryspdenim.com",
+  "category": "Denim",
+  "description": "",
+  "specs": {},
+  "tags": [
+   "Summer 2026"
+  ],
+  "variants": [
+   {
+    "variant_id": "48108828950746",
+    "options": {
+     "color": "Black",
+     "size": "28"
+    },
+    "price_cents": 7500,
+    "available": true,
+    "url": "https://cryspdenim.com/products/diamond-shorts-black?variant=48108828950746"
+   },
+   {
+    "variant_id": "48108828983514",
+    "options": {
+     "color": "Black",
+     "size": "30"
+    },
+    "price_cents": 7500,
+    "available": true,
+    "url": "https://cryspdenim.com/products/diamond-shorts-black?variant=48108828983514"
+   },
+   {
+    "variant_id": "48108829016282",
+    "options": {
+     "color": "Black",
+     "size": "32"
+    },
+    "price_cents": 7500,
+    "available": true,
+    "url": "https://cryspdenim.com/products/diamond-shorts-black?variant=48108829016282"
+   },
+   {
+    "variant_id": "48108829049050",
+    "options": {
+     "color": "Black",
+     "size": "34"
+    },
+    "price_cents": 7500,
+    "available": false,
+    "url": "https://cryspdenim.com/products/diamond-shorts-black?variant=48108829049050"
+   },
+   {
+    "variant_id": "48108829081818",
+    "options": {
+     "color": "Black",
+     "size": "36"
+    },
+    "price_cents": 7500,
+    "available": true,
+    "url": "https://cryspdenim.com/products/diamond-shorts-black?variant=48108829081818"
+   },
+   {
+    "variant_id": "48108829114586",
+    "options": {
+     "color": "Black",
+     "size": "38"
+    },
+    "price_cents": 7500,
+    "available": true,
+    "url": "https://cryspdenim.com/products/diamond-shorts-black?variant=48108829114586"
+   },
+   {
+    "variant_id": "48108829147354",
+    "options": {
+     "color": "Black",
+     "size": "40"
+    },
+    "price_cents": 7500,
+    "available": true,
+    "url": "https://cryspdenim.com/products/diamond-shorts-black?variant=48108829147354"
+   },
+   {
+    "variant_id": "48108829180122",
+    "options": {
+     "color": "Black",
+     "size": "42"
+    },
+    "price_cents": 7500,
+    "available": true,
+    "url": "https://cryspdenim.com/products/diamond-shorts-black?variant=48108829180122"
+   },
+   {
+    "variant_id": "48108829212890",
+    "options": {
+     "color": "Black",
+     "size": "44"
+    },
+    "price_cents": 7500,
+    "available": true,
+    "url": "https://cryspdenim.com/products/diamond-shorts-black?variant=48108829212890"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://cryspdenim.com/products/diamond-shorts-black?variant=48108829212890",
+  "source": {
+   "url": "https://cryspdenim.com/products/diamond-shorts-black.js",
+   "fetched_at": "2026-12-08T06:30:37.687067Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "eb8ce1811857919a171384e7a9d6205e2e81a3ce20c85fd62a7d21d68b198b0f"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Crysp Denim",
+ "errand": "kevin-01",
+ "query": "mens 5 inch running shorts with liner",
+ "listing": {
+  "offer_id": "of-d405bbbc19",
+  "title": "Diamond Shorts (Black) - Black / 44",
+  "store": "Crysp Denim",
+  "price_cents": 7500,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T06:30:37.689072+00:00"
+}

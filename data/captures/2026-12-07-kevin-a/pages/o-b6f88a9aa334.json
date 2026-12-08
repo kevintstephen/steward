@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-b6f88a9aa334",
+  "title": "Men's Atmosphere Short Sleeve 3.0",
+  "brand": "Brooks",
+  "store": "shop.runpoint2.com",
+  "category": "",
+  "description": "The Atmosphere Short Sleeve 3.0 keeps you cool, dry, and comfortable on hot-weather runs with lightweight stretch fabric, fast-drying performance, and odor-resistant technology. Semi-fitted and made with 89% recycled materials, it\u2019s built for everyday miles, training sessions, and race day.",
+  "specs": {
+   "color": "Smoke/Shadow Stripe"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "211538 156",
+    "options": {},
+    "price_cents": 3000,
+    "available": true,
+    "url": "https://shop.runpoint2.com/product/5357722/brooks/mens-atmosphere-short-sleeve-3-0"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://shop.runpoint2.com/product/5357722/brooks/mens-atmosphere-short-sleeve-3-0?srsltid=AYCX9vIODyJLLyRSwwb-IUyBPBRmB_gkJZQKwLJ_k_shxvgf2DGxSv81OW4",
+  "source": {
+   "url": "https://shop.runpoint2.com/product/5357722/brooks/mens-atmosphere-short-sleeve-3-0?srsltid=AYCX9vIODyJLLyRSwwb-IUyBPBRmB_gkJZQKwLJ_k_shxvgf2DGxSv81OW4",
+   "fetched_at": "2026-12-08T06:35:34.288267Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "469986caf265ca74aab11051606ac3e4589e330581157c3e9617c59b879d3911"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Point 2 Running Company",
+ "errand": "kevin-03",
+ "query": "mens running t shirt breathable",
+ "listing": {
+  "offer_id": "of-ebc180d771",
+  "title": "Brooks Men's Atmosphere Short Sleeve 3.0",
+  "store": "RunUnited",
+  "price_cents": 3000,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 11,
+  "sponsored": false,
+  "snippet": "Free delivery; 40% OFF"
+ },
+ "read_at": "2026-12-08T06:35:34.301280+00:00"
+}

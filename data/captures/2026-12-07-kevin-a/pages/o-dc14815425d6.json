@@ -1,0 +1,673 @@
+{
+ "product": {
+  "offer_id": "o-dc14815425d6",
+  "title": "Bella + Canvas 3501 Unisex Jersey Long-Sleeve T-Shirt",
+  "brand": "Bella + Canvas",
+  "store": "ninjatransfers.com",
+  "category": "T-Shirts",
+  "description": "Introducing the Bella + Canvas 3501 Triblend T-Shirt, a versatile and comfortable option for your wardrobe. Made with a unique blend of polyester, cotton, and rayon, this shirt offers a soft and lightweight feel that is perfect for everyday wear. The triblend fabric also provides a unique texture and heathered appearance that adds a touch of style to any outfit. This Bella + Canvas t-shirt features a modern fit that is both flattering and comfortable. The side-seamed construction ensures a more tailored look, while the shoulder-to-shoulder taping provides added durability. The double-needle stitching on the sleeves and bottom hem also adds to the shirt's overall durability. Whether you're looking for a blank canvas to customize with your own design or simply need a comfortable and stylish t-shirt for everyday wear, the Bella + Canvas 3501 Triblend T-Shirt is the perfect choice. Shop now and experience the comfort and quality of Bella + Canvas.",
+  "specs": {},
+  "tags": [
+   "Blank Apparel",
+   "Colors_Black",
+   "Colors_Blue",
+   "Colors_Brown",
+   "Colors_Gray",
+   "Colors_Green",
+   "Colors_Orange",
+   "Colors_Pink",
+   "Colors_Red",
+   "Colors_Tan",
+   "Colors_White",
+   "Colors_Yellow",
+   "Fabric_100% Cotton",
+   "Features_Ringspun",
+   "Features_Side Seamed",
+   "Fit_Trim Fashion Cut",
+   "Gender-Age_Men's",
+   "long-sleeve",
+   "Master",
+   "Neckline_Crew",
+   "Sleeve Length_Long",
+   "Sleeve Style_Set-In",
+   "Tag_Sewn-In",
+   "Type_Fashion",
+   "Weight_4 oz.",
+   "YGroup_3501"
+  ],
+  "variants": [
+   {
+    "variant_id": "42485436907603",
+    "options": {
+     "color": "ASH",
+     "size": "XS"
+    },
+    "price_cents": 905,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485436907603"
+   },
+   {
+    "variant_id": "42485437005907",
+    "options": {
+     "color": "ASH",
+     "size": "S"
+    },
+    "price_cents": 905,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437005907"
+   },
+   {
+    "variant_id": "42485437169747",
+    "options": {
+     "color": "ASH",
+     "size": "M"
+    },
+    "price_cents": 905,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437169747"
+   },
+   {
+    "variant_id": "42485437300819",
+    "options": {
+     "color": "ASH",
+     "size": "L"
+    },
+    "price_cents": 905,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437300819"
+   },
+   {
+    "variant_id": "42485437366355",
+    "options": {
+     "color": "ASH",
+     "size": "XL"
+    },
+    "price_cents": 905,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437366355"
+   },
+   {
+    "variant_id": "42485437497427",
+    "options": {
+     "color": "ASH",
+     "size": "2XL"
+    },
+    "price_cents": 1127,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437497427"
+   },
+   {
+    "variant_id": "42485436940371",
+    "options": {
+     "color": "ASPHALT",
+     "size": "XS"
+    },
+    "price_cents": 905,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485436940371"
+   },
+   {
+    "variant_id": "42485437038675",
+    "options": {
+     "color": "ASPHALT",
+     "size": "S"
+    },
+    "price_cents": 905,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437038675"
+   },
+   {
+    "variant_id": "42485437136979",
+    "options": {
+     "color": "ASPHALT",
+     "size": "M"
+    },
+    "price_cents": 905,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437136979"
+   },
+   {
+    "variant_id": "42485437333587",
+    "options": {
+     "color": "ASPHALT",
+     "size": "L"
+    },
+    "price_cents": 905,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437333587"
+   },
+   {
+    "variant_id": "42485437431891",
+    "options": {
+     "color": "ASPHALT",
+     "size": "XL"
+    },
+    "price_cents": 905,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437431891"
+   },
+   {
+    "variant_id": "42485437562963",
+    "options": {
+     "color": "ASPHALT",
+     "size": "2XL"
+    },
+    "price_cents": 1127,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437562963"
+   },
+   {
+    "variant_id": "42485436874835",
+    "options": {
+     "color": "ATH GREY TRIBLND",
+     "size": "XS"
+    },
+    "price_cents": 1790,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485436874835"
+   },
+   {
+    "variant_id": "42485437071443",
+    "options": {
+     "color": "ATH GREY TRIBLND",
+     "size": "S"
+    },
+    "price_cents": 1790,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437071443"
+   },
+   {
+    "variant_id": "42485437202515",
+    "options": {
+     "color": "ATH GREY TRIBLND",
+     "size": "M"
+    },
+    "price_cents": 1790,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437202515"
+   },
+   {
+    "variant_id": "42485437268051",
+    "options": {
+     "color": "ATH GREY TRIBLND",
+     "size": "L"
+    },
+    "price_cents": 1844,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437268051"
+   },
+   {
+    "variant_id": "42485437399123",
+    "options": {
+     "color": "ATH GREY TRIBLND",
+     "size": "XL"
+    },
+    "price_cents": 1844,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437399123"
+   },
+   {
+    "variant_id": "42485437530195",
+    "options": {
+     "color": "ATH GREY TRIBLND",
+     "size": "2XL"
+    },
+    "price_cents": 2144,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437530195"
+   },
+   {
+    "variant_id": "42485439103059",
+    "options": {
+     "color": "ATHLETIC HEATHER",
+     "size": "XS"
+    },
+    "price_cents": 1093,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485439103059"
+   },
+   {
+    "variant_id": "42485439135827",
+    "options": {
+     "color": "ATHLETIC HEATHER",
+     "size": "S"
+    },
+    "price_cents": 1093,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485439135827"
+   },
+   {
+    "variant_id": "42485439168595",
+    "options": {
+     "color": "ATHLETIC HEATHER",
+     "size": "M"
+    },
+    "price_cents": 1093,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485439168595"
+   },
+   {
+    "variant_id": "42485439201363",
+    "options": {
+     "color": "ATHLETIC HEATHER",
+     "size": "L"
+    },
+    "price_cents": 1093,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485439201363"
+   },
+   {
+    "variant_id": "42485439234131",
+    "options": {
+     "color": "ATHLETIC HEATHER",
+     "size": "XL"
+    },
+    "price_cents": 1093,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485439234131"
+   },
+   {
+    "variant_id": "42485439266899",
+    "options": {
+     "color": "ATHLETIC HEATHER",
+     "size": "2XL"
+    },
+    "price_cents": 1396,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485439266899"
+   },
+   {
+    "variant_id": "42485439299667",
+    "options": {
+     "color": "ATHLETIC HEATHER",
+     "size": "3XL"
+    },
+    "price_cents": 1264,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485439299667"
+   },
+   {
+    "variant_id": "40848684351571",
+    "options": {
+     "color": "BLACK",
+     "size": "XS"
+    },
+    "price_cents": 706,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=40848684351571"
+   },
+   {
+    "variant_id": "42485436973139",
+    "options": {
+     "color": "BLACK",
+     "size": "S"
+    },
+    "price_cents": 796,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485436973139"
+   },
+   {
+    "variant_id": "42485437104211",
+    "options": {
+     "color": "BLACK",
+     "size": "M"
+    },
+    "price_cents": 844,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437104211"
+   },
+   {
+    "variant_id": "42485437235283",
+    "options": {
+     "color": "BLACK",
+     "size": "L"
+    },
+    "price_cents": 844,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437235283"
+   },
+   {
+    "variant_id": "42485437464659",
+    "options": {
+     "color": "BLACK",
+     "size": "XL"
+    },
+    "price_cents": 844,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437464659"
+   },
+   {
+    "variant_id": "42485437595731",
+    "options": {
+     "color": "BLACK",
+     "size": "2XL"
+    },
+    "price_cents": 1127,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437595731"
+   },
+   {
+    "variant_id": "42485437628499",
+    "options": {
+     "color": "BLACK",
+     "size": "3XL"
+    },
+    "price_cents": 1345,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485437628499"
+   },
+   {
+    "variant_id": "42485492973651",
+    "options": {
+     "color": "BLACK HEATHER",
+     "size": "XS"
+    },
+    "price_cents": 1093,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485492973651"
+   },
+   {
+    "variant_id": "42485491236947",
+    "options": {
+     "color": "BLACK HEATHER",
+     "size": "S"
+    },
+    "price_cents": 1093,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485491236947"
+   },
+   {
+    "variant_id": "42485490810963",
+    "options": {
+     "color": "BLACK HEATHER",
+     "size": "M"
+    },
+    "price_cents": 1093,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485490810963"
+   },
+   {
+    "variant_id": "42485489565779",
+    "options": {
+     "color": "BLACK HEATHER",
+     "size": "L"
+    },
+    "price_cents": 1093,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485489565779"
+   },
+   {
+    "variant_id": "42485487698003",
+    "options": {
+     "color": "BLACK HEATHER",
+     "size": "XL"
+    },
+    "price_cents": 1093,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485487698003"
+   },
+   {
+    "variant_id": "42485487272019",
+    "options": {
+     "color": "BLACK HEATHER",
+     "size": "2XL"
+    },
+    "price_cents": 1396,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485487272019"
+   },
+   {
+    "variant_id": "42485485731923",
+    "options": {
+     "color": "BLACK HEATHER",
+     "size": "3XL"
+    },
+    "price_cents": 1264,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485485731923"
+   },
+   {
+    "variant_id": "42485492777043",
+    "options": {
+     "color": "BRICK TRIBLEND",
+     "size": "XS"
+    },
+    "price_cents": 1532,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485492777043"
+   },
+   {
+    "variant_id": "42485491499091",
+    "options": {
+     "color": "BRICK TRIBLEND",
+     "size": "S"
+    },
+    "price_cents": 1790,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485491499091"
+   },
+   {
+    "variant_id": "42485490614355",
+    "options": {
+     "color": "BRICK TRIBLEND",
+     "size": "M"
+    },
+    "price_cents": 1532,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485490614355"
+   },
+   {
+    "variant_id": "42485488910419",
+    "options": {
+     "color": "BRICK TRIBLEND",
+     "size": "L"
+    },
+    "price_cents": 1790,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485488910419"
+   },
+   {
+    "variant_id": "42485487632467",
+    "options": {
+     "color": "BRICK TRIBLEND",
+     "size": "XL"
+    },
+    "price_cents": 1694,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485487632467"
+   },
+   {
+    "variant_id": "42485486846035",
+    "options": {
+     "color": "BRICK TRIBLEND",
+     "size": "2XL"
+    },
+    "price_cents": 2465,
+    "available": false,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485486846035"
+   },
+   {
+    "variant_id": "42485493203027",
+    "options": {
+     "color": "CARDINAL",
+     "size": "XS"
+    },
+    "price_cents": 905,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485493203027"
+   },
+   {
+    "variant_id": "42485491171411",
+    "options": {
+     "color": "CARDINAL",
+     "size": "S"
+    },
+    "price_cents": 905,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485491171411"
+   },
+   {
+    "variant_id": "42485489795155",
+    "options": {
+     "color": "CARDINAL",
+     "size": "M"
+    },
+    "price_cents": 905,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485489795155"
+   },
+   {
+    "variant_id": "42485489238099",
+    "options": {
+     "color": "CARDINAL",
+     "size": "L"
+    },
+    "price_cents": 905,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485489238099"
+   },
+   {
+    "variant_id": "42485487501395",
+    "options": {
+     "color": "CARDINAL",
+     "size": "XL"
+    },
+    "price_cents": 2465,
+    "available": false,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485487501395"
+   },
+   {
+    "variant_id": "42485487206483",
+    "options": {
+     "color": "CARDINAL",
+     "size": "2XL"
+    },
+    "price_cents": 1127,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485487206483"
+   },
+   {
+    "variant_id": "42485485535315",
+    "options": {
+     "color": "CHRCL BLCK TRBLN",
+     "size": "XS"
+    },
+    "price_cents": 1790,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485485535315"
+   },
+   {
+    "variant_id": "42485491597395",
+    "options": {
+     "color": "CHRCL BLCK TRBLN",
+     "size": "S"
+    },
+    "price_cents": 1844,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485491597395"
+   },
+   {
+    "variant_id": "42485490155603",
+    "options": {
+     "color": "CHRCL BLCK TRBLN",
+     "size": "M"
+    },
+    "price_cents": 1844,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485490155603"
+   },
+   {
+    "variant_id": "42485489631315",
+    "options": {
+     "color": "CHRCL BLCK TRBLN",
+     "size": "L"
+    },
+    "price_cents": 1844,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485489631315"
+   },
+   {
+    "variant_id": "42485488386131",
+    "options": {
+     "color": "CHRCL BLCK TRBLN",
+     "size": "XL"
+    },
+    "price_cents": 1844,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485488386131"
+   },
+   {
+    "variant_id": "42485485699155",
+    "options": {
+     "color": "CHRCL BLCK TRBLN",
+     "size": "2XL"
+    },
+    "price_cents": 1826,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485485699155"
+   },
+   {
+    "variant_id": "42485486059603",
+    "options": {
+     "color": "CHRCL BLCK TRBLN",
+     "size": "3XL"
+    },
+    "price_cents": 2047,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485486059603"
+   },
+   {
+    "variant_id": "42485493170259",
+    "options": {
+     "color": "CITRON",
+     "size": "XS"
+    },
+    "price_cents": 1014,
+    "available": true,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485493170259"
+   },
+   {
+    "variant_id": "42485490876499",
+    "options": {
+     "color": "CITRON",
+     "size": "S"
+    },
+    "price_cents": 1014,
+    "available": false,
+    "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485490876499"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.ninjatransfers.com/products/bellacanvas-3501?variant=42485490778195&srsltid=AY6E961s3DF7PrGkfcrzvvTHC6FyceCHzM__OKk6XQDTnFOy6U1BItkgLaQ",
+  "source": {
+   "url": "https://www.ninjatransfers.com/products/bellacanvas-3501.js",
+   "fetched_at": "2026-12-08T06:37:00.288177Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "439d3f2ed2ea063be3c2e96976aeaf00c650e0a3bcd25cfef4bc87bad72c77e9"
+  }
+ },
+ "notes": [
+  "Showing the first 60 of 250 variants.",
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Ninja Transfers",
+ "errand": "kevin-03",
+ "query": "adidas adi365 running tee",
+ "listing": {
+  "offer_id": "of-82d82d060c",
+  "title": "Bella + Canvas BC3501CVC Unisex Heather CVC Long Sleeve Tee",
+  "store": "Walmart - US Trade Ent",
+  "price_cents": 1402,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 9500,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T06:37:00.301628+00:00"
+}

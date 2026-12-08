@@ -1,0 +1,38 @@
+# Drafted by Claude from your purchase link. Lines marked "check" are guesses: fix them before capturing.
+id: kevin-01
+author: kevin
+area: apparel
+
+request: >
+  Get me a pair of 5-inch running shorts with a built-in liner and a pocket for my phone,
+  men's medium, under $70.
+
+constraints:
+  stated:
+    - 5-inch inseam
+    - built-in liner
+    - a pocket that holds a phone or keys
+    - men's size M                 # check
+    - under $70 total              # check
+  unstated:
+    - light and quick-drying for hot runs
+    - a dark or muted color
+    - free returns, since running-short sizing varies by brand
+
+searches:
+  - mens 5 inch running shorts with liner
+  - on core shorts 5 inch
+  - lightweight running shorts with phone pocket men
+
+bought:
+  product: 'On 5" Core Shorts (men''s)'
+  variant: {size: M, color: Apollo}   # check: the size; Apollo is the color in your link
+  store: on.com
+  url: https://www.on.com/en-us/products/5-core-shorts-m-1mf1012/mens/apollo-apparel-1MF10125005
+  total_cents: null                 # check: what you paid, shipping and tax included
+  date: null                        # check: when you bought it (YYYY-MM-DD)
+  why: >                            # check: replace with your own reason
+    Wanted the liner and the pockets, and bought direct from On.
+
+notes: >
+  Also sold at Fleet Feet, Fit2Run and Dick's, so it's a good errand for comparing totals across stores (F2).

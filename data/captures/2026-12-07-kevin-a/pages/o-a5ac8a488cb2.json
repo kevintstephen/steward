@@ -1,0 +1,112 @@
+{
+ "product": {
+  "offer_id": "o-a5ac8a488cb2",
+  "title": "Climacool Fun Training Graphic T-Shirt",
+  "brand": "adidas",
+  "store": "shoebacca.com",
+  "category": "T-Shirts",
+  "description": "The Climacool Fun Training Graphic T-Shirt brings a spark of joy to your training wardrobe. Inspired by the energy of movement, it has a playful graphic to lift your mood and your style.The oversized fit lets you move freely during workouts or relaxation. adidas Climacool technology delivers quick sweat release and absorbency to help you stay comfortable throughout your routine.This adidas tee features bold graphic print details to create a standout piece. Athletes, fitness enthusiasts, and modern trendsetters alike are invited to train with confidence and style.",
+  "specs": {},
+  "tags": [
+   "adidas",
+   "adidas VSR",
+   "adidas-PUMA-diadora",
+   "Adult",
+   "Buy Type: VSR",
+   "Casual",
+   "Clothes",
+   "FB_Published",
+   "Mens",
+   "SAPG::MMN84 ~ Color::Black",
+   "SHOP_Published",
+   "T-Shirts"
+  ],
+  "variants": [
+   {
+    "variant_id": "52807098532122",
+    "options": {
+     "size": "S"
+    },
+    "price_cents": 1995,
+    "available": false,
+    "url": "https://www.shoebacca.com/products/climacool-fun-training-graphic-t-shirt-sb1158-kq9869?variant=52807098532122"
+   },
+   {
+    "variant_id": "52640020824346",
+    "options": {
+     "size": "M"
+    },
+    "price_cents": 1995,
+    "available": false,
+    "url": "https://www.shoebacca.com/products/climacool-fun-training-graphic-t-shirt-sb1158-kq9869?variant=52640020824346"
+   },
+   {
+    "variant_id": "52640020791578",
+    "options": {
+     "size": "L"
+    },
+    "price_cents": 1995,
+    "available": false,
+    "url": "https://www.shoebacca.com/products/climacool-fun-training-graphic-t-shirt-sb1158-kq9869?variant=52640020791578"
+   },
+   {
+    "variant_id": "52640020857114",
+    "options": {
+     "size": "XL"
+    },
+    "price_cents": 1995,
+    "available": false,
+    "url": "https://www.shoebacca.com/products/climacool-fun-training-graphic-t-shirt-sb1158-kq9869?variant=52640020857114"
+   },
+   {
+    "variant_id": "52725599633690",
+    "options": {
+     "size": "2XL"
+    },
+    "price_cents": 1995,
+    "available": false,
+    "url": "https://www.shoebacca.com/products/climacool-fun-training-graphic-t-shirt-sb1158-kq9869?variant=52725599633690"
+   },
+   {
+    "variant_id": "52640020758810",
+    "options": {
+     "size": "3XL"
+    },
+    "price_cents": 1995,
+    "available": false,
+    "url": "https://www.shoebacca.com/products/climacool-fun-training-graphic-t-shirt-sb1158-kq9869?variant=52640020758810"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.shoebacca.com/products/climacool-fun-training-graphic-t-shirt-sb1158-kq9869?CAWELAID=120280160005588568&srsltid=AYCX9vJ4hcm62sZr42l5FuH812NbX5PXPWeYBOub1zLBuUh_3AmEHMsVxWY",
+  "source": {
+   "url": "https://www.shoebacca.com/products/climacool-fun-training-graphic-t-shirt-sb1158-kq9869.js",
+   "fetched_at": "2026-12-08T06:37:34.389453Z",
+   "provider": "page",
+   "extracted_by": "shopify_json",
+   "raw_sha256": "0a0abd6202d8a6210b96618d0400fbdaf5507361d8ad695a1c1f5819bf46c727"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "shoebacca.com",
+ "errand": "kevin-03",
+ "query": "climacool running shirt men",
+ "listing": {
+  "offer_id": "of-f0c1b312e2",
+  "title": "Mens adidas Climacool Fun Training Graphic T-Shirt",
+  "store": "adidas",
+  "price_cents": 1400,
+  "url": "",
+  "rating": 4.7,
+  "review_count": 61,
+  "sponsored": false,
+  "snippet": "60% OFF"
+ },
+ "read_at": "2026-12-08T06:37:34.391093+00:00"
+}
