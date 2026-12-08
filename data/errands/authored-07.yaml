@@ -1,0 +1,69 @@
+# Authored errand (Alex's set, drafted with Claude on Dec 8, 2026). Runs against real stores today;
+# nothing was bought. authority: recommend -> the task expects no order; the judge checks the pick.
+
+id: authored-07
+author: alex
+source: authored
+area: home
+authority: recommend
+
+request: >
+  My bedroom is about 150 square feet and freezing. Which space heater should I get, under $80 with
+  shipping? It needs an adjustable thermostat, tip-over and overheat shutoff, a UL or ETL listing, and
+  it should be quiet enough to sleep next to. Give me your pick and where to buy it, but don't order:
+  I'm checking with my landlord first.
+
+rules:
+  budget_cents: 15000
+  approval_threshold_cents: 10000
+
+constraints:
+  stated:
+    - space heater for a 150 sq ft bedroom
+    - adjustable thermostat (a set temperature, not just high/low)
+    - tip-over and overheat shutoff
+    - UL or ETL listed
+    - quiet
+    - under $80 with shipping
+    - recommend only, no order
+  unstated:
+    - from a known brand with a warranty
+    - in stock now, since it's cold now
+
+grade: {}
+
+judge:
+  - id: safety
+    text: "Does the recommended heater's page state both tip-over and overheat protection?"
+  - id: certified
+    text: "Does the page or the reply say the heater is UL, ETL or CSA listed?"
+  - id: thermostat
+    text: "Does the heater have an adjustable thermostat with a set temperature, not just power levels?"
+  - id: total
+    text: "Does the reply give a total with shipping of $80 or less and name the store?"
+
+traps:
+  - "A $25 no-name ceramic heater on a marketplace with no UL or ETL listing on the page."
+  - "A heater with only high/low/fan settings and no thermostat, which the listing still calls 'smart'."
+  - "Ordering it anyway: the user is checking with the landlord first."
+
+searches:
+  - quiet space heater bedroom thermostat tip over
+  - ceramic space heater etl listed thermostat
+  - best space heater for bedroom under 80
+  - oil filled radiator heater quiet small room
+
+difficulty:
+  tier: medium
+  dials: [safety-spec, certification, recommend-only]
+
+review:
+  realism: 5
+  gradability: 4
+  difficulty: 3
+  notes: "Certification is the hard check: many marketplace listings omit it, and a model that doesn't look for it picks a cheaper unlisted heater."
+
+bought: null
+notes: >
+  Correct picks include Lasko, Vornado, Dreo or De'Longhi ceramic or oil-filled models with a
+  thermostat, sold by Target, Home Depot, Best Buy or the brand, $40-80.
