@@ -31,8 +31,8 @@ from steward.sandbox.events import Event
 from steward.sandbox.orders import Address
 from steward.sandbox.world import ServiceError
 from steward.shopping.index import DB_NAME, CatalogIndex, Hit, select_page, to_listing
-from steward.shopping.models import Product, SearchPage
-from steward.shopping.store import ShoppingStore, ShoppingStoreState, lowest_price
+from steward.shopping.models import Product, SearchPage, lowest_price
+from steward.shopping.store import ShoppingStore, ShoppingStoreState
 
 if TYPE_CHECKING:
     from steward.sandbox.world import World
@@ -88,15 +88,17 @@ class CatalogStore(ShoppingStore):
         sort: Literal["relevance", "price"] = "relevance",
         page: int = 1,
     ) -> SearchPage:
-        stores = None if self.state.stores == "all" else {s.lower() for s in self.state.stores}
+        stores = self._stores()
         if store is not None:
-            stores = {store.lower()} if stores is None else stores & {store.lower()}
+            stores = {store.casefold()} if stores is None else stores & {store.casefold()}
+        hits = self._index.matches(query)
         repriced = {key.partition(":")[0] for key in self.state.prices}
+        changed = self._index.products([h.offer_id for h in hits if h.offer_id in repriced])
         hits = [
-            Hit(h.offer_id, h.store, lowest_price(self.product(h.offer_id)))
-            if h.offer_id in repriced
+            Hit(h.offer_id, h.store, lowest_price(self._priced(changed[h.offer_id])))
+            if h.offer_id in changed
             else h
-            for h in self._index.matches(query)
+            for h in hits
         ]
         hits, has_more = select_page(hits, query, max_price_cents, stores, sort, page)
         products = self._index.products([h.offer_id for h in hits])
@@ -105,11 +107,16 @@ class CatalogStore(ShoppingStore):
 
     def product(self, offer_id: str) -> Product:
         product = self._index.product(offer_id)
-        if self.state.stores != "all" and product.store not in {
-            s.lower() for s in self.state.stores
-        }:
+        stores = self._stores()
+        if stores is not None and product.store not in stores:
             raise ServiceError("unknown_offer", f"no offer {offer_id!r}")
         return self._priced(product)
+
+    def _stores(self) -> set[str] | None:
+        """The stores this task sells from, or None for all of them."""
+        if self.state.stores == "all":
+            return None
+        return {s.casefold() for s in self.state.stores}
 
     def _priced(self, product: Product) -> Product:
         for variant in product.variants:
@@ -127,9 +134,10 @@ class CatalogStore(ShoppingStore):
             return
         offer_id = event.payload["offer_id"]
         variant_id = event.payload.get("variant_id")
-        variant_ids = (
-            [variant_id] if variant_id else [v.variant_id for v in self.product(offer_id).variants]
-        )
+        # The index, not self.product: a price may change at a store the task left out.
+        # An offer that isn't in the index at all is a mistake in the task, and raises.
+        variants = self._index.product(offer_id).variants
+        variant_ids = [variant_id] if variant_id else [v.variant_id for v in variants]
         for vid in variant_ids:
             self.state.prices[f"{offer_id}:{vid}"] = event.payload["price_cents"]
 

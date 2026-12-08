@@ -15,8 +15,8 @@ from pydantic import Field
 
 from steward.sandbox.world import ServiceError
 from steward.shopping.backend import PAGE_SIZE
-from steward.shopping.models import Listing, Product, SearchPage
-from steward.shopping.store import ShoppingStore, ShoppingStoreState, lowest_price
+from steward.shopping.models import Listing, Product, SearchPage, lowest_price
+from steward.shopping.store import ShoppingStore, ShoppingStoreState
 
 
 class FakeShoppingState(ShoppingStoreState):

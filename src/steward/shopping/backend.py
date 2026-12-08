@@ -50,11 +50,12 @@ class ShoppingBackend(Protocol):
         ...
 
     def start_return(self, order_id: str, items: list[str], reason: str) -> ReturnReceipt:
-        """Raises `unknown_order`, `not_shipped`, `window_closed`, `final_sale`."""
+        """Raises `unknown_order`, `not_delivered`, `already_returned`, `cancelled`,
+        `unknown_item`, `window_closed`, `final_sale`."""
         ...
 
     def price_adjustment(self, order_id: str) -> PriceAdjustment:
-        """Raises `unknown_order`, `window_closed`, `no_lower_price`."""
+        """Raises `unknown_order`, `cancelled`, `returned`, `window_closed`, `no_lower_price`."""
         ...
 
     def update_shipping_address(self, order_id: str, ship_to: Address) -> Order:

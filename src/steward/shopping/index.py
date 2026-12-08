@@ -43,8 +43,7 @@ from typing import Any, Literal, NamedTuple
 from steward.sandbox.world import ServiceError
 from steward.shopping.backend import PAGE_SIZE
 from steward.shopping.ids import group_id
-from steward.shopping.models import Listing, Product, SearchPage, StorePolicy
-from steward.shopping.store import lowest_price
+from steward.shopping.models import Listing, Product, SearchPage, StorePolicy, lowest_price
 
 DB_NAME = "catalog.db"
 MANIFEST_NAME = "manifest.json"
@@ -230,7 +229,7 @@ class CatalogIndex:
             self.matches(query),
             query,
             max_price_cents,
-            None if store is None else {store},
+            None if store is None else {store.casefold()},
             sort,
             page,
         )

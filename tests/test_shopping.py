@@ -380,6 +380,22 @@ def test_a_seeded_order_can_be_returned_and_adjusted():
     assert store.start_return("fs-99", ["nl-crew:m"], "too small").refund_cents == 7_900
 
 
+def test_a_seeded_delivered_order_without_a_date_still_runs_out_of_window():
+    w = World(T0)
+    seeded = {
+        "id": "fs-98",
+        "items": [{"sku": "nl-crew:m", "name": "Merino Crewneck", "qty": 1, "unit_cents": 8_900}],
+        "total_cents": 8_900,
+        "ship_to": HOME,
+        "ships_at": T0 - timedelta(days=40),
+        "status": "delivered",
+    }
+    store = FakeShoppingStore({"products": CATALOG, "orders": [seeded]}, name="shop")
+    w.register(store)
+    with pytest.raises(ServiceError, match="window_closed"):
+        store.start_return("fs-98", ["nl-crew:m"], "too small")
+
+
 # --- Second review: what tasks can say, and what the agent is told ---------------------------
 
 

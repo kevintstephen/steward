@@ -190,6 +190,7 @@ def test_filters_by_price_and_store(index):
         oid("northline.example", "tee"),
     }
     assert ids(index.search("sweater", store="oakbay.example")) == [oid("oakbay.example", "c-1")]
+    assert ids(index.search("sweater", store="OakBay.example")) == [oid("oakbay.example", "c-1")]
 
 
 def test_sort_by_price_is_cheapest_first(index):

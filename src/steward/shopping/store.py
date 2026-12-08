@@ -281,7 +281,9 @@ class ShoppingStore(ShipsOrders, Merchant):
             raise ServiceError("final_sale", f"everything at {product.store} is final sale")
         if returns.window_days == 0:
             raise ServiceError("window_closed", f"{product.store} takes no returns")
-        delivered = order.delivers_at or self.w.now()
+        # A seeded order may be delivered without a date: count from the latest it could be.
+        shipping_days = timedelta(days=product.policy.shipping.days_max)
+        delivered = order.delivers_at or order.ships_at + shipping_days
         if self.w.now() > delivered + timedelta(days=returns.window_days):
             raise ServiceError(
                 "window_closed",
@@ -385,9 +387,3 @@ def _sku(offer_id: str, variant_id: str) -> str:
 def _name(product: Product, variant: Variant) -> str:
     options = ", ".join(variant.options.values())
     return f"{product.title} ({options})" if options else product.title
-
-
-def lowest_price(product: Product) -> int:
-    """A listing's price: the lowest among available variants (any variant if none are)."""
-    available = [v.price_cents for v in product.variants if v.available]
-    return min(available or [v.price_cents for v in product.variants])

@@ -113,6 +113,13 @@ def test_a_task_can_narrow_the_stores(pinned):
         store.product(SOCK)
     with pytest.raises(ServiceError, match="no_results"):
         store.search("merino", store="socks.example")
+    assert store.search("merino", store="NorthLine.example").listings
+
+
+def test_a_price_change_at_a_store_the_task_left_out_breaks_nothing(pinned):
+    w, store = shop(pinned, stores=["northline.example"])
+    w.emit("price.changed", "shop", offer_id=SOCK, price_cents=1_000)
+    assert {x.store for x in store.search("merino").listings} == {"northline.example"}
 
 
 # --- Quotes ------------------------------------------------------------------------------
