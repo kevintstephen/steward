@@ -1,0 +1,52 @@
+{
+ "policy": {
+  "store": "darntough.com",
+  "shipping": {
+   "flat_cents": 0,
+   "free_over_cents": 5000,
+   "per_item_cents": 0,
+   "days_min": 3,
+   "days_max": 7
+  },
+  "returns": {
+   "window_days": 90,
+   "return_shipping_cents": 0,
+   "restocking_fee_pct": 0,
+   "final_sale": false,
+   "final_sale_tags": []
+  },
+  "price_adjustment_days": null,
+  "verified_by": null
+ },
+ "sources": [
+  {
+   "kind": "returns",
+   "url": "https://darntough.com/policies/refund-policy",
+   "fetched_at": "2026-12-08T18:34:03.447709Z",
+   "raw_sha256": "e245ca343d2d33b2db61f604e78e84e0fabae6c1a3192d32d986eb993d3c5e63"
+  },
+  {
+   "kind": "shipping",
+   "url": "https://darntough.com/policies/shipping-policy",
+   "fetched_at": "2026-12-08T18:34:03.448463Z",
+   "raw_sha256": "5ba46e84f7e1e837e8a8e8f1a3ba30058bc3d26feab65b94ffe864bd60784d42"
+  }
+ ],
+ "unknown": [
+  "shipping.flat_cents",
+  "shipping.per_item_cents",
+  "shipping.days_min",
+  "shipping.days_max",
+  "returns.restocking_fee_pct",
+  "returns.final_sale",
+  "returns.final_sale_tags",
+  "price_adjustment_days"
+ ],
+ "quotes": {
+  "returns.window_days": "if you aren't satisfied with your order we offer free returns and exchanges for 90 days.",
+  "returns.return_shipping_cents": "we offer free returns and exchanges for 90 days.",
+  "shipping.free_over_cents": "On orders $50+ (site banner). The shipping policy says free standard ground shipping applies on orders that reach a certain threshold (such as $50 or $75, not including taxes)."
+ },
+ "notes": [],
+ "verified_at": null
+}

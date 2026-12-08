@@ -73,6 +73,12 @@ contradicted, because a strict `judge_pass` can't tell an unreadable page from a
   the page's visible text instead (priced, on the paid ledger). Pages that draw their price with
   JavaScript (Target, TikTok Shop) stay unreadable. A link that opens a category or search page is
   noted as such.
+- Frozen twins are not yet usable for real stores. A polite capture of five errands on Dec 8
+  (`data/captures/2026-12-08-alex-live`, Serper, Haiku reading page text and policies) tried 183 product
+  pages and froze 15 (per errand 7, 2, 0, 1, 2): 86 were refused by the store, 24 by robots.txt, 16 had no
+  readable product data, 19 had no store link, and 17 failed when the network dropped. A frozen catalog
+  that small measures the catalog, not the agent, so no frozen runs were made. Reproducible real-store
+  results need store cooperation (product feeds or APIs) rather than more fetching.
 - Live results drift with prices and stock. A live score is a dated observation; the frozen twin is the
   reproducible one.
 - Errands from past purchases (`pranav-*`) can be stale; the authored errands (`authored-*`) are written for

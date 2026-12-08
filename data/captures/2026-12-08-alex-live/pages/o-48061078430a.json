@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-48061078430a",
+  "title": "Honeywell ThermaWave 6 Ceramic Heater With Programmable Thermostat - Black, HCE870B",
+  "brand": "Honeywell",
+  "store": "honeywellstore.com",
+  "category": "",
+  "description": "The ThermaWave 6 Ceramic Heater is a portable heater with directional airflow and a programmable thermostat, offering powerful heating and cooling performance with safety features.",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "HCE870B",
+    "options": {},
+    "price_cents": 9995,
+    "available": true,
+    "url": "https://www.honeywellstore.com/store/products/honeywell-thermawave-6-space-heater-black-hce870b.htm"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": "328785006490",
+  "mpn": "HCE870B",
+  "url": "https://www.honeywellstore.com/store/products/honeywell-thermawave-6-space-heater-black-hce870b.htm",
+  "source": {
+   "url": "https://www.honeywellstore.com/store/products/honeywell-thermawave-6-space-heater-black-hce870b.htm",
+   "fetched_at": "2026-12-08T18:23:39.922619Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "05557ab276474e529baca8fa8f6709a60f09d081e69ecc8927d469137647bd45"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "HoneywellStore.com",
+ "errand": "authored-07",
+ "query": "quiet space heater bedroom thermostat tip over",
+ "listing": {
+  "offer_id": "of-f9c8c4b0cf",
+  "title": "Honeywell ThermaWave 6 Ceramic Heater With Programmable Thermostat hce870b",
+  "store": "HoneywellStore.com",
+  "price_cents": 8996,
+  "url": "",
+  "rating": 4.6,
+  "review_count": 71,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T18:23:39.932789+00:00"
+}

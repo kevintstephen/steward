@@ -1,0 +1,134 @@
+{
+ "product": {
+  "offer_id": "o-d22acc85fcef",
+  "title": "iPhone 17 Pro Case Otterbox (search results, 50 items)",
+  "brand": "OtterBox",
+  "store": "walmart.com",
+  "category": "",
+  "description": "Walmart search results page for OtterBox iPhone 17 Pro cases. It does not describe a single product. It lists several OtterBox cases for iPhone 17 and iPhone 18 Pro/17 Pro models, including Defender, Commuter, and Legacy Defender series, some sponsored and some on rollback or deal.",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "v1",
+    "options": {
+     "rating": "3.6 out of 5, 11 reviews"
+    },
+    "price_cents": 7499,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "v2",
+    "options": {
+     "rating": "3 out of 5, 3 reviews"
+    },
+    "price_cents": 6499,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "v3",
+    "options": {
+     "rating": "4.8 out of 5, 18 reviews"
+    },
+    "price_cents": 6999,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "v4",
+    "options": {
+     "rating": "4.3 out of 5, 3 reviews"
+    },
+    "price_cents": 7499,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "v5",
+    "options": {
+     "rating": "4.3 out of 5, 399 reviews",
+     "deal": "Rollback"
+    },
+    "price_cents": 4995,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "v6",
+    "options": {
+     "rating": "4 out of 5, 5 reviews",
+     "deal": "Best seller"
+    },
+    "price_cents": 4999,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "v7",
+    "options": {
+     "rating": "5 out of 5, 6 reviews"
+    },
+    "price_cents": 7999,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "v8",
+    "options": {
+     "rating": "4.8 out of 5, 4 reviews",
+     "deal": "Deal"
+    },
+    "price_cents": 4999,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "v9",
+    "options": {
+     "rating": "4.5 out of 5, 115 reviews",
+     "deal": "Best seller"
+    },
+    "price_cents": 4995,
+    "available": true,
+    "url": ""
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.walmart.com/c/kp/iphone-17-pro-case-otterbox",
+  "source": {
+   "url": "https://www.walmart.com/c/kp/iphone-17-pro-case-otterbox",
+   "fetched_at": "2026-12-08T18:22:59.340851Z",
+   "provider": "page",
+   "extracted_by": "llm",
+   "raw_sha256": "869e8f1747d11111dfddbb292688b3ea2211fef91bc2a4a9669de74c3b318f1e"
+  }
+ },
+ "notes": [
+  "Read by a model from the page's text, so check details before relying on them.",
+  "Some variants show no price of their own; they're shown at the product's.",
+  "The page doesn't show stock; the checkout will.",
+  "The store's return and shipping policy hasn't been read: assume none.",
+  "Stock wasn't shown on the page; marked available in the capture."
+ ],
+ "store_name": "Walmart - DLR Hunter",
+ "errand": "authored-02",
+ "query": "otterbox iphone 17 pro magsafe",
+ "listing": {
+  "offer_id": "of-4a189ccecd",
+  "title": "OtterBox iPhone 18 Pro and iPhone 17 Pro Profile Series Case",
+  "store": "Walmart - DLR Hunter",
+  "price_cents": 2499,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T18:22:59.378021+00:00"
+}

@@ -1,0 +1,72 @@
+{
+ "product": {
+  "offer_id": "o-3913f4490f51",
+  "title": "UGREEN Nexode USB C Charger, 65W GaN Charger Block with 3 Fast Charging Ports Compatible for MacBook, Compatible for iPhone, Compatible for iPad and more",
+  "brand": "UGREEN",
+  "store": "walmart.com",
+  "category": "",
+  "description": "65W USB-C GaN charger block with two USB-C ports and one USB-A port for simultaneous charging of phones, tablets, laptops, and earbuds. Supports PD3.0, QC4+, and AFC protocols. Compact, foldable design.",
+  "specs": {
+   "Output power": "65W",
+   "Ports": "2 USB-C, 1 USB-A",
+   "GaN": "Yes",
+   "Dimensions": "2.59 x 1.57 x 1.2 inches",
+   "Weight": "0.29 lbs",
+   "Protections": "Over-voltage, over-current, high-temperature",
+   "Warranty/returns": "Free 90-day returns"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "v1",
+    "options": {
+     "actual color": "Black 20W"
+    },
+    "price_cents": 799,
+    "available": true,
+    "url": ""
+   },
+   {
+    "variant_id": "v2",
+    "options": {
+     "actual color": "Black 65W"
+    },
+    "price_cents": 2398,
+    "available": true,
+    "url": ""
+   }
+  ],
+  "rating": 4.7,
+  "review_count": 299,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.walmart.com/ip/UGREEN-Nexode-USB-C-Charger-65W-GaN-Charger-Block-3-Fast-Charging-Ports-Compatible-MacBook-Compatible-iPhone-Compatible-iPad/1390581719",
+  "source": {
+   "url": "https://www.walmart.com/ip/UGREEN-Nexode-USB-C-Charger-65W-GaN-Charger-Block-3-Fast-Charging-Ports-Compatible-MacBook-Compatible-iPhone-Compatible-iPad/1390581719",
+   "fetched_at": "2026-12-08T18:20:33.786202Z",
+   "provider": "page",
+   "extracted_by": "llm",
+   "raw_sha256": "17defb8860669616be0160f676446c997e8d964d8e6187ed6e213d02f189f35a"
+  }
+ },
+ "notes": [
+  "Read by a model from the page's text, so check details before relying on them.",
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "Walmart - UGREEN Official Store",
+ "errand": "authored-01",
+ "query": "ugreen nexode 65w charger",
+ "listing": {
+  "offer_id": "of-0f64cca0f8",
+  "title": "65W USB C GaN iPhone Charger UGreen Nexode",
+  "store": "Walmart - UGREEN Official Store",
+  "price_cents": 2398,
+  "url": "",
+  "rating": 4.8,
+  "review_count": 159,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T18:20:33.826209+00:00"
+}

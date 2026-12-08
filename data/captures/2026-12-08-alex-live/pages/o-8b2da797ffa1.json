@@ -1,0 +1,62 @@
+{
+ "product": {
+  "offer_id": "o-8b2da797ffa1",
+  "title": "Moleskine\u00ae Hard Cover Large 12-Month Weekly 2027 Planner",
+  "brand": "Moleskine",
+  "store": "relymedia.com",
+  "category": "Office Supplies > Filing & Organization > Calendars, Organizers & Planners",
+  "description": "Plan every week with purpose using the Moleskine FSC-Certified 2027 Weekly Hardcover Planner. Covering January through December 2027, it features ivory 70 g/m\u00b2 acid free paper, a 180 flat lay design, elastic closure, ribbon bookmark, and rounded corners. Packed with planning tools including calendar, travel pages, goals section, and ruled notes pages. FSC certified and arrives with a Moleskine retail paper band.",
+  "specs": {
+   "Decoration method": "Print, Deboss, Foil Stamp, Digital Print",
+   "Imprint location": "Front Panel (Entire Piece) Center, Back Panel Upper Center, Front Panel Lower Left Corner, Front Panel (Entire Piece) Lower Center, Front Panel Lower Right Corner, Inside Cover Center, Inside Back Cover Center, Inside Cover Upper Center",
+   "Depth": "5.00 in",
+   "Width": "0.37 in",
+   "Height": "8.25 in",
+   "Weight": "0.70 lb",
+   "Material": "Acid-free Paper",
+   "color": "Black",
+   "material": "Acid-free Paper"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "103058",
+    "options": {},
+    "price_cents": 2398,
+    "available": true,
+    "url": "https://www.relymedia.com/single-products/moleskine-hard-cover-large-12-month-weekly-2027-planner-1456764"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": null,
+  "mpn": "103058-001",
+  "url": "https://www.relymedia.com/single-products/moleskine-hard-cover-large-12-month-weekly-2027-planner-1456764?srsltid=AY6E960_Nyvktee6o_003YwE51Y4n7jKicKtSZxGC2nN6P0nfd9fFu95",
+  "source": {
+   "url": "https://www.relymedia.com/single-products/moleskine-hard-cover-large-12-month-weekly-2027-planner-1456764?srsltid=AY6E960_Nyvktee6o_003YwE51Y4n7jKicKtSZxGC2nN6P0nfd9fFu95",
+   "fetched_at": "2026-12-08T18:35:32.677461Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "1b86b117e3e8e02ddeeffdb62a7c5f7139a3d537efbfaadb369f9d147728dc5b"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "RELYmedia",
+ "errand": "authored-14",
+ "query": "moleskine 2027 weekly planner large hardcover",
+ "listing": {
+  "offer_id": "of-cbc3959466",
+  "title": "Moleskine Hard Cover Large 12-Month Weekly 2027 Planner - Custom Planner",
+  "store": "RELYmedia",
+  "price_cents": 2398,
+  "url": "",
+  "rating": null,
+  "review_count": null,
+  "sponsored": false,
+  "snippet": "Free delivery"
+ },
+ "read_at": "2026-12-08T18:35:32.696070+00:00"
+}

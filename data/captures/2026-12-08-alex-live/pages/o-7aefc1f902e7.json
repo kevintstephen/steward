@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-7aefc1f902e7",
+  "title": "65W USB-C Charger",
+  "brand": "Targus Group International",
+  "store": "shop.conres.com",
+  "category": "Power Equipment",
+  "description": "Targus 65W USB-C Charger - 65 W - 5.91 ft Cable - Black",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "8GB760",
+    "options": {},
+    "price_cents": 6393,
+    "available": true,
+    "url": "https://shop.conres.com/ProductDetail/Targus-65W-USB-C-Charger-65-W/58128171/true/APA107BT"
+   }
+  ],
+  "rating": null,
+  "review_count": null,
+  "reviews": [],
+  "gtin": "092636348090",
+  "mpn": "APA107BT",
+  "url": "https://shop.conres.com/ProductDetail/Targus-65W-USB-C-Charger-65-W/58128171/true/APA107BT",
+  "source": {
+   "url": "https://shop.conres.com/ProductDetail/Targus-65W-USB-C-Charger-65-W/58128171/true/APA107BT",
+   "fetched_at": "2026-12-08T18:20:57.083912Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "cb623bc81054df415ca1993e36b1b399bb435d490641f59801db16b23a67b5f4"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "ConRes",
+ "errand": "authored-01",
+ "query": "macbook air m3 charger 65w dual usb c",
+ "listing": {
+  "offer_id": "of-86bdd2757f",
+  "title": "Targus 65W USB-C Charger apa107bt",
+  "store": "ConRes",
+  "price_cents": 6393,
+  "url": "",
+  "rating": 4.7,
+  "review_count": 159,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T18:20:57.091250+00:00"
+}

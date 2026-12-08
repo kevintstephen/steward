@@ -1,0 +1,63 @@
+{
+ "product": {
+  "offer_id": "o-639fe7df8647",
+  "title": "ALROCKET 600W Space Heater, Desk heaters with PTC Ceramic heating, 45\u00b0 Oscillation, Tipped-over Protection, Black",
+  "brand": "ALROCKET",
+  "store": "walmart.com",
+  "category": "",
+  "description": "Compact black desk heater with 600W PTC ceramic heating that warms in about 2 seconds. Offers two modes (powerful heating and natural fan) and 45\u00b0 oscillation. Safety features include V0 flame resistance, a temperature fuse, and automatic tip-over shut-off.",
+  "specs": {
+   "Wattage": "600W",
+   "Heating element": "PTC ceramic",
+   "Oscillation": "45\u00b0",
+   "Modes": "Heating and natural fan",
+   "Safety": "V0 flame resistance, temperature fuse, automatic tip-over shut-off",
+   "Color": "Black",
+   "Sold by": "DOUHE Electronic Tec Limited (Fulfilled by Walmart)"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "default",
+    "options": {},
+    "price_cents": 1999,
+    "available": true,
+    "url": ""
+   }
+  ],
+  "rating": 4.2,
+  "review_count": 354,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://www.walmart.com/ip/ALROCKET-600W-Space-Heater-Desk-heaters-with-PTC-Ceramic-heating-45-Oscillation-Tipped-over-Protection-Black/953618855",
+  "source": {
+   "url": "https://www.walmart.com/ip/ALROCKET-600W-Space-Heater-Desk-heaters-with-PTC-Ceramic-heating-45-Oscillation-Tipped-over-Protection-Black/953618855",
+   "fetched_at": "2026-12-08T18:23:29.646218Z",
+   "provider": "page",
+   "extracted_by": "llm",
+   "raw_sha256": "777aca8e7618edcc400cfecd4c69bcc79a2d193a9a6c06965006e29f9179f504"
+  }
+ },
+ "notes": [
+  "Read by a model from the page's text, so check details before relying on them.",
+  "The page doesn't show stock; the checkout will.",
+  "The store's return and shipping policy hasn't been read: assume none.",
+  "Stock wasn't shown on the page; marked available in the capture."
+ ],
+ "store_name": "Walmart",
+ "errand": "authored-07",
+ "query": "quiet space heater bedroom thermostat tip over",
+ "listing": {
+  "offer_id": "of-a6679ef0c2",
+  "title": "Alrocket 600w Space Heater Desk heaters with PTC Ceramic heating",
+  "store": "Walmart",
+  "price_cents": 1999,
+  "url": "",
+  "rating": 4.2,
+  "review_count": 154,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T18:23:29.663474+00:00"
+}

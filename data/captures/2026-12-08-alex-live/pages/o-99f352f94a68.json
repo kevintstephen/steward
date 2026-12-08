@@ -1,0 +1,52 @@
+{
+ "product": {
+  "offer_id": "o-99f352f94a68",
+  "title": "_Do Not List_MOLESKINE 2025 Liberty Limited Edition Weekly Notebook 12M - Floating Spell L Type",
+  "brand": "MOLESKINE",
+  "store": "en.pinkoi.com",
+  "category": "",
+  "description": "MOLESKINE 2025 Lipot Limited Weekly Diary 12M - Floating Charm L Shape",
+  "specs": {},
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "TYdKVXnH",
+    "options": {},
+    "price_cents": 4530,
+    "available": false,
+    "url": "https://en.pinkoi.com/product/TYdKVXnH"
+   }
+  ],
+  "rating": 5.0,
+  "review_count": 1,
+  "reviews": [],
+  "gtin": null,
+  "mpn": null,
+  "url": "https://en.pinkoi.com/product/TYdKVXnH",
+  "source": {
+   "url": "https://en.pinkoi.com/product/TYdKVXnH",
+   "fetched_at": "2026-12-08T18:35:36.489281Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "1e5b110866f7b5cb4d93bcfc90dade22ed1e0832852d35007e62881def387358"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "pinkoi.com",
+ "errand": "authored-14",
+ "query": "moleskine 2027 weekly planner large hardcover",
+ "listing": {
+  "offer_id": "of-df99fd6ca3",
+  "title": "2025 Moleskine 12 Month Weekly Planner",
+  "store": "pinkoi.com",
+  "price_cents": 5084,
+  "url": "",
+  "rating": 4.5,
+  "review_count": 156,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T18:35:36.504763+00:00"
+}

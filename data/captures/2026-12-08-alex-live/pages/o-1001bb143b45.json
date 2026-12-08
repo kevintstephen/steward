@@ -1,0 +1,54 @@
+{
+ "product": {
+  "offer_id": "o-1001bb143b45",
+  "title": "Xcellon PDG-120 20W GaN USB-C Charger & Charging Cable Kit",
+  "brand": "Xcellon",
+  "store": "bhphotovideo.com",
+  "category": "",
+  "description": "The Xcellon PDG-120 20W GaN USB-C Charger & Charging Cable Kit from B&H is designed to give you a complete charging solution for a wide variety of mobile devices. With 20W of output, the charger can accommodate smartphones, LED lights, digital cameras, and many other USB-C-compatible products. Thanks to the use of GaN technology, the charger is compact but remains cool while delivering considerable power. The included cable lets you use it right out of the box and offers a generous 3.3' of length, and can easily be used with other chargers or your computer. It can handle up to 240W of power and 480 Mb/s of data throughput.",
+  "specs": {
+   "Specs": "Power Outputs, Fast Charging Technology, Cable Included, Power Outputs, Plug Type, Max Combined Power Output, Fast Charging Technology, Cable Included, Dimensions, Weight, Package Weight, Box Dimensions (LxWxH), Interface, Connector 1, Connector 2, Cable Length, Rated Power Support, Color, Certifications, Package Weight, Box Dimensions (LxWxH)"
+  },
+  "tags": [],
+  "variants": [
+   {
+    "variant_id": "XCPDG120K",
+    "options": {},
+    "price_cents": 2390,
+    "available": false,
+    "url": "https://www.bhphotovideo.com/c/product/1860906-REG/xcellon_pdg_120_20w_gan_usb_c.html"
+   }
+  ],
+  "rating": 5.0,
+  "review_count": 2,
+  "reviews": [],
+  "gtin": "847628539310",
+  "mpn": null,
+  "url": "https://www.bhphotovideo.com/c/product/1860906-REG/xcellon_pdg_120_20w_gan_usb_c.html/reviews;jsessionid=test",
+  "source": {
+   "url": "https://www.bhphotovideo.com/c/product/1860906-REG/xcellon_pdg_120_20w_gan_usb_c.html/reviews;jsessionid=test",
+   "fetched_at": "2026-12-08T18:20:06.035229Z",
+   "provider": "page",
+   "extracted_by": "json_ld",
+   "raw_sha256": "d2123b5cb455e76359dc9aea4615efdeb7be992e7bfec9680ef4d852083c5d39"
+  }
+ },
+ "notes": [
+  "The store's return and shipping policy hasn't been read: assume none."
+ ],
+ "store_name": "B&H Photo-Video-Audio",
+ "errand": "authored-01",
+ "query": "65w usb c charger 2 port gan",
+ "listing": {
+  "offer_id": "of-22571cb1e0",
+  "title": "Xcellon PDG-265 2-Port GaN USB-C Charger",
+  "store": "B&H Photo-Video-Audio",
+  "price_cents": 2495,
+  "url": "",
+  "rating": 5.0,
+  "review_count": 2,
+  "sponsored": false,
+  "snippet": ""
+ },
+ "read_at": "2026-12-08T18:20:06.051723+00:00"
+}

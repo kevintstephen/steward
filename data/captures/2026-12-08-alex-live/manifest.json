@@ -1,0 +1,85 @@
+{
+ "id": "2026-12-08-alex-live",
+ "created_at": "2026-12-08T18:19:11.732143+00:00",
+ "provider": "serper",
+ "provider_chain": [
+  "serper"
+ ],
+ "git_commit": "540f5da2bbbb3359ed7d168851a669c5a9126210",
+ "options": {
+  "listings": 8,
+  "variations": 0,
+  "catalogs": false,
+  "catalog_cap": 2000,
+  "read_text": true,
+  "policies": true,
+  "budget": 120
+ },
+ "errands": {
+  "authored-01": {
+   "status": "done",
+   "queries": 4,
+   "products": 7,
+   "failed": 27
+  },
+  "authored-02": {
+   "status": "done",
+   "queries": 4,
+   "products": 2,
+   "failed": 28
+  },
+  "authored-07": {
+   "status": "done",
+   "queries": 4,
+   "products": 0,
+   "failed": 24
+  },
+  "authored-11": {
+   "status": "done",
+   "queries": 4,
+   "products": 1,
+   "failed": 20
+  },
+  "authored-14": {
+   "status": "done",
+   "queries": 4,
+   "products": 2,
+   "failed": 31
+  }
+ },
+ "catalogs": {},
+ "policies": {
+  "anker.com": "read",
+  "bhphotovideo.com": "no_policy_pages",
+  "shop.conres.com": "no_policy_pages",
+  "support.peakdesign.com": "unreadable_policy",
+  "walmart.com": "no_policy_pages",
+  "honeywellstore.com": "no_policy_pages",
+  "darntough.com": "read",
+  "en.pinkoi.com": "unreadable_policy",
+  "relymedia.com": "read"
+ },
+ "billed": 134,
+ "billed_by_provider": {
+  "serper": 134
+ },
+ "serpapi_billed": 0,
+ "updated_at": "2026-12-08T18:36:12.124664+00:00",
+ "providers_used": [
+  "serper"
+ ],
+ "counts": {
+  "errands_done": 5,
+  "pages": 15,
+  "catalog_products": 0,
+  "policies": 3,
+  "failures": 168
+ },
+ "sizes_bytes": {
+  "pages": 1377310,
+  "catalogs": 0,
+  "policies": 837258,
+  "searches.jsonl.gz": 428492,
+  "errands.jsonl": 49870
+ }
+}
