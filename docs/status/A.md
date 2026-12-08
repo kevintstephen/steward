@@ -7,6 +7,34 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Steward in Telegram, for Demo Day (Tue Dec 8)
+
+`src/steward/telegram/` lets you text the console's chat from a phone and tap its cards. It uses long polling, so
+it runs on localhost with no public URL. Tests use a fake bot only (`tests/test_telegram.py`).
+
+- **Run it.** Make a bot with @BotFather and put `TELEGRAM_BOT_TOKEN=<token>` in `.env`. Then run
+  `uv run --env-file .env python -m steward.telegram [--port 8329] [--no-server]`. This serves the console page as
+  `python -m steward.console` does, and prints the console URL and a one-time link. It stops with a clear message
+  if the token or the model key is missing. Ctrl-C stops it.
+- **Linking.** Open the printed `https://t.me/<bot>?start=<code>` link on the phone and tap Start. The code works
+  once, for 30 minutes, and only from a one-to-one chat. The linked chat id is saved in `runs/telegram.json`
+  (gitignored), so a restart keeps the link. `TELEGRAM_ALLOWED_CHAT_ID` links a chat up front. `/stop` unlinks
+  the chat, and the terminal then prints a fresh link. Every other chat gets "This Steward is private." and
+  nothing else.
+- **Using it.** A text is a message in one console chat. `/new` starts a fresh chat and declines any card still
+  open in the old one. `/rules` lists your budgets and what's spent, and `/help` lists the commands. Steward's
+  replies come back as messages. An offer comes as a card with Buy and Not now, and a rule change as a card with
+  Confirm and Decline. When a card closes, it's edited to show the outcome and its buttons are removed.
+- **Safety rules.**
+  - A button's data is signed with a key derived from the token and bound to the current console chat.
+  - A button counts only from the linked chat, only for the card that's open, and only once. Anything else
+    gets "That offer is closed."
+  - A real-store card (Crossmint) never gets a Buy button, even with real money off: the bank's check runs on
+    the console page, so the card says "Real purchase: open the console to pay".
+  - Silence never approves. The console's own 30-minute offer timeout applies, and a message sent while an
+    offer is open answers it with Not now, as on the page.
+  - The token appears only in the request URL. Errors name the Bot API method and HTTP status only.
+
 ## Reproducible for a TA (Fri Nov 6)
 
 - `results/midpoint/` holds the reports and episode files behind the report's numbers, with the exact command for
