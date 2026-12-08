@@ -32,7 +32,7 @@ from pathlib import Path
 from typing import Any
 
 from steward.eval.braintrust_sync import find_secrets
-from steward.tasks.live import ErrandSpec, load_errands
+from steward.tasks.live import ErrandSpec, load_errands, scorers
 
 PROJECT = "steward-cs329z"
 DATASET = "commercebench-errands"
@@ -47,6 +47,13 @@ REVIEW_SYSTEM = (
     "gradability (the grade checks pass a correct purchase judged from real product titles and "
     "fail the traps; terms must be spellings real titles use), difficulty (a strong agent can "
     "plausibly fail), authority_clarity (it is unambiguous whether to buy or only recommend). "
+    "You also see `scorers`, the deterministic checks the grade block becomes: each matches a "
+    "case-insensitive substring of the ordered item's name (the product title plus the chosen "
+    "option values in parentheses), its store and the order total. A recommend errand is graded "
+    "by `record_absent` (no order placed) plus the judge, so an empty grade block is correct "
+    "there. Facts that live only on the page or in the reply (size chosen, delivery date, "
+    "certification, returns) belong in judge questions by design; don't ask to move them into "
+    "the grade. Do flag grade terms that a correct item's real title could contain. "
     "Then list concrete fixes. Reply with only JSON: "
     '{"realism": n, "gradability": n, "difficulty": n, "authority_clarity": n, '
     '"fixes": ["..."], "verdict": "keep|revise|drop"}'
@@ -132,7 +139,9 @@ def review_errands(
     rows = []
     for e, raw in pairs:
         row = errand_row(e, raw)
-        body = json.dumps({k: row[k] for k in ("input", "expected")}, sort_keys=True)
+        body = json.dumps(
+            {**{k: row[k] for k in ("input", "expected")}, "scorers": scorers(e)}, sort_keys=True
+        )
         key = hashlib.sha256(body.encode()).hexdigest()[:16]
         hit = done.get(e.id)
         if not (hit and hit.get("input") == key):
