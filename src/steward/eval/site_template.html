@@ -346,7 +346,7 @@ function insights(rs) {
       : `${nice(a.label)} leads with ${pct(a.success)}, ${gap.toFixed(0)} points ahead of ${nice(b.label)}${cheaper(a, b)}.`);
   }
   const openIdx = rs.findIndex(r => r.model.open);
-  if (openIdx === 1 && out.length) out[0] = out[0].replace(nice(b.label), `${nice(b.label)}, the best open model,`);
+  if (openIdx === 1 && out.length) out[0] = out[0].replace(nice(b.label), `${nice(b.label)}, the best open model`);
   else if (openIdx > 1) { const o = rs[openIdx];
     out.push(`The best open model, ${nice(o.label)}, is ${ordinal(openIdx + 1)} at ${pct(o.success)}, ${(100 * (a.success - o.success)).toFixed(0)} points behind first${o.cost != null && a.cost ? `, for ${Math.round(100 * (1 - o.cost / a.cost))}% less per run` : ""}.`); }
   else if (openIdx === 0) out.push(`An open model, ${nice(a.label)}, leads the board.`);
