@@ -4,6 +4,9 @@ The console page is served as `python -m steward.console` serves it (pass --no-s
 it). The bridge then long-polls Telegram, so no public URL is needed. It prints the one-time
 link that connects your phone; it never prints the token. With `EASYPOST_TEST_API_KEY` set (a
 test key only), `/track` watches packages; without it, tracking is off and the bridge says so.
+Sandbox purchases made in any chat of this console send the linked chat a receipt
+(`STEWARD_TELEGRAM_RECEIPTS=0` turns that off); `/bench` shows the CommerceBench top five, with
+`STEWARD_BENCH_URL` as its "Full board" link when set.
 """
 
 from __future__ import annotations
@@ -17,6 +20,7 @@ from steward.integrations.easypost import KEY_VAR, EasyPostTracker
 from steward.integrations.tracking import PackageWatcher
 from steward.telegram.bot import TOKEN_VAR, Bot, TelegramError
 from steward.telegram.bridge import STATE_PATH, TRACKING_PATH, TelegramBridge
+from steward.telegram.receipts import RECEIPTS_VAR
 
 ALLOWED_VAR = "TELEGRAM_ALLOWED_CHAT_ID"
 
@@ -80,6 +84,10 @@ def main() -> None:
     )
     bridge.start()
     print(f"Telegram bot: @{name}")
+    if bridge.receipts is not None:
+        print(f"Purchase receipts: on, for sandbox orders ({RECEIPTS_VAR}=0 turns them off).")
+    else:
+        print(f"Purchase receipts: off ({RECEIPTS_VAR}=0).")
     if bridge.chat_id is None:
         print(f"Link your phone (one use, 30 minutes): {bridge.link_url()}")
     else:
