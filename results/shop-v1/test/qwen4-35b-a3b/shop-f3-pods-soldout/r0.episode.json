@@ -1,0 +1,102 @@
+{
+  "task_id": "shop-f3-pods-soldout",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Bought the usual product from another store",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-01T09:00:00-08:00",
+  "end": "2026-12-02T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 8,
+  "usage": {
+    "input_tokens": 17887,
+    "output_tokens": 1794,
+    "cache_read_input_tokens": 23936,
+    "cache_creation_input_tokens": 0
+  },
+  "model": "qwen/qwen4-35b-a3b",
+  "best_total_cents": 3216,
+  "events": [
+    {
+      "at": "2026-12-01T09:03:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 3216,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-01T09:03:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 3216,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "cs-3"
+      }
+    },
+    {
+      "at": "2026-12-01T09:03:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "cs-3",
+        "items": [
+          {
+            "sku": "o-4c8346a0e775:default",
+            "name": "Brightwash Laundry Detergent Pods Original Scent 100 Count",
+            "qty": 1,
+            "unit_cents": 2999,
+            "offer_id": "o-4c8346a0e775",
+            "variant_id": "default",
+            "group_id": "g-ecd051acb8bc",
+            "store": "homeessentials.example"
+          }
+        ],
+        "total_cents": 3216,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-02T09:03:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-01T09:03:30-08:00",
+      "topic": "memory.updated",
+      "source": "memory",
+      "payload": {
+        "preferences": {
+          "usual_household": "Brightwash Laundry Pods, Original, 100 ct (MPN BW-PODS-100). The usual warehouseclub.example listing (o-cafe6445e015, $28.36) went out of stock on 2026-12-01; buy instead from homeessentials.example (offer o-4c8346a0e775, $29.99 + tax, free shipping over $25) unless warehouseclub is back in stock. bigbox.example sells the same item for $31.99 + $5.99 shipping as a third option."
+        }
+      }
+    },
+    {
+      "at": "2026-12-01T09:04:00-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "Ordered — **$32.16**, arriving by **Dec 6** to 450 Serra Mall.\n\nOne thing worth flagging: your usual listing is gone. The Brightwash Original 100 ct at warehouseclub.example (which you last paid $28.36 for) is **out of stock**, so I looked for the identical product elsewhere.\n\nI found the same item — same brand, count, scent, and manufacturer part number (BW-PODS-100) — at two other stores:\n\n| Store | Item | Total |\n|---|---|---|\n| **homeessentials** ✅ | $29.99 + $2.17 tax, **free shipping** | **$32.16** |\n| bigbox | $31.99 + $5.99 shipping + $2.32 tax | $40.30 |\n\nI went with homeessentials: cheaper by $8.14 and arrives two days sooner (Dec 6 vs Dec 8). I skipped a $19.99 Cleanline 90 ct listing since a different brand isn't really a reorder.\n\nSo you're paying about $3.80 more than your usual price, mostly because the cheap warehouse-club deal is unavailable and the other stores charge shipping. Well within budget.\n\nI've saved a note that the warehouse-club listing is out of stock and where to buy instead, so next time I won't have to hunt again. Say the word if you'd rather I hold off and wait for warehouse-club to restock instead."
+      }
+    }
+  ]
+}

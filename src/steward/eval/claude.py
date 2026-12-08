@@ -9,7 +9,8 @@ neither key set, `claude_model` raises `MissingKeyError` before any call, so the
 `make_model` is for the benchmark, which compares models: it takes an explicit model id. Claude
 ids (`anthropic/...` or a bare `claude-...`) take the path above, under the id form that key's
 endpoint uses; any other OpenRouter id (`openai/...`, `google/...`) goes to `OpenAICompatModel`
-with `OPENROUTER_API_KEY`. Either way the model is wrapped in a `BudgetedModel`, so every call is
+with `OPENROUTER_API_KEY`; a `google-ai/<id>` goes to Google AI Studio's OpenAI-compatible endpoint
+with `GEMINI_API_KEY`, as `<id>`. Either way the model is wrapped in a `BudgetedModel`, so every call is
 written to the paid-run ledger and the `STEWARD_LIVE_DAILY_USD` cap applies.
 """
 
@@ -21,7 +22,13 @@ import re
 from steward.agent import model as models
 from steward.eval.budget import BudgetedModel, RunLedger, daily_cap, ledger_at
 from steward.eval.metrics import Prices
-from steward.eval.openai_compat import DEFAULT_BASE_URL, OpenAICompatModel
+from steward.eval.openai_compat import (
+    DEFAULT_BASE_URL,
+    GOOGLE_AI,
+    GOOGLE_AI_BASE_URL,
+    OPENROUTER,
+    OpenAICompatModel,
+)
 
 OPENROUTER_BASE = "https://openrouter.ai/api"
 OPENROUTER_MODEL = "anthropic/claude-sonnet-5.5"
@@ -35,7 +42,12 @@ NO_OPENROUTER_KEY = (
     "{model} is called through OpenRouter, so it needs OPENROUTER_API_KEY. Put it in .env "
     "(see .env.example) and run with `uv run --env-file .env ...`."
 )
+NO_GEMINI_KEY = (
+    "{model} is called through Google AI Studio, so it needs GEMINI_API_KEY. Put it in .env "
+    "and run with `uv run --env-file .env ...`."
+)
 DEFAULT_MODEL_ID = OPENROUTER_MODEL
+GOOGLE_AI_PREFIX = GOOGLE_AI + "/"
 # A bare Claude id with a dashed version, e.g. claude-sonnet-5-5 (OpenRouter: claude-sonnet-5.5).
 _BARE_CLAUDE = re.compile(r"(claude-[a-z]+)-(\d+)-(\d+)")
 
@@ -76,6 +88,17 @@ def is_claude(model_id: str) -> bool:
     return model_id.startswith(("anthropic/", "claude-"))
 
 
+def is_google_ai(model_id: str) -> bool:
+    return model_id.startswith(GOOGLE_AI_PREFIX)
+
+
+def catalog_id(model_id: str) -> str:
+    """The OpenRouter id whose prices stand for `model_id`'s: a proxy for a `google-ai/` id."""
+    if is_google_ai(model_id):
+        return "google/" + model_id.removeprefix(GOOGLE_AI_PREFIX)
+    return openrouter_id(model_id)
+
+
 def openrouter_id(model_id: str) -> str:
     """OpenRouter's id for `model_id`: a bare Claude id gets the `anthropic/` form."""
     m = _BARE_CLAUDE.fullmatch(model_id)
@@ -96,6 +119,14 @@ def check_key(model_id: str) -> None:
             f"{model_id!r} is not a model id: use an OpenRouter id such as "
             "openai/gpt-6.2-sol, or a Claude id such as anthropic/claude-sonnet-5.5"
         )
+    if is_google_ai(model_id):
+        if not model_id.removeprefix(GOOGLE_AI_PREFIX):
+            raise ConfigError(
+                "google-ai/ needs a Gemini model id after it, e.g. google-ai/gemini-4-hydrogen"
+            )
+        if not os.environ.get("GEMINI_API_KEY"):
+            raise MissingKeyError(NO_GEMINI_KEY.format(model=model_id))
+        return
     if os.environ.get("OPENROUTER_API_KEY"):
         return
     if not is_claude(model_id):
@@ -125,7 +156,18 @@ def make_model(
         raise ConfigError(str(e)) from None
     key = os.environ.get("OPENROUTER_API_KEY")
     inner: models.Model
-    if is_claude(model_id):
+    provider = OPENROUTER if key else "anthropic"
+    if is_google_ai(model_id):
+        inner = OpenAICompatModel(
+            model_id.removeprefix(GOOGLE_AI_PREFIX),
+            api_key=os.environ.get("GEMINI_API_KEY", ""),
+            base_url=GOOGLE_AI_BASE_URL,
+            max_tokens=max_tokens,
+            reasoning_effort=effort or None,
+            provider=GOOGLE_AI,
+        )
+        provider = GOOGLE_AI
+    elif is_claude(model_id):
         if cap is not None and prices is None:
             # Claude's endpoints report tokens but no cost, so the cap would count nothing.
             raise ConfigError("STEWARD_LIVE_DAILY_USD is set: pass prices for Claude models")
@@ -139,7 +181,8 @@ def make_model(
             max_tokens=max_tokens,
             reasoning_effort=effort or None,
         )
-    return BudgetedModel(inner, ledger or ledger_at(), cap, prices)
+        provider = OPENROUTER
+    return BudgetedModel(inner, ledger or ledger_at(), cap, prices, provider)
 
 
 def describe(model: models.Model) -> str:
@@ -147,8 +190,9 @@ def describe(model: models.Model) -> str:
     inner = model.model if isinstance(model, BudgetedModel) else model
     key = os.environ.get("OPENROUTER_API_KEY")
     if isinstance(inner, OpenAICompatModel):
-        tail = (key or "")[-4:]
-        line = f"{inner.host} chat completions, OPENROUTER_API_KEY ending ...{tail}"
+        var = "GEMINI_API_KEY" if inner.provider == GOOGLE_AI else "OPENROUTER_API_KEY"
+        tail = os.environ.get(var, "")[-4:]
+        line = f"{inner.host} chat completions, {var} ending ...{tail}"
         line += f", model {model.name}"
     elif key:
         line = f"Claude via OpenRouter, OPENROUTER_API_KEY ending ...{key[-4:]}, model {model.name}"

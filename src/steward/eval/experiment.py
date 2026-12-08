@@ -11,7 +11,8 @@ episode against the cost of every saved one, so it can be passed by at most one 
 `--agent oracle` plays each task's oracle (tasks without one are skipped) and costs nothing;
 `--agent none` answers "done" without calling a tool, a free control that every task should fail;
 `--agent llm` (or its alias `claude`) runs `--model`, any OpenRouter id (default Claude Sonnet
-5.5; see `steward.eval.claude.make_model`). It refuses to start without a cost cap. Without
+5.5; see `steward.eval.claude.make_model`) or `google-ai/<gemini id>` on Google AI Studio, priced
+at the OpenRouter `google/<gemini id>` rates as a proxy unless prices are passed. It refuses to start without a cost cap. Without
 `--price-in` and `--price-out` it reads the model's prices from OpenRouter's public model list.
 The report's cost is the provider-reported one when every episode's calls all reported it (from
 the saved traces), and token usage at those prices otherwise; it says which. Every paid call is
@@ -282,7 +283,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     )
     parser.add_argument(
         "--model",
-        help=f"For --agent llm: any OpenRouter id (default {OPENROUTER_MODEL})",
+        help=f"For --agent llm: any OpenRouter id (default {OPENROUTER_MODEL}), or google-ai/<id>",
     )
     parser.add_argument("--effort", default="medium", help="For --agent llm: reasoning effort")
     parser.add_argument("--cost-cap", type=float, help="USD; stops before the next episode")
@@ -349,12 +350,19 @@ def _paid_setup(
         if (args.price_in is None) != (args.price_out is None):
             parser.error("pass both --price-in and --price-out, or neither to use OpenRouter's")
         try:
-            info = lookup(fetch_catalog(), claude.openrouter_id(model_id))
+            info = lookup(fetch_catalog(), claude.catalog_id(model_id))
         except CatalogError as e:
             parser.error(str(e))
         if info.efforts and args.effort not in info.efforts:
             parser.error(f"{info.id} takes --effort {', '.join(info.efforts)}, not {args.effort!r}")
         prices, source = info.prices, "openrouter"
+        if claude.is_google_ai(model_id):
+            # Google bills this key, not OpenRouter; its price list keeps costs comparable.
+            source = f"openrouter proxy {info.id}"
+            print(
+                f"Pricing {model_id} at OpenRouter's {info.id} rates as a proxy; "
+                "Google AI Studio bills the key, and nothing is charged to OpenRouter."
+            )
     try:
         first = claude.make_model(model_id, effort=args.effort, prices=prices)
     except claude.MissingKeyError as e:

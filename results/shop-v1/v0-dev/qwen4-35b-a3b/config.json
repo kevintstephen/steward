@@ -1,0 +1,15 @@
+{
+  "agent": "llm",
+  "model": "qwen/qwen4-35b-a3b",
+  "model_id": "qwen/qwen4-35b-a3b",
+  "effort": "high",
+  "orchestration": "single",
+  "prices": {
+    "input": 0.06,
+    "output": 0.36,
+    "cache_read": 0.003,
+    "cache_write": 0.0,
+    "source": "openrouter"
+  },
+  "mode": "feeds"
+}

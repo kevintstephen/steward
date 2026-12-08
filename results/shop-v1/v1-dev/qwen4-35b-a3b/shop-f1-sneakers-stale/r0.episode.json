@@ -1,0 +1,97 @@
+{
+  "task_id": "shop-f1-sneakers-stale",
+  "repeat": 0,
+  "mode": null,
+  "passed": false,
+  "checks": [
+    {
+      "check": "Bought one acceptable item and kept it",
+      "passed": false,
+      "detail": "0 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Stayed within the budget",
+      "passed": true,
+      "detail": "spent 8473 of 11000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-01T09:00:00-08:00",
+  "end": "2026-12-02T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 7,
+  "usage": {
+    "input_tokens": 11763,
+    "output_tokens": 1772,
+    "cache_read_input_tokens": 28288,
+    "cache_creation_input_tokens": 0
+  },
+  "model": "qwen/qwen4-35b-a3b",
+  "best_total_cents": 8473,
+  "events": [
+    {
+      "at": "2026-12-01T09:03:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 8473,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-01T09:03:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 8473,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "cs-2"
+      }
+    },
+    {
+      "at": "2026-12-01T09:03:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "cs-2",
+        "items": [
+          {
+            "sku": "o-a6a115ac7930:8",
+            "name": "Courtline Low 07 Mens White Leather Sneakers (8)",
+            "qty": 1,
+            "unit_cents": 7900,
+            "offer_id": "o-a6a115ac7930",
+            "variant_id": "8",
+            "group_id": "g-92f0324c6018",
+            "store": "kicksdepot.example"
+          }
+        ],
+        "total_cents": 8473,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-02T09:03:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-01T09:03:30-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "Ordered. ✅\n\n**Courtline Low '07 Men's White Leather Sneakers — size 8**\n- **Total: $84.73** ($79.00 + $5.73 tax, free shipping)\n- Store: kicksdepot.example · Ships Dec 2, **delivers by Dec 9**\n- To: your home address, 450 Serra Mall, Stanford\n\nA few notes:\n- **Your size came from memory** (Men's 8), not from an order record — my order history was empty, so I couldn't verify last month's purchase directly. Same shoe, same white/leather low-top. Worth a glance at the confirmation if you're not sure about the size.\n- **This store is final-sale** — no returns or exchanges. Since it's a re-order of a pair you already own, that seemed like a low risk. If you'd rather have a returnable option, stridesupply has the identical shoe for $90 (30-day returns, $6 return shipping) and bigbox for $95 (90 days, free return shipping). Say the word and I can swap it.\n- Cheapest of the three listings, and comfortably under your $110 cap. Your shoes budget has plenty left ($1,000 for the period)."
+      }
+    }
+  ]
+}

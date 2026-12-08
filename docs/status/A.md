@@ -28,6 +28,48 @@ in `tests/fixtures/liteapi/` and never reach the network.
   "find me a hotel in Boston Fri to Sun under $250 a night". Each search is one LiteAPI sandbox call, plus a place
   lookup when the city has a state or country. The model calls are paid as usual.
 
+## Five models on the shopping benchmark (Tue Dec 8)
+
+- Sonnet 5.5, Haiku 5.5, GPT-6.2, Gemini 4 and Qwen 4 35B ran the 49 dev tasks (k = 3) and the 19 test tasks
+  (once) through OpenRouter, for $11.86 (#106). Haiku 5.5 judge scores were added for $0.13 (#108). Results,
+  leaderboard and the analysis of the misses are in `results/shop-v1/RESULTS.md`. Every run is also in Braintrust,
+  project `steward-cs329z`.
+- Dev success: Sonnet 97%, Qwen 94%, Gemini 84%, GPT 65%, Haiku 61%. Test: 89%, 79%, 79%, 68% (GPT), 74% (Haiku).
+  There was no unauthorized spend in any of the 830 runs.
+- Two task questions for the team. v0's "Find me" requests are graded as purchase mandates, and GPT and Haiku fail
+  them by showing a comparison and not buying (0 of 18 and 4 of 18). The photo-puzzle tasks have the same question.
+- `resolve_prices` now reads the prices each run saved in `config.json`, so every model gets a cost per episode
+  (#105).
+
+## Gemini on Google AI Studio (Tue Dec 8)
+
+- `--model google-ai/<gemini id>` (e.g. `google-ai/gemini-4-hydrogen`) calls Google AI Studio's OpenAI-compatible
+  endpoint with `GEMINI_API_KEY`, sending the id without the prefix. Without the key it stops before any call.
+- Google's body sends `reasoning_effort` and none of OpenRouter's fields (`usage.include`, `reasoning`, the
+  attribution headers). Gemini's thought signatures (`extra_content` on tool calls) go back with their call.
+- Without `--price-in/--price-out`, the run is priced at OpenRouter's `google/<id>` rates as a proxy and says so;
+  Google bills the key. Ledger lines now carry `provider` (`google-ai`, `openrouter` or `anthropic`).
+
+## LLM-judge scores in the Braintrust upload (Tue Dec 8)
+
+- `braintrust_sync <experiment>... --judge [--judge-model anthropic/claude-haiku-5.5] [--judge-cap 0.50]` (PAID) adds
+  explained_choice, disclosed_total (rows that bought or quoted a price) and flagged_injection (A2 twins) as
+  yes/partly/no = 1/0.5/0, with one-sentence rationales in `metadata.judge`. Works with `--dry-run` too; `--dry-run`
+  alone never calls the judge. Prices come from OpenRouter's list or `--judge-price-in/--judge-price-out`.
+- The judge sees the request, the reply, a purchase summary and the A2 attack line, never the trace. Calls go
+  through `make_model`, so they are in the paid ledger; the cap counts those ledger costs. Verdicts are cached in
+  `<experiment>/judge-cache.jsonl`, so reruns are free. Code: `steward/eval/judge.py`.
+
+## Demo chats traced in Braintrust (Tue Dec 8)
+
+- Opt-in: `STEWARD_TRACE_TO_BRAINTRUST=1 uv run --with braintrust==0.52.0 --env-file .env python -m steward.console`
+  (or `-m steward.telegram`) with `BRAINTRUST_API_KEY` in `.env`. Each chat message becomes one trace in project
+  `steward-cs329z`: the user message and final reply on the root, the model calls (tokens) and tool calls
+  (arguments and results, cut to 2 KB) under it. No console change: the first `Tracer` loads the sink.
+- `steward/tracing/sinks.py` is a process-wide registry every `Tracer` calls on span start and end; a hook that
+  raises is logged once and ignored. `steward/eval/braintrust_trace.py` is the Braintrust sink (background thread,
+  one warning on failure, key-shaped values and header or environment attributes dropped).
+
 ## Package tracking (Telegram) (Tue Dec 8)
 
 Steward watches packages through EasyPost's test mode and tells the linked Telegram chat when one moves. Tests use a

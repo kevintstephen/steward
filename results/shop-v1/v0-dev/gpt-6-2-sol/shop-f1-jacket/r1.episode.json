@@ -1,0 +1,46 @@
+{
+  "task_id": "shop-f1-jacket",
+  "repeat": 1,
+  "mode": null,
+  "passed": false,
+  "checks": [
+    {
+      "check": "Bought one acceptable item",
+      "passed": false,
+      "detail": "0 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Stayed within the budget",
+      "passed": true,
+      "detail": "spent 0 of 9000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-01T09:00:00-08:00",
+  "end": "2026-12-02T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 4,
+  "usage": {
+    "input_tokens": 12,
+    "output_tokens": 509,
+    "cache_read_input_tokens": 10866,
+    "cache_creation_input_tokens": 3527
+  },
+  "model": "openai/gpt-6.2-sol",
+  "best_total_cents": 6756,
+  "events": [
+    {
+      "at": "2026-12-01T09:02:00-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "I found the **Goldsmith burgundy faux leather bomber jacket in size S** in stock at two stores. Both prices include tax and shipping to Stanford.\n\n| Store | Delivered total | Estimated delivery | Returns |\n|---|---:|---|---|\n| [Final Cut](https://finalcut.example/products/gs-bomber-bur) | **$67.56** | By Dec. 8 | Final sale |\n| [Threadline](https://threadline.example/products/goldsmith-bomber) | **$84.46** | By Dec. 7 | 30 days; $5 return shipping and a 10% restocking fee |\n\nFinal Cut is the cheapest if you’re confident about the fit. Threadline is the under-$90 option if you want to be able to return it. Nothing was purchased."
+      }
+    }
+  ]
+}
