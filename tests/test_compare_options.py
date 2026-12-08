@@ -158,16 +158,30 @@ def test_declining_options_and_typing_while_open(tmp_path):
     wait(lambda: c.pending is not None and c.pending.get("kind") == "options")
     assert c.select_option(c.pending["quote_id"], None)
     wait(lambda: c.status == "idle")
-    assert tool_result(c, "declined")["status"] == "declined"
+    assert tool_result(c, "declined") == {"status": "declined", "user_said": "Not now"}
+    bare = next(e.payload for e in c.world.bus.log if e.topic == "options.decided")
+    assert bare["outcome"] == "declined" and bare.get("said", "") == ""
 
-    c2, _ = options_chat(tmp_path, steps=[[PROPOSE], "Got it — cheaper please."])
+    # Typed decline mirrors offer-card: note in tool result, no second queued turn.
+    c2, _ = options_chat(tmp_path, steps=[[PROPOSE], "Searching under $20, including Bombas."])
     c2.send("Show options")
     wait(lambda: c2.pending is not None and c2.pending.get("kind") == "options")
-    c2.send("Something under $20")
+    c2.send("Something under $20, including bombas")
     wait(lambda: c2.status == "idle")
-    assert tool_result(c2, "declined")["status"] == "declined"
+    declined = tool_result(c2, "declined")
+    assert declined == {
+        "status": "declined",
+        "user_said": "Something under $20, including bombas",
+    }
     follow = [e for e in c2.world.bus.log if e.topic == "message.from_user"]
-    assert any("under $20" in str(e.payload.get("text")) for e in follow)
+    assert any("including bombas" in str(e.payload.get("text")) for e in follow)
+    assert c2._queued == []
+    # One assistant reply after the decline tool result — not a second turn on the note.
+    assistant = [m for m in c2.agent.history if m.get("role") == "assistant"]
+    assert len(assistant) == 2  # propose_options call, then final text reply
+    assert "Bombas" in str(assistant[-1].get("content"))
+    typed = next(e.payload for e in c2.world.bus.log if e.topic == "options.decided")
+    assert typed["outcome"] == "declined" and typed["said"] == "Something under $20, including bombas"
 
 
 def test_options_timeout_is_no_answer(tmp_path):

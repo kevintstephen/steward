@@ -241,11 +241,21 @@ def test_search_tools_and_prompt_appear_only_with_a_search_client(tmp_path):
         "propose_options",
     } <= set(with_search.toolbox.tools)
     assert "shopping_orders" not in with_search.toolbox.tools  # real orders are with the store
+    # Live shopping replaces sandbox Uniqlo tools; memory/spending stay.
+    assert "apparel_search" not in with_search.toolbox.tools
+    assert "apparel_quote" not in with_search.toolbox.tools
+    assert "apparel_list_orders" not in with_search.toolbox.tools
+    assert {"memory_read", "spending_status"} <= set(with_search.toolbox.tools)
+    assert "apparel_search" in without.toolbox.tools
+    assert "apparel_quote" in without.toolbox.tools
     assert "shopping_search" not in without.toolbox.tools
     assert "propose_options" not in without.toolbox.tools
     assert "Finding things at real stores" in with_search.agent.system
     assert "propose_options" in with_search.agent.system
-    assert "Real-store search: on" in with_search._context()
+    assert "Never use the sandbox clothing store" in with_search.agent.system
+    assert "Sandbox clothing store:" not in with_search.agent.system
+    assert "Sandbox clothing store:" in without.agent.system
+    assert "Live Purchases / real-store search: on" in with_search._context()
     assert "checkout" not in with_search.toolbox.tools  # still no way to buy but the card
 
 
@@ -255,6 +265,25 @@ def test_no_search_without_a_real_store(tmp_path):
         "t", Oracle([]).model(), w.book, clock=lambda: NOW, search_client=search_client(tmp_path)
     )
     assert c.shopping is None and "shopping_search" not in c.toolbox.tools
+
+
+def test_live_purchases_on_hides_sandbox_apparel_even_without_search():
+    """Wallet Live Purchases on + Crossmint: no Uniqlo sandbox offers."""
+    w = wallet(real=True)
+    c = ChatSession(
+        "t",
+        Oracle([]).model(),
+        w.book,
+        clock=lambda: NOW,
+        wallet=w,
+        crossmint_client=FakeCrossmint(),
+    )
+    assert c.shopping is None and c.real_store is not None
+    assert "apparel_search" not in c.toolbox.tools
+    assert "apparel_quote" not in c.toolbox.tools
+    assert "Sandbox clothing store:" not in c.agent.system
+    assert "never recommend or quote the sandbox" in c.agent.system
+    assert "Live Purchases are on" in c._context()
 
 
 def test_store_text_in_the_title_reaches_crossmint_short_and_on_one_line(tmp_path):

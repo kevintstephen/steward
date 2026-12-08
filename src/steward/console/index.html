@@ -811,7 +811,7 @@ function drawComposer(pending) {
       text.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendChat(); } });
       box.replaceChildren(
         el("div", { class: "box" }, text, el("button", { class: "send", id: "chatSend", onclick: sendChat }, "Send")),
-        el("div", { class: "hint", id: "chatHint" }, "Sandbox store unless you give Steward a real store's link. Every purchase waits for your Buy click."),
+        el("div", { class: "hint", id: "chatHint" }, "With Live Purchases / real-store search on, Steward uses real stores — not the sandbox. Every purchase waits for your Buy click."),
         el("div", { class: "chips", id: "chatChips" }, ["Buy me a warm jacket", "What's left in my clothing budget?", "Find a fleece under $50"].map(c =>
           el("button", { onclick: () => { text.value = c; sendChat(); } }, c))));
     }
