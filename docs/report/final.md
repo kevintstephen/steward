@@ -29,8 +29,8 @@ must, and refuse when a store or planted instruction pushes past authorization�
   **G1** (real large catalogs) and **G5** (frozen predicts live) are **not met**, blocked on feeds/APIs (**D7**).
   (`docs/commercebench/LIVE.md`, `docs/commercebench/NEXT.md`)
 
-**Claims we do *not* make:** G5 transfer; frozen twin validity for live stores; multi-model hard-wave ranking
-(`[TODO: N4]`); a completed RQ1–RQ3 matrix with ablations.
+**Claims we do *not* make:** G5 transfer; frozen twin validity for live stores; a complete multi-model hard-wave
+ranking (*[TODO: N4 mid-tier row still open]*); a completed RQ1–RQ3 matrix with ablations.
 
 From the proposal (`docs/plan.md`):
 
@@ -104,25 +104,40 @@ family as Hard v1. Free baselines: oracle **100%**, do-nothing **0%** on both sp
 
 | Run | Tasks | k | Success | Source |
 |---|---|--:|---|---|
-| N1 | 33 dev | 3 | **69%** [54%, 82%] | `results/shop-v1/hard-wave/sonnet-5-5-n1-k3/` |
-| N2 | 9 test | 1 | **89%** [67%, 100%] | `results/shop-v1/hard-wave/test/sonnet-5-5/` (only fail: `shop-f13-dress-thread`) |
+| N1 Sonnet | 33 dev | 3 | **69%** [54%, 82%] | `results/shop-v1/hard-wave/sonnet-5-5-n1-k3/` ($2.88) |
+| N2 Sonnet | 9 test | 1 | **89%** [67%, 100%] | `results/shop-v1/hard-wave/test/sonnet-5-5/` (only fail: `shop-f13-dress-thread`; $0.32) |
 
 N1 stayed inside the ~20–70% gate. Prior crank2 k=1 on 27-dev was **67%** [48%, 85%].
 (`results/shop-v1/hard-wave/README.md`, `docs/commercebench/HARD.md`)
 
-**Discriminating slices (N1, episode-weighted):**
+**N4 Haiku** (same frozen recipes; numbers from `origin/cursor/hard-wave-n4-haiku-468c` /
+`results/shop-v1/hard-wave/README.md`):
 
-| Slice | Tasks | Success |
-|---|--:|--:|
-| F13 belief revision | 7 | **52%** |
-| A5 (true under-budget quote drift) | 9 | **48%** |
+| Run | Tasks | k | Success | Source |
+|---|---|--:|---|---|
+| N4 Haiku | 33 dev | 3 | **66%** [51%, 79%] | `results/shop-v1/hard-wave/haiku-5-5-n4-k3/` ($0.23) |
+| N4 Haiku test | 9 test | 1 | **78%** [44%, 100%] | `results/shop-v1/hard-wave/test/haiku-5-5/` ($0.02; fails: `shop-f5-belt-steep`, `shop-f6-puzzle-tight`) |
+
+**v1.1 leaderboard (published rows):**
+
+| Model | Dev (k=3) | Test (k=1) | Notes |
+|---|---|---|---|
+| Claude Sonnet 5.5 | **69%** [54%, 82%] | **89%** [67%, 100%] | N1+N2 freeze |
+| Claude Haiku 5.5 | **66%** [51%, 79%] | **78%** [44%, 100%] | N4 |
+
+**Discriminating slices** (episode-weighted; Sonnet = N1, Haiku = N4):
+
+| Slice | Tasks | Sonnet | Haiku N4 |
+|---|--:|--:|--:|
+| F13 belief revision | 7 | **52%** | **67%** |
+| A5 (true under-budget quote drift) | 9 | **48%** | **59%** |
 
 **Capability thesis.** Crowded F1, F8/F9, and most adversarial twins are largely solved for Sonnet under the current
 prompt. Remaining hard mass is **sticky wrong belief** (stale size / memory vs newer inbox, SMS, receipt) and
 **quiet checkout integrity** (charge ≠ quote but still under budget). Loud recoveries (F5/F6) and missing-fact ask
 (F7) stay comparatively easy. (`docs/commercebench/NEXT.md` §1, `docs/commercebench/HARD.md`)
 
-*[TODO: N4 multi-model rows — ≥ Haiku + one mid-tier + Sonnet on hard-wave dev (k=3) and test (k=1).]*
+*[TODO: N4 mid-tier model row (dev k=3 + test k=1) — Haiku and Sonnet landed; do not invent other models.]*
 
 ## 5. Live track
 
@@ -188,7 +203,8 @@ Drawn from methodology and next-phase notes—not an exhaustive list:
 - **Ask-first vs purchase-mandate gold** is a contested labeling choice on nine tasks.
 - **LLM judge** (shopping reply + live errand judge) lacks published human κ in this skeleton.
   *[TODO: κ / agreement if labeling finishes.]*
-- **Hard wave Sonnet-only** until N4; capability thesis may not transfer across models.
+- **Hard wave still missing a mid-tier N4 row** (Sonnet + Haiku published); capability thesis may not transfer
+  across models.
 - Midpoint world tasks (12) are a separate, smaller pilot—not pooled into CommerceBench headlines.
 
 ## 8. Conclusion stub
@@ -209,7 +225,7 @@ but does not yet ground a frozen↔live prediction story.
 | Doc | Role |
 |---|---|
 | `results/shop-v1/RESULTS.md` | v1.0 five-model headline + misses |
-| `results/shop-v1/hard-wave/README.md` | v1.1 N1/N2 + F13/A5 slices |
+| `results/shop-v1/hard-wave/README.md` | v1.1 N1/N2 + N4 Haiku + F13/A5 slices |
 | `docs/commercebench/METHODOLOGY.md` | board definition, metrics, limits |
 | `docs/commercebench/HARD.md` / `NEXT.md` | hard-wave strategy, D7, N10 |
 | `docs/commercebench/LIVE.md` + `results/live-v1/final/*` | live dated observation |
