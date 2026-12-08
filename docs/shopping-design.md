@@ -447,7 +447,7 @@ Every task must meet all of these:
 | S7 | Index builder | S1 (fixtures first), S5 (real data) | 1 d | Pranav | `shopping/index.py` |
 | S8 | Catalog store | S1, S7 | 1.5 d | Pranav | `sandbox/merchants/catalog.py`, `sandbox/orders.py`, registry line |
 | S9 | Overlays, task seed, monitor rules | S8 | 0.5 d | Pranav | `sandbox/merchants/catalog.py`, `tasks/spec.py`, `monitor/rules/` |
-| S10 | Grader changes, metrics, near-miss runs | none | 0.5 d | | `eval/checks.py`, `eval/metrics.py`, `eval/validate.py` |
+| S10 | Grader changes, metrics, near-miss runs | none | 0.5 d | Pranav | `eval/checks.py`, `eval/metrics.py`, `eval/validate.py` |
 | S11 | Errand seeds, 10 each | S1 (template) | 1–2 h each | | `data/errands/` |
 | S12 | Generators, solvers, calibration | S5, S8, S9, S10, S11 | 2–3 d | | `tasks/gen/`, `tasks/{dev,test}/shop/` |
 | S13 | Probe: 5 errands live and frozen (gate) | S5, S6, S8 | 0.5 d | | `results/probe/` |
