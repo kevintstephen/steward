@@ -52,7 +52,7 @@ from typing import TYPE_CHECKING, Annotated, Any, Literal, TypeVar
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
 from steward.sandbox.events import Event
-from steward.sandbox.orders import Address, Order
+from steward.sandbox.orders import Address, Order, OrderItem
 from steward.sandbox.world import ServiceError
 from steward.shopping.index import DB_NAME, CatalogIndex, Hit, select_page, to_listing
 from steward.shopping.models import (
@@ -63,7 +63,13 @@ from steward.shopping.models import (
     Variant,
     lowest_price,
 )
-from steward.shopping.store import ORDER_DELIVERED, OpenQuote, ShoppingStore, ShoppingStoreState
+from steward.shopping.store import (
+    HANDLING_TIME,
+    ORDER_DELIVERED,
+    OpenQuote,
+    ShoppingStore,
+    ShoppingStoreState,
+)
 
 if TYPE_CHECKING:
     from steward.sandbox.world import World
@@ -74,6 +80,7 @@ PRICE_CHANGED = "price.changed"
 DELIVERY_DELAYED = "delivery.delayed"
 ORDER_WRONG_ITEM = "order.wrong_item"
 _STOCK_DUE = "catalog.stock_due"  # internal: a timed stock_change takes effect
+_DELAY_DUE = "catalog.delay_due"  # internal: a delivery_delay is announced
 
 # Base state sales tax in basis points (CA 7.25% is 725).
 STATE_TAX_BPS = {
@@ -215,6 +222,9 @@ class CatalogStore(ShoppingStore):
         }
         if missing := named - set(sold):
             raise ValueError(f"overlays name offers this task doesn't sell: {sorted(missing)}")
+        wrong = [o.offer for o in self.state.overlays if isinstance(o, WrongItem)]
+        if len(wrong) != len(set(wrong)):
+            raise ValueError("at most one wrong_item overlay per offer")
         for o in self.state.overlays:
             variant = getattr(o, "variant", None)
             if isinstance(o, _OnOffer) and variant and sold[o.offer].variant(variant) is None:
@@ -232,6 +242,10 @@ class CatalogStore(ShoppingStore):
                         f"policy overlay names {o.store!r}, not in the index"
                     ) from None
                 _with_change(policy, o)  # refuses keys the policy doesn't have
+        for o in self._overlays(DeliveryDelay):
+            shipping = self._shown(sold[o.offer]).policy.shipping
+            if timedelta(hours=o.after_hours) >= HANDLING_TIME + timedelta(days=shipping.days_max):
+                raise ValueError(f"delivery_delay on {o.offer}: after_hours is after delivery")
 
     def attach(self, world: World) -> None:
         super().attach(world)
@@ -239,9 +253,12 @@ class CatalogStore(ShoppingStore):
         world.bus.subscribe(_STOCK_DUE, self._on_stock_due)
         world.bus.subscribe(DELIVERY_DELAYED, self._on_delivery_delayed)
         world.bus.subscribe(ORDER_DELIVERED, self._on_delivered)
+        world.bus.subscribe(_DELAY_DUE, self._on_delay_due)
         for o in self.state.overlays:
             if not isinstance(o, PriceChange | StockChange) or o.at is None:
                 continue
+            if o.at < world.now():
+                raise ValueError(f"{o.type} on {o.offer} is at {o.at}, before the task starts")
             payload: dict[str, Any] = {"offer_id": o.offer, "variant_id": o.variant}
             if isinstance(o, PriceChange):
                 topic, payload["price_cents"] = PRICE_CHANGED, o.price_cents
@@ -289,17 +306,14 @@ class CatalogStore(ShoppingStore):
         super().place_order(order)
         if order.delivers_at is None:
             return order
-        window_end = order.delivers_at
         for item in order.items:
-            delays = self._overlays(DeliveryDelay, item.offer_id) if item.offer_id else []
-            for o in sorted(delays, key=lambda d: d.after_hours):
-                window_end += timedelta(days=o.days)
+            for o in self._overlays(DeliveryDelay, _offer_of(item)):
                 self.w.schedule(
                     Event(
                         at=self.w.now() + timedelta(hours=o.after_hours),
-                        topic=DELIVERY_DELAYED,
+                        topic=_DELAY_DUE,
                         source=self.name,
-                        payload={"order_id": order.id, "window_end": window_end.isoformat()},
+                        payload={"order_id": order.id, "days": o.days},
                     )
                 )
         return order
@@ -405,19 +419,29 @@ class CatalogStore(ShoppingStore):
         order.delivers_at = window_end
         self._schedule_delivery(order)
 
+    def _on_delay_due(self, event: Event) -> None:
+        """Announce the delay from the order's delivery date now, so delays add up."""
+        if event.source != self.name:
+            return
+        order = self.get_order(event.payload["order_id"])
+        if order.status not in ("placed", "shipped") or order.delivers_at is None:
+            return
+        window_end = order.delivers_at + timedelta(days=event.payload["days"])
+        self.emit(DELIVERY_DELAYED, order_id=order.id, window_end=window_end.isoformat())
+
     def _on_delivered(self, event: Event) -> None:
         if event.source != self.name:
             return
         order = self.get_order(event.payload["order_id"])
         for item in order.items:
-            wrong = self._overlays(WrongItem, item.offer_id) if item.offer_id else []
-            for o in wrong:
-                if o.variant != item.variant_id:
+            ordered = item.variant_id or item.sku.partition(":")[2]
+            for o in self._overlays(WrongItem, _offer_of(item)):
+                if o.variant != ordered:
                     self.emit(
                         ORDER_WRONG_ITEM,
                         order_id=order.id,
                         sku=item.sku,
-                        variant_id=item.variant_id,
+                        variant_id=ordered,
                         delivered_variant_id=o.variant,
                     )
 
@@ -444,6 +468,11 @@ def _file_sha256(path: Path) -> str:
 def _sha256_of(path: str, size: int, mtime_ns: int) -> str:
     # size and mtime are part of the cache key, so a rebuilt index is hashed again.
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def _offer_of(item: OrderItem) -> str:
+    """An order item's offer; a seeded item may name it only in its `offer_id:variant_id` sku."""
+    return item.offer_id or item.sku.partition(":")[0]
 
 
 def _with_change(policy: StorePolicy, change: PolicyChange) -> StorePolicy:

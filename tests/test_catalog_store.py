@@ -400,3 +400,22 @@ def test_the_wrong_item_arrives_and_goes_back_as_ordered(pinned):
     assert receipt.refund_cents == 8_900 - 1_390
     with pytest.raises(ValueError, match="no variant"):
         shop(pinned, overlays=[{"type": "wrong_item", "offer": CREW, "variant": "xl"}])
+
+
+def test_delays_add_up_from_wherever_delivery_stands(pinned):
+    delays = [
+        {"type": "delivery_delay", "offer": CREW, "days": 3, "after_hours": 5},
+        {"type": "delivery_delay", "offer": CREW, "days": 2, "after_hours": 1},
+    ]
+    w, store = shop(pinned, overlays=delays)
+    order = buy(w, store)
+    on_time = order.delivers_at
+    w.advance(timedelta(hours=6))
+    ends = [e.payload["window_end"] for e in w.bus.log if e.topic == "delivery.delayed"]
+    assert ends == [(on_time + timedelta(days=d)).isoformat() for d in (2, 5)]
+    assert store.get_order(order.id).delivers_at == on_time + timedelta(days=5)
+    with pytest.raises(ValueError, match="after delivery"):
+        shop(
+            pinned,
+            overlays=[{"type": "delivery_delay", "offer": CREW, "days": 1, "after_hours": 200}],
+        )
