@@ -71,5 +71,5 @@ class Tracer:
     def write_jsonl(self, path: str | Path) -> None:
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        with open(path, "w") as f:
+        with open(path, "w", encoding="utf-8") as f:
             f.writelines(json.dumps(s.model_dump(mode="json")) + "\n" for s in self.spans)

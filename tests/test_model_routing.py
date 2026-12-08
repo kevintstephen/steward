@@ -252,3 +252,11 @@ def test_a_ledger_on_disk_is_shared_by_paid_runs(monkeypatch, tmp_path):
     fake_endpoint(monkeypatch, cost=0.25)
     run_cli(tmp_path, "--agent", "llm", "--model", "openai/gpt-6.2-sol", "--cost-cap", "1")
     assert RunLedger(budget.LEDGER_PATH).spent_today() == pytest.approx(0.25)
+
+
+def test_a_saved_episode_in_a_windows_code_page_still_loads(tmp_path):
+    from steward.eval.experiment import _read
+
+    path = tmp_path / "r0.episode.json"
+    path.write_bytes('{"reply": "café → done"}'.replace("→", "-").encode("cp1252"))
+    assert "café" in _read(path)

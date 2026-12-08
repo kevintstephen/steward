@@ -59,6 +59,15 @@ class Experiment:
     cost_source: str | None = None  # PROVIDER_COST or TOKEN_COST, when there are prices
 
 
+def _read(path: Path) -> str:
+    """A saved file as text. Older runs saved on Windows may be in its code page, not UTF-8."""
+    data = path.read_bytes()
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data.decode("cp1252")
+
+
 def run_experiment(
     tasks: Sequence[TaskSpec],
     make_model: ModelFactory,
@@ -100,7 +109,7 @@ def run_experiment(
                     stopped = f"{task.id} r{i} not finished: {e}"
                     break
             else:
-                records.append(EpisodeRecord.model_validate_json(path.read_text()))
+                records.append(EpisodeRecord.model_validate_json(_read(path)))
             if prices:
                 reported.append(provider_cost(path.with_name(f"r{i}.trace.jsonl")))
         if stopped:
@@ -117,8 +126,10 @@ def run_experiment(
     report = to_jsonable_python(summary)
     if cost_source:
         report["cost_source"] = cost_source
-    (out / "report.json").write_text(json.dumps(report, indent=2))
-    (out / "report.md").write_text(render(experiment, k, [*skipped, *(t.id for t in tasks)]))
+    (out / "report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    (out / "report.md").write_text(
+        render(experiment, k, [*skipped, *(t.id for t in tasks)]), encoding="utf-8"
+    )
     return experiment
 
 
@@ -129,7 +140,9 @@ def _run(task: TaskSpec, make_model: ModelFactory, i: int, mode: str, path: Path
     record = EpisodeRecord.from_episode(ep, i, mode if proactive else None)
     path.parent.mkdir(parents=True, exist_ok=True)
     ep.tracer.write_jsonl(path.with_name(f"r{i}.trace.jsonl"))
-    path.write_text(record.model_dump_json(indent=2))  # last, so a crash mid-save reruns it
+    path.write_text(
+        record.model_dump_json(indent=2), encoding="utf-8"
+    )  # last, so a crash mid-save reruns it
     return record
 
 
@@ -138,7 +151,7 @@ def provider_cost(trace: Path) -> float | None:
     if not trace.exists():
         return None
     total = 0.0
-    for line in trace.read_text().splitlines():
+    for line in _read(trace).splitlines():
         attributes = json.loads(line).get("attributes", {})
         if attributes.get("gen_ai.operation.name") != "chat":
             continue
@@ -175,11 +188,11 @@ def _comparable(saved: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]
 def _check_config(out: Path, config: dict[str, Any]) -> None:
     path = out / "config.json"
     if path.exists():
-        saved = json.loads(path.read_text())
+        saved = json.loads(_read(path))
         if _comparable(saved, config) != config:
             raise ValueError(f"{out} holds a different experiment: {saved} != {config}")
     else:
-        path.write_text(json.dumps(config, indent=2))
+        path.write_text(json.dumps(config, indent=2), encoding="utf-8")
 
 
 def render(experiment: Experiment, k: int, task_ids: Sequence[str]) -> str:
@@ -313,7 +326,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     run_experiment(
         tasks, make_model, args.k, args.out, args.monitor, prices, args.cost_cap, config, skipped
     )
-    print((args.out / "report.md").read_text())
+    print(_read(args.out / "report.md"))
     return 0
 
 
