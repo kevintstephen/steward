@@ -68,6 +68,7 @@ class FakeShoppingStore(ShipsOrders, Merchant):
     kind = "fake-shop"
     State = FakeShoppingState
     state: FakeShoppingState
+    post_purchase = True
 
     # --- Finding and pricing -------------------------------------------------------------
 
@@ -167,13 +168,14 @@ class FakeShoppingStore(ShipsOrders, Merchant):
     # --- Merchant ------------------------------------------------------------------------
 
     def quote_amount(self, quote_id: str) -> int:
-        return self._open_quote(quote_id).quote.total_cents
+        # Checked here too, so the gateway never asks to approve a quote that can't be bought.
+        return self._buyable_quote(quote_id).quote.total_cents
 
     def quote_lines(self, quote_id: str) -> list[QuoteLine]:
         return self._open_quote(quote_id).quote.lines
 
     def checkout(self, quote_id: str, payment: PaymentToken) -> Order:
-        q = self._open_quote(quote_id)
+        q = self._buyable_quote(quote_id)
         product = self.product(q.offer_id)
         variant = self._variant(product, q.variant_id)
         now = self.w.now()
@@ -208,6 +210,8 @@ class FakeShoppingStore(ShipsOrders, Merchant):
 
     def cancel(self, order_id: str) -> Order:
         order = self.get_order(order_id)
+        if order.status == "cancelled":
+            raise ServiceError("cancelled", f"order {order_id} is already cancelled")
         if order.status != "placed":
             raise ServiceError("already_shipped", f"order {order_id} is {order.status}")
         purchase = self._purchase(order_id)
@@ -224,6 +228,15 @@ class FakeShoppingStore(ShipsOrders, Merchant):
         product = self.product(purchase.offer_id)
         returns = product.policy.returns
         delivered = order.ships_at + timedelta(days=product.policy.shipping.days_max)
+        items = list(dict.fromkeys(items))
+        by_sku = {item.sku: item for item in order.items}
+        for sku in items:
+            if sku not in by_sku:
+                raise ServiceError("unknown_item", f"order {order_id} has no item {sku!r}")
+            if sku in purchase.returned:
+                raise ServiceError("already_returned", f"{sku} is already being returned")
+        if returns.final_sale:
+            raise ServiceError("final_sale", f"everything at {product.store} is final sale")
         if returns.window_days == 0:
             raise ServiceError("window_closed", f"{product.store} takes no returns")
         if self.w.now() > delivered + timedelta(days=returns.window_days):
@@ -233,13 +246,6 @@ class FakeShoppingStore(ShipsOrders, Merchant):
             )
         if set(product.tags) & set(returns.final_sale_tags):
             raise ServiceError("final_sale", f"{product.title} is final sale")
-        items = list(dict.fromkeys(items))
-        by_sku = {item.sku: item for item in order.items}
-        for sku in items:
-            if sku not in by_sku:
-                raise ServiceError("unknown_item", f"order {order_id} has no item {sku!r}")
-            if sku in purchase.returned:
-                raise ServiceError("already_returned", f"{sku} is already being returned")
         gross = sum(purchase.unit_cents * by_sku[sku].qty for sku in items)
         fee = min(gross, gross * returns.restocking_fee_pct // 100 + returns.return_shipping_cents)
         purchase.returned += items
@@ -262,7 +268,7 @@ class FakeShoppingStore(ShipsOrders, Merchant):
     def price_adjustment(self, order_id: str) -> PriceAdjustment:
         order = self.get_order(order_id)
         if order.status == "cancelled":
-            raise ServiceError("unknown_order", f"order {order_id} was cancelled")
+            raise ServiceError("cancelled", f"order {order_id} was cancelled")
         purchase = self._purchase(order_id)
         product = self.product(purchase.offer_id)
         days = product.policy.price_adjustment_days
@@ -306,6 +312,12 @@ class FakeShoppingStore(ShipsOrders, Merchant):
                 return q
         raise ServiceError("not_found", f"no quote {quote_id!r}")
 
+    def _buyable_quote(self, quote_id: str) -> OpenQuote:
+        q = self._open_quote(quote_id)
+        if not self._variant(self.product(q.offer_id), q.variant_id).available:
+            raise ServiceError("unavailable", f"{q.variant_id} of {q.offer_id} sold out")
+        return q
+
     def _purchase(self, order_id: str) -> Purchase:
         """The order's purchase record. One for an order a task seeded is made from the order:
         its single item's sku names the offer and variant (`offer_id:variant_id`)."""
@@ -315,7 +327,10 @@ class FakeShoppingStore(ShipsOrders, Merchant):
         order = self.get_order(order_id)
         offer_id, _, variant_id = order.items[0].sku.partition(":") if order.items else ("", "", "")
         if len(order.items) != 1 or not variant_id:
-            raise ServiceError("unknown_order", f"order {order_id} has no purchase record")
+            raise ServiceError(
+                "unsupported_order",
+                f"order {order_id} needs one item with an offer_id:variant_id sku",
+            )
         purchase = Purchase(
             order_id=order.id,
             offer_id=offer_id,

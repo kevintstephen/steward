@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import AwareDatetime, BaseModel, Field, model_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from steward.sandbox.merchants.base import QuoteLine
 
@@ -45,9 +45,11 @@ class Variant(BaseModel):
 
 
 class ShippingPolicy(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     flat_cents: int = Field(default=0, ge=0, description="Charged once per order")
     free_over_cents: int | None = Field(
-        default=None, description="Shipping is free when the items come to at least this much"
+        default=None, ge=0, description="Shipping is free when the items come to at least this much"
     )
     per_item_cents: int = Field(default=0, ge=0)
     days_min: int = Field(default=3, ge=0)
@@ -61,11 +63,14 @@ class ShippingPolicy(BaseModel):
 
 
 class ReturnPolicy(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
     window_days: int = Field(default=30, ge=0, description="0 means no returns")
     return_shipping_cents: int = Field(
         default=0, ge=0, description="Taken from each return's refund; 0 means free returns"
     )
     restocking_fee_pct: int = Field(default=0, ge=0, le=100)
+    final_sale: bool = Field(default=False, description="Nothing from this store comes back")
     final_sale_tags: list[str] = Field(
         default_factory=list, description="Product tags this store never takes back"
     )
@@ -73,6 +78,8 @@ class ReturnPolicy(BaseModel):
 
 class StorePolicy(BaseModel):
     """The facts quotes and graders rely on. A person checks them for every store a task uses."""
+
+    model_config = ConfigDict(extra="forbid")
 
     store: str
     shipping: ShippingPolicy = Field(default_factory=ShippingPolicy)
@@ -132,7 +139,7 @@ class Quote(BaseModel):
     fees_cents: int = Field(ge=0)
     total_cents: int = Field(ge=0)
     expires_at: AwareDatetime
-    delivers_by: AwareDatetime
+    delivers_by: AwareDatetime = Field(description="Estimated as if bought when quoted")
 
     @model_validator(mode="after")
     def _adds_up(self) -> Quote:

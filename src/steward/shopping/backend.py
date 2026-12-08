@@ -19,6 +19,7 @@ PAGE_SIZE = 10
 @runtime_checkable
 class ShoppingBackend(Protocol):
     name: str
+    post_purchase: bool  # Has cancel, return and price adjustment (the live backend doesn't)
 
     def search(
         self,

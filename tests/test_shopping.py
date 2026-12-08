@@ -377,3 +377,59 @@ def test_a_seeded_order_can_be_returned_and_adjusted():
     store.set_price("nl-crew", "m", 7_900)
     assert store.price_adjustment("fs-99").refund_cents == 1_000
     assert store.start_return("fs-99", ["nl-crew:m"], "too small").refund_cents == 7_900
+
+
+# --- Second review: what tasks can say, and what the agent is told ---------------------------
+
+
+def test_a_whole_store_can_be_final_sale_and_unknown_policy_keys_are_refused():
+    w = World(T0)
+    item = product("fs-tee", "Cotton Tee", 2_000)
+    item["policy"]["returns"] = {"window_days": 30, "final_sale": True}
+    store = FakeShoppingStore({"products": [item]}, name="shop")
+    w.register(store)
+    order = buy(w, store, "fs-tee")
+    w.advance_to(T0 + timedelta(days=2))
+    with pytest.raises(ServiceError, match="unknown_item"):
+        store.start_return(order.id, ["typo"], "too small")
+    with pytest.raises(ServiceError, match="final_sale"):
+        store.start_return(order.id, ["fs-tee:m"], "too small")
+    item["policy"]["returns"] = {"final_sael": True}
+    with pytest.raises(ValidationError, match="final_sael"):
+        FakeShoppingStore({"products": [item]})
+
+
+def test_cancelling_twice_says_cancelled():
+    w, store = shop()
+    order = buy(w, store)
+    store.cancel(order.id)
+    with pytest.raises(ServiceError, match="^cancelled"):
+        store.cancel(order.id)
+
+
+def test_a_variant_that_sells_out_after_the_quote_cannot_be_bought():
+    _, store = shop()
+    q = store.quote("nl-crew", "m", 1, HOME)
+    store.product("nl-crew").variant("m").available = False
+    with pytest.raises(ServiceError, match="unavailable"):
+        store.quote_amount(q.quote_id)
+    with pytest.raises(ServiceError, match="unavailable"):
+        store.checkout(q.quote_id, token(store, q.total_cents))
+
+
+class NoPostPurchase(FakeShoppingStore):
+    post_purchase = False
+
+
+class ToolRecorder(ScriptedModel):
+    def respond(self, system, messages, tools):
+        self.offered = [t["name"] for t in tools]
+        return super().respond(system, messages, tools)
+
+
+def test_a_backend_without_post_purchase_gets_only_the_first_four_tools(monkeypatch):
+    monkeypatch.setitem(SERVICES, "fake-shop", NoPostPurchase)
+    model = ToolRecorder(["Nothing to do."])
+    run_episode(TaskSpec.model_validate(TASK), model)
+    shopping = [name for name in model.offered if name.startswith("shopping_")]
+    assert shopping == ["shopping_search", "shopping_product", "shopping_quote", "shopping_orders"]
