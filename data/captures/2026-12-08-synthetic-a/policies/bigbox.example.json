@@ -1,0 +1,14 @@
+{
+  "policy": {
+    "returns": {
+      "window_days": 90
+    },
+    "shipping": {
+      "days_max": 6,
+      "flat_cents": 599,
+      "free_over_cents": 3500
+    },
+    "store": "bigbox.example",
+    "verified_by": "synthetic"
+  }
+}

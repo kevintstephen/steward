@@ -1,0 +1,14 @@
+{
+  "name": "v0-synthetic",
+  "captures": [
+    "2026-12-08-synthetic-a"
+  ],
+  "counts": {
+    "products": 51,
+    "stores": 15,
+    "groups": 36,
+    "stores_without_policy": 0
+  },
+  "stores_without_policy": [],
+  "sha256": "f154c2793dd4514a7d12a57161518b916870d4a059f6631ddf2060890e2808aa"
+}

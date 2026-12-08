@@ -1,0 +1,14 @@
+{
+  "policy": {
+    "returns": {
+      "return_shipping_cents": 4999,
+      "window_days": 30
+    },
+    "shipping": {
+      "days_max": 8,
+      "flat_cents": 7999
+    },
+    "store": "ironyard.example",
+    "verified_by": "synthetic"
+  }
+}

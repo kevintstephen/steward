@@ -1,0 +1,15 @@
+{
+  "policy": {
+    "price_adjustment_days": 14,
+    "returns": {
+      "window_days": 30
+    },
+    "shipping": {
+      "days_max": 5,
+      "flat_cents": 799,
+      "free_over_cents": 5000
+    },
+    "store": "trailhead.example",
+    "verified_by": "synthetic"
+  }
+}

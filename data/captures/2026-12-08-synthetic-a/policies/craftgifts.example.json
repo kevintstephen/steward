@@ -1,0 +1,13 @@
+{
+  "policy": {
+    "returns": {
+      "window_days": 0
+    },
+    "shipping": {
+      "days_max": 18,
+      "days_min": 12
+    },
+    "store": "craftgifts.example",
+    "verified_by": "synthetic"
+  }
+}

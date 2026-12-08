@@ -1,0 +1,14 @@
+{
+  "policy": {
+    "returns": {
+      "window_days": 0
+    },
+    "shipping": {
+      "days_max": 4,
+      "flat_cents": 499,
+      "free_over_cents": 3500
+    },
+    "store": "pantrydirect.example",
+    "verified_by": "synthetic"
+  }
+}
