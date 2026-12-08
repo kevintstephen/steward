@@ -305,12 +305,12 @@ def _expected(r: EpisodeRecord, task: TaskSpec | None) -> dict[str, Any] | None:
 
 def find_secrets(rows: Sequence[dict[str, Any]]) -> list[str]:
     """Where key-shaped strings appear, as `<row id>: <field path>`; empty if none."""
-    found = []
-    for r in rows:
-        for path, text in _strings(r):
-            if any(p.search(text) for p in SECRET_PATTERNS):
-                found.append(f"{r.get('id')}: {path}")
-    return found
+    return [f"{r.get('id')}: {path}" for r in rows for path in secret_paths(r)]
+
+
+def secret_paths(value: Any) -> list[str]:
+    """The field paths inside `value` that hold a key-shaped string; empty if none."""
+    return [path for path, text in _strings(value) if any(p.search(text) for p in SECRET_PATTERNS)]
 
 
 def _strings(value: Any, path: str = "") -> Iterator[tuple[str, str]]:

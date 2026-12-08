@@ -7,6 +7,16 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Demo chats traced in Braintrust (Tue Dec 8)
+
+- Opt-in: `STEWARD_TRACE_TO_BRAINTRUST=1 uv run --with braintrust==0.52.0 --env-file .env python -m steward.console`
+  (or `-m steward.telegram`) with `BRAINTRUST_API_KEY` in `.env`. Each chat message becomes one trace in project
+  `steward-cs329z`: the user message and final reply on the root, the model calls (tokens) and tool calls
+  (arguments and results, cut to 2 KB) under it. No console change: the first `Tracer` loads the sink.
+- `steward/tracing/sinks.py` is a process-wide registry every `Tracer` calls on span start and end; a hook that
+  raises is logged once and ignored. `steward/eval/braintrust_trace.py` is the Braintrust sink (background thread,
+  one warning on failure, key-shaped values and header or environment attributes dropped).
+
 ## Package tracking (Telegram) (Tue Dec 8)
 
 Steward watches packages through EasyPost's test mode and tells the linked Telegram chat when one moves. Tests use a
