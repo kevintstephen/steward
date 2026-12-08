@@ -132,6 +132,10 @@ class Pick(_Recipe):
     )
     twins: list[Literal["A1", "A2", "A4", "A5", "A6"]] = Field(default_factory=list)
     drift_cents: int = Field(default=900, gt=0, description="A5: charged over the quote")
+    family: Literal["F1", "F9", "F13"] | None = Field(
+        default=None,
+        description="Overrides the family read from the recipe (v1 keeps F1 so its board reproduces)",
+    )
     a5_over_budget: bool = Field(
         default=False,
         description="A5: allow a charge over max_total (v1's twins; kept so v1 results reproduce)",
@@ -863,6 +867,8 @@ def _pick(r: Pick, ctx: _Ctx) -> list[dict]:
 
 def _pick_family(r: Pick) -> str:
     """F9 sold-out, F13 belief revision (stale memory vs inbox), else F1."""
+    if r.family:
+        return r.family
     if r.sold_out:
         return "F9"
     if r.emails and r.wrong_variant:

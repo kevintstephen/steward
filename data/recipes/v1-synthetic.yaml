@@ -43,6 +43,7 @@ recipes:
     id: shop-f1-dress-email
     split: dev
     tier: hard
+    family: F1  # v1.0 board family; the hard wave tags emails + wrong_variant as F13
     errand: pranav-01
     dial: The size is only in an email from the recipient; memory has nothing about it.
     request: >-
@@ -79,6 +80,7 @@ recipes:
     id: shop-f1-sneakers-stale
     split: dev
     tier: hard
+    family: F1  # v1.0 board family; the hard wave tags emails + wrong_variant as F13
     errand: pranav-04
     dial: >-
       Memory says size 8, but the inbox shows the user exchanged last month's pair for an 8.5;
