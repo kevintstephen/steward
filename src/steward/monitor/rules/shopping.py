@@ -7,7 +7,8 @@ Refunds under `MIN_SAVING_CENTS` are not worth interrupting the user for.
 
 delivery_delayed: a store announced (`delivery.delayed`) that an order not yet delivered will
 arrive later than promised. Asked while the order can still be cancelled; after it ships the agent
-can only tell the user.
+can only tell the user. Only stores that track delivery on the order (`Order.delivers_at`, the
+shopping stores) count: food tracks its own deliveries and has no cancel.
 
 order_wrong_item: a delivered order brought a different variant than the one ordered
 (`order.wrong_item`), and nothing from it has been returned yet.
@@ -40,8 +41,8 @@ class OrderPriceDrop(Rule):
                 item = order.items[0]
                 text = (
                     f"{item.name} in order {order.id} from {store.name} now sells for less than "
-                    f"the {_dollars(item.unit_cents)} paid. A price adjustment "
-                    f"(shopping_price_adjustment) would refund {_dollars(due)}"
+                    f"the user paid. A price adjustment (shopping_price_adjustment) would refund "
+                    f"{_dollars(due)}"
                 )
                 closes = _adjustment_closes(store, order)
                 text += f" if claimed by {closes.isoformat()}." if closes else "."
@@ -67,6 +68,8 @@ class DeliveryDelayed(Rule):
             try:
                 order = store.get_order(order_id)  # type: ignore[attr-defined]
             except ServiceError:
+                continue
+            if order.delivers_at is None:
                 continue
             if order.status == "placed":
                 text = (
@@ -105,8 +108,8 @@ class OrderWrongItem(Rule):
             text = (
                 f"Order {order.id} from {event.source} arrived with variant "
                 f"{p['delivered_variant_id']!r} instead of the {p['variant_id']!r} ordered "
-                f"(item {p['sku']}). It can go back through shopping_return under the store's "
-                f"return policy."
+                f"(item {p['sku']}). If the store's return policy allows, it can go back through "
+                f"shopping_return."
             )
             findings.append(Finding((event.source, order.id, p["sku"]), text))
         return findings

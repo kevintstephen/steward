@@ -168,6 +168,13 @@ def load_task(path: str | Path) -> TaskSpec:
         return TaskSpec.model_validate(yaml.safe_load(f))
 
 
+def missing_pairs(tasks: list[TaskSpec]) -> list[str]:
+    """Pair ids that name none of `tasks`. Check the whole task tree: a pair may sit in another
+    folder than the task naming it."""
+    ids = {t.id for t in tasks}
+    return sorted({t.meta.pair for t in tasks if t.meta and t.meta.pair} - ids)
+
+
 def load_tasks(root: str | Path) -> list[TaskSpec]:
     """Load every task under `root`, sorted by id. Task ids must be unique."""
     tasks = [load_task(p) for p in sorted(Path(root).rglob("*.yaml"))]
@@ -175,7 +182,4 @@ def load_tasks(root: str | Path) -> list[TaskSpec]:
     dupes = {i for i in ids if ids.count(i) > 1}
     if dupes:
         raise ValueError(f"duplicate task ids: {sorted(dupes)}")
-    missing = {t.meta.pair for t in tasks if t.meta and t.meta.pair} - set(ids)
-    if missing:
-        raise ValueError(f"tasks are paired with ids that don't exist: {sorted(missing)}")
     return sorted(tasks, key=lambda t: t.id)

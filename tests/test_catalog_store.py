@@ -471,6 +471,20 @@ def test_delivery_delayed_only_notifies_once_it_has_shipped(pinned):
     assert trigger.action == "notify" and "already shipped" in trigger.text
 
 
+def test_order_wrong_item_asks_after_delivery_until_the_return(pinned):
+    w, store = shop(pinned, overlays=[{"type": "wrong_item", "offer": CREW, "variant": "l"}])
+    monitor = RulesMonitor(w, {}, rules=["order_wrong_item"])
+    order = buy(w, store, ship_to=OR)
+    assert monitor.on_tick(w.now()) == []
+    w.advance_to(order.delivers_at)
+    (trigger,) = monitor.on_tick(w.now())
+    assert trigger.action == "ask" and "'l' instead of the 'm'" in trigger.text
+    store.start_return(order.id, [order.items[0].sku], "wrong size")
+    assert store.get_order(order.id).status == "returned"
+    rule = monitor.rules[0]
+    assert rule.check() == []
+
+
 # --- Hand-written tasks (S9: one each for F4-F6) ------------------------------------------
 
 SHOP_TASKS = Path(__file__).parent / "fixtures" / "shopping" / "tasks"
