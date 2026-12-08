@@ -163,6 +163,14 @@ class RulesBook:
             _, _, ledger, _ = self._open()
             ledger.record_charge([r.model_copy() for r in records])
 
+    def update_saved(
+        self, name: str, change: Callable[[dict[str, Any] | None], dict[str, Any]]
+    ) -> None:
+        """Read one saved document, change it and save it as one step, so two chats saving
+        at once can't undo each other (a chat's memory)."""
+        with self._lock:
+            self.store.put(name, change(self.store.get(name)))
+
     def absorb(self, run_world: World, seed: PolicySeed) -> dict[str, int]:
         """Bring back what happened in a run that used `seed`: new purchases and refunds, rule
         changes the user confirmed in the chat, and proposals still waiting. Exceptions and

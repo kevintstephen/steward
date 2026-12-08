@@ -13,6 +13,7 @@ import time
 from typing import Any
 
 import pytest
+from pydantic import BaseModel
 from test_chat import (
     BUY_STEPS,
     HOME,
@@ -39,6 +40,7 @@ from steward.console.chat import ChatSession
 from steward.console.server import Console, make_server
 from steward.eval.validate import Oracle
 from steward.shopping.live.search import SerpApiSearch
+from steward.tools.base import Tool
 
 
 def clothing(book: RulesBook) -> dict[str, Any]:
@@ -218,11 +220,6 @@ def test_an_address_and_a_size_saved_in_one_chat_are_known_in_the_next():
     assert "450 Serra Mall" in json.dumps(tool_result(second, "jacket_size"))
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="each chat loads memory once and saves its whole copy after every turn, so an older "
-    "open chat erases what a newer one saved (chat.py:199-202, 507)",
-)
 def test_a_size_saved_in_one_chat_survives_a_turn_in_another_open_chat():
     book = RulesBook(MemoryStore(), clock=lambda: NOW)
     older = chat_with(["Hi."], book)  # opened first, e.g. an earlier visitor's chat
@@ -232,6 +229,77 @@ def test_a_size_saved_in_one_chat_survives_a_turn_in_another_open_chat():
     older.send("hello")
     wait(lambda: older.status == "idle")
     assert book.store.get("chat_memory")["preferences"] == {"jacket_size": "M"}
+
+
+def remember(**preferences: Any) -> list:
+    return [["memory_write", {"preferences": preferences}]]
+
+
+def saved_preferences(book: RulesBook) -> dict[str, Any]:
+    return book.store.get("chat_memory")["preferences"]
+
+
+def test_two_open_chats_saving_different_keys_keep_both():
+    book = RulesBook(MemoryStore(), clock=lambda: NOW)
+    a = chat_with([remember(jacket_size="M"), "Saved.", "Hi."], book)
+    b = chat_with([remember(shoe_size="9"), "Saved.", "Hi."], book)
+    a.send("I wear M")
+    wait(lambda: a.status == "idle")
+    b.send("My shoes are 9")
+    wait(lambda: b.status == "idle")
+    assert saved_preferences(book) == {"jacket_size": "M", "shoe_size": "9"}
+    a.send("hello")
+    wait(lambda: a.status == "idle")
+    assert saved_preferences(book) == {"jacket_size": "M", "shoe_size": "9"}
+    assert a.memory.read()["preferences"]["shoe_size"] == "9"  # refreshed at the turn's start
+
+
+def test_two_open_chats_saving_the_same_key_keep_the_last_turns_value():
+    book = RulesBook(MemoryStore(), clock=lambda: NOW)
+    a = chat_with(
+        [remember(jacket_size="M"), "Saved.", "Hi.", remember(jacket_size="S"), "Ok."], book
+    )
+    b = chat_with([remember(jacket_size="L"), "Saved."], book)
+    a.send("I wear M")
+    wait(lambda: a.status == "idle")
+    b.send("Actually L")
+    wait(lambda: b.status == "idle")
+    a.send("hello")  # a turn that doesn't touch the size leaves b's L
+    wait(lambda: a.status == "idle")
+    assert saved_preferences(book) == {"jacket_size": "L"}
+    assert a.memory.read()["preferences"] == {"jacket_size": "L"}
+    a.send("Make it S")
+    wait(lambda: a.status == "idle")
+    assert saved_preferences(book) == {"jacket_size": "S"}
+
+
+class ForgetArgs(BaseModel):
+    pass
+
+
+def test_a_key_deleted_in_one_chat_stays_deleted_after_a_turn_in_another():
+    book = RulesBook(MemoryStore(), clock=lambda: NOW)
+    a = chat_with(
+        [remember(jacket_size="M", shoe_size="9"), "Saved.", [["forget", {}]], "Ok."], book
+    )
+    a.send("I wear M and 9")
+    wait(lambda: a.status == "idle")
+    b = chat_with(["Hi."], book)  # opened knowing both sizes
+    assert b.memory.read()["preferences"] == {"jacket_size": "M", "shoe_size": "9"}
+
+    def forget(_: Any) -> dict[str, Any]:
+        a.memory.state.preferences.pop("jacket_size")
+        return a.memory.read()
+
+    # No tool deletes from memory yet; this one stands in for one.
+    a.toolbox.tools["forget"] = Tool("forget", "Forget the jacket size", ForgetArgs, forget)
+    a.send("Forget my jacket size")
+    wait(lambda: a.status == "idle")
+    assert saved_preferences(book) == {"shoe_size": "9"}
+    b.send("hello")
+    wait(lambda: b.status == "idle")
+    assert saved_preferences(book) == {"shoe_size": "9"}
+    assert b.memory.read()["preferences"] == {"shoe_size": "9"}
 
 
 # --- Two chats, one budget, simultaneous clicks -----------------------------------------------

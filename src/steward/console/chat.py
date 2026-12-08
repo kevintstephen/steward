@@ -16,7 +16,9 @@ the bank's check if it asks for one. The purchase then pays with that approval o
 The world follows the real clock (synced at each turn and before each checkout) and holds a
 sandbox clothing store and memory. A purchase is recorded against your saved spending the
 moment it's made, so two chats can't both spend the same budget. Memory (your
-sizes, your address) is saved with your rules, so the next chat knows it.
+sizes, your address) is saved with your rules, so the next chat knows it. Each turn starts
+from the saved memory and saves back only what it changed, so two open chats keep each
+other's saves.
 """
 
 from __future__ import annotations
@@ -46,6 +48,7 @@ from steward.commerce.wallet import Wallet, mark_real
 from steward.sandbox.merchants.apparel import UNIQLO_SANDBOX, ApparelStore
 from steward.sandbox.orders import Address
 from steward.sandbox.services import Memory
+from steward.sandbox.services.memory import MemoryState
 from steward.sandbox.world import ServiceError, World
 from steward.shopping.live.backend import LiveBackend, live_tools
 from steward.shopping.live.pages import PageReader
@@ -498,6 +501,11 @@ class ChatSession:
 
     def _turn(self, text: str, announce: bool) -> bool:
         """One turn. What was bought or confirmed is written back even if the turn fails."""
+        # Another chat may have saved to memory since; this turn saves only what it changes.
+        saved = self.book.store.get(MEMORY_KEY)
+        if saved is not None:
+            self.memory.load_state(saved)
+        memory_before = self.memory.dump_state()
         self._sync_clock()
         if self.real_store is not None and self.wallet is not None:
             # The wallet may have changed on the page since the last turn.
@@ -522,7 +530,10 @@ class ChatSession:
             return False
         finally:
             self.book.absorb(self.world, self._seed)
-            self.book.store.put(MEMORY_KEY, self.memory.dump_state())
+            memory_after = self.memory.dump_state()
+            self.book.update_saved(
+                MEMORY_KEY, lambda saved: _merged_memory(saved, memory_before, memory_after)
+            )
             self._save()
 
     def _sync_clock(self) -> None:
@@ -847,6 +858,32 @@ _NEEDS_CATEGORY = (
     "A real purchase needs a budget category, so your budgets apply. Start the checkout again "
     "with one. Nothing was charged."
 )
+
+
+def _merged_memory(
+    saved: dict[str, Any] | None, before: dict[str, Any], after: dict[str, Any]
+) -> dict[str, Any]:
+    """`saved` with one turn's changes to memory (`before` to `after`) applied: preferences,
+    addresses and past orders this turn set, changed or removed. The rest is left as saved."""
+    out = MemoryState.model_validate(saved or {}).model_dump(mode="json")
+    for section in ("preferences", "addresses"):
+        _apply_changes(out[section], before[section], after[section])
+    orders = _orders_by_id(out)
+    _apply_changes(orders, _orders_by_id(before), _orders_by_id(after))
+    out["orders"] = list(orders.values())
+    return out
+
+
+def _orders_by_id(memory: dict[str, Any]) -> dict[tuple[str, str], Any]:
+    return {(o["merchant"], o["id"]): o for o in memory["orders"]}
+
+
+def _apply_changes(target: dict[Any, Any], before: dict[Any, Any], after: dict[Any, Any]) -> None:
+    for key in before.keys() - after.keys():
+        target.pop(key, None)
+    for key, value in after.items():
+        if key not in before or before[key] != value:
+            target[key] = value
 
 
 def _approval_view(intent: dict[str, Any]) -> dict[str, Any]:
