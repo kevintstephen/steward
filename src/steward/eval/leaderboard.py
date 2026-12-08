@@ -444,19 +444,23 @@ def _split_insights(rows: list[Entry]) -> list[str]:
     else:
         second = rows[1]
         gap = _points(lead.success or 0) - _points(second.success or 0)
+        tied = [e for e in rows[1:] if _points(e.success or 0) == _points(second.success or 0)]
+        names = " and ".join(e.label for e in tied)
         sentence = (
-            f"{lead.label} and {second.label} tie at {lead.success:.0%}"
+            f"{lead.label} and {names} tie at {lead.success:.0%}"
             if gap == 0
-            else f"{lead.label} leads with {lead.success:.0%}, {gap} points ahead of {second.label}"
+            else f"{lead.label} leads with {lead.success:.0%}, {gap} points ahead of {names}"
         )
         a, b = lead.cost_per_solved_usd, second.cost_per_solved_usd
-        if a and b and a != b:
+        if a and b and a != b and len(tied) == 1:
             change = abs(1 - b / a)
             sentence += f", which costs {change:.0%} {'less' if b < a else 'more'} per solved task"
         lines.append(sentence + ".")
-    open_rows = [(i, e) for i, e in enumerate(rows, 1) if e.open_weights]
+    open_rows = [e for e in rows if e.open_weights]
     if open_rows:
-        rank, best = open_rows[0]
+        best = open_rows[0]
+        # Rank among distinct displayed scores, so a tie for second is "2nd" for both.
+        rank = 1 + sum(_points(e.success or 0) > _points(best.success or 0) for e in rows)
         lines.append(
             f"The best open model, {best.label}, is {_ordinal(rank)} of {len(rows)} at "
             f"{best.success:.0%}."
