@@ -72,7 +72,10 @@ def test_a_want_nothing_fits_is_refused(store):
 def test_every_shop_task_names_its_capture_and_errand():
     for task in (t for d in SHOP_TASKS for t in load_tasks(d)):
         assert task.meta and task.meta.source and task.meta.source.errand, task.id
-        assert task.meta.source.capture == "2026-12-08-synthetic-a"
+        index = task.environment.services["shop"]["index"]
+        manifest = json.loads((ROOT / "data/index" / index / "manifest.json").read_text())
+        # The capture named is one the pinned index was built from: the newest, for v1.
+        assert task.meta.source.capture == manifest["captures"][-1], task.id
 
 
 def test_twins_are_paired_with_an_original_in_the_same_split():
