@@ -212,6 +212,52 @@ def test_signing_out_stops_real_money():
     assert not w.real_enabled() and w.view()["card"] is not None  # kept for next time
 
 
+def test_a_session_file_restores_sign_in_after_restart(tmp_path):
+    path = tmp_path / "crossmint-session.json"
+    book1 = book()
+    w1 = Wallet(book1, env=ENV_ON, clock=lambda: NOW, account=FakeCrossmintAccount(), session_file=path)
+    w1.set_session(token(), "kevin@example.com", origin="http://127.0.0.1:8329")
+    assert path.is_file() and (path.stat().st_mode & 0o777) == 0o600
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    assert saved["email"] == "kevin@example.com" and "jwt" in saved
+    # A new process with the same file comes back signed in (JWT still valid).
+    w2 = Wallet(book1, env=ENV_ON, clock=lambda: NOW, account=FakeCrossmintAccount(), session_file=path)
+    assert w2.signed_in() and w2.view()["email"] == "kevin@example.com"
+    assert w2.jwt() == token()
+    assert "jwt-secret-signature" not in json.dumps(w2.view())
+
+
+def test_sign_out_and_expiry_clear_the_session_file(tmp_path):
+    path = tmp_path / "crossmint-session.json"
+    clock = {"now": NOW}
+    w = Wallet(
+        book(), env=ENV_ON, clock=lambda: clock["now"], account=FakeCrossmintAccount(), session_file=path
+    )
+    w.set_session(token(exp=(NOW + timedelta(minutes=5)).timestamp()), "kevin@example.com")
+    assert path.is_file()
+    w.sign_out()
+    assert not path.exists() and not w.signed_in()
+
+    w.set_session(token(exp=(NOW + timedelta(minutes=5)).timestamp()), "kevin@example.com")
+    assert path.is_file()
+    clock["now"] = NOW + timedelta(minutes=5)
+    assert not w.signed_in() and not path.exists()
+
+
+def test_a_bad_or_expired_session_file_is_ignored(tmp_path):
+    path = tmp_path / "crossmint-session.json"
+    path.write_text(json.dumps({"jwt": "not.a.jwt", "email": "kevin@example.com"}), encoding="utf-8")
+    w = Wallet(book(), env=ENV_ON, clock=lambda: NOW, account=FakeCrossmintAccount(), session_file=path)
+    assert not w.signed_in() and not path.exists()
+
+    path.write_text(
+        json.dumps({"jwt": token(exp=NOW.timestamp() - 60), "email": "kevin@example.com"}),
+        encoding="utf-8",
+    )
+    w = Wallet(book(), env=ENV_ON, clock=lambda: NOW, account=FakeCrossmintAccount(), session_file=path)
+    assert not w.signed_in() and not path.exists()
+
+
 # --- Card and address -------------------------------------------------------------------------
 
 

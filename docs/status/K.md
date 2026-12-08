@@ -2,6 +2,24 @@
 
 A running digest for Pranav and Alex, newest first.
 
+## Crossmint sign-in lasts 30 days (branch `cursor/crossmint-30day-session-faa7`)
+
+The Wallet stayed signed in only while the console process was up: the Stytch session JWT lived
+in memory, and the page asked Stytch for a 60-minute session. Reloads and restarts signed you
+out once that window passed.
+
+**Now:** the page requests a 30-day Stytch session (`session_duration_minutes = 43200`). Stytch
+keeps its `session_token` in the browser; on reload it refreshes the short-lived JWT and posts
+it to the server again. The server also mirrors the current JWT to
+`runs/console/crossmint-session.json` (gitignored, mode 0600, never logged); a restart restores
+it while the JWT is still valid, and sign-out or expiry deletes the file. Open the console at
+http://127.0.0.1:8329 so the origin matches Crossmint and Stytch.
+
+**Kevin (dashboard, required once per environment):** in the Stytch Dashboard → **Frontend SDK**
+(SDK Configuration) for **Test** and **Live**, set **maximum session duration** to at least
+**43200** minutes (30 days). Without that, Stytch rejects or caps the 30-day request and sign-in
+falls back to the shorter dashboard max. No Crossmint dashboard change.
+
 ## S4: the policy reader (branch `k/S4-policies`)
 
 Stores' return and shipping terms now come from their own policy pages (`docs/capture-design.md` §12).
@@ -136,8 +154,10 @@ and save a shipping address (a Crossmint buyer profile). "Check my card" makes a
 at a test store, runs your bank's check if it asks, and withdraws it.
 - `web/wallet.jsx` holds Crossmint's React components and Stytch's client, built into
   `console/static/wallet.js` (committed; `npm install && npm run build` in `console/web` to change it).
-- The server keeps the session's JWT in memory only and calls Crossmint as you: client key, JWT,
-  and the console's origin, like Crossmint's quickstarts (`CrossmintApi` in `commerce/crossmint.py`).
+- The server keeps the session's JWT in memory and in `runs/console/crossmint-session.json`
+  (gitignored), and calls Crossmint as you: client key, JWT, and the console's origin, like
+  Crossmint's quickstarts (`CrossmintApi` in `commerce/crossmint.py`). Stytch sessions are
+  requested for 30 days; see the newest note above for the dashboard max Kevin must set.
 - Each Buy on a real store's card gets its own payment approval (an order intent) for that exact
   total and store, made at the click (`ChatSession.authorize`). If the bank wants to confirm, the
   page shows it, and Buy pays only once the approval is ready and matches the card, the total and
@@ -154,7 +174,8 @@ at a test store, runs your bank's check if it asks, and withdraws it.
    `agent-checkouts.buyer-profiles.create`, `.read`, `.update`, `payment-methods.create`, `.read`,
    `.update`, `order-intents.create`, `.read`. Add `http://127.0.0.1:8329` to its allowed origins.
 2. Stytch dashboard, Test environment: enable the Frontend SDK, add `http://127.0.0.1:8329` to its
-   authorized domains, and turn on Email OTP. In Crossmint's console, add this Stytch project under
+   authorized domains, turn on Email OTP, and set the Frontend SDK **maximum session duration** to
+   at least **43200** minutes (30 days). In Crossmint's console, add this Stytch project under
    3P Auth providers.
 3. `.env`: `CROSSMINT_CLIENT_API_KEY=ck_staging_...` and `STYTCH_PUBLIC_TOKEN=public-token-test-...`.
    Restart the console and open http://127.0.0.1:8329 (not localhost: the origin must match).
