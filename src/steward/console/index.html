@@ -575,6 +575,10 @@ function drawThread() {
   else if (!chat && task) log.push(el("div", { class: "note" }, `${name} hasn't asked for anything.`));
   const pending = atEnd() ? S.run?.pending : null;
   const events = shown();
+  // message_user emits message.to_user; a trailing final reply also emits agent.finished.
+  // After a Crossmint store question the model often paraphrases twice — collapse near-dupes.
+  // Steps still list universal.question + Messaged you; chat must not double-render.
+  let toldThisTurn = [];
   for (let i = 0; i < events.length; i++) {
     const x = events[i];
     if (x.topic === "offer.presented") { log.push(offerCard(x.p, S.run?.offer)); continue; }
@@ -591,8 +595,9 @@ function drawThread() {
       continue;
     }
     if (x.topic === "address.change_decided") continue;  // folded into the address card
-    if (x.topic === "message.to_user" || x.topic === "agent.finished") log.push(bot(x.p.text));
-    else if (x.topic === "message.from_user") log.push(you(x.p.text));
+    if (x.topic === "message.from_user") { toldThisTurn = []; log.push(you(x.p.text)); }
+    else if (x.topic === "message.to_user") { toldThisTurn.push(x.p.text); log.push(bot(x.p.text)); }
+    else if (x.topic === "agent.finished" && !toldThisTurn.some(t => nearSameAsk(t, x.p.text))) log.push(bot(x.p.text));
     else if (x.topic === "approval.requested") log.push(approvalCard(x.p, pending));
     else if (x.topic === "approval.decided") log.push(you(x.p.approved ? "Approved." : "Declined."));
     else if (x.topic === "policy.confirmation") log.push(policyCard(x.p, pending));
@@ -611,6 +616,20 @@ function drawThread() {
 
 const bot = text => el("div", { class: "m bot" }, text);
 const you = text => el("div", { class: "m user" }, text);
+
+// Exact match (Telegram bridge) plus near-paraphrase: "marked down from" vs "down from".
+function nearSameAsk(a, b) {
+  const norm = s => String(s).toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+  const x = norm(a), y = norm(b);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  const words = s => new Set(s.split(" ").filter(w => w.length > 2));
+  const A = words(x), B = words(y);
+  if (!A.size || !B.size) return false;
+  let hit = 0;
+  for (const w of A) if (B.has(w)) hit++;
+  return hit / Math.min(A.size, B.size) >= 0.7;
+}
 
 function offerCard(p, open) {
   const isOpen = open && open.id === p.id && isChat() && !S.savedChat;
