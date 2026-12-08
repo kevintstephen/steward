@@ -11,6 +11,11 @@ and sent back with that turn, which some models need to continue a tool-calling 
 maps to the loop's token kinds; cached prompt tokens are split out of the input count, and
 OpenRouter's `usage.cost` (USD) is passed on as `usage["cost_usd"]` when the endpoint reports it.
 
+`provider` picks the request's dialect. OpenRouter ("openrouter") gets `usage.include`,
+`reasoning.effort` and its attribution headers; Google AI Studio ("google-ai") gets the plain
+OpenAI field `reasoning_effort` and none of OpenRouter's fields. Gemini's thought signatures
+(`extra_content` on a tool call) are kept on the tool-use block and sent back with it.
+
 429 and 5xx answers and network errors are retried with backoff, at most `MAX_RETRIES` times.
 `ModelAPIError` names the host and status only; it never holds the key or the headers.
 """
@@ -32,6 +37,9 @@ from pydantic_core import to_jsonable_python
 from steward.agent.model import ModelTurn, ToolCall
 
 DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
+GOOGLE_AI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+OPENROUTER = "openrouter"
+GOOGLE_AI = "google-ai"
 DEFAULT_MAX_TOKENS = 16_000
 DEFAULT_TIMEOUT_SECONDS = 180.0
 MAX_RETRIES = 3
@@ -94,8 +102,12 @@ class OpenAICompatModel:
         timeout: float = DEFAULT_TIMEOUT_SECONDS,
         transport: Transport | None = None,
         retry_backoff: float = 2.0,
+        provider: str = OPENROUTER,
     ) -> None:
+        if provider not in (OPENROUTER, GOOGLE_AI):
+            raise ValueError(f"unknown provider {provider!r}")
         self.name = model
+        self.provider = provider
         self.base_url = base_url.rstrip("/")
         self.host = urlsplit(self.base_url).hostname or "the model endpoint"
         self.max_tokens = max_tokens
@@ -112,12 +124,15 @@ class OpenAICompatModel:
             "model": self.name,
             "messages": to_openai_messages(system, messages),
             "max_tokens": self.max_tokens,
-            "usage": {"include": True},
         }
+        if self.provider == OPENROUTER:
+            body["usage"] = {"include": True}
         if tools:
             body["tools"] = to_openai_tools(tools)
-        if self.reasoning_effort:
+        if self.reasoning_effort and self.provider == OPENROUTER:
             body["reasoning"] = {"effort": self.reasoning_effort}
+        elif self.reasoning_effort:
+            body["reasoning_effort"] = self.reasoning_effort
         return from_openai_response(self._post(body), self.name)
 
     def _post(self, body: dict[str, Any]) -> dict[str, Any]:
@@ -127,7 +142,7 @@ class OpenAICompatModel:
             "Authorization": f"Bearer {self._key}",
             "Content-Type": "application/json",
             "User-Agent": "steward",
-            **ATTRIBUTION,
+            **(ATTRIBUTION if self.provider == OPENROUTER else {}),
         }
         for attempt in range(MAX_RETRIES + 1):
             last = attempt == MAX_RETRIES
@@ -200,6 +215,7 @@ def _assistant_message(blocks: list[dict[str, Any]]) -> dict[str, Any]:
             "id": b["id"],
             "type": "function",
             "function": {"name": b["name"], "arguments": json.dumps(b.get("input") or {})},
+            **({"extra_content": b["extra_content"]} if b.get("extra_content") else {}),
         }
         for b in blocks
         if b.get("type") == "tool_use"
@@ -304,7 +320,11 @@ def from_openai_response(data: dict[str, Any], requested_model: str) -> ModelTur
         name = function.get("name") or ""
         call_id = call.get("id") or f"call_{uuid.uuid4().hex[:12]}"
         args = _arguments(function.get("arguments"))
-        content.append({"type": "tool_use", "id": call_id, "name": name, "input": args or {}})
+        block = {"type": "tool_use", "id": call_id, "name": name, "input": args or {}}
+        if call.get("extra_content"):
+            # Gemini's thought signature; the next request must carry it back on this call.
+            block["extra_content"] = call["extra_content"]
+        content.append(block)
         if args is None:
             # Not run: the toolbox answers an unknown name with an error result the model can
             # read, so it can resend the call instead of running a tool on default arguments.
