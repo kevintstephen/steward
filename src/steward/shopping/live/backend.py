@@ -129,6 +129,7 @@ class LiveBackend:
                 "review_count": product.review_count
                 if product.review_count is not None
                 else hit.listing.review_count,
+                "image_url": product.image_url or hit.listing.image_url,
             }
         )
         self._products[product.offer_id] = product
@@ -337,6 +338,7 @@ def _from_listing(hit: SearchHit, url: str, reason: str) -> LiveProduct:
         rating=listing.rating,
         review_count=listing.review_count,
         url=url,
+        image_url=listing.image_url,
         notes=[
             (
                 f"The store's page couldn't be read ({reason}), so these details are from the "

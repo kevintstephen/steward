@@ -97,6 +97,20 @@ def make_offer_id(*parts: str) -> str:
     return "of-" + hashlib.sha256(key.encode()).hexdigest()[:10]
 
 
+def https_image_url(value: Any) -> str | None:
+    """A usable product image URL: https only, no tracking-heavy schemes. None if missing/bad."""
+    if isinstance(value, dict):
+        value = value.get("url") or value.get("src") or value.get("contentUrl") or ""
+    elif isinstance(value, list) and value:
+        return https_image_url(value[0])
+    if not isinstance(value, str):
+        return None
+    url = value.strip()
+    if not url.startswith("https://") or len(url) > 2000:
+        return None
+    return url
+
+
 _AMOUNT = r"\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?"
 _DOLLARS = re.compile(rf"\$\s*({_AMOUNT})")
 _ANY_AMOUNT = re.compile(_AMOUNT)

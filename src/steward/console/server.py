@@ -151,6 +151,17 @@ class Console:
             raise BadRequest("nothing is waiting for that answer")
         return {"ok": True}
 
+    def chat_options(self, chat_id: str, proposal_id: str, body: dict[str, Any]) -> dict[str, Any]:
+        """Select one tile on the compare card, or decline (option_id null / omitted)."""
+        option_id = body.get("option_id")
+        if option_id is not None and not isinstance(option_id, str):
+            raise BadRequest("send {option_id: 'opt-1'} or {option_id: null}")
+        if option_id is not None:
+            option_id = option_id.strip() or None
+        if not self.chat(chat_id).select_option(proposal_id, option_id):
+            raise BadRequest("that compare card isn't open any more")
+        return {"ok": True}
+
     def chat_authorize(self, chat_id: str, offer_id: str, again: bool = False) -> dict[str, Any]:
         """The Buy click on a real store's card: the payment approval, or its status after the
         bank's check on the page."""
@@ -532,6 +543,8 @@ def make_server(console: Console, port: int = 8329) -> ThreadingHTTPServer:
                 self._send_json(200, console.chat_message(parts[2], body))
             elif parts[:2] == ["api", "chat"] and len(parts) == 4 and parts[3] == "reply":
                 self._send_json(200, console.chat_reply(parts[2], body))
+            elif parts[:2] == ["api", "chat"] and len(parts) == 5 and parts[3] == "options":
+                self._send_json(200, console.chat_options(parts[2], parts[4], body))
             elif parts[:2] == ["api", "chat"] and len(parts) == 5 and parts[3] == "offer":
                 self._send_json(200, console.chat_offer(parts[2], parts[4], body))
             elif (

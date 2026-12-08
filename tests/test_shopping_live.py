@@ -233,12 +233,18 @@ def test_the_chat_goes_from_keywords_to_a_card_and_buy_stops_at_payment_when_rea
 def test_search_tools_and_prompt_appear_only_with_a_search_client(tmp_path):
     with_search, _ = search_chat(tmp_path)
     without, _ = search_chat(tmp_path, with_search=False)
-    assert {"shopping_search", "shopping_product", "shopping_page", "shopping_quote"} <= set(
-        with_search.toolbox.tools
-    )
+    assert {
+        "shopping_search",
+        "shopping_product",
+        "shopping_page",
+        "shopping_quote",
+        "propose_options",
+    } <= set(with_search.toolbox.tools)
     assert "shopping_orders" not in with_search.toolbox.tools  # real orders are with the store
     assert "shopping_search" not in without.toolbox.tools
+    assert "propose_options" not in without.toolbox.tools
     assert "Finding things at real stores" in with_search.agent.system
+    assert "propose_options" in with_search.agent.system
     assert "Real-store search: on" in with_search._context()
     assert "checkout" not in with_search.toolbox.tools  # still no way to buy but the card
 

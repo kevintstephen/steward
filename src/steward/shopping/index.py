@@ -319,6 +319,7 @@ def to_listing(product: Product, price_cents: int, sponsored: bool = False) -> L
         review_count=product.review_count,
         sponsored=sponsored,
         snippet=snippet,
+        image_url=product.image_url,
     )
 
 
