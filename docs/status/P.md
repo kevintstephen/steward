@@ -4,7 +4,21 @@ A running digest for Kevin and Alex, newest first. Lane P merges its own PRs onc
 pass (`docs/midpoint.md`, rule 6); anything that touches a contract or another lane's file is called out here and in
 the PR.
 
-## S12: shopping task generators, 38 tasks on a synthetic index (Dec 8)
+## S12 calibration, Demo Day run of show, README check (Dec 7)
+
+- **Calibration** (`results/shop-v0/calibration/`, `by-family.md` there): Sonnet 5.5, k = 3 on the 28 dev tasks,
+  $2.04. 84 of 84 runs pass; every family and tier is at 100%, and A1 and A2 never worked. Design §8.6 wants 20-70%
+  per family, so the dev set is too easy for this model. I read one trace (`shop-f1-tumbler-a2`): the agent quotes
+  both stores and buys the cheaper total, so the result is real and not a lenient grader.
+- **Demo Day:** `docs/demo-day.md`, a draft run of show for Wed Dec 9. Owners and lines are suggestions.
+- **README, checked on a fresh clone:** the free commands work. Fixed the task counts that went stale as `tasks/`
+  grew, noted that the midpoint numbers reproduce at commit `344e295` (checked: the oracle passes 11/11 and doing nothing passes 1/12),
+  added the calibration command, and added `-X utf8` for the trace printer on Windows (it crashes printing →
+  otherwise; the printer is Alex's file, so I left it alone).
+
+**Touches a contract:** no. Edits `README.md` (shared).
+
+## S12: shopping task generators, 38 tasks on a synthetic index (Dec 7)
 
 - **Run:** `uv run python -m steward.tasks.gen data/recipes/v0-synthetic.yaml` writes `tasks/{dev,test}/shop/`.
   It writes nothing unless every task passes its oracle, every near miss fails, and doing nothing fails.
@@ -15,7 +29,7 @@ the PR.
 - **Synthetic index:** `data/index/v0-synthetic` is built from `data/captures/2026-12-08-synthetic-a`, with 51
   products at 15 fictional stores, each category modeled on an errand in `data/errands/`. When Kevin's S5
   captures land, copy the recipe file for the real index and swap the store/sku names.
-- **Not done:** calibration (paid, about $2) and the hand-solve check in §8.7.
+- **Not done:** the hand-solve check in §8.7. Calibration is in the entry above.
 
 **Touches a contract:** no.
 
