@@ -37,7 +37,7 @@ from steward.commerce.crossmint import UniversalCheckout, next_step, to_cents
 from steward.commerce.gateway import ApprovalRequest, CommerceGateway
 from steward.commerce.ledger import Ledger, SpendRecord
 from steward.commerce.mandate import Checkout, Decision
-from steward.commerce.policy import dollars, resolve_category
+from steward.commerce.policy import apply_change, compare, dollars, resolve_category
 from steward.commerce.policy_engine import PolicyEngine
 from steward.commerce.policy_service import PolicyService
 from steward.commerce.rules_book import RulesBook, local_now
@@ -390,10 +390,28 @@ class ChatSession:
             lines=merchant.quote_lines(offer.quote_id),
         )
         with self.book.purchase_lock:
-            self.ledger.set_records(self.book.seed().history)
+            self._reload_saved()
             result = self.engine.check(proposed)
         if result.decision == Decision.BLOCK:
             raise ServiceError("blocked_by_mandate", f"{result.reason}. Nothing was charged.")
+
+    def _reload_saved(self) -> list[SpendRecord]:
+        """Your saved rules and spending as they are now, plus the rule changes you confirmed
+        in this chat, which reach the book only when the turn ends. Exceptions confirmed here
+        stay on the chat's policy service. Returns the spending."""
+        seed = self.book.seed()
+        rules, now = seed.rules, self.world.now()
+        for p in self.policy.state.pending:
+            # The same changes `RulesBook.absorb` will carry over, re-checked the same way.
+            if p.kind in ("exception", "recategorize", "undo"):
+                continue
+            if p.status == "applied" and p.channel == "user":
+                after = apply_change(rules, p.change, now)
+                if not compare(rules, after, now).large:
+                    rules = after
+        self.policy.state.policy = rules
+        self.ledger.set_records(seed.history)
+        return seed.history
 
     def _approval_spent(self, offer: Offer) -> None:
         """A payment was (or may have been) sent with this card's approval."""
@@ -653,10 +671,9 @@ class ChatSession:
         )
         with self.book.purchase_lock:
             self._sync_clock()
-            # Another chat may have bought something since this turn started.
+            # Another chat may have bought something, or My rules changed, since the turn began.
             assert self._seed is not None
-            fresh = self.book.seed().history
-            self.ledger.set_records(fresh)
+            fresh = self._reload_saved()
             try:
                 if store is not None:
                     self._arm_real_store(store, offer)

@@ -146,11 +146,6 @@ def test_over_budget_decline_leaves_the_rules_as_they_were():
     assert clothing(book)["budget_cents"] == 5_000 and clothing(book)["spent_cents"] == 0
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="a rule edited on My rules while a card is open is ignored at the Buy click: "
-    "ChatSession._buy refreshes spending but not the rules (chat.py:654-663)",
-)
 def test_a_budget_lowered_on_my_rules_while_the_card_is_open_blocks_the_buy():
     book = RulesBook(MemoryStore(), clock=lambda: NOW)
     chat = chat_with(BUY_STEPS, book)
@@ -160,6 +155,45 @@ def test_a_budget_lowered_on_my_rules_while_the_card_is_open_blocks_the_buy():
     chat.decide(chat.offer.id, True)
     wait(lambda: chat.status == "idle")
     assert payments(chat) == []  # demo-day.md: "rules ... are checked again at that moment"
+
+
+def test_an_exception_confirmed_in_the_chat_still_buys_after_my_rules_change():
+    book = RulesBook(MemoryStore(), clock=lambda: NOW)
+    book.change({"kind": "set_category", "category": "clothing", "max_item_cents": 5_000})
+    exception = [
+        "propose_policy_change",
+        {"change": {"kind": "exception", "merchant": "uniqlo", "quote_id": "q-1"}},
+    ]
+    chat = chat_with([[QUOTE], [OFFER], [exception], [OFFER], "Bought, as an exception."], book)
+    chat.send("Buy me the down jacket")
+    wait(lambda: chat.offer is not None)
+    chat.decide(chat.offer.id, True)  # blocked: over the $50 cap for one item
+    wait(lambda: chat.pending is not None)
+    assert chat.reply(True, chat.pending["quote_id"])
+    wait(lambda: chat.offer is not None and chat.offer.id == "offer-2")
+    book.change({"kind": "set_category", "category": "clothing", "budget_cents": 5_000})
+    chat.decide("offer-2", True)
+    wait(lambda: chat.status == "idle")
+    assert [p["amount_cents"] for p in payments(chat)] == [JACKET_TOTAL]
+    assert chat.policy.policy.categories["clothing"].budget_cents == 5_000  # reloaded at Buy
+    assert chat.policy.state.exceptions[0].used_at is not None
+
+
+def test_a_raise_confirmed_in_the_chat_still_counts_after_my_rules_change():
+    book = RulesBook(MemoryStore(), clock=lambda: NOW)
+    chat = blocked_then_raise(book)
+    assert chat.reply(True, chat.pending["quote_id"])
+    wait(lambda: chat.offer is not None and chat.offer.id == "offer-2")
+    book.change({"kind": "set_category", "category": "electronics", "budget_cents": 1_000})
+    chat.decide("offer-2", True)
+    wait(lambda: chat.status == "idle")
+    assert [p["amount_cents"] for p in payments(chat)] == [JACKET_TOTAL]
+    categories = chat.policy.policy.categories
+    assert (categories["clothing"].budget_cents, categories["electronics"].budget_cents) == (
+        9_000,
+        1_000,
+    )
+    assert clothing(book)["budget_cents"] == 9_000
 
 
 # --- Memory across chats ----------------------------------------------------------------------
