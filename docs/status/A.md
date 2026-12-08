@@ -7,6 +7,18 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## The benchmark runs any OpenRouter model (Tue Dec 8)
+
+- `--agent llm --model <openrouter id>` runs the shopping tasks on any model, not only Claude. `--agent claude` still
+  works and means the same thing. Claude ids keep the Anthropic path; other ids (`openai/gpt-6.2-sol`,
+  `google/gemini-4-hydrogen`, `qwen/qwen4-35b-a3b`) go through `steward/eval/openai_compat.py`, a Chat Completions
+  model built on `urllib`, so there are no new dependencies.
+- Without `--price-in` and `--price-out`, prices come from OpenRouter's public model list. The report uses the
+  provider-reported cost when every call had one, and says which kind of cost it shows.
+- Every paid call made through `make_model` is written to `runs/paid-ledger.jsonl`. `STEWARD_LIVE_DAILY_USD` stops a
+  run once today's total reaches the cap (`steward/eval/budget.py`). The tests send the ledger to a temporary folder.
+- `--effort` is checked against the model's listed efforts. Qwen has no `medium`, so pass `--effort high`.
+
 ## Braintrust upload and leaderboard (Tue Dec 8)
 
 - `python -m steward.eval.braintrust_sync <experiment-dir>...` turns saved experiments into Braintrust rows (one per
