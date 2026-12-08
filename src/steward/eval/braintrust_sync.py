@@ -98,9 +98,21 @@ def _read_json(path: Path) -> Any:
 
 
 def resolve_prices(config: dict[str, Any]) -> Prices | None:
-    """Prices for the experiment's model: zero for the free agents, None if unknown."""
+    """Prices for the experiment's model: zero for the free agents, then the prices the run
+    recorded in `config.json`, then `KNOWN_PRICES`; None if unknown."""
     if config.get("agent") in FREE_AGENTS:
         return Prices(0, 0)
+    recorded = config.get("prices")
+    if isinstance(recorded, dict):
+        try:
+            return Prices(
+                float(recorded["input"]),
+                float(recorded["output"]),
+                float(recorded.get("cache_read", 0.0)),
+                float(recorded.get("cache_write", 0.0)),
+            )
+        except (KeyError, TypeError, ValueError):
+            pass
     return KNOWN_PRICES.get(config.get("model", ""))
 
 
