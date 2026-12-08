@@ -26,7 +26,7 @@ from steward.commerce.crossmint import CrossmintError, checked_id, next_step
 from steward.commerce.policy import dollars
 from steward.commerce.rules_book import RulesBook
 from steward.commerce.store import SqliteStore
-from steward.commerce.wallet import Wallet
+from steward.commerce.wallet import SESSION_FILE_NAME, Wallet
 from steward.console.chat import ChatSession
 from steward.console.scenes import ROOT, Scene, all_scenes
 from steward.console.session import Run, task_summary
@@ -84,8 +84,11 @@ class Console:
         self._chat_ids = count(1)
         self.catalog = ApparelStore(UNIQLO_SANDBOX, name="uniqlo")  # for product pages
         # Your Crossmint sign-in, card and address, and the real-money switches. Tests and page
-        # checks pass fakes for Crossmint's checkouts and account.
-        self.wallet = Wallet(self.book, account=crossmint_account)
+        # checks pass fakes for Crossmint's checkouts and account. The session JWT is also kept
+        # under runs/console/ (gitignored) so a restart can restore it while it's still valid.
+        self.wallet = Wallet(
+            self.book, account=crossmint_account, session_file=runs_dir / SESSION_FILE_NAME
+        )
         self.crossmint_client = crossmint_client
         # Real-store search (a provider's key, STEWARD_SEARCH_PROVIDER; shopping/live/providers.py):
         # only used where real-store checkouts are set up.

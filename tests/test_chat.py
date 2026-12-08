@@ -131,6 +131,84 @@ def test_typing_while_the_card_is_open_declines_it_and_passes_the_words_on():
     assert tool_result(chat, "declined")["user_said"] == "Too pricey, find something cheaper"
 
 
+def test_a_follow_up_while_the_card_is_open_is_stamped_after_the_offer():
+    """The page sorts by time; without advancing the clock, a decline message shares the
+    offer's timestamp and the old rank-0 sort put it above the card."""
+    n = [0]
+
+    def clock():
+        n[0] += 1
+        return NOW + timedelta(seconds=n[0])
+
+    book = RulesBook(MemoryStore(), clock=clock)
+    chat = ChatSession("t", Oracle(BUY_STEPS).model(), book, clock=clock)
+    chat.send("Buy me a jacket")
+    wait(lambda: chat.offer is not None)
+    presented = next(e for e in chat.world.bus.log if e.topic == "offer.presented")
+    chat.send("change the shipping address to 1 Main St")
+    wait(lambda: chat.status == "idle")
+    follow = [
+        e
+        for e in chat.world.bus.log
+        if e.topic == "message.from_user" and "shipping" in e.payload["text"]
+    ][-1]
+    assert presented.at < follow.at
+    thread = [
+        e.topic
+        for e in chat.world.bus.log
+        if e.topic
+        in (
+            "message.from_user",
+            "offer.presented",
+            "offer.decided",
+            "message.to_user",
+            "agent.finished",
+        )
+    ]
+    offer_i = thread.index("offer.presented")
+    assert thread.index("message.from_user", offer_i) > offer_i
+
+
+def test_chat_thread_keeps_event_log_order_when_timestamps_tie():
+    """Mirrors buildItems in index.html: same-ms events stay in bus order so a follow-up
+    typed on an open card cannot render above offer.presented."""
+    t = "2026-11-29T09:00:00-08:00"
+    events = [
+        {"topic": "message.from_user", "at": t, "payload": {"text": "i want to buy this"}},
+        {"topic": "offer.presented", "at": t, "payload": {"id": "offer-1", "title": "shoes"}},
+        {"topic": "message.from_user", "at": t, "payload": {"text": "change the shipping address"}},
+        {"topic": "offer.decided", "at": t, "payload": {"id": "offer-1", "outcome": "declined"}},
+        {"topic": "agent.finished", "at": t, "payload": {"text": "Updated the address."}},
+    ]
+    items = [
+        {
+            "kind": "event",
+            "topic": e["topic"],
+            "ms": 0,
+            "rank": 0 if e["topic"] == "message.from_user" else 3,
+            "i": i,
+            "order": i,
+        }
+        for i, e in enumerate(events)
+    ]
+    # Old sort (ms || rank || order) wrongly lifts the follow-up above the card.
+    old = sorted(items, key=lambda a: (a["ms"], a["rank"], a["order"]))
+    assert [x["topic"] for x in old][:3] == [
+        "message.from_user",
+        "message.from_user",
+        "offer.presented",
+    ]
+    # Fixed sort: among events at the same time, bus index wins over rank.
+    fixed = sorted(items, key=lambda a: (a["ms"], a["i"], a["rank"], a["order"]))
+    assert [x["topic"] for x in fixed] == [
+        "message.from_user",
+        "offer.presented",
+        "message.from_user",
+        "offer.decided",
+        "agent.finished",
+    ]
+
+
 def test_a_card_nobody_answers_ends_with_no_charge():
     chat = chat_with(BUY_STEPS, offer_timeout=0.1)
     chat.send("Buy me a jacket")

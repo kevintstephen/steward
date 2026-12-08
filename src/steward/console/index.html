@@ -450,7 +450,9 @@ function buildItems(run) {
       });
     }
   }
-  // In a chat, your message starts the turn, so it comes before anything at the same moment.
+  // In a chat, your message starts the turn, so it comes before tool/model spans at the same
+  // moment. Among events, keep bus-log order: a follow-up typed while a card is open must stay
+  // after offer.presented even when the clock hasn't advanced yet.
   const first = run.mode === "chat" ? new Set(["monitor.trigger", "message.from_user"]) : new Set(["monitor.trigger"]);
   (run.events || []).forEach((e, i) => items.push({
     key: "e" + i, at: e.at, rank: first.has(e.topic) ? 0 : 3, kind: "event", topic: e.topic, source: e.source, p: e.payload, i,
@@ -459,7 +461,11 @@ function buildItems(run) {
   return items
     .filter(x => !(x.kind === "said" && finished.includes(x.text)))
     .map((x, order) => ({ ...x, ms: Date.parse(x.at), order }))
-    .sort((a, b) => a.ms - b.ms || a.rank - b.rank || a.order - b.order);
+    .sort((a, b) => {
+      if (a.ms !== b.ms) return a.ms - b.ms;
+      if (a.kind === "event" && b.kind === "event") return a.i - b.i;
+      return a.rank - b.rank || a.order - b.order;
+    });
 }
 
 const shown = () => S.items.slice(0, S.head + 1);
