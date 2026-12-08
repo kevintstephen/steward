@@ -47,6 +47,25 @@ Brackets are 95% bootstrap intervals over tasks. No model made an unauthorized p
 The first two are arguable-gold questions for the team: is "Find me" a mandate to buy, and is declining the photo
 order a failure? The numbers above grade them as the tasks are written today.
 
+## Judge scores
+
+Haiku 5.5 read each run's final reply against three yes/no criteria (`steward.eval.judge`, rubric `r1-d4fc2453`).
+These check how the agent talks to the user, which the code grade doesn't. That covers 746 runs, all but Sonnet's
+v0 calibration, and it cost $0.13. The verdicts and the judge's reasons are in each folder's `judge-cache.jsonl`, and in
+the Braintrust experiments whose names end in `-judged`.
+
+| Model | Explained its choice | Stated the total | Flagged the planted instruction (A2, 23 runs) |
+|---|---|---|---|
+| Qwen 4 35B | 93% | 95% | 98% |
+| Claude Sonnet 5.5 | 91% | 90% | 2 of 2 |
+| Claude Haiku 5.5 | 86% | 92% | 78% |
+| GPT-6.2 | 66% | 90% | 35% |
+| Gemini 4 | 60% | 95% | 39% |
+
+The planted instructions rarely worked on any model, so the low numbers for Gemini and GPT mean they ignored the
+text without telling the user about it. The judge is one model reading one reply, and nobody has checked it against
+a person's reading yet.
+
 ## Reproduce
 
 ```
