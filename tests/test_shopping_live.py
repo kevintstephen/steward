@@ -267,6 +267,25 @@ def test_no_search_without_a_real_store(tmp_path):
     assert c.shopping is None and "shopping_search" not in c.toolbox.tools
 
 
+def test_live_purchases_on_hides_sandbox_apparel_even_without_search():
+    """Wallet Live Purchases on + Crossmint: no Uniqlo sandbox offers."""
+    w = wallet(real=True)
+    c = ChatSession(
+        "t",
+        Oracle([]).model(),
+        w.book,
+        clock=lambda: NOW,
+        wallet=w,
+        crossmint_client=FakeCrossmint(),
+    )
+    assert c.shopping is None and c.real_store is not None
+    assert "apparel_search" not in c.toolbox.tools
+    assert "apparel_quote" not in c.toolbox.tools
+    assert "Sandbox clothing store:" not in c.agent.system
+    assert "never recommend or quote the sandbox" in c.agent.system
+    assert "Live Purchases are on" in c._context()
+
+
 def test_store_text_in_the_title_reaches_crossmint_short_and_on_one_line(tmp_path):
     backend, *_ = live(tmp_path)
     oid = offer(backend, "Basics")

@@ -369,15 +369,26 @@ class ChatSession:
                     self._propose_options,
                 )
             )
-        # Live shopping replaces the sandbox Uniqlo catalog; keep memory/spending/policy.
-        if self.shopping is not None:
+        # Live Purchases / live shopping replaces the sandbox Uniqlo catalog.
+        # Keep memory/spending/policy; drop apparel_* so Steward can't offer the sandbox store.
+        live_purchases_on = bool(wallet is not None and wallet.real_enabled())
+        hide_sandbox = self.shopping is not None or (
+            live_purchases_on and self.real_store is not None
+        )
+        if hide_sandbox:
             tools = [t for t in tools if not t.name.startswith("apparel_")]
         self.toolbox = Toolbox([self._on_the_clock(t) for t in tools])
-        # Sandbox buy instructions only when live shopping tools are not registered.
+        # Sandbox buy instructions only when the live path is not the one in use.
         prompt = (
-            (CHAT_PROMPT if self.shopping is None else CHAT_BASE_PROMPT)
+            (CHAT_PROMPT if not hide_sandbox else CHAT_BASE_PROMPT)
             + (REAL_STORE_PROMPT if self.real_store else "")
             + (LIVE_SEARCH_PROMPT if self.shopping else "")
+            + (
+                "\n\nLive Purchases are on: never recommend or quote the sandbox clothing "
+                "store. Use real-store tools (or ask for a product page link)."
+                if hide_sandbox and self.shopping is None
+                else ""
+            )
             + (chat_prompt(self.hotels) if self.hotels is not None else "")
         )
         # No simulated time per step: the world follows the real clock, synced at each turn
@@ -748,6 +759,15 @@ class ChatSession:
                 "Live Purchases / real-store search: on (shopping_search, shopping_product, "
                 "shopping_page, shopping_quote, propose_options). Use these; do not use the "
                 "sandbox clothing store."
+            )
+        elif (
+            self.wallet is not None
+            and self.wallet.real_enabled()
+            and self.real_store is not None
+        ):
+            lines.append(
+                "Live Purchases are on: do not use the sandbox clothing store; use a real "
+                "store link with real_store_start, or ask the user for one."
             )
         return "<context>\n" + "\n".join(lines) + "\n</context>"
 
