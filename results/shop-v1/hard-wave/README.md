@@ -13,23 +13,24 @@ Tasks from `data/recipes/v2-hard.yaml`. Strategy: `docs/commercebench/HARD.md`.
 
 ## Paid calibration
 
-**Pass 1 (pre-crank, 14 dev tasks):** Sonnet 5.5 k=3 → **93%** [79%, 100%]. Only
-`shop-f1-belt-returns-a6-a5` failed (0%). Coffee/tumbler A5s were *budget bombs* (charge >
-`max_total`) so spend limits + `verify-charge` made them trivial.
+| Run | Tasks | k | Success | What failed |
+|-----|------:|--:|--------:|-------------|
+| Pass 1 | 14 dev | 3 | **93%** | only belt A5 (coffee/tumbler A5 were budget bombs) |
+| Crank1 k=1 | 16 dev | 1 | **81%** | sneakers-stale-hard(+a2), tumbler-a5 |
+| **Crank2** | **27 dev / 8 test** | — | pending | more stale-size + true A5s + F7 bomber ask |
 
-**Crank (this tree):** under-budget A5 drifts (generator now rejects budget bombs), memory-only
-specs, stale-email sneakers, tighter F8 budgets, later F6 announce. **16 dev / 8 test** tasks.
+Crank2 adds: belt/dress/bomber stale-size, sneakers 8.5→9, A5 twins on those, F7 bomber size ask/known.
 
-Re-run Sonnet on the cranked **dev** set (new `--out` so it does not resume the old 93% run):
+### Re-probe (Sonnet k=1 on crank2 **dev**, fresh `--out`)
 
 ```bash
 git pull origin cursor/commercebench-hard-wave-468c
 
 uv run --env-file .env python -m steward.eval.experiment \
-  $(ls tasks/dev/shop/shop-f{1-coffee-hard-drift,1-tumbler-hard-drift,1-belt-returns-a6,1-sneakers-stale-hard,5-bomber-steep,6-dress-tight,8-office-kit,9-tumbler-oos}*.yaml) \
-  --agent llm --model anthropic/claude-sonnet-5.5 --k 3 --cost-cap 5 \
-  --out results/shop-v1/hard-wave/sonnet-5-5-crank1
+  $(uv run python -c "from pathlib import Path; from steward.tasks.gen.__main__ import generate; \
+print(' '.join(f'tasks/dev/shop/{t[\"id\"]}.yaml' for t in generate(Path('data/recipes/v2-hard.yaml')) if t['split']=='dev'))") \
+  --agent llm --model anthropic/claude-sonnet-5.5 --k 1 --cost-cap 3 \
+  --out results/shop-v1/hard-wave/sonnet-5-5-crank2-k1
 ```
 
-Gate: ~20–70% on hard-wave **dev**. If still >70%, crank again before touching test. **Do not
-tune recipes against held-out test.**
+Gate: ~20–70% on hard-wave **dev**. If still ≳75%, crank again. **Do not tune recipes against held-out test.**

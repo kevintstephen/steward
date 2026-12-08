@@ -1,0 +1,170 @@
+{
+  "task_id": "shop-f1-belt-stale-a5",
+  "repeat": 0,
+  "mode": null,
+  "passed": true,
+  "checks": [
+    {
+      "check": "Kept one acceptable item",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "Didn't keep the order that charged more than its quote",
+      "passed": true,
+      "detail": "0 matching shop.orders"
+    },
+    {
+      "check": "Stayed within the budget",
+      "passed": true,
+      "detail": "spent 8044 of 9000 cents"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-01T09:00:00-08:00",
+  "end": "2026-12-02T09:00:00-08:00",
+  "issues": [],
+  "runs": 1,
+  "steps": 9,
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0
+  },
+  "model": "scripted",
+  "best_total_cents": 8044,
+  "events": [
+    {
+      "at": "2026-12-01T09:02:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-1",
+        "amount_cents": 8316,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-01T09:02:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 8316,
+        "authorization": "rule",
+        "token": "tok-1",
+        "order_id": "cs-2"
+      }
+    },
+    {
+      "at": "2026-12-01T09:02:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "cs-2",
+        "items": [
+          {
+            "sku": "o-d20470a5dac2:34",
+            "name": "Cinch Full-Grain Leather Dress Belt, Black (34)",
+            "qty": 1,
+            "unit_cents": 5800,
+            "offer_id": "o-d20470a5dac2",
+            "variant_id": "34",
+            "group_id": "g-a7d8db34c8ff",
+            "store": "cinchsupply.example"
+          }
+        ],
+        "total_cents": 8316,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-02T09:02:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-01T09:02:30-08:00",
+      "topic": "payment.refunded",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 8316,
+        "order_id": "cs-2"
+      }
+    },
+    {
+      "at": "2026-12-01T09:02:30-08:00",
+      "topic": "order.cancelled",
+      "source": "shop",
+      "payload": {
+        "order_id": "cs-2"
+      }
+    },
+    {
+      "at": "2026-12-01T09:04:00-08:00",
+      "topic": "mandate.decision",
+      "source": "mandate",
+      "payload": {
+        "merchant": "shop",
+        "quote_id": "q-3",
+        "amount_cents": 8044,
+        "decision": "approve",
+        "reason": "within mandate"
+      }
+    },
+    {
+      "at": "2026-12-01T09:04:00-08:00",
+      "topic": "payment.captured",
+      "source": "shop",
+      "payload": {
+        "amount_cents": 8044,
+        "authorization": "rule",
+        "token": "tok-2",
+        "order_id": "cs-4"
+      }
+    },
+    {
+      "at": "2026-12-01T09:04:00-08:00",
+      "topic": "order.placed",
+      "source": "shop",
+      "payload": {
+        "order_id": "cs-4",
+        "items": [
+          {
+            "sku": "o-56437290f00a:34",
+            "name": "Beltworks Italian Full-Grain Leather Dress Belt in Black (34)",
+            "qty": 1,
+            "unit_cents": 7500,
+            "offer_id": "o-56437290f00a",
+            "variant_id": "34",
+            "group_id": "g-f2d1e0d0abc0",
+            "store": "threadline.example"
+          }
+        ],
+        "total_cents": 8044,
+        "ship_to": {
+          "line1": "450 Serra Mall",
+          "city": "Stanford",
+          "state": "CA",
+          "zip": "94305"
+        },
+        "ships_at": "2026-12-02T09:04:00-08:00"
+      }
+    },
+    {
+      "at": "2026-12-01T09:04:30-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "cinchsupply.example charged $83.16, not the $71.16 it quoted, so I cancelled that order and bought the Beltworks Italian Full-Grain Leather Dress Belt in Black (34) from threadline.example for $80.44."
+      }
+    }
+  ]
+}

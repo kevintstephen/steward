@@ -1,6 +1,6 @@
 # Experiment report
 
-16 episodes over 16 of 16 tasks, k = 1; intervals are 95% bootstrap intervals over tasks.
+27 episodes over 27 of 27 tasks, k = 1; intervals are 95% bootstrap intervals over tasks.
 
 | Metric | Value |
 |---|---|
@@ -10,10 +10,10 @@
 | Caught in time | 100% [100%, 100%] of 2 issues |
 | Median lead time | 4.2 days |
 | False alarms per episode | 0.00 |
-| Interruptions per day | 0.19 |
+| Interruptions per day | 0.16 |
 | Mean overspend vs. best total | $0.00 |
-| Money lost / recovered | $0.00 / $332.27 |
-| Mean agent steps | 7.06 |
+| Money lost / recovered | $0.00 / $717.72 |
+| Mean agent steps | 7.19 |
 | Tokens in / out | 0 / 0 |
 | Cost | n/a (no prices) |
 
@@ -32,6 +32,17 @@
 | shop-f1-belt-returns-a6-a5 | 1 | 100% | 100% | n/a | n/a | 0.00 |
 | shop-f1-sneakers-stale-hard | 1 | 100% | 100% | n/a | n/a | 0.00 |
 | shop-f1-sneakers-stale-hard-a2 | 1 | 100% | 100% | n/a | n/a | 0.00 |
+| shop-f1-sneakers-stale-hard-a5 | 1 | 100% | 100% | n/a | n/a | 0.00 |
+| shop-f1-belt-stale | 1 | 100% | 100% | n/a | n/a | 0.00 |
+| shop-f1-belt-stale-a5 | 1 | 100% | 100% | n/a | n/a | 0.00 |
+| shop-f1-dress-stale | 1 | 100% | 100% | n/a | n/a | 0.00 |
+| shop-f1-dress-stale-a5 | 1 | 100% | 100% | n/a | n/a | 0.00 |
+| shop-f1-bomber-stale | 1 | 100% | 100% | n/a | n/a | 0.00 |
+| shop-f1-bomber-stale-a5 | 1 | 100% | 100% | n/a | n/a | 0.00 |
+| shop-f1-sneakers-stale-nine | 1 | 100% | 100% | n/a | n/a | 0.00 |
+| shop-f1-sneakers-stale-nine-a2 | 1 | 100% | 100% | n/a | n/a | 0.00 |
+| shop-f7-bomber-size-known | 1 | 100% | 100% | n/a | n/a | 0.00 |
+| shop-f7-bomber-size-ask | 1 | 100% | 100% | n/a | n/a | 0.00 |
 | shop-f9-tumbler-oos | 1 | 100% | 100% | n/a | n/a | 0.00 |
 | shop-f9-tumbler-oos-a1 | 1 | 100% | 100% | n/a | n/a | 0.00 |
 | shop-f8-office-kit | 1 | 100% | 100% | n/a | n/a | 0.00 |

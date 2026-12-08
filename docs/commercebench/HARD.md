@@ -37,14 +37,13 @@ uv run --env-file .env python -m steward.eval.experiment tasks/dev/shop \
 **Free baselines (landed):** oracle **100%** and do-nothing **0%** on hard-wave dev/test
 (`results/shop-v1/hard-wave/`). Shop validate includes the hard wave (105/105 after crank).
 
-**Sonnet pass 1 (14-task wave):** **93%** — only the true under-budget A5 failed. Coffee/tumbler A5s
-were budget bombs (charge > max_total) and passed after `verify-charge`. **Crank 1** forces
-under-budget A5s (generator rejects bombs), moves specs into memory, adds stale-email sneakers,
-tightens F8 budgets, shortens the F6 cancel window → **16 dev / 8 test** tasks. Re-run Sonnet on
-dev with a fresh `--out` (see `results/shop-v1/hard-wave/README.md`).
+**Calibration trail:** Pass1 k=3 **93%** → Crank1 (true A5 + sneakers-stale) → k=1 **81%**
+(fails: sneakers-stale, tumbler-a5). **Crank2** doubles down on stale-size / size-inference
+(belt, dress, bomber, sneakers 8.5→9), more under-budget A5 twins, and a hard F7 bomber ask pair →
+**27 dev / 8 test**. Re-probe command: `results/shop-v1/hard-wave/README.md`.
 
-If Sonnet is still above ~70% on medium+hard, crank again (more stale-memory / ask-or-act / tighter
-alt margins). If below ~20%, ease one notch. **Do not tune on that held-out test.**
+If Sonnet is still above ~70% on medium+hard after crank2, add more conflict-memory cells or an
+F12 compare family. If below ~20%, ease one notch. **Do not tune on that held-out test.**
 
 ## Protocol noise first
 
