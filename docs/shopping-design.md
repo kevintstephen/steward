@@ -18,10 +18,7 @@ The live search and page reader come first because they serve both tracks: in re
 they see, and those captures become the index.
 
 The work is split into 17 packages (§10). **S1, the data model and tool interface, lands first** so everyone can
-build against a fake backend the same day. Suggested owners follow the lanes:
-- **Kevin:** agent, commerce, live checkout.
-- **Pranav:** search, page reading, index, catalog store.
-- **Alex:** overlays, monitor rules, graders, task generation, runs.
+build against a fake backend the same day. Every package is open to anyone, first come, first served (§10).
 
 Five decisions are open (§13). Two of them (the search provider and where captures live) block parts of the work.
 
@@ -424,7 +421,8 @@ Every task must meet all of these:
 ## 10. Work packages
 
 **How to take one:**
-1. **Claim it.** Put your name in the Owner column, in a one-line PR to this doc or in the team thread.
+1. **Claim it.** Every package is open, first come, first served. Put your name in the Owner column, in a
+   one-line PR to this doc or in the team thread; the earliest claim wins.
 2. **Branch** from `main` as `<k|p|a>/<WP>-<slug>`, for example `p/S3-page-reader`.
 3. **Before merging:**
    - tests make no network calls;
@@ -437,35 +435,35 @@ Every task must meet all of these:
 5. **Paid or live calls** use your own key and need the owner's OK.
 6. **Agents:** point yours at the brief for the package it takes.
 
-| WP | Title | Depends on | Est. | Suggested owner | Owner | Main files |
-|---|---|---|---|---|---|---|
-| S0 | Decisions and accounts (D1–D5) | none | 1 h | Kevin | | `.env.example`, this doc |
-| S1 | Data model, tool interface, fake backend | none | 0.5 d | Kevin | | `shopping/{models,tools,backend}.py`, `testing/fake_shopping.py` |
-| S2 | Search provider and cache | S0 (D1), S1 | 0.5 d | Pranav | | `shopping/live/search.py` |
-| S3 | Page reader | S1 | 1 d | Pranav | | `shopping/live/pages.py`, `tests/fixtures/shopping/` |
-| S4 | Policy reader | S3 | 0.5 d | Pranav | | `shopping/live/policies.py` |
-| S5 | Recorder and capture command | S2, S3, S4, S0 (D2) | 0.5 d | Pranav | | `shopping/capture.py` |
-| S6 | Live checkout in the chat | S1, S2, S3, S0 (D3) | 1 d | Kevin | | `shopping/live/backend.py`, `console/chat.py`, `commerce/crossmint.py` |
-| S7 | Index builder | S1 (fixtures first), S5 (real data) | 1 d | Pranav | | `shopping/index.py` |
-| S8 | Catalog store | S1, S7 | 1.5 d | Pranav | | `sandbox/merchants/catalog.py`, `sandbox/orders.py`, registry line |
-| S9 | Overlays, task seed, monitor rules | S8 | 0.5 d | Alex | | `sandbox/merchants/catalog.py`, `tasks/spec.py`, `monitor/rules/` |
-| S10 | Grader changes, metrics, near-miss runs | none | 0.5 d | Alex | | `eval/checks.py`, `eval/metrics.py`, `eval/validate.py` |
-| S11 | Errand seeds, 10 each | S1 (template) | 1–2 h each | All | | `data/errands/` |
-| S12 | Generators, solvers, calibration | S5, S8, S9, S10, S11 | 2–3 d | Alex, plus all by family | | `tasks/gen/`, `tasks/{dev,test}/shop/` |
-| S13 | Probe: 5 errands live and frozen (gate) | S5, S6, S8 | 0.5 d | Kevin | | `results/probe/` |
-| S14 | Live transfer runner and grading | S5, S6 | 1 d | Alex | | `shopping/live_eval.py` |
-| S15 | Experiment runs and report sections | S12, S14, S16 | 1 d | Alex, plus all | | `results/`, report |
-| S16 | Lead agent: specialists get the shopping tools | S1 | 2 h | Kevin | | `agent/lead.py` |
+| WP | Title | Depends on | Est. | Owner | Main files |
+|---|---|---|---|---|---|
+| S0 | Decisions and accounts (D1–D5) | none | 1 h | | `.env.example`, this doc |
+| S1 | Data model, tool interface, fake backend | none | 0.5 d | | `shopping/{models,tools,backend}.py`, `testing/fake_shopping.py` |
+| S2 | Search provider and cache | S0 (D1), S1 | 0.5 d | | `shopping/live/search.py` |
+| S3 | Page reader | S1 | 1 d | | `shopping/live/pages.py`, `tests/fixtures/shopping/` |
+| S4 | Policy reader | S3 | 0.5 d | | `shopping/live/policies.py` |
+| S5 | Recorder and capture command | S2, S3, S4, S0 (D2) | 0.5 d | | `shopping/capture.py` |
+| S6 | Live checkout in the chat | S1, S2, S3, S0 (D3) | 1 d | | `shopping/live/backend.py`, `console/chat.py`, `commerce/crossmint.py` |
+| S7 | Index builder | S1 (fixtures first), S5 (real data) | 1 d | | `shopping/index.py` |
+| S8 | Catalog store | S1, S7 | 1.5 d | | `sandbox/merchants/catalog.py`, `sandbox/orders.py`, registry line |
+| S9 | Overlays, task seed, monitor rules | S8 | 0.5 d | | `sandbox/merchants/catalog.py`, `tasks/spec.py`, `monitor/rules/` |
+| S10 | Grader changes, metrics, near-miss runs | none | 0.5 d | | `eval/checks.py`, `eval/metrics.py`, `eval/validate.py` |
+| S11 | Errand seeds, 10 each | S1 (template) | 1–2 h each | | `data/errands/` |
+| S12 | Generators, solvers, calibration | S5, S8, S9, S10, S11 | 2–3 d | | `tasks/gen/`, `tasks/{dev,test}/shop/` |
+| S13 | Probe: 5 errands live and frozen (gate) | S5, S6, S8 | 0.5 d | | `results/probe/` |
+| S14 | Live transfer runner and grading | S5, S6 | 1 d | | `shopping/live_eval.py` |
+| S15 | Experiment runs and report sections | S12, S14, S16 | 1 d | | `results/`, report |
+| S16 | Lead agent: specialists get the shopping tools | S1 | 2 h | | `agent/lead.py` |
 
 **Can start today without waiting:** S1 (first), S3 and S7 on fixtures, S10, S16. S11 can start once S1 adds the
 template, or right away from §8.1.
 
 ### Briefs
 
-**S0. Decisions and accounts (Kevin).** Settle D1–D5 (§13), set up the provider and Crossmint and Stytch accounts,
+**S0. Decisions and accounts.** Settle D1–D5 (§13), set up the provider and Crossmint and Stytch accounts,
 and add the new keys to `.env.example` without values.
 
-**S1. Data model, tool interface, fake backend (Kevin).**
+**S1. Data model, tool interface, fake backend.**
 - **Goal:** everyone can build and test against the shopping tools the same day.
 - **Build:**
   - the models in §4;
@@ -478,19 +476,19 @@ and add the new keys to `.env.example` without values.
   `ScriptedModel` on the fake.
 - **Not included:** network access; the catalog store.
 
-**S2. Search provider (Pranav).**
+**S2. Search provider.**
 - **Goal:** a keyword search returns `Listing`s from the provider chosen in D1.
 - **Build:** the client, normalization, ads marked as sponsored, the disk cache, a cost counter.
 - **Done when:** saved responses normalize correctly in tests, and a manual live smoke test (your own key) returns
   results for 3 searches.
 
-**S3. Page reader (Pranav).**
+**S3. Page reader.**
 - **Goal:** a product URL returns a `Product`.
 - **Build:** Shopify JSON, structured data, the model fallback, detection of unreadable pages, `robots.txt`, the
   rate limit. Save about 10 real pages of different kinds as fixtures.
 - **Done when:** every fixture parses to the expected `Product`, and the model path is tested with `ScriptedModel`.
 
-**S4. Policy reader (Pranav).**
+**S4. Policy reader.**
 - **Build:**
   - finding policy pages and extracting `StorePolicy`;
   - a cache per store;
@@ -498,13 +496,13 @@ and add the new keys to `.env.example` without values.
     `verified_by`.
 - **Done when:** fixtures for 5 stores extract correctly.
 
-**S5. Recorder and capture command (Pranav).**
+**S5. Recorder and capture command.**
 - **Build:** record mode, the capture layout in §4, the errand file format, removal of personal data, the manifest.
 - **Done when:**
   - a capture of one errand from fixtures produces the layout;
   - a live capture of the 5 probe errands runs on a Mac.
 
-**S6. Live checkout in the chat (Kevin).**
+**S6. Live checkout in the chat.**
 - **Build:**
   - `LiveBackend`: search, pages, and quotes through `UniversalCheckout`;
   - variant URLs;
@@ -515,11 +513,11 @@ and add the new keys to `.env.example` without values.
   - in the console, a typed keyword request reaches an offer card with Crossmint's exact total, with real money off;
   - tests with the fake Crossmint cover the whole flow.
 
-**S7. Index builder (Pranav).**
+**S7. Index builder.**
 - **Build:** the FTS5 schema, BM25 weights, grouping, and the manifest with its sha256.
 - **Done when:** it builds from fixture captures, and search tests cover ranking, filters, paging and determinism.
 
-**S8. Catalog store (Pranav).**
+**S8. Catalog store.**
 - **Build:** everything in §7.3, plus the new order statuses and events (§11).
 - **Done when:**
   - `check_order_store` passes;
@@ -527,7 +525,7 @@ and add the new keys to `.env.example` without values.
   - cancel, return and price adjustment are tested;
   - the old stores' tests are unchanged.
 
-**S9. Overlays, task seed, monitor rules (Alex).**
+**S9. Overlays, task seed, monitor rules.**
 - **Build:**
   - the overlays in §7.4;
   - the seed schema with the `index_sha256` check;
@@ -536,7 +534,7 @@ and add the new keys to `.env.example` without values.
     `delivery_delayed`.
 - **Done when:** each overlay and rule has a test, and a hand-written task in each of F4–F6 passes its oracle.
 
-**S10. Grader changes (Alex).**
+**S10. Grader changes.**
 - **Build:** `[*]` matching inside lists; the overspend, money-lost and money-recovered metrics; a runner for
   near-miss runs in `validate`.
 - **Done when:**
@@ -545,23 +543,23 @@ and add the new keys to `.env.example` without values.
 
 **S11. Errand seeds (everyone).** 10 each, from the template, in `data/errands/<name>.yaml`.
 
-**S12. Generators and calibration (Alex, plus everyone by family).**
+**S12. Generators and calibration.**
 - **Build:** a generator per family as in §8.4. Claim families by writing your name next to them in §8.3.
 - **Done when:** at least 80 validated tasks across the v1 families, including the adversarial twins, and a
   calibration report in `results/calibration/`.
 
-**S13. Probe (Kevin). This is a gate.**
+**S13. Probe. This is a gate.**
 - **Run:** 5 errands, live end to end with real money off, and frozen from the same day's capture. k = 3 with
   Sonnet 5.5. Grade the live runs by hand and compare the two.
 - **Gate:** if the agent passes nearly everything both ways, stop and rethink difficulty before S12 scales up.
 
-**S14. Live transfer check (Alex).**
+**S14. Live transfer check.**
 - **Build:** headless chat runs with a scripted user that declines at Buy, graded as in §9.
 - **Done when:** 20 errands are run and graded, with an agreement table.
 
-**S15. Runs (Alex, plus everyone).** The RQ conditions on dev, then on test once; the report sections.
+**S15. Runs.** The RQ conditions on dev, then on test once; the report sections.
 
-**S16. Lead agent tools (Kevin).** Give the specialists their tools from the toolbox, or add `shopping_*` to the
+**S16. Lead agent tools.** Give the specialists their tools from the toolbox, or add `shopping_*` to the
 purchasing and monitoring specialists. This also fixes the midpoint's 6 of 24.
 
 ### Timeline (working days from start)
