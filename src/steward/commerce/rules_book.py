@@ -176,9 +176,15 @@ class RulesBook:
         new_records = run_ledger.state.records[len(seed.history) :]
         changes = waiting = 0
         with self._lock:
-            _, service, ledger, _ = self._open()
+            book_world, service, ledger, _ = self._open()
             if new_records:
-                ledger.record_charge([r.model_copy() for r in new_records])
+                # A task runs on its own sandbox dates, but its purchases are the user's spending
+                # now: move them to the book's clock, keeping their spacing, so they land in the
+                # current period instead of the task's month.
+                shift = book_world.now() - run_world.now()
+                ledger.record_charge(
+                    [r.model_copy(update={"at": r.at + shift}) for r in new_records]
+                )
             for p in run_service.state.pending:
                 # Exceptions and recategorizing were for the run's own purchases. An undo in a
                 # run undid the run's copy, not these rules, so it isn't carried over.

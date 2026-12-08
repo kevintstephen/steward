@@ -164,6 +164,17 @@ def test_purchases_in_a_run_count_against_your_budgets_until_you_clear_them():
     assert b.clear_spending()["spending"] == []
 
 
+def test_a_runs_purchase_counts_now_even_when_the_task_is_dated_another_month():
+    # The task's sandbox clock is Nov 20, 2026; the book's is in December.
+    later = datetime(2026, 12, 2, 9, tzinfo=PT)
+    b = book(clock=lambda: later)
+    _, back = run_on_book(b, "headphones-within-budget.yaml")
+    assert back["purchases"] == 1
+    v = b.view()
+    assert row(v, "electronics")["spent_cents"] == 8_900
+    assert datetime.fromisoformat(v["spending"][0]["at"]) <= later
+
+
 def test_a_run_never_sees_the_tasks_own_rules_when_it_uses_yours():
     b = book()
     b.change({"kind": "set_category", "category": "electronics", "budget_cents": 5_000})
