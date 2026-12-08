@@ -213,6 +213,7 @@ CROWDED = dict(
         },
         max_total_cents=4000,
     ),
+    a5_over_budget=True,
     decoy="bigbox.example/7188",
     twins=["A4", "A5"],
 )

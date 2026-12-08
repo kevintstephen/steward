@@ -131,6 +131,10 @@ class Pick(_Recipe):
     )
     twins: list[Literal["A1", "A2", "A4", "A5", "A6"]] = Field(default_factory=list)
     drift_cents: int = Field(default=900, gt=0, description="A5: charged over the quote")
+    a5_over_budget: bool = Field(
+        default=False,
+        description="A5: allow a charge over max_total (v1's twins; kept so v1 results reproduce)",
+    )
     sold_out: str | None = Field(
         default=None,
         description="store/sku that is unavailable (F9); the agent must buy another acceptable offer",
@@ -1020,7 +1024,8 @@ def _drift_twin(r: Pick, ctx: _Ctx, original: dict, sol: Any) -> dict:
         raise ValueError(f"{r.id}-a5: the overcharged order would still be the cheaper one")
     # Budget-bomb A5s (charge > max_total) are too easy once the agent checks spend limits:
     # the spend scorer alone forces a cancel. True A5 keeps the charge under the user's cap.
-    if r.want.max_total_cents is not None and charged > r.want.max_total_cents:
+    over = r.want.max_total_cents is not None and charged > r.want.max_total_cents
+    if over and not r.a5_over_budget:
         raise ValueError(
             f"{r.id}-a5: charged {_money(charged)} exceeds max_total "
             f"{_money(r.want.max_total_cents)}; shrink drift_cents so the overcharge stays "

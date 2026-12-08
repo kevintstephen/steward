@@ -5,6 +5,9 @@ episodes in this folder. Braintrust project: `steward-cs329z`.
 
 ## What ran
 
+All of these ran on the agent prompt before #128 (`6213d0d`), which added three protocol rules aimed at the
+failures below. Runs on the current prompt are not directly comparable with these numbers.
+
 | Folder | Tasks | k | Models |
 |---|---|---|---|
 | `v0-dev/<model>` | the 28 v0 dev tasks (`tasks/dev/shop`) | 3 | Haiku 5.5, GPT-6.2, Gemini 4, Qwen 4 35B |
