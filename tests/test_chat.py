@@ -254,6 +254,7 @@ def test_a_click_only_answers_the_open_card():
 def test_the_chat_has_no_way_to_buy_except_the_offer():
     tools = set(chat_with([]).toolbox.tools)
     assert "checkout" not in tools and "ask_user" not in tools
+    assert "propose_shipping_address" not in tools  # needs a Wallet; no silent address writes
     assert {"offer_purchase", "apparel_search", "apparel_quote", "spending_status"} <= tools
 
 

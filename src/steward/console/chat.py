@@ -35,7 +35,7 @@ from pydantic import BaseModel, Field
 
 from steward.agent.model import Model
 from steward.agent.react import ReActAgent
-from steward.commerce.crossmint import UniversalCheckout, next_step, to_cents
+from steward.commerce.crossmint import CrossmintError, UniversalCheckout, next_step, to_cents
 from steward.commerce.gateway import ApprovalRequest, CommerceGateway
 from steward.commerce.ledger import Ledger, SpendRecord
 from steward.commerce.mandate import Checkout, Decision
@@ -44,7 +44,7 @@ from steward.commerce.policy_engine import PolicyEngine
 from steward.commerce.policy_service import PolicyService
 from steward.commerce.rules_book import RulesBook, local_now
 from steward.commerce.vault import Vault
-from steward.commerce.wallet import Wallet, mark_real
+from steward.commerce.wallet import Wallet, address_profile, mark_real
 from steward.integrations.hotels import LiveHotelMerchant, chat_prompt, live_hotel_store
 from steward.sandbox.merchants.apparel import UNIQLO_SANDBOX, ApparelStore
 from steward.sandbox.orders import Address
@@ -75,9 +75,16 @@ shipping address is in the context ("Ship to"); it's also memory's "home" addres
 - To buy something: search the store, pick the one item that best fits the request and the \
 user's budget, get a quote in the user's size and color shipped to that address, then call \
 offer_purchase with that quote and a short title for the item. If there's no address, ask for \
-it, and say they can save it on the Wallet page. That shows the user a card with the item, the total and a \
-link, and Buy and Not now buttons. You cannot buy any other way, and you must not say \
-anything was bought until offer_purchase returns "bought".
+it, then propose_shipping_address (or say they can save it on the Wallet page). That shows \
+the user a card with the item, the total and a link, and Buy and Not now buttons. You cannot \
+buy any other way, and you must not say anything was bought until offer_purchase returns \
+"bought".
+- To change where orders ship: call propose_shipping_address with the street, city, state \
+and ZIP the user gave (keep their name and phone from the current address unless they give \
+new ones). That shows a card comparing the old and new address; nothing is saved until they \
+Confirm. After it returns "confirmed", ask whether to also save it in memory as a named \
+address (memory_write), then get a fresh quote / redo the checkout — shipping and tax may \
+have changed. Never claim you changed the address yourself, and never invent an address.
 - If you don't know the user's size, ask before quoting, and save the answer with \
 memory_write so you don't ask again. Ask about color only if it matters; otherwise pick a \
 sensible one and say so.
@@ -102,6 +109,10 @@ real_store_answer from the context or memory, or ask the user.
 - When it returns ready_to_pay, call offer_purchase with merchant "crossmint" and the \
 checkout's id. The card says whether real money is on; if it's off, Buy stops at the payment \
 step and nothing is charged.
+- If the user wants a different shipping address before buying, call propose_shipping_address \
+first (they Confirm on the card). A confirmed change updates the Wallet address Crossmint \
+uses and cancels any open real checkout, so start a new one (or shopping_quote again) for \
+the new total, then offer_purchase.
 - Only one real purchase per chat. If a payment was sent, never start another checkout; if \
 its outcome is unknown, tell the user to check their card and the store's email."""
 
@@ -152,6 +163,23 @@ class OfferArgs(BaseModel):
     why: str = Field(default="", description="One line on why this item fits the request")
 
 
+class AddressChangeArgs(BaseModel):
+    line1: str = Field(description="Street address, like '2225 Amwell Road'")
+    city: str
+    state: str = Field(description="Two-letter US state code, like NJ")
+    postal_code: str = Field(description="ZIP code, like 08873")
+    line2: str = Field(default="", description="Apartment or suite, if any")
+    first_name: str = Field(
+        default="", description="Keep the current first name unless the user gives a new one"
+    )
+    last_name: str = Field(
+        default="", description="Keep the current last name unless the user gives a new one"
+    )
+    phone: str = Field(
+        default="", description="Keep the current phone unless the user gives a new one"
+    )
+
+
 Status = Literal["idle", "working", "waiting", "error"]
 
 
@@ -191,6 +219,7 @@ class ChatSession:
         self._approval: bool | None = None
         self._queued: list[str] = []  # typed while a rule-change card was open
         self._offers = 0
+        self._address_changes = 0
         self._seed = None
         # Payment approvals made at a Buy click (offer id -> Crossmint order intent id).
         self._approvals: dict[str, str] = {}
@@ -231,6 +260,19 @@ class ChatSession:
                 self._offer,
             )
         )
+        if wallet is not None:
+            tools.append(
+                Tool(
+                    "propose_shipping_address",
+                    "Show a card comparing the current shipping address to a new one the user "
+                    "gave. Waits for Confirm / Decline. Only on Confirm is the Wallet address "
+                    "(and Crossmint buyer profile) updated — you cannot change it any other way. "
+                    "Returns confirmed, declined, or no_answer. After confirmed: ask whether to "
+                    "save it in memory too, then redo any open checkout so shipping and tax match.",
+                    AddressChangeArgs,
+                    self._propose_address,
+                )
+            )
         # A real store, when Crossmint is set up for store checkouts (or a test hands in a client).
         self.real_store: UniversalCheckout | None = None
         if wallet is not None and (crossmint_client is not None or wallet.agent_checkouts()):
@@ -277,8 +319,8 @@ class ChatSession:
 
     def send(self, text: str) -> None:
         """A message from the user. While a card is open it answers the card: an offer gets
-        declined with these words; a rule change gets declined and the words become the next
-        message."""
+        declined with these words; a rule or address change gets declined and the words become
+        the next message."""
         text = text.strip()
         if not text:
             raise ValueError("empty message")
@@ -315,7 +357,8 @@ class ChatSession:
             return True
 
     def reply(self, value: Any, change_id: Any = None) -> bool:
-        """Confirm or Decline on a rule-change card. False unless that card is the open one."""
+        """Confirm or Decline on a rule-change or address-change card. False unless that card
+        is the open one."""
         with self._cv:
             if (
                 self.pending is None
@@ -604,6 +647,10 @@ class ChatSession:
         with self._cv:
             if self.offer is not None:
                 raise ServiceError("offer_open", "one offer at a time; wait for the user's answer")
+            if self.pending is not None:
+                raise ServiceError(
+                    "pending_open", "something is already waiting for the user's answer"
+                )
             self.offer, self._decision, self.status = offer, None, "waiting"
         self.world.emit("offer.presented", "steward", **offer.model_dump())
         with self._cv:
@@ -613,6 +660,153 @@ class ChatSession:
             # can't land on a card that's already being settled.
             self.offer, self._decision, self.status = None, None, "working"
         return self._settle(offer, choice, note)
+
+    # --- Shipping address change (user-approved; never silent) -----------------------------------
+
+    def _propose_address(self, a: AddressChangeArgs) -> dict[str, Any]:
+        """Show the old/new address card; only the user's Confirm updates the Wallet."""
+        if self.wallet is None:
+            raise ServiceError(
+                "no_wallet",
+                "There's no Wallet on this chat, so the shipping address can't be changed here. "
+                "Ask the user to save it on the Wallet page.",
+            )
+        proposal = self._make_address_proposal(a)
+        with self._cv:
+            if self.offer is not None or self.pending is not None:
+                raise ServiceError(
+                    "pending_open", "something is already waiting for the user's answer"
+                )
+            self.pending = {
+                "kind": "address",
+                "quote_id": proposal["id"],  # reply() matches on quote_id
+                "amount_cents": 0,
+                "merchant": "wallet",
+                "reason": "change shipping address",
+                **{k: v for k, v in proposal.items() if k != "fields"},
+            }
+            self._approval, self.status = None, "waiting"
+        self.world.emit("address.change_proposed", "steward", **proposal)
+        with self._cv:
+            self._cv.wait_for(lambda: self._approval is not None, self.offer_timeout)
+            said_yes = self._approval is True
+            answered = self._approval is not None
+            self.pending, self._approval, self.status = None, None, "working"
+        return self._settle_address(proposal, said_yes, answered)
+
+    def _make_address_proposal(self, a: AddressChangeArgs) -> dict[str, Any]:
+        assert self.wallet is not None
+        current = dict(self.wallet.state().address or {})
+        fields = {
+            "first_name": (a.first_name or current.get("first_name") or "").strip(),
+            "last_name": (a.last_name or current.get("last_name") or "").strip(),
+            "email": current.get("email") or "",
+            "phone": (a.phone or current.get("phone") or "").strip(),
+            "line1": a.line1,
+            "line2": a.line2 or "",
+            "city": a.city,
+            "state": a.state,
+            "postal_code": a.postal_code,
+            "country": "US",
+        }
+        if not fields["first_name"] or not fields["last_name"]:
+            raise ServiceError(
+                "needs_name",
+                "Ask for the recipient's first and last name (or have them save the address on "
+                "the Wallet page), then call propose_shipping_address again.",
+            )
+        email = self.wallet.state().email or str(fields.get("email") or "")
+        try:
+            _, new_ship_to, clean = address_profile(fields, email)
+        except ValueError as e:
+            raise ServiceError("bad_address", str(e)) from e
+        old_ship_to = self.wallet.state().ship_to or ""
+        with self._cv:
+            self._address_changes += 1
+            n = self._address_changes
+        return {
+            "id": f"addr-{n}",
+            "old_ship_to": old_ship_to,
+            "new_ship_to": new_ship_to,
+            "old_fields": current,
+            "new_fields": clean,
+            "fields": clean,  # what Confirm will save
+            "at": self.world.now().isoformat(),
+        }
+
+    def _settle_address(
+        self, proposal: dict[str, Any], said_yes: bool, answered: bool
+    ) -> dict[str, Any]:
+        at = self.world.now().isoformat()
+        if not answered:
+            self.world.emit(
+                "address.change_decided",
+                "user",
+                id=proposal["id"],
+                outcome="no_answer",
+                old_ship_to=proposal["old_ship_to"],
+                new_ship_to=proposal["new_ship_to"],
+                at=at,
+            )
+            return {"status": "no_answer"}
+        if not said_yes:
+            self.world.emit(
+                "address.change_decided",
+                "user",
+                id=proposal["id"],
+                outcome="declined",
+                old_ship_to=proposal["old_ship_to"],
+                new_ship_to=proposal["new_ship_to"],
+                at=at,
+            )
+            return {"status": "declined"}
+        assert self.wallet is not None
+        crossmint_warning = ""
+        try:
+            self.wallet.save_address(proposal["fields"])
+        except ValueError as e:
+            self.world.emit(
+                "address.change_decided",
+                "user",
+                id=proposal["id"],
+                outcome="failed",
+                reason=str(e),
+                old_ship_to=proposal["old_ship_to"],
+                new_ship_to=proposal["new_ship_to"],
+                at=at,
+            )
+            return {"status": "failed", "reason": str(e)}
+        except CrossmintError as e:
+            # Local save already happened (same as the Wallet page); Crossmint may be stale.
+            crossmint_warning = e.detail if getattr(e, "detail", None) else str(e)
+        home = self.wallet.home_address()
+        if home is not None:
+            self.memory.state.addresses["home"] = Address.model_validate(home)
+        if self.real_store is not None:
+            # Open checkouts used the old address; cancel so the agent must re-quote.
+            self.real_store.cancel_open()
+            self._refresh_wallet()
+        ship_to = self.wallet.state().ship_to
+        self.world.emit(
+            "address.change_decided",
+            "user",
+            id=proposal["id"],
+            outcome="confirmed",
+            old_ship_to=proposal["old_ship_to"],
+            new_ship_to=ship_to,
+            at=at,
+        )
+        out: dict[str, Any] = {
+            "status": "confirmed",
+            "ship_to": ship_to,
+            "hint": (
+                "Ask whether to also save this as a named address in memory (memory_write). "
+                "Then redo the checkout or quote — shipping and tax may have changed."
+            ),
+        }
+        if crossmint_warning:
+            out["crossmint_warning"] = crossmint_warning
+        return out
 
     def _make_offer(self, a: OfferArgs) -> Offer:
         merchant = self.gateway.merchant(a.merchant)

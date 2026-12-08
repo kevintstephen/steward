@@ -2,6 +2,20 @@
 
 A running digest for Pranav and Alex, newest first.
 
+## Change shipping address from chat (branch `cursor/chat-shipping-address-45c1`)
+
+During a Crossmint checkout the user can type a new shipping address in chat instead of only
+editing the Wallet page. Steward calls `propose_shipping_address` (street, city, state, ZIP;
+name/phone kept from the current Wallet address unless the user gives new ones). That shows an
+offer-style card with **Current** (struck through after confirm) and **New**, Confirm / Decline,
+then status + timestamp. Only Confirm runs `Wallet.save_address` (same validation and Crossmint
+buyer-profile path as the Wallet page). An open real checkout is cancelled so shipping/tax get
+re-quoted. The tool result tells the agent to ask about saving it in memory and to redo the
+checkout. Safety unchanged: no silent model write, no `checkout` in the chat toolbox, Buy still
+approves exact totals. Steps panel logs `address.change_proposed` / `address.change_decided`.
+Rebased onto `main` after #133 (30-day session) and #134 (chat message order); those merged cleanly
+with this branch.
+
 ## Crossmint sign-in lasts 30 days (branch `cursor/crossmint-30day-session-faa7`)
 
 The Wallet stayed signed in only while the console process was up: the Stytch session JWT lived
