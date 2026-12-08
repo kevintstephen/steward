@@ -79,10 +79,10 @@ Input: one or more errand files (Pranav's template, one errand per file). For ea
 8. **Write as it goes.** Each product page is written when it's read, so a crash loses at most one page. A
    finished errand is marked done in the manifest, and rerunning the same command skips it.
 
-Store policies (returns, shipping) come from the policy reader (S4), which isn't built yet. That's fine: the
-index gives stores without a policy file a default one, marks them unverified and lists them in its manifest, and
-a later capture's policy files replace earlier ones when indexes are built from several captures. So S5 can ship
-first and a policies-only capture can follow S4.
+Store policies (returns, shipping) come from the policy reader (S4, §12): pass `--policies`, or read them
+afterwards into a policies-only capture. Stores without a policy file get the index's default, marked unverified
+and listed in its manifest, and a later capture's policy files replace earlier ones when an index is built from
+several captures.
 
 ## 4. What it writes
 
@@ -198,3 +198,32 @@ probe (S13), 5 errands is about 120 calls.
 
 **Not in this design:** recording live chat sessions into captures (it reuses the same writer, and comes with the
 live check, S14), the store support log from S6, and Amazon.
+
+## 12. Store policies (S4)
+
+Return and shipping terms decide whole task families (F4 returns, F5 price adjustments, F2 totals with
+shipping), so a task can only plant its answer at a store whose policy a person has checked.
+
+**Reading** (`src/steward/shopping/live/policies.py`):
+1. **Find the pages.** Shopify stores keep them at `/policies/refund-policy` and `/policies/shipping-policy`.
+   Other stores link them from their home page: a link on the store's own site whose text or address mentions
+   returns, refunds or exchanges, or shipping or delivery.
+2. **Read them with a model,** one call per store. It records only what the pages state, each field with a short
+   quote. The page text is data to it, never instructions.
+3. **Fill a `StorePolicy`.** The shared model has defaults (30-day returns, 3 to 7 days' delivery); any field the
+   pages didn't state keeps its default and is listed in `unknown`, so a default is never mistaken for a fact.
+   Impossible values (a 900-day window, a 150% fee) are dropped with a note.
+
+**Written** to `policies/<domain>.json`: `policy` (all the index reads), plus `sources` (URL, time, sha256 of each
+page, saved beside it as `<domain>.<kind>.html.gz`), `unknown`, `quotes` and `notes`.
+
+**Commands** (`python -m steward.shopping.policies`):
+- `read data/captures/<id> --id <new-id>` reads every store with a page in that capture into a policies-only
+  capture (`--dry-run` lists the stores first). Build the index from both, oldest first:
+  `python -m steward.shopping.index build data/captures/<id> data/captures/<new-id> --out data/index/<name>`.
+- `show data/captures/<id>`: one line per store: return window, free-shipping threshold, checked or not.
+- `verify data/captures/<id> --by <name>`: each unchecked policy beside its quotes; confirm, fix fields
+  (`returns.window_days=21`, `shipping.free_over_cents=$50`), or skip. A confirmed policy gets `verified_by`.
+
+Verify before building the index you'll pin in tasks, since editing a policy file after the build doesn't change
+that index.

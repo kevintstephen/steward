@@ -14,7 +14,8 @@ data/
     errands.jsonl      per errand: its queries, the products each surfaced, the bought item
     searches.jsonl.gz  every search: query, raw response, parsed listings
     pages/<offer_id>.json      one product page, parsed (raw page beside it as <offer_id>.html.gz)
-    policies/<domain>.json     a store's policy (once the policy reader, S4, exists)
+    policies/<domain>.json     a store's policy and the quotes it was read from (S4); check with
+                               python -m steward.shopping.policies verify
     catalogs/<domain>.jsonl    a store's full catalog, when pulled (plain: the index reads it as is)
     failures.jsonl     pages that couldn't be read, and why
   index/<name>/      a built index: python -m steward.shopping.index build ... --out data/index/<name>

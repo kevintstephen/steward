@@ -192,6 +192,12 @@ class PageReader:
 
     # --- Fetching ------------------------------------------------------------------------------
 
+    def get(self, url: str, accept: str = "text/html,application/xhtml+xml") -> Response:
+        """One polite fetch (public https only, robots.txt, one request a second per store), for
+        other readers such as the policy reader. Raises `blocked_by_robots` or `blocked_host`."""
+        check_url(url)
+        return self._get(url, accept)
+
     def _get(self, url: str, accept: str = "text/html,application/xhtml+xml") -> Response:
         host = (urlparse(url).hostname or "").casefold()
         if self.respect_robots and not self._allowed(url, host):
@@ -670,22 +676,26 @@ _BLOCK = {"p", "div", "li", "br", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "sec
 
 
 class PageScan(HTMLParser):
-    """One pass over a page: its JSON-LD blocks, meta tags, title and visible text."""
+    """One pass over a page: its JSON-LD blocks, meta tags, title, links and visible text."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.json_ld: list[Any] = []
         self.meta: dict[str, str] = {}
         self.title = ""
+        self.links: list[tuple[str, str]] = []  # (href, the link's text)
         self._text: list[str] = []
         self._skip = 0
         self._ld: list[str] | None = None
         self._in_title = False
+        self._link: tuple[str, list[str]] | None = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         a = {k: v or "" for k, v in attrs}
         if tag == "script" and a.get("type", "").strip().casefold() == "application/ld+json":
             self._ld = []
+        if tag == "a" and a.get("href"):
+            self._link = (a["href"], [])
         if tag in _SKIP:
             self._skip += 1
         elif tag == "meta":
@@ -698,6 +708,10 @@ class PageScan(HTMLParser):
             self._text.append("\n")
 
     def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self._link is not None:
+            href, words = self._link
+            self.links.append((href, " ".join("".join(words).split())))
+            self._link = None
         if tag == "script" and self._ld is not None:
             try:
                 self.json_ld.append(json.loads("".join(self._ld), strict=False))
@@ -712,6 +726,8 @@ class PageScan(HTMLParser):
             self._text.append("\n")
 
     def handle_data(self, data: str) -> None:
+        if self._link is not None:
+            self._link[1].append(data)
         if self._ld is not None:
             self._ld.append(data)
         elif self._in_title:

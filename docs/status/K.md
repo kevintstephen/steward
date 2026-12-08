@@ -2,6 +2,27 @@
 
 A running digest for Pranav and Alex, newest first.
 
+## S4: the policy reader (branch `k/S4-policies`)
+
+Stores' return and shipping terms now come from their own policy pages (`docs/capture-design.md` §12).
+
+**How it works:**
+- **Finding the pages:** Shopify's fixed `/policies/...` pages, otherwise the store's home-page links.
+- **Reading them:** one model call per store, recording only what the pages state, each field with a quote.
+- **The result:** a `StorePolicy`. Unstated fields keep the default and are listed in `unknown`.
+
+**Two ways to run it:**
+- `python -m steward.shopping.capture ... --policies` reads policies while capturing.
+- `python -m steward.shopping.policies read data/captures/<id> --id <new-id>` adds them to an existing capture as
+  a policies-only capture. Build the index from both.
+
+**Checking them:** `python -m steward.shopping.policies verify <capture> --by <name>` shows each policy beside its
+quotes to confirm or fix, and sets `verified_by`. `show` lists them.
+
+**Pranav:** policy files are `{"policy": ...}` plus `sources`, `unknown`, `quotes` and `notes` beside it, so your
+index reads them unchanged; a test builds an index with them. Small additions to the live code: `PageScan.links`
+and a public `PageReader.get`. Tests: 18 new, 795 pass in the 3.10 sandbox (same two unrelated failures).
+
 ## S5: the capture command (branch `k/S5-capture`)
 
 `python -m steward.shopping.capture` turns real errands into captures under `data/captures/<id>/`.
