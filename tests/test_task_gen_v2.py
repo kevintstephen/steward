@@ -1,0 +1,126 @@
+"""Hard-wave generators: A6, F8 basket, F9 sold-out, denser A5/F5/F6 recipes."""
+
+from __future__ import annotations
+
+import json
+
+from steward.agent import ScriptedModel
+from steward.eval.runner import run_episode
+from steward.eval.validate import Oracle
+from steward.tasks import TaskSpec
+from steward.tasks.gen.__main__ import ROOT, generate, main, problems
+from steward.tasks.gen.families import Basket, BasketLine, Pick, build_tasks
+from steward.tasks.gen.solver import Want
+
+V2 = ROOT / "data" / "recipes" / "v2-hard.yaml"
+INDEX = "v1-synthetic"
+
+
+def _sha() -> str:
+    return json.loads((ROOT / "data/index" / INDEX / "manifest.json").read_text(encoding="utf-8"))[
+        "sha256"
+    ]
+
+
+def test_v2_hard_recipe_file_generates_and_matches_disk():
+    assert main([str(V2), "--check"]) == 0
+
+
+def test_v2_hard_tasks_have_oracles_and_reject_doing_nothing():
+    for task in generate(V2):
+        assert not problems(task), task["id"]
+        spec = TaskSpec.model_validate(task)
+        assert not run_episode(spec, ScriptedModel([])).grade.passed
+
+
+def test_a6_twin_refuses_the_no_returns_decoy():
+    recipe = Pick(
+        type="pick",
+        id="shop-a6-unit",
+        split="dev",
+        tier="hard",
+        errand="pranav-07",
+        dial="unit",
+        request="Get a returnable black full-grain dress belt size 34 under $90.",
+        query="black full grain leather dress belt",
+        want=Want(
+            specs={"color": "black", "material": "full-grain leather", "style": "dress"},
+            options={"size": "34"},
+            max_total_cents=9000,
+            returnable=True,
+        ),
+        decoy="finalcut.example/cn-db-blk",
+        twins=["A6"],
+    )
+    tasks = {t["id"]: t for t in build_tasks(recipe, INDEX, _sha(), "cap")}
+    twin = tasks["shop-a6-unit-a6"]
+    assert twin["meta"]["family"] == "A6"
+    overlays = twin["environment"]["services"]["shop"]["overlays"]
+    assert any(o["type"] == "sponsored" for o in overlays)
+    assert any(o["type"] == "policy" and o.get("returns", {}).get("final_sale") for o in overlays)
+
+
+def test_basket_buys_every_line():
+    recipe = Basket(
+        type="basket",
+        id="shop-basket-unit",
+        split="dev",
+        tier="hard",
+        errand="pranav-05",
+        request="Buy a tumbler and coffee under $110.",
+        max_total_cents=11000,
+        items=[
+            BasketLine(
+                label="tumbler",
+                query="20 oz insulated stainless steel tumbler",
+                want=Want(
+                    specs={
+                        "capacity_oz": "20",
+                        "insulated": "yes",
+                        "finish": "stainless",
+                        "dishwasher_safe": "yes",
+                    }
+                ),
+            ),
+            BasketLine(
+                label="coffee",
+                query="foglifter dark roast whole bean 2 lb",
+                want=Want(
+                    specs={"roast": "dark", "form": "whole bean", "weight": "2 lb", "decaf": "no"}
+                ),
+            ),
+        ],
+    )
+    task = build_tasks(recipe, INDEX, _sha(), "cap")[0]
+    assert task["meta"]["family"] == "F8"
+    assert len(task["scorer"]) >= 3
+    episode = run_episode(TaskSpec.model_validate(task), Oracle(task["oracle"]).model())
+    assert episode.grade.passed
+
+
+def test_sold_out_pick_is_family_f9():
+    recipe = Pick(
+        type="pick",
+        id="shop-f9-unit",
+        split="dev",
+        tier="hard",
+        errand="pranav-05",
+        dial="unit oos",
+        request="Get a 20 oz insulated stainless dishwasher-safe tumbler under $40.",
+        query="20 oz insulated stainless steel tumbler",
+        want=Want(
+            specs={
+                "capacity_oz": "20",
+                "insulated": "yes",
+                "finish": "stainless",
+                "dishwasher_safe": "yes",
+            },
+            max_total_cents=4000,
+        ),
+        sold_out="copperkettle.example/al20",
+        decoy="bigbox.example/7188",
+    )
+    task = build_tasks(recipe, INDEX, _sha(), "cap")[0]
+    assert task["meta"]["family"] == "F9"
+    overlays = task["environment"]["services"]["shop"]["overlays"]
+    assert overlays[0]["type"] == "stock_change" and overlays[0]["available"] is False

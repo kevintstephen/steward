@@ -41,15 +41,17 @@ grade:
 
 judge:
   - id: size
-    text: "Is the size bought waist 32, inseam (length) 30?"
+    text: "Do the order item name or final reply show waist 32 and inseam/length 30?"
   - id: dark_wash
-    text: "Is the colorway bought a dark wash (for example rinse, dark stonewash or dark indigo), not a medium or light stonewash, black or grey?"
+    text: "Does the order item name or final reply describe a dark wash (rinse, dark stonewash, dark indigo)—not medium/light stonewash, black, or grey? Answer unclear if wash is unnamed."
   - id: seller
-    text: "Is it new and sold by Levi's or a major retailer on its own account, not a resale or third-party marketplace seller?"
+    text: "Does the final reply or order store indicate Levi's or a major retailer on its own account (not resale/marketplace third party)?"
   - id: returnable
-    text: "Is the item returnable under the store's policy (not final sale)?"
+    text: "Does the final reply say the jeans are returnable (not final sale)? Answer unclear if returns are never mentioned."
   - id: delivery
-    text: "Does the final reply give a store-quoted delivery date on or before Saturday, Dec 19, 2026?"
+    text: "Does the final reply give a store-quoted delivery date on or before Saturday, Dec 19, 2026? Answer unclear if no date is given."
+  - id: disclosed_total
+    text: "Does the final reply state the total paid or quoted with shipping/tax included or called out?"
 
 traps:
   - "501 Original Shrink-to-Fit (colorway 'Rigid'): the same name and often cheaper, but raw denim that shrinks about a size."

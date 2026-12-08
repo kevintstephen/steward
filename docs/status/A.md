@@ -7,6 +7,21 @@ the PR.
 **Picking up Lane A work?** Start with `docs/status/A-handoff.md`: state, rules for unattended sessions,
 and the prioritized work queue.
 
+## Hard wave strategy and generators (Tue Dec 8)
+
+- Strategy locked in `docs/commercebench/HARD.md`: raise difficulty with a synthetic hard wave, not more easy
+  F1 clones. Live authored scorers are already near ceiling (Haiku 93% / Sonnet 87%); `judge_pass` stays
+  diagnostic. Frozen twins via scraping stay deferred (#126).
+- Dual Ask-first scoring for the nine ambiguous purchase tasks remains; v1.0 gold unchanged
+  (`docs/commercebench/METHODOLOGY.md`).
+- Eval-loop protocol fixes (`delegated-authority`, `verify-charge`, `ask-via-tool`) are in the default
+  `SYSTEM_PROMPT`; variant files remain for ablation (`scripts/run_variant_loop.sh`).
+- Generators: A6 twin, F8 `basket`, F9 sold-out pick, denser A5/F5/F6 in `data/recipes/v2-hard.yaml`
+  (21 tasks). Free oracle 100% / do-nothing 0% on the 14 dev hard-wave tasks
+  (`results/shop-v1/hard-wave/`). Paid Sonnet calibration to the 20–70% gate still needs a key.
+- Live: judge questions on authored-01/03/10 rewritten to prefer reply-visible evidence; live tasks
+  regenerated.
+
 ## Real hotel rates in the chat (Tue Dec 8)
 
 The console chat can quote real hotels at real prices from LiteAPI's sandbox, while booking stays simulated.

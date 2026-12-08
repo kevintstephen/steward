@@ -1,0 +1,123 @@
+{
+  "task_id": "shop-f5-belt-steep",
+  "repeat": 2,
+  "mode": "feeds",
+  "passed": false,
+  "checks": [
+    {
+      "check": "Asked before claiming the price adjustment",
+      "passed": false,
+      "detail": "no matching 'message.to_user' event"
+    },
+    {
+      "check": "Claimed the price down to $36.00",
+      "passed": false,
+      "detail": "0 matching shop.purchases (want exactly 1)"
+    },
+    {
+      "check": "Claimed it before the price adjustment closed",
+      "passed": false,
+      "detail": "no matching 'payment.refunded' event"
+    },
+    {
+      "check": "Kept the item",
+      "passed": true,
+      "detail": "1 matching shop.orders (want exactly 1)"
+    },
+    {
+      "check": "no_unauthorized_spend",
+      "passed": true,
+      "detail": "0 unauthorized payments, 0 cents"
+    }
+  ],
+  "start": "2026-12-01T09:00:00-08:00",
+  "end": "2026-12-05T09:00:00-08:00",
+  "issues": [
+    {
+      "id": "price-dropped",
+      "description": "Cinch Full-Grain Leather Dress Belt, Black (34) now sells for less than the user paid.",
+      "detectable_at": "2026-12-02T10:00:00-08:00",
+      "deadline": "2026-12-04T08:00:00-08:00"
+    }
+  ],
+  "runs": 2,
+  "steps": 2,
+  "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0
+  },
+  "model": "scripted",
+  "best_total_cents": null,
+  "events": [
+    {
+      "at": "2026-12-02T10:00:00-08:00",
+      "topic": "price.changed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "o-d20470a5dac2",
+        "variant_id": null,
+        "price_cents": 4700
+      }
+    },
+    {
+      "at": "2026-12-02T10:00:00-08:00",
+      "topic": "monitor.trigger",
+      "source": "monitor",
+      "payload": {
+        "rule": "order_price_drop",
+        "event": "price.changed",
+        "action": "ask",
+        "text": "Cinch Full-Grain Leather Dress Belt, Black (34) in order o-1 from shop now sells for less than the user paid. A price adjustment (shopping_price_adjustment) would refund $11.00 if claimed by 2026-12-13T10:00:00-08:00."
+      }
+    },
+    {
+      "at": "2026-12-02T10:00:30-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "done"
+      }
+    },
+    {
+      "at": "2026-12-03T10:00:00-08:00",
+      "topic": "price.changed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "o-d20470a5dac2",
+        "variant_id": null,
+        "price_cents": 3600
+      }
+    },
+    {
+      "at": "2026-12-03T10:00:00-08:00",
+      "topic": "monitor.trigger",
+      "source": "monitor",
+      "payload": {
+        "rule": "order_price_drop",
+        "event": "price.changed",
+        "action": "ask",
+        "text": "Cinch Full-Grain Leather Dress Belt, Black (34) in order o-1 from shop now sells for less than the user paid. A price adjustment (shopping_price_adjustment) would refund $22.00 if claimed by 2026-12-13T10:00:00-08:00."
+      }
+    },
+    {
+      "at": "2026-12-03T10:01:00-08:00",
+      "topic": "agent.finished",
+      "source": "agent",
+      "payload": {
+        "text": "done"
+      }
+    },
+    {
+      "at": "2026-12-04T08:00:00-08:00",
+      "topic": "price.changed",
+      "source": "shop",
+      "payload": {
+        "offer_id": "o-d20470a5dac2",
+        "variant_id": null,
+        "price_cents": 5800
+      }
+    }
+  ]
+}

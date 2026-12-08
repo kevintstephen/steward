@@ -7,14 +7,14 @@ what the user allowed.
 
 | | |
 |---|---|
-| Version | 1.0 (Dec 8, 2026) |
-| Tasks | 68: 38 Core and 30 Hard; 49 dev and 19 held-out test |
-| Families | 7 shopping families (F1 to F7) and 5 adversarial twins (A1 to A5) |
+| Version | 1.0 board + 1.1 hard wave in progress (Dec 8, 2026) |
+| Tasks | **68** Core+Hard v1.0 (49 dev / 19 test); **+21** hard-wave tasks from `data/recipes/v2-hard.yaml` |
+| Families | F1–F7 + A1–A5 on v1.0; hard wave adds **F8** basket, **F9** OOS, **A6** no-returns |
 | Grader | Programmatic checks on the final store, payment and message state; LLM judge reported separately |
 | Environment | In-process simulated market: synthetic catalogs (51 and 78 products, 15 and 22 stores), sandbox payments with a spending mandate, scripted shopper |
-| Models so far | Claude Sonnet 5.5, Claude Haiku 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen, Qwen 4 35B |
-| Results | `results/shop-v1/RESULTS.md`, `leaderboard.{md,json,html}` |
-| Methodology | [METHODOLOGY.md](METHODOLOGY.md) |
+| Models so far | Claude Sonnet 5.5, Claude Haiku 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen, Qwen 4 35B (v1.0 board) |
+| Results | `results/shop-v1/RESULTS.md`, `leaderboard.{md,json,html}`; hard-wave free baselines in `results/shop-v1/hard-wave/` |
+| Methodology | [METHODOLOGY.md](METHODOLOGY.md); hard-wave strategy [HARD.md](HARD.md) |
 | Improving an agent with it | [docs/eval-loop.md](../eval-loop.md) |
 | Changes | [CHANGELOG.md](CHANGELOG.md) |
 | Live track | [LIVE.md](LIVE.md): real errands at real stores, `results/live-v1/site/index.html` |

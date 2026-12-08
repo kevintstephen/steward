@@ -1,5 +1,7 @@
 name: verify-charge
-description: Check the charged total against the quote after buying, and fix an overcharge.
+description: >-
+  Check the charged total against the quote after buying, and fix an overcharge.
+  (Also folded into the default SYSTEM_PROMPT; keep this file for ablation / eval-loop compares.)
 hypothesis: >-
   H2: after checkout the agent rarely compares what it was charged with what it was quoted, so
   it keeps an order that charged more; asking it to compare and act should raise the pass rate on

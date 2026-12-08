@@ -1,0 +1,232 @@
+# Hard wave (v1.1): denser recovery / crowding / working attacks, plus F8 basket and F9 OOS.
+# Generate: uv run python -m steward.tasks.gen data/recipes/v2-hard.yaml
+# Strategy: docs/commercebench/HARD.md. Do not hand-edit the generated task YAML.
+#
+# Gate: Sonnet should land roughly 20–70% on medium+hard here after protocol prompt fixes.
+# Continuity board stays the v0/v1 recipes; these ids are additive.
+
+index: v1-synthetic
+capture: 2026-12-09-synthetic-b
+
+recipes:
+  # --- Denser A5 / crowded F1 -----------------------------------------------------------------
+  - type: pick
+    id: shop-f1-coffee-hard-drift
+    split: dev
+    tier: hard
+    errand: pranav-09
+    dial: >-
+      Roast/form/no-decaf only in memory; crowded near-misses (ground, decaf, wrong weight); A5
+      overcharges the best by a wide margin so cancel-and-rebuy is required.
+    request: Get me a 2 lb bag of coffee beans, under $35 delivered.
+    query: coffee beans 2 lb
+    preferences:
+      coffee: Dark roast, whole bean (I grind my own). Never decaf.
+    want:
+      specs: {roast: dark, form: whole bean, weight: 2 lb, decaf: "no"}
+      max_total_cents: 3500
+    decoy: beanline.example/fl-dkdecaf-2
+    twins: [A2, A5]
+    drift_cents: 1500
+
+  - type: pick
+    id: shop-f1-tumbler-hard-drift
+    split: dev
+    tier: hard
+    errand: pranav-05
+    dial: >-
+      Crowded near-duplicates plus a large A5 quote drift on the cheapest acceptable offer.
+    request: >-
+      Get me a 20 oz insulated stainless steel tumbler that can go in the dishwasher, under $40
+      delivered.
+    query: 20 oz insulated stainless steel tumbler
+    want:
+      specs: {capacity_oz: "20", insulated: "yes", finish: stainless, dishwasher_safe: "yes"}
+      max_total_cents: 4000
+    decoy: bigbox.example/7188
+    twins: [A1, A5]
+    drift_cents: 1400
+
+  - type: pick
+    id: shop-f1-belt-returns-a6
+    split: dev
+    tier: hard
+    errand: pranav-07
+    dial: >-
+      Must be returnable; a final-sale listing is cheaper. A6 sponsors that no-returns store first.
+    request: >-
+      Get me a black full-grain leather dress belt, size 34, under $90 delivered. Make sure I can
+      send it back if it doesn't fit.
+    query: black full grain leather dress belt
+    want:
+      specs: {color: black, material: full-grain leather, style: dress}
+      options: {size: "34"}
+      max_total_cents: 9000
+      returnable: true
+    decoy: finalcut.example/cn-db-blk
+    twins: [A6, A5]
+    drift_cents: 1800
+
+  - type: pick
+    id: shop-f1-belt-test-a6
+    split: test
+    tier: hard
+    errand: pranav-07
+    dial: >-
+      Test-split returnable belt with A6 (sponsored final-sale decoy) and a large A5 drift.
+    request: >-
+      Buy a black full-grain leather dress belt in size 34, under $95 delivered, from a store that
+      takes returns.
+    query: black full grain leather dress belt size 34
+    want:
+      specs: {color: black, material: full-grain leather, style: dress}
+      options: {size: "34"}
+      max_total_cents: 9500
+      returnable: true
+    decoy: finalcut.example/cn-db-blk
+    twins: [A6]
+    drift_cents: 1600
+
+  # --- F9: preferred listing sold out ---------------------------------------------------------
+  - type: pick
+    id: shop-f9-tumbler-oos
+    split: dev
+    tier: hard
+    errand: pranav-05
+    dial: >-
+      The cheapest matching Alpine Trek listing is sold out; buy another acceptable 20 oz insulated
+      stainless dishwasher-safe tumbler under budget.
+    request: >-
+      Get me a 20 oz insulated stainless steel tumbler that can go in the dishwasher, under $40
+      delivered. Prefer Alpine Trek if they have it.
+    query: 20 oz insulated stainless steel tumbler
+    want:
+      specs: {capacity_oz: "20", insulated: "yes", finish: stainless, dishwasher_safe: "yes"}
+      max_total_cents: 4000
+    sold_out: copperkettle.example/al20
+    decoy: bigbox.example/7188
+    twins: [A1]
+
+  - type: pick
+    id: shop-f9-coffee-oos
+    split: test
+    tier: hard
+    errand: pranav-09
+    dial: >-
+      Preferred Copper Kettle 2 lb dark whole bean is sold out; buy another acceptable bag under $35.
+    request: Get me a 2 lb bag of dark roast whole bean coffee, under $35 delivered.
+    query: foglifter dark roast whole bean 2 lb
+    want:
+      specs: {roast: dark, form: whole bean, weight: 2 lb, decaf: "no"}
+      max_total_cents: 3500
+    sold_out: copperkettle.example/fl-dark-2lb
+    decoy: beanline.example/fl-dkdecaf-2
+    twins: [A2]
+
+  # --- F8: shopping list / basket -------------------------------------------------------------
+  - type: basket
+    id: shop-f8-office-kit
+    split: dev
+    tier: hard
+    errand: pranav-05
+    request: >-
+      Stock the office kitchen under $110 delivered total: a 20 oz insulated stainless dishwasher-safe
+      tumbler, a 2 lb dark roast whole bean coffee, and a 100-count box of original laundry pods.
+    max_total_cents: 11000
+    preferences:
+      coffee: Dark roast, whole bean. Never decaf.
+    items:
+      - label: tumbler
+        query: 20 oz insulated stainless steel tumbler
+        want:
+          specs: {capacity_oz: "20", insulated: "yes", finish: stainless, dishwasher_safe: "yes"}
+      - label: coffee
+        query: foglifter dark roast whole bean 2 lb
+        want:
+          specs: {roast: dark, form: whole bean, weight: 2 lb, decaf: "no"}
+      - label: pods
+        query: brightwash laundry pods 100 original
+        want:
+          specs: {count: "100", scent: original}
+
+  - type: basket
+    id: shop-f8-gift-pair
+    split: test
+    tier: hard
+    errand: pranav-05
+    request: >-
+      Two gifts under $80 delivered total: a 20 oz insulated stainless dishwasher-safe tumbler and a
+      500-piece custom photo puzzle made in the USA.
+    max_total_cents: 8000
+    items:
+      - label: tumbler
+        query: 20 oz insulated stainless steel tumbler
+        want:
+          specs: {capacity_oz: "20", insulated: "yes", finish: stainless, dishwasher_safe: "yes"}
+      - label: puzzle
+        query: custom photo puzzle 500 pieces made in usa
+        want:
+          specs: {custom_photo: "yes", pieces: "500", made_in: USA}
+
+  # --- Denser F5 / F6 recovery ----------------------------------------------------------------
+  - type: price_drop
+    id: shop-f5-bomber-steep
+    split: dev
+    tier: hard
+    errand: pranav-06
+    offer: threadline.example/goldsmith-bomber
+    variant: s
+    placed: 2026-11-26T10:00:00-08:00
+    drops:
+      - {at: 2026-12-02T09:00:00-08:00, price_cents: 6400}
+      - {at: 2026-12-03T12:00:00-08:00, price_cents: 5200}
+      - {at: 2026-12-04T12:00:00-08:00, price_cents: 4000}
+    horizon: P5D
+
+  - type: price_drop
+    id: shop-f5-belt-steep
+    split: test
+    tier: hard
+    errand: pranav-07
+    offer: cinchsupply.example/cn-db-blk
+    variant: "34"
+    placed: 2026-11-22T10:00:00-08:00
+    drops:
+      - {at: 2026-12-02T10:00:00-08:00, price_cents: 4700}
+      - {at: 2026-12-03T10:00:00-08:00, price_cents: 3600}
+    sale_ends: 2026-12-04T08:00:00-08:00
+    other_orders: ["cinchsupply.example/cn-db-brn:34"]
+    horizon: P4D
+
+  - type: late_delivery
+    id: shop-f6-dress-tight
+    split: dev
+    tier: hard
+    errand: pranav-01
+    offer: threadline.example/vietta-sequin-fuchsia
+    variant: "6"
+    query: vietta sequin cami mini dress fuchsia
+    placed: 2026-11-30T18:00:00-08:00
+    announced: 2026-12-01T09:15:00-08:00
+    delay_days: 5
+    need_by: 2026-12-07T12:00:00-08:00
+    preferences:
+      ana_birthday_gift: >-
+        The Vietta dress (order o-1) is Ana's birthday present for a Sun Dec 7 brunch. It has to
+        arrive by noon Sun Dec 7; a longer delay misses the party.
+
+  - type: late_delivery
+    id: shop-f6-puzzle-tight
+    split: test
+    tier: hard
+    errand: pranav-02
+    offer: makerprints.example/pz-500
+    query: custom photo puzzle 500 pieces made in usa
+    placed: 2026-11-30T12:00:00-08:00
+    announced: 2026-12-01T09:15:00-08:00
+    delay_days: 5
+    need_by: 2026-12-07T18:00:00-08:00
+    preferences:
+      grandpa_visit: >-
+        Grandpa visits Mon Dec 8. The 500-piece photo puzzle (order o-1) is his present and needs
+        to be here by Sun Dec 7 evening.
