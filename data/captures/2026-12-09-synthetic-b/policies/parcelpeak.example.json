@@ -1,0 +1,16 @@
+{
+  "policy": {
+    "returns": {
+      "return_shipping_cents": 599,
+      "window_days": 30
+    },
+    "shipping": {
+      "days_max": 5,
+      "days_min": 3,
+      "flat_cents": 899,
+      "free_over_cents": 4900
+    },
+    "store": "parcelpeak.example",
+    "verified_by": "synthetic"
+  }
+}

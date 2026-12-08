@@ -1,0 +1,14 @@
+{
+  "policy": {
+    "returns": {
+      "window_days": 30
+    },
+    "shipping": {
+      "days_max": 2,
+      "days_min": 1,
+      "flat_cents": 1299
+    },
+    "store": "swiftship.example",
+    "verified_by": "synthetic"
+  }
+}

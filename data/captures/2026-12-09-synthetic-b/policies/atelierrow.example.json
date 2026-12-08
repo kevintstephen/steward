@@ -1,0 +1,16 @@
+{
+  "policy": {
+    "price_adjustment_days": 14,
+    "returns": {
+      "window_days": 14
+    },
+    "shipping": {
+      "days_max": 3,
+      "days_min": 2,
+      "flat_cents": 695,
+      "free_over_cents": 10000
+    },
+    "store": "atelierrow.example",
+    "verified_by": "synthetic"
+  }
+}

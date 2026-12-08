@@ -1,0 +1,16 @@
+{
+  "policy": {
+    "returns": {
+      "return_shipping_cents": 7999,
+      "window_days": 30
+    },
+    "shipping": {
+      "days_max": 6,
+      "days_min": 4,
+      "flat_cents": 2999,
+      "free_over_cents": 40000
+    },
+    "store": "liftdepot.example",
+    "verified_by": "synthetic"
+  }
+}
