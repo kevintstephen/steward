@@ -32,7 +32,12 @@ def test_the_shop_benchmark_has_the_size_the_demo_quotes():
     core = [t for t in SHOP if _recipe(t) in ("v0-synthetic.yaml", "v1-synthetic.yaml")]
     by_split = {s: sum(t.split == s for t in core) for s in ("dev", "test")}
     assert by_split == {"dev": 49, "test": 19}  # 68 tasks, 49 dev and 19 test
-    assert {_recipe(t) for t in SHOP} <= {"v0-synthetic.yaml", "v1-synthetic.yaml", "v2-hard.yaml"}
+    assert {_recipe(t) for t in SHOP} <= {
+        "v0-synthetic.yaml",
+        "v1-synthetic.yaml",
+        "v2-hard.yaml",
+        "v2-f12.yaml",
+    }
 
 
 @pytest.mark.parametrize("task", SHOP, ids=lambda t: t.id)

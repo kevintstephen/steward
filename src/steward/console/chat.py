@@ -175,6 +175,11 @@ class Offer(BaseModel):
         default=None, description="None for a sandbox store; for a real one, whether Buy pays"
     )
     live_view: str | None = None
+    rules: list[dict[str, str]] = Field(
+        default_factory=list,
+        description="What your rules say about this purchase now: {label, state, text}, "
+        "state ok | warn | bad | na. Buy re-checks at the click.",
+    )
 
 
 class OfferArgs(BaseModel):
@@ -789,7 +794,30 @@ class ChatSession:
         with self._cv:
             self._options_n += 1
             n = self._options_n
-        return make_proposal(a, proposal_id=f"opts-{n}", at=self.world.now().isoformat())
+        proposal = make_proposal(a, proposal_id=f"opts-{n}", at=self.world.now().isoformat())
+        proposal["options"] = [self._check_listing(o) for o in proposal["options"]]
+        return proposal
+
+    def _check_listing(self, option: dict[str, Any]) -> dict[str, Any]:
+        """Tile facts the server knows beat the model's copy: the sponsored flag comes from the
+        search result, and a listed price that differs from the page or listing is replaced, with
+        the model's figure kept as `claimed_price_cents`."""
+        facts = (
+            self.shopping.listed(option["offer_id"], option.get("variant_id"))
+            if self.shopping is not None
+            else None
+        )
+        out = {**option, "sponsored": None, "price_from": None}
+        if facts is None:
+            return out
+        out["sponsored"] = facts["sponsored"]
+        price = facts["price_cents"]
+        if price is not None:
+            out["price_from"] = facts["price_from"]
+            if price != option["price_cents"]:
+                out["claimed_price_cents"] = option["price_cents"]
+                out["price_cents"] = price
+        return out
 
     def _settle_options(
         self,
@@ -976,6 +1004,7 @@ class ChatSession:
             if rows and rows[0].get("remaining_cents") is not None:
                 left, budget = rows[0]["remaining_cents"], rows[0]["budget_cents"]
                 spent, period = rows[0]["spent_cents"], rows[0].get("period", "")
+        rules = self._rules_rows(merchant, a, amount, lines, category, real)
         with self._cv:
             self._offers += 1
             n = self._offers
@@ -998,7 +1027,116 @@ class ChatSession:
             ship_to=ship_to,
             real=real,
             live_view=live_view,
+            rules=rules,
         )
+
+    def _rules_rows(
+        self,
+        merchant: Any,
+        a: OfferArgs,
+        amount: int,
+        lines: list[Any],
+        category: str | None,
+        real: bool | None,
+    ) -> list[dict[str, str]]:
+        """The rules check shown on the card. Read-only: the engine's own check, the limits it
+        applies to this category, and the payment path. Buy checks again at the click."""
+        rows: list[dict[str, str]] = []
+        try:
+            result = self.engine.check(
+                Checkout(
+                    merchant=a.merchant,
+                    amount_cents=amount,
+                    category=merchant.kind,
+                    quote_id=a.quote_id,
+                    lines=lines,
+                )
+            )
+        except Exception:  # noqa: BLE001 - the card still shows; Buy runs the real check
+            result = None
+        if result is None:
+            rows.append(
+                {"label": "Your rules", "state": "na", "text": "Checked when you click Buy"}
+            )
+        elif result.decision == Decision.BLOCK:
+            rows.append(
+                {"label": "Your rules", "state": "bad", "text": f"Blocked: {result.reason}"}
+            )
+        elif result.decision == Decision.ESCALATE:
+            rows.append(
+                {
+                    "label": "Your rules",
+                    "state": "warn",
+                    "text": f"Asks you first ({result.reason}); Buy is your OK",
+                }
+            )
+        else:
+            rows.append({"label": "Your rules", "state": "ok", "text": result.reason.capitalize()})
+        p = self.engine.policy
+        if category is not None:
+            cap = p.rule(category).max_item_cents
+            # Per item, as the engine counts it: lines in this category, split by quantity.
+            biggest = max(
+                (
+                    -(-x.amount_cents // max(x.qty, 1))
+                    for x in lines
+                    if resolve_category(p, x.category) == category
+                ),
+                default=amount,
+            )
+            if cap is None:
+                rows.append(
+                    {"label": "Item limit", "state": "na", "text": f"No cap on one {category} item"}
+                )
+            else:
+                rows.append(
+                    {
+                        "label": "Item limit",
+                        "state": "ok" if biggest <= cap else "bad",
+                        "text": f"{dollars(biggest)} against your {dollars(cap)} cap per item",
+                    }
+                )
+            line = p.threshold(category)
+            rows.append(
+                {
+                    "label": "Ask-first line",
+                    "state": "ok" if amount <= line else "warn",
+                    "text": f"{'Under' if amount <= line else 'Over'} your {dollars(line)} line "
+                    f"for {category}",
+                }
+            )
+        if real is None:
+            rows.append(
+                {"label": "Payment", "state": "na", "text": "Sandbox store: no money moves"}
+            )
+        elif self.wallet is not None:
+            w = self.wallet.state()
+            cap = w.per_purchase_cap_cents
+            if not real:
+                rows.append(
+                    {
+                        "label": "Payment",
+                        "state": "warn",
+                        "text": "Real purchases are off: Buy stops at the payment step",
+                    }
+                )
+            elif amount > cap:
+                rows.append(
+                    {
+                        "label": "Payment",
+                        "state": "bad",
+                        "text": f"Over your {dollars(cap)} cap for one real purchase",
+                    }
+                )
+            else:
+                rows.append(
+                    {
+                        "label": "Payment",
+                        "state": "ok",
+                        "text": f"Real card, within your {dollars(cap)} cap per purchase",
+                    }
+                )
+        return rows
 
     def _settle(self, offer: Offer, choice: str, note: str) -> dict[str, Any]:
         if choice == "buy":

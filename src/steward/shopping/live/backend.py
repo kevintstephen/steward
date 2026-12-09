@@ -20,7 +20,7 @@ breakdown); and the after-purchase calls refuse, since live orders are with the 
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Literal, NoReturn
+from typing import Any, Literal, NoReturn
 
 from pydantic import BaseModel, Field
 
@@ -216,6 +216,30 @@ class LiveBackend:
         product = self.pages.read(url)
         self._products[product.offer_id] = product
         return product
+
+    def listed(self, offer_id: str, variant_id: str | None = None) -> dict[str, Any] | None:
+        """What this conversation's search or page reads say about an offer, without fetching:
+        {"price_cents", "price_from": "page" | "search", "sponsored": bool | None, "store"},
+        or None for an offer it hasn't seen. A read store page beats the search listing."""
+        hit, product = self._hits.get(offer_id), self._products.get(offer_id)
+        if hit is None and product is None:
+            return None
+        price, price_from = None, None
+        if product is not None:
+            variants = product.variants
+            if variant_id is not None:
+                variants = [v for v in variants if v.variant_id == variant_id]
+            prices = {v.price_cents for v in variants}
+            if len(prices) == 1:
+                price, price_from = prices.pop(), "page"
+        if price is None and hit is not None:
+            price, price_from = hit.listing.price_cents, "search"
+        return {
+            "price_cents": price,
+            "price_from": price_from,
+            "sponsored": hit.listing.sponsored if hit is not None else None,
+            "store": hit.listing.store if hit is not None else product.store if product else "",
+        }
 
     def _store_link(self, hit: SearchHit) -> str:
         """The same store's link from Google's offers for the product, if Google has one: an

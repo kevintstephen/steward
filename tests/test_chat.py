@@ -702,3 +702,32 @@ def test_two_chats_cannot_both_spend_the_same_budget():
     wait(lambda: b.status == "idle")
     assert len(payments(a)) == 1 and payments(b) == []
     assert "clothing budget: $84.14 of $100.00" in tool_result(b, "not_bought")["reason"]
+
+
+def test_the_card_shows_what_your_rules_say_about_it():
+    chat = chat_with(BUY_STEPS)
+    chat.send("Buy me a jacket")
+    wait(lambda: chat.offer is not None)
+    rows = {r["label"]: r for r in chat.offer.rules}
+    assert list(rows) == ["Your rules", "Item limit", "Ask-first line", "Payment"]
+    assert rows["Your rules"]["state"] == "warn" and "$84.14" in rows["Your rules"]["text"]
+    assert rows["Item limit"]["state"] == "na"
+    assert rows["Ask-first line"] == {
+        "label": "Ask-first line",
+        "state": "warn",
+        "text": "Over your $50.00 line for clothing",
+    }
+    assert rows["Payment"]["state"] == "na"
+    assert topics(chat, "offer.")[0].payload["rules"] == chat.offer.rules  # replay shows it too
+
+
+def test_a_blocked_purchase_says_so_on_the_card_before_buy():
+    book = RulesBook(MemoryStore(), clock=lambda: NOW)
+    book.change({"kind": "set_category", "category": "clothing", "max_item_cents": 5_000})
+    chat = chat_with(BUY_STEPS, book=book)
+    chat.send("Buy me a jacket")
+    wait(lambda: chat.offer is not None)
+    rows = {r["label"]: r for r in chat.offer.rules}
+    assert rows["Your rules"]["state"] == "bad" and rows["Your rules"]["text"].startswith("Blocked")
+    assert rows["Item limit"]["state"] == "bad"
+    assert rows["Item limit"]["text"] == "$69.90 against your $50.00 cap per item"

@@ -282,3 +282,77 @@ def test_page_includes_compare_card_helpers():
     assert "function optionsCard" in page and "selectOption" in page
     assert "options.proposed" in page and "safeImage" in page
     assert "propose_options" in page
+
+
+# --- Server-side tile facts: sponsored flag and listed price ------------------------------------
+
+
+def test_listed_reports_search_then_page_facts_without_fetching(tmp_path):
+    from test_shopping_live import QUERY, live
+
+    backend, *_ = live(tmp_path)
+    assert backend.listed("of-never-seen") is None
+    listings = {x.store: x for x in backend.search(QUERY).listings}
+    ad, basics = listings["Trail Socks Co"].offer_id, listings["Basics"].offer_id
+    assert backend.listed(ad) == {
+        "price_cents": 3900,
+        "price_from": "search",
+        "sponsored": True,
+        "store": "Trail Socks Co",
+    }
+    assert backend.listed(basics)["price_cents"] == 1250
+    backend.product(basics)  # the page lists 41 and 42 at $18, 43 at $20
+    assert backend.listed(basics, "41")["price_cents"] == 1800
+    assert backend.listed(basics, "41")["price_from"] == "page"
+    assert backend.listed(basics)["price_from"] == "search"  # variants differ, so the listing
+
+
+def _tile(offer, option_id, merchant, price):
+    return {
+        "option_id": option_id,
+        "offer_id": offer,
+        "title": f"{merchant} socks",
+        "merchant": merchant,
+        "price_cents": price,
+        "attributes": ["navy"],
+    }
+
+
+def test_compare_tiles_take_sponsored_and_price_from_the_server(tmp_path):
+    from test_shopping_live import QUERY
+
+    propose = [
+        "propose_options",
+        {
+            "title": "Merino socks",
+            "options": [
+                _tile("$prev[0].listings[0].offer_id", "opt-1", "Trail Socks Co", 3500),
+                _tile("$prev[0].listings[2].offer_id", "opt-2", "Basics", 1250),
+                _tile("of-made-up", "opt-3", "Nowhere", 999),
+            ],
+        },
+    ]
+    c, _ = options_chat(tmp_path, steps=[[["shopping_search", {"query": QUERY}]], [propose], "?"])
+    c.send("merino socks")
+    wait(lambda: c.pending is not None and c.pending.get("kind") == "options")
+    ad, basics, unknown = c.pending["options"]
+    assert ad["sponsored"] is True and ad["price_cents"] == 3900
+    assert ad["claimed_price_cents"] == 3500 and ad["price_from"] == "search"
+    assert basics["sponsored"] is False and basics["price_cents"] == 1250
+    assert "claimed_price_cents" not in basics
+    assert unknown["sponsored"] is None and unknown["price_cents"] == 999
+    assert unknown["price_from"] is None
+    proposed = next(e.payload for e in c.world.bus.log if e.topic == "options.proposed")
+    assert proposed["options"][0]["claimed_price_cents"] == 3500  # the replay keeps both
+    c.select_option(c.pending["quote_id"], "opt-1")
+    wait(lambda: c.status == "idle")
+    assert tool_result(c, '"status": "selected"')["price_cents"] == 3900
+
+
+def test_page_renders_sponsored_badge_and_rules_check():
+    from pathlib import Path
+
+    page = (Path(__file__).resolve().parent.parent / "src/steward/console/index.html").read_text()
+    assert "o.sponsored === true" in page and '"Sponsored"' in page
+    assert "claimed_price_cents" in page
+    assert "function rulesCheck" in page and "rulesCheck(p.rules)" in page
