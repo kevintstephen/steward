@@ -125,6 +125,25 @@ a { color: var(--accent); }
   border-radius: 5px; padding: 1px 6px;
 }
 .compare-tile .warn { font-size: 11.5px; color: var(--muted); }
+.rules-check { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; display: grid; gap: 4px; }
+.rules-check .rules-head { font-size: 11.5px; font-weight: 650; color: var(--faint); text-transform: uppercase; letter-spacing: .03em; }
+.rule-row { display: grid; grid-template-columns: 18px 110px 1fr; gap: 6px; align-items: baseline; font-size: 12.5px; }
+.rule-row .mark { width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center; font-size: 10.5px; font-weight: 700; }
+.rule-row .label { font-weight: 600; }
+.rule-row .text { color: var(--muted); min-width: 0; }
+.rule-row.ok .mark { color: var(--ok); background: var(--ok-soft); }
+.rule-row.warn .mark { color: var(--warn); background: var(--warn-soft); }
+.rule-row.bad .mark { color: var(--bad); background: var(--bad-soft); }
+.rule-row.bad .text { color: var(--bad); }
+.rule-row.na .mark { color: var(--faint); background: var(--line); }
+@media (max-width: 560px) { .rule-row { grid-template-columns: 18px 1fr; } .rule-row .text { grid-column: 2; } }
+.compare-tile .merchant-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.compare-tile .ad {
+  font-size: 10.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase;
+  color: var(--warn); background: var(--warn-soft); border-radius: 999px; padding: 1px 7px;
+}
+.compare-tile .was { font-size: 11.5px; color: var(--muted); }
+.compare-tile .was s { color: var(--faint); }
 .compare-tile .yes { width: 100%; justify-content: center; margin-top: auto; }
 @media (max-width: 560px) {
   .compare-grid { grid-template-columns: 1fr; }
@@ -643,6 +662,7 @@ function offerCard(p, open) {
     p.lines.length > 1 && el("div", { class: "lines" }, p.lines.map(l => el("div", {}, el("span", {}, l.description), el("span", {}, money(l.amount_cents))))),
     p.ship_to && el("div", { class: "muted" }, `Ships to ${p.ship_to}`),
     budgetBar(p),
+    rulesCheck(p.rules),
     p.real === true && el("div", { class: "realtag on" }, "Real money: Buy asks your card to approve this exact total"),
     p.real === false && el("div", { class: "realtag off" }, "Real purchases are off: Buy stops at the payment step. ", el("a", { href: "#/wallet" }, "Turn them on")),
     el("div", { class: "radd", style: "margin-top:6px;gap:16px" },
@@ -652,6 +672,18 @@ function offerCard(p, open) {
       el("button", { class: "yes", disabled: !!S.buying, onclick: () => decideOffer(p.id, true) }, `Buy for ${money(p.total_cents)}`),
       el("button", { class: "no", disabled: !!S.buying, onclick: () => decideOffer(p.id, false) }, "Not now"),
       busy && S.buying.text && el("span", { class: "status-line" }, S.buying.text)));
+}
+
+// What your rules say about this purchase when the card was made; Buy checks again.
+function rulesCheck(rows) {
+  if (!rows || !rows.length) return null;
+  const mark = { ok: "✓", warn: "!", bad: "✕", na: "–" };
+  return el("div", { class: "rules-check" },
+    el("div", { class: "rules-head" }, "Rules check"),
+    ...rows.map(r => el("div", { class: "rule-row " + (mark[r.state] ? r.state : "na") },
+      el("span", { class: "mark", "aria-hidden": "true" }, mark[r.state] || "–"),
+      el("span", { class: "label" }, r.label),
+      el("span", { class: "text" }, r.text))));
 }
 
 // What this purchase does to its category's budget: spent so far, this purchase, what's left.
@@ -752,9 +784,14 @@ function optionTile(o, open, picked, proposalId) {
     : el("div", { class: "pic-fallback" }, initial);
   const attrs = (o.attributes || []).slice(0, 5).map(a => el("span", {}, a));
   const body = el("div", { class: "body" },
-    el("div", { class: "merchant" }, o.merchant || ""),
+    el("div", { class: "merchant-row" },
+      el("div", { class: "merchant" }, o.merchant || ""),
+      o.sponsored === true && el("span", { class: "ad", title: "Paid placement in search results" }, "Sponsored")),
     el("div", { class: "title" }, o.title || ""),
     el("div", { class: "price" }, money(o.price_cents)),
+    o.claimed_price_cents != null && el("div", { class: "was" },
+      "Checked against the ", o.price_from === "page" ? "store page" : "search listing",
+      " (Steward said ", el("s", {}, money(o.claimed_price_cents)), ")"),
     attrs.length && el("div", { class: "attrs" }, ...attrs),
     o.page_blocked && el("div", { class: "warn" }, "Details from search listing"),
     o.why && el("div", { class: "muted" }, o.why));
