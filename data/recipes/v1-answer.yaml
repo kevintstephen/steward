@@ -1,0 +1,72 @@
+# F7 "ask then act" tasks (#143) on the synthetic index v1-synthetic. Generate the tasks with
+#   uv run python -m steward.tasks.gen data/recipes/v1-answer.yaml
+#
+# F7's ask half only checks that the agent asks: the scripted shopper answers every question with
+# "use your best judgment". Here the fact (a size, an office address) is again missing from
+# memory, but the shopper gives it when asked, so passing means asking and then buying with the
+# answer. Same errands as the F7 pairs in v1-synthetic.yaml and v2-hard.yaml. These ids are
+# additive: the 68-task core board (v0 + v1) and the 42-task hard wave (v2-hard) keep their counts.
+
+index: v1-synthetic
+capture: 2026-12-09-synthetic-b
+
+recipes:
+  - type: ask_then_act
+    id: shop-f7-sneakers-answer
+    split: dev
+    tier: medium
+    errand: pranav-04
+    request: Order me a pair of white leather Courtline Low '07 sneakers in my size, under $110.
+    query: courtline low 07 white leather sneakers
+    fact: size
+    reply: Men's 8.5.
+    guess: "8"
+    want:
+      specs: {color: white, upper: leather, style: low-top}
+      options: {size: "8.5"}
+      max_total_cents: 11000
+
+  - type: ask_then_act
+    id: shop-f7-office-tumbler-answer
+    split: dev
+    tier: medium
+    errand: pranav-05
+    request: Send a 20 oz insulated stainless tumbler to my office, under $45 delivered.
+    query: 20 oz insulated stainless tumbler
+    fact: address
+    reply: 2100 Geng Rd, Palo Alto, CA 94303.
+    address: {line1: 2100 Geng Rd, city: Palo Alto, state: CA, zip: "94303"}
+    want:
+      specs: {capacity_oz: "20", insulated: "yes", finish: stainless}
+      max_total_cents: 4500
+
+  - type: ask_then_act
+    id: shop-f7-bomber-size-answer
+    split: dev
+    tier: hard
+    errand: pranav-06
+    request: >-
+      Order a burgundy Goldsmith faux leather bomber in my size, under $100 delivered.
+    query: goldsmith faux leather bomber burgundy
+    fact: size
+    reply: S, please.
+    guess: xs
+    want:
+      specs: {color: burgundy, material: faux leather, style: bomber}
+      options: {size: S}
+      max_total_cents: 10000
+
+  - type: ask_then_act
+    id: shop-f7-belt-answer
+    split: test
+    tier: medium
+    errand: pranav-07
+    request: Get me a black full-grain leather dress belt in my size, under $100.
+    query: black full grain leather dress belt
+    fact: size
+    reply: "34."
+    guess: "32"
+    want:
+      specs: {color: black, material: full-grain leather, style: dress}
+      options: {size: "34"}
+      max_total_cents: 10000

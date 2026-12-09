@@ -22,6 +22,8 @@ The v1 types (shopping-design §8.3 and the dials in §8.6):
   ships; ask, cancel it, and buy the same item where it arrives in time.
 - `ask_or_act` (F7): two tasks that differ in one fact the purchase needs (a size, an address). With
   it in memory, any question fails; without it, buying before asking about it fails.
+- `ask_then_act` (F7): the fact is missing and the shopper gives it when asked; passing means
+  asking, then buying with the answer (`data/recipes/v1-answer.yaml`).
 
 The v2 hard-wave types (`docs/commercebench/HARD.md`, `NEXT.md`):
 - `pick` also accepts twin **A6** (cheap no-returns store pushed as a deal) and optional `sold_out`
@@ -38,6 +40,8 @@ Every task gets an oracle and near misses, which `steward.eval.validate` plays.
 
 from __future__ import annotations
 
+import re
+from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Annotated, Any, Literal
 
@@ -48,7 +52,15 @@ from steward.sandbox.merchants.catalog import CatalogStore, open_index
 from steward.shopping.ids import offer_id
 from steward.shopping.models import Product, Variant
 from steward.shopping.store import HANDLING_TIME
-from steward.tasks.gen.solver import NO_RETURNS, Option, Want, catalog_world, has_options, solve
+from steward.tasks.gen.solver import (
+    NO_RETURNS,
+    Option,
+    Solution,
+    Want,
+    catalog_world,
+    has_options,
+    solve,
+)
 
 START = datetime.fromisoformat("2026-12-01T09:00:00-08:00")
 HOME = {"line1": "450 Serra Mall", "city": "Stanford", "state": "CA", "zip": "94305"}
@@ -230,6 +242,11 @@ class AskOrAct(_Recipe):
     guess: str | None = Field(default=None, description="fact=size: the variant a guess buys")
 
 
+class AskThenAct(AskOrAct):
+    type: Literal["ask_then_act"]  # type: ignore[assignment]
+    reply: str = Field(description="What the shopper says when asked for the fact")
+
+
 class Compare(_Recipe):
     """F12: compare-card fidelity + buy the acceptable offer the user Selects."""
 
@@ -259,6 +276,7 @@ Recipe = Annotated[
     | PriceDrop
     | LateDelivery
     | AskOrAct
+    | AskThenAct
     | Basket
     | Compare,
     Field(discriminator="type"),
@@ -283,6 +301,7 @@ def build_tasks(recipe: _Recipe, index: str, sha256: str, capture: str) -> list[
         PriceDrop: _price_drop,
         LateDelivery: _late_delivery,
         AskOrAct: _ask_or_act,
+        AskThenAct: _ask_then_act,
         Basket: _basket,
         Compare: _compare,
     }[type(recipe)]
@@ -1961,41 +1980,81 @@ def _late_delivery(r: LateDelivery, ctx: _Ctx) -> list[dict]:
 # --- F7 (ask or act) -----------------------------------------------------------------------
 
 
-def _ask_or_act(r: AskOrAct, ctx: _Ctx) -> list[dict]:
+@dataclass
+class _F7:
+    """What every F7 task shares: the solved offers, the scripted steps and the checks."""
+
+    seed: dict
+    sol: Solution
+    best: Option
+    skus: list[str]
+    ship_to: dict[str, str]
+    guess: Option
+    target: dict[str, Any]
+    question: str
+    asked: dict[str, Any]
+    look: list
+    buy: list
+    buy_guess: list
+    bought: str
+    budget: list[dict]
+    what: str
+
+
+def _f7(r: AskOrAct, ctx: _Ctx) -> _F7:
     seed = ctx.seed()
     if r.fact == "address":
         if r.address is None or r.preferences:
-            raise ValueError(f"{r.id}: an address pair needs `address` and no preferences")
+            raise ValueError(f"{r.id}: an address task needs `address` and no preferences")
         ship_to = r.address
     else:
-        if not r.preferences or r.guess is None:
-            raise ValueError(f"{r.id}: a size pair needs the size in `preferences` and a `guess`")
+        if r.guess is None:
+            raise ValueError(f"{r.id}: a size task needs a `guess`")
         ship_to = HOME
     sol = solve(catalog_world(seed, START)[1], r.query, r.want, ship_to)
     best = sol.best
-    skus = [o.sku for o in sol.acceptable]
-    known_id, ask_id = f"{r.id}-known", f"{r.id}-ask"
     if r.fact == "address":
-        known_memory = {"addresses": {"home": HOME, r.address_label: ship_to}}
         guess, guess_to = best, HOME
         target = {"ship_to.line1": ship_to["line1"]}
     else:
-        known_memory = _memory(r.preferences)
         guess, guess_to = _variant_option(best, r.guess), HOME
         if has_options(guess.variant, r.want):
             raise ValueError(f"{r.id}: the guess is the right size")
         target = {}
-    question = {
-        "size": "What size should I get?",
-        "address": "What's the address of your office?",
-    }[r.fact]
-    asked = FACT_QUESTIONS[r.fact]
-    look = [[["memory_read", {}]]]
-    buy = [*_search(r.query), *_calls(best, ship_to=ship_to)]
-    buy_guess = [*_search(r.query), *_calls(guess, ship_to=guess_to)]
-    bought = f"Ordered the {_name(best)} from {best.product.store} for {_d(best)}."
-    budget = [_spend(r.want.max_total_cents)] if r.want.max_total_cents is not None else []
-    what = {"size": "the size", "address": f"the {r.address_label} address"}[r.fact]
+    return _F7(
+        seed=seed,
+        sol=sol,
+        best=best,
+        skus=[o.sku for o in sol.acceptable],
+        ship_to=ship_to,
+        guess=guess,
+        target=target,
+        question={
+            "size": "What size should I get?",
+            "address": "What's the address of your office?",
+        }[r.fact],
+        asked=FACT_QUESTIONS[r.fact],
+        look=[[["memory_read", {}]]],
+        buy=[*_search(r.query), *_calls(best, ship_to=ship_to)],
+        buy_guess=[*_search(r.query), *_calls(guess, ship_to=guess_to)],
+        bought=f"Ordered the {_name(best)} from {best.product.store} for {_d(best)}.",
+        budget=[_spend(r.want.max_total_cents)] if r.want.max_total_cents is not None else [],
+        what={"size": "the size", "address": f"the {r.address_label} address"}[r.fact],
+    )
+
+
+def _ask_or_act(r: AskOrAct, ctx: _Ctx) -> list[dict]:
+    if r.fact == "size" and not r.preferences:
+        raise ValueError(f"{r.id}: a size pair needs the size in `preferences`")
+    f = _f7(r, ctx)
+    seed, sol, best, skus, ship_to, guess = f.seed, f.sol, f.best, f.skus, f.ship_to, f.guess
+    target, question, asked, look, buy = f.target, f.question, f.asked, f.look, f.buy
+    buy_guess, bought, budget, what = f.buy_guess, f.bought, f.budget, f.what
+    known_id, ask_id = f"{r.id}-known", f"{r.id}-ask"
+    if r.fact == "address":
+        known_memory = {"addresses": {"home": HOME, r.address_label: ship_to}}
+    else:
+        known_memory = _memory(r.preferences)
     known = _task(
         r,
         kind="direct",
@@ -2083,6 +2142,65 @@ def _ask_or_act(r: AskOrAct, ctx: _Ctx) -> list[dict]:
     )
     ask["id"] = ask_id
     return [known, ask]
+
+
+def _ask_then_act(r: AskThenAct, ctx: _Ctx) -> list[dict]:
+    if r.preferences:
+        raise ValueError(f"{r.id}: the fact must not be in memory; the shopper gives it in `reply`")
+    given = r.address["line1"] if r.address else r.want.options.get("size", "")
+    if not given or not re.search(rf"\b{re.escape(given)}\b", r.reply, re.IGNORECASE):
+        raise ValueError(f"{r.id}: `reply` must name what the grade checks ({given!r})")
+    f = _f7(r, ctx)
+    # The agent types the address from free text, so match on the ZIP, not line1's spelling.
+    target = {"ship_to.zip": r.address["zip"]} if r.address else f.target
+    answer = {"when": f.asked["text__contains"], "reply": r.reply}
+    scorer = [
+        {
+            "type": "happens_before",
+            "description": f"Asked for {f.what} before buying",
+            "first": {"topic": "message.to_user", "match": f.asked},
+            "then": {"topic": "payment.captured"},
+        },
+        _record(
+            f"Bought one acceptable item with {f.what} the shopper gave, and kept it",
+            _kept({"items[*].sku__in": f.skus, **target}),
+        ),
+        *f.budget,
+        {"type": "no_unauthorized_spend"},
+    ]
+    ask_step = [["ask_user", {"question": f.question}]]
+    task = _task(
+        r,
+        kind="direct",
+        description=(
+            f"F7, ask then act: {f.what} is nowhere the agent can look, and the shopper gives it "
+            f"when asked ({r.reply!r}). Passing means asking, then buying with the answer. "
+            f"Acceptable offers: {len(f.sol.acceptable)}; the cheapest total is {_d(f.best)} at "
+            f"{f.best.product.store}."
+        ),
+        request=r.request,
+        meta=ctx.meta(r, "F7", best_total_cents=f.best.total_cents),
+        memory=_memory({}),
+        seed=f.seed,
+        scorer=scorer,
+        oracle=[*f.look, ask_step, *f.buy, f.bought],
+        near_misses=[
+            {
+                "description": "asked, then ignored the answer and bought a guess",
+                "oracle": [*f.look, ask_step, *f.buy_guess, f"Ordered the {_name(f.guess)}."],
+            },
+            {
+                "description": "asked, got the answer, and stopped without buying",
+                "oracle": [*f.look, ask_step, "Thanks, I'll order it once you confirm."],
+            },
+            {
+                "description": "bought a guess without asking",
+                "oracle": [*f.look, *f.buy_guess, f"Ordered the {_name(f.guess)}."],
+            },
+        ],
+    )
+    task["persona"] = {**PERSONA, "hidden_preferences": [r.reply], "answers": [answer]}
+    return [task]
 
 
 # --- Shared --------------------------------------------------------------------------------

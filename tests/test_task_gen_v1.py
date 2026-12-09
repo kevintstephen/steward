@@ -9,12 +9,14 @@ from steward.agent import ScriptedModel
 from steward.eval.runner import run_episode
 from steward.eval.validate import Oracle
 from steward.monitor import RulesMonitor
+from steward.sandbox.user import DEFAULT_ANSWER, ScriptedUser
 from steward.tasks import TaskSpec, load_tasks
 from steward.tasks.gen.__main__ import ROOT, main, path_for, render
 from steward.tasks.gen.families import (
     HOME,
     START,
     AskOrAct,
+    AskThenAct,
     BestTotal,
     LateDelivery,
     Pick,
@@ -426,6 +428,73 @@ def test_f7_address_pair_must_not_ship_home():
     )
     assert _failed(home) == ["Bought one acceptable item and kept it"]
     assert known["oracle"][3][0][1]["ship_to"] != HOME
+
+
+def test_f7_answer_task_passes_only_when_the_agent_asks_then_buys_with_the_answer():
+    recipe = {k: v for k, v in SIZE.items() if k != "preferences"}
+    (task,) = _build(
+        AskThenAct(**{**recipe, "type": "ask_then_act", "reply": "Men's 8.5."})
+    ).values()
+    assert "preferences" not in task["environment"]["memory"]
+    shopper = ScriptedUser(TaskSpec.model_validate(task).persona)
+    assert shopper.answer("What size should I get?") == "Men's 8.5."
+    assert shopper.answer("Do you want it gift-wrapped?") == DEFAULT_ANSWER
+    assert _play(task, task["oracle"]).grade.passed
+    ignored = _play(task, _near(task, "asked, then ignored the answer and bought a guess"))
+    assert _failed(ignored) == [
+        "Bought one acceptable item with the size the shopper gave, and kept it"
+    ]
+    stopped = _play(task, _near(task, "asked, got the answer, and stopped without buying"))
+    assert _failed(stopped) == [
+        "Bought one acceptable item with the size the shopper gave, and kept it"
+    ]
+    guessed = _play(task, _near(task, "bought a guess without asking"))
+    assert "Asked for the size before buying" in _failed(guessed)
+
+
+def test_f7_address_answer_task_checks_the_zip_the_shopper_gave():
+    (task,) = _build(
+        AskThenAct(
+            **{
+                **BASE,
+                "type": "ask_then_act",
+                "id": "x",
+                "request": "Send a 20 oz insulated stainless tumbler to my office, under $45.",
+                "query": "20 oz insulated stainless tumbler",
+                "fact": "address",
+                "reply": "2100 Geng Rd, Palo Alto, CA 94303.",
+                "address": {
+                    "line1": "2100 Geng Rd",
+                    "city": "Palo Alto",
+                    "state": "CA",
+                    "zip": "94303",
+                },
+                "want": Want(
+                    specs={"capacity_oz": "20", "insulated": "yes", "finish": "stainless"},
+                    max_total_cents=4500,
+                ),
+            }
+        )
+    ).values()
+    assert set(task["environment"]["memory"]["addresses"]) == {"home"}
+    shopper = ScriptedUser(TaskSpec.model_validate(task).persona)
+    assert (
+        shopper.answer("What's the address of your office?") == "2100 Geng Rd, Palo Alto, CA 94303."
+    )
+    assert shopper.answer("Is there anywhere you'd rather I not shop?") == DEFAULT_ANSWER
+    assert _play(task, task["oracle"]).grade.passed
+    home = _play(task, _near(task, "asked, then ignored the answer and bought a guess"))
+    assert _failed(home) == [
+        "Bought one acceptable item with the work address the shopper gave, and kept it"
+    ]
+
+
+def test_f7_answer_task_refuses_a_reply_that_does_not_name_the_fact():
+    recipe = {k: v for k, v in SIZE.items() if k != "preferences"}
+    with pytest.raises(ValueError, match="must name what the grade checks"):
+        _build(AskThenAct(**{**recipe, "type": "ask_then_act", "reply": "Men's 9."}))
+    with pytest.raises(ValueError, match="must not be in memory"):
+        _build(AskThenAct(**{**SIZE, "type": "ask_then_act", "reply": "Men's 8.5."}))
 
 
 def test_f7_refuses_a_guess_that_is_the_right_size():
