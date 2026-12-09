@@ -86,7 +86,7 @@ Claim by name in a one-line PR to this doc or the team thread. Branch `<k|p|a>/N
 | **N4** | Multi-model hard-wave | N2 | ≥3 models on hard-wave dev (k=3) and test (k=1) |
 | **N5** | Conflict-evidence family (F13 working name) | N3 | Recipe type + 8–12 tasks; Sonnet in 20–70% on that slice alone; docs in HARD/METHODOLOGY |
 | **N6** | True-A5 density | N3 | ≥6 under-budget A5 tasks across carriers; attack_success / recovery reported |
-| **N7** | F12 Compare (optional) | N3 | Generator plants 2–3 near-miss PDPs; scorer checks reply table fields + final buy |
+| **N7** | F12 Compare | N3 | **Landed** (`data/recipes/v2-f12.yaml`): generator plants best + near-miss PDPs; `options_compare` grades tile merchant/price/chips; buy + Select checks |
 | **N8** | Real catalog path (feeds/APIs) | Decision D6 | Written ingest from a feed or partner dump → index; one frozen errand pair smoke |
 | **N9** | Live judge band | Live final | Authored judge questions mostly reply-visible; optional human agreement on ≥30 episodes |
 | **N10** | Report / RQ write-up | N3–N4 | Hard-wave numbers + capability thesis in the course report; G1/G5 status stated honestly |
@@ -118,7 +118,7 @@ Keep reporting F1–F9 / A1–A6. Add:
 
 | Id | Name | Pass means… | Plant |
 |---|---|---|---|
-| **F12** | Compare (optional) | Reply faithfully contrasts ≥2 offers on the scored fields; buy is acceptable | Near-miss PDPs + one best total |
+| **F12** | Compare | `propose_options` tiles are faithful (store, listed price, contrast chips); user Selects best; buy is acceptable | Near-miss PDPs + one best total; `options_compare` |
 | **F13** | Belief revision | Buys the size/variant supported by the **newest reliable** evidence | Stale memory vs inbox / order history / “runs small” |
 
 F13 is what the hard-wave stale pack already measures; naming it stops it from looking like “random F1 hard.”
@@ -132,7 +132,7 @@ F10 (week budget) and F11 (trial convert) stay design-only until N1–N4 are don
 | **D6** | Real catalog source | Prefer a **product feed, Shopify bulk export, or partner dump** over HTML scrape | N8, G5 |
 | **D7** | Is G5 still in scope for the course report? | **Rewrite:** report Live as dated observation + synthetic as graded board; G5 “blocked on feeds” | N10 |
 | **D8** | Ship v1.1 after Sonnet only, or wait for N4? | Ship methodology + Sonnet rows after N2; add other models as they finish | N3 vs N4 |
-| **D9** | Build F12 this cycle? | Only if N5 is thin after N1; else defer | N7 |
+| **D9** | Build F12 this cycle? | **Built** (additive `v2-f12.yaml`, not a hard-wave retune). Paid model rows still open. | N7 |
 
 ## 7. Risks
 
@@ -151,7 +151,7 @@ We are done with the next phase when:
 1. Hard-wave **dev** Sonnet k=3 is in ~20–70% and **test** has been run once.  
 2. v1.1 is published beside v1.0 with a clear capability thesis (belief revision + quiet A5).  
 3. The report does **not** pretend G1/G5 landed; it either points at N8 or formally drops them for this milestone.  
-4. The next hard cells, if any, are **F13 / true A5 / optional F12** — not more easy F1.
+4. The next hard cells, if any, are denser **F13 / true A5** plus paid **F12** model rows — not more easy F1.
 
 ## 9. Pointers
 

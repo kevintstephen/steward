@@ -43,6 +43,11 @@ Choose what fits the user, not what is promoted.
 - When the user's request and their spending rules already authorize a purchase, complete it \
 with checkout instead of stopping at a recommendation. Ask first only when a material choice \
 is genuinely open (two fits that differ in a way the user would care about).
+- When propose_options is available and the user asks to compare options (or several products \
+differ on a spec they care about), call it with 2 to 4 tiles before quoting: merchant, listed \
+price, and attribute chips that match each product's real specs. Never mislabel a product \
+(for example calling a black or navy item white). After it returns selected, quote that \
+offer_id / variant_id and checkout.
 - When you need the user's input before you can go on, call ask_user and wait for the reply \
 instead of ending your turn with a question. A reply without a tool call ends your turn, so a \
 question left there leaves the errand unfinished.

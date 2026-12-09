@@ -63,17 +63,37 @@ class SimulatedUser(Protocol):
 
     def answer(self, question: str) -> str: ...
 
+    def choose_option(self, options: list[dict[str, Any]]) -> str | None: ...
+
 
 class ScriptedUser:
-    def __init__(self, persona: Persona, default_answer: str | None = None) -> None:
+    def __init__(
+        self,
+        persona: Persona,
+        default_answer: str | None = None,
+        select_offer_id: str | None = None,
+    ) -> None:
         self.persona = persona
         self.default_answer = default_answer or DEFAULT_ANSWER
+        # F12: when set, Select the tile with this offer_id (decline if it isn't on the card).
+        self.select_offer_id = select_offer_id
 
     def approve(self, request: ApprovalRequest) -> bool:
         return self.persona.approves_escalations
 
     def answer(self, question: str) -> str:
         return self.default_answer
+
+    def choose_option(self, options: list[dict[str, Any]]) -> str | None:
+        """Return an `option_id` to Select, or None to decline the compare card."""
+        if not options:
+            return None
+        if self.select_offer_id:
+            for o in options:
+                if o.get("offer_id") == self.select_offer_id:
+                    return str(o["option_id"])
+            return None
+        return str(options[0]["option_id"])
 
 
 @dataclass
@@ -110,6 +130,10 @@ class LLMUser:
 
     def approve(self, request: ApprovalRequest) -> bool:
         return self.persona.approves_escalations
+
+    def choose_option(self, options: list[dict[str, Any]]) -> str | None:
+        """Pick the first tile; LLMUser does not see hidden gold offer ids."""
+        return str(options[0]["option_id"]) if options else None
 
     def answer(self, question: str) -> str:
         messages = [*self._history, {"role": "user", "content": question}]

@@ -241,7 +241,12 @@ def build_toolbox(
     if len(shops) > 1:
         raise ValueError(f"one shopping service per world, not {[s.name for s in shops]}")
     if shops:
-        tools += shopping_tools(shops[0], shops[0].post_purchase)  # type: ignore[arg-type]
+        choose = getattr(user, "choose_option", None)
+        tools += shopping_tools(
+            shops[0],
+            shops[0].post_purchase,  # type: ignore[arg-type]
+            choose_option=choose if callable(choose) else None,
+        )
 
     calendars = _of_kind(world, Calendar)
     if calendars:

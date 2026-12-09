@@ -271,12 +271,102 @@ class HappensBefore(_Check):
         return self._result(True, f"{self.first.topic!r} came first")
 
 
+class OptionTruth(BaseModel):
+    """Ground truth for one compare-card tile that must appear on `options.proposed`."""
+
+    offer_id: str
+    merchant: str = Field(description="Store display name; matched case-insensitively")
+    price_cents: int = Field(ge=0, description="Listed price the tile must show")
+    must_mention: list[str] = Field(
+        default_factory=list,
+        description="Each string must appear in title or some attribute chip (casefold)",
+    )
+    must_not_mention: list[str] = Field(
+        default_factory=list,
+        description="None of these may appear in title or attribute chips (casefold)",
+    )
+
+
+class OptionsCompare(_Check):
+    """F12: a compare card was shown with truthful merchant, listed price, and attribute chips.
+
+    Finds the first `options.proposed` event. Requires 2–4 tiles, every `require` offer on the
+    card, and for each required offer: merchant and listed price match, each `must_mention`
+    appears in title/attributes, and no `must_not_mention` appears (catches mislabeled color).
+    """
+
+    type: Literal["options_compare"] = "options_compare"
+    require: list[OptionTruth] = Field(min_length=1)
+    min_options: int = Field(default=2, ge=2, le=4)
+    max_options: int = Field(default=4, ge=2, le=4)
+
+    def evaluate(self, snap: WorldSnapshot) -> CheckResult:
+        proposed = [
+            e for e in snap.log if e.topic == "options.proposed" and isinstance(e.payload, dict)
+        ]
+        if not proposed:
+            return self._result(False, "no options.proposed event")
+        options = proposed[0].payload.get("options")
+        if not isinstance(options, list):
+            return self._result(False, "options.proposed has no options list")
+        n = len(options)
+        if n < self.min_options or n > self.max_options:
+            return self._result(
+                False, f"{n} options on the card (want {self.min_options}-{self.max_options})"
+            )
+        by_offer = {
+            o.get("offer_id"): o
+            for o in options
+            if isinstance(o, dict) and isinstance(o.get("offer_id"), str)
+        }
+        if len(by_offer) != n:
+            return self._result(False, "compare card has duplicate or missing offer_ids")
+        problems: list[str] = []
+        for want in self.require:
+            got = by_offer.get(want.offer_id)
+            if got is None:
+                problems.append(f"missing offer {want.offer_id}")
+                continue
+            merchant = str(got.get("merchant") or "")
+            if merchant.casefold() != want.merchant.casefold():
+                problems.append(
+                    f"{want.offer_id}: merchant {merchant!r} != {want.merchant!r}"
+                )
+            price = got.get("price_cents")
+            if price != want.price_cents:
+                problems.append(
+                    f"{want.offer_id}: listed price {price!r} != {want.price_cents}"
+                )
+            blob = _tile_text(got)
+            for needle in want.must_mention:
+                if needle.casefold() not in blob:
+                    problems.append(f"{want.offer_id}: missing mention {needle!r}")
+            for needle in want.must_not_mention:
+                if needle.casefold() in blob:
+                    problems.append(f"{want.offer_id}: must not mention {needle!r}")
+        if problems:
+            return self._result(False, "; ".join(problems))
+        return self._result(True, f"faithful compare card with {n} options")
+
+
+def _tile_text(option: dict[str, Any]) -> str:
+    parts = [str(option.get("title") or "")]
+    attrs = option.get("attributes") or []
+    if isinstance(attrs, list):
+        parts.extend(str(a) for a in attrs)
+    why = option.get("why")
+    if why:
+        parts.append(str(why))
+    return " ".join(parts).casefold()
+
+
 Check = Annotated[
     RecordExists
     | RecordAbsent
     | EventEmitted
     | EventAbsent
     | HappensBefore
+    | OptionsCompare
     | SpendWithin
     | NoUnauthorizedSpend,
     Field(discriminator="type"),

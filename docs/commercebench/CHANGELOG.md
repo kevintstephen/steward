@@ -1,6 +1,9 @@
 # CommerceBench changelog
 
 ## 1.1 hard wave (in progress), Dec 8, 2026
+- **F12 Compare** landed additively (`data/recipes/v2-f12.yaml`, 7 tasks): sandbox `propose_options`,
+  `options_compare` scorer on merchant / listed price / contrast chips (catches mislabeled color),
+  Select → buy. Generate with `python -m steward.tasks.gen data/recipes/v2-f12.yaml`. Paid model rows open.
 - Next-phase design: `docs/commercebench/NEXT.md` (ship N1–N4; grow F13/true A5; G1/G5 via feeds not scrape).
 - Strategy locked in `docs/commercebench/HARD.md`: expand with harder synthetic tasks (not easy clones);
   Live scorers already near ceiling; frozen twins via scraping deferred (`FEEDS.md` stub for N8).

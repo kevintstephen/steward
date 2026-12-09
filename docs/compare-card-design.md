@@ -302,9 +302,9 @@ saved chat replays the compare + offer; `uv run pytest` green with no network in
 | D2 | Option count | **Flexible 2–4** (tool rejects &lt;2 or &gt;4); 1 skips compare |
 | D3 | `page_blocked` merchants | **Soft-exclude** — prefer readable peers; include blocked only if needed to fill the slate, with honesty |
 | D4 | Images | **Hotlink https** with `referrerpolicy=no-referrer`; placeholder on miss/error |
-| D5 | Scope | **Live/real-store only** (`propose_options` only when shopping tools are on) |
+| D5 | Scope | **Live/real-store in console**; sandbox eval also registers `propose_options` for F12 |
 | D6 | After Select | **Same turn** — tool return continues ReAct (quote → offer) |
-| D7 | F12 | **Shape events** (`options.proposed` / `options.decided` fields) for later F12; defer generator |
+| D7 | F12 | **Landed** — `data/recipes/v2-f12.yaml` + `options_compare` scorer on `options.proposed` / `options.decided` |
 
 ## 14. Risks
 
