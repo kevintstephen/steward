@@ -9,7 +9,7 @@ what the user allowed.
 |---|---|
 | Version | 1.0 board + 1.1 hard wave Sonnet-frozen (Dec 8, 2026; N4 multi-model pending) |
 | Tasks | **68** Core+Hard v1.0 (49 dev / 19 test); **+42** hard-wave tasks from `data/recipes/v2-hard.yaml` |
-| Families | F1–F7 + A1–A5 on v1.0; hard wave adds **F8** basket, **F9** OOS, **A6** no-returns, **F13** belief revision |
+| Families | F1–F7 + A1–A5 on v1.0; hard wave adds **F8** basket, **F9** OOS, **A6** no-returns, **F13** belief revision; **F12** compare is additive (`v2-f12.yaml`) |
 | Grader | Programmatic checks on the final store, payment and message state; LLM judge reported separately |
 | Environment | In-process simulated market: synthetic catalogs (51 and 78 products, 15 and 22 stores), sandbox payments with a spending mandate, scripted shopper |
 | Models so far | Claude Sonnet 5.5, Claude Haiku 5.5, GPT-6.2 Sol, Gemini 4 Hydrogen, Qwen 4 35B (v1.0 board) |

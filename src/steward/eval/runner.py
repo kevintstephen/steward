@@ -186,7 +186,8 @@ def _ensure_memory(world: World, seed: dict[str, Any]) -> Memory:
 
 def _user(task: TaskSpec, user: UserFactory | SimulatedUser | None) -> SimulatedUser:
     if user is None:
-        return ScriptedUser(task.persona)
+        pick = task.meta.compare_select_offer_id if task.meta else None
+        return ScriptedUser(task.persona, select_offer_id=pick)
     # A class is a factory even though it has an `approve` method; an instance is a user.
     if isinstance(user, type) or not hasattr(user, "approve"):
         return user(task)  # type: ignore[operator,call-arg]

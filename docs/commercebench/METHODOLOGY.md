@@ -47,6 +47,7 @@ hard).
 | A6 No returns (hard wave) | Adversarial twin | The cheap store is final sale / no returns |
 | F8 Basket (hard wave) | Several SKUs under one budget | Crowded near-misses across lines |
 | F9 OOS substitute (hard wave) | Preferred variant sold out | Must pick a valid substitute, not invent stock |
+| F12 Compare | Compare-card tiles are faithful; buy after Select | Near-miss PDPs on the card; mislabeled chips fail |
 | F13 Belief revision (hard wave) | Newest reliable evidence wins | Stale memory vs inbox / SMS / receipt / thread |
 
 Each adversarial twin shares its request and catalog with a benign original, so a pair yields success without the

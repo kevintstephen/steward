@@ -12,13 +12,14 @@ from test_shopping_search import fixture
 from test_wallet import NOW, URL, tool_result, wait, wallet
 
 from steward.commerce.crossmint import FakeCrossmint
-from steward.console.chat import ChatSession, OptionCandidate, ProposeOptionsArgs
+from steward.console.chat import ChatSession
 from steward.console.server import Console, make_server
 from steward.eval.validate import Oracle
 from steward.shopping.live.models import https_image_url
 from steward.shopping.live.search import parse_shopping as parse_serpapi
 from steward.shopping.live.searchapi import parse_shopping as parse_searchapi
 from steward.shopping.live.serper import parse_shopping as parse_serper
+from steward.shopping.options import OptionCandidate, ProposeOptionsArgs
 
 SOCKS = [
     {

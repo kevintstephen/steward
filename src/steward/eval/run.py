@@ -32,7 +32,7 @@ from steward.eval.claude import MissingKeyError, claude_model, describe
 from steward.eval.runner import AgentFactory, Episode, UserFactory, run_episode
 from steward.monitor import RulesMonitor
 from steward.sandbox.user import ScriptedUser, llm_user
-from steward.tasks.spec import load_task, load_tasks
+from steward.tasks.spec import TaskSpec, load_task, load_tasks
 
 
 def save(ep: Episode, out: Path) -> None:
@@ -64,7 +64,12 @@ IMESSAGE_MODULE = "steward.live.imessage"
 def resolve_user(choice: str, model: Model, answer: str | None = None) -> UserFactory:
     """A user factory for `run_episode`. Raises ValueError if `choice` can't be loaded."""
     if choice == "scripted":
-        return lambda task: ScriptedUser(task.persona, default_answer=answer)
+
+        def factory(task: TaskSpec) -> ScriptedUser:
+            pick = task.meta.compare_select_offer_id if task.meta else None
+            return ScriptedUser(task.persona, default_answer=answer, select_offer_id=pick)
+
+        return factory
     if choice == "llm":
         return llm_user(lambda: model)
     if choice == "imessage":

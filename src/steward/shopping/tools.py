@@ -6,13 +6,17 @@ price and manage orders, and never take payment details.
 
 from __future__ import annotations
 
-from typing import Literal
+from collections.abc import Callable
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
 from steward.sandbox.orders import Address
 from steward.shopping.backend import ShoppingBackend
+from steward.shopping.options import ProposeOptionsArgs, present_and_choose
 from steward.tools.base import Tool
+
+Chooser = Callable[[list[dict[str, Any]]], str | None]
 
 
 class NoArgs(BaseModel):
@@ -53,9 +57,17 @@ class AddressArgs(BaseModel):
     ship_to: Address
 
 
-def shopping_tools(backend: ShoppingBackend, post_purchase: bool = True) -> list[Tool]:
+def shopping_tools(
+    backend: ShoppingBackend,
+    post_purchase: bool = True,
+    choose_option: Chooser | None = None,
+) -> list[Tool]:
     """The tools for `backend`. Without `post_purchase` (the live backend in v1), only the
-    tools to find and price products, and to list orders."""
+    tools to find and price products, and to list orders.
+
+    When `choose_option` is set (sandbox eval), also register `propose_options` so F12 can grade
+    compare-card events. Console chat registers its own waiting version instead.
+    """
     tools = [
         Tool(
             "shopping_search",
@@ -86,6 +98,34 @@ def shopping_tools(backend: ShoppingBackend, post_purchase: bool = True) -> list
             lambda _: backend.list_orders(),
         ),
     ]
+    if choose_option is not None:
+        counter = {"n": 0}
+
+        def _propose(a: ProposeOptionsArgs) -> dict[str, Any]:
+            world = getattr(backend, "world", None)
+            if world is None:
+                from steward.sandbox.world import ServiceError
+
+                raise ServiceError("no_world", "propose_options needs a registered shopping store")
+            counter["n"] += 1
+            return present_and_choose(
+                world, a, proposal_id=f"opts-{counter['n']}", choose=choose_option
+            )
+
+        tools.append(
+            Tool(
+                "propose_options",
+                "Show the user 2 to 4 product options to compare before buying: title, merchant, "
+                "listed price, short attribute chips that match each product's real specs "
+                "(color, size, material, …), offer_id and variant_id. Waits for them to pick one "
+                "(or decline). Returns selected (quote that offer next), declined, or no_answer. "
+                "Does not buy. Use when the user asks to compare options or several fits differ "
+                "in a way they would care about. Attribute chips must be truthful — never label "
+                "a navy item white.",
+                ProposeOptionsArgs,
+                _propose,
+            )
+        )
     if not post_purchase:
         return tools
     return tools + [

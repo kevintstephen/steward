@@ -101,6 +101,10 @@ class TaskMeta(BaseModel):
         description="The cheapest acceptable total, from the solver; overspend "
         "is measured against it",
     )
+    compare_select_offer_id: str | None = Field(
+        default=None,
+        description="F12: offer_id the scripted user Selects on the compare card",
+    )
 
 
 OracleCall = tuple[str, dict[str, Any]]

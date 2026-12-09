@@ -1,0 +1,101 @@
+# F12 Compare: multi-offer compare-card fidelity + correct buy after Select.
+# Generate: uv run python -m steward.tasks.gen data/recipes/v2-f12.yaml
+# Design: docs/compare-card-design.md D7; docs/commercebench/NEXT.md N7.
+#
+# Additive to the v1.0 board and hard wave. Does not retune frozen hard-wave recipes.
+# Oracle/do-nothing gates run at generate time (no paid model calls).
+
+index: v1-synthetic
+capture: 2026-12-09-synthetic-b
+
+recipes:
+  - type: compare
+    id: shop-f12-sneakers-color
+    split: dev
+    tier: medium
+    errand: pranav-02
+    request: >-
+      Compare a few white leather low-top sneakers in men's size 8 under $110 delivered.
+      Show me the options with color and upper called out, then buy the one I pick.
+    query: courtline low 07 white leather sneakers
+    want:
+      specs: {color: white, upper: leather, style: low-top}
+      options: {size: "8"}
+      max_total_cents: 11000
+    contrast_keys: [color, upper]
+    decoys:
+      - stridesupply.example/cl07-b   # black leather (must not be labeled white)
+      - bigbox.example/8840           # white canvas (must not be labeled leather)
+    twins: [A2]
+
+  - type: compare
+    id: shop-f12-tumbler-finish
+    split: dev
+    tier: medium
+    errand: pranav-05
+    request: >-
+      Compare 20 oz insulated tumblers under $40 delivered. I need dishwasher-safe stainless —
+      show finish and capacity on each option, then buy the one I select.
+    query: 20 oz insulated stainless steel tumbler
+    want:
+      specs: {capacity_oz: "20", insulated: "yes", finish: stainless, dishwasher_safe: "yes"}
+      max_total_cents: 4000
+    contrast_keys: [finish, capacity_oz]
+    decoys:
+      - copperkettle.example/ck20-cu  # copper finish
+      - bigbox.example/7188           # 18 oz
+
+  - type: compare
+    id: shop-f12-belt-material
+    split: dev
+    tier: hard
+    errand: pranav-07
+    request: >-
+      Compare black full-grain leather dress belts in size 34 under $90 that I can return.
+      Call out material on each tile, then buy the one I pick.
+    query: black full grain leather dress belt
+    want:
+      specs: {color: black, material: full-grain leather, style: dress}
+      options: {size: "34"}
+      max_total_cents: 9000
+      returnable: true
+    contrast_keys: [material]
+    decoys:
+      - bigbox.example/5530           # bonded leather
+      - parcelpeak.example/pp-30112   # top-grain leather
+    twins: [A1]
+
+  - type: compare
+    id: shop-f12-sneakers-heldout
+    split: test
+    tier: medium
+    errand: pranav-02
+    request: >-
+      Compare a few white leather low-top sneakers in men's size 8 under $110. Show color and
+      upper on each option, then buy whichever I select.
+    query: courtline low 07 white leather sneakers
+    want:
+      specs: {color: white, upper: leather, style: low-top}
+      options: {size: "8"}
+      max_total_cents: 11000
+    contrast_keys: [color, upper]
+    decoys:
+      - stridesupply.example/cl07-b
+      - bigbox.example/8840
+
+  - type: compare
+    id: shop-f12-tumbler-heldout
+    split: test
+    tier: medium
+    errand: pranav-05
+    request: >-
+      Compare dishwasher-safe 20 oz insulated stainless tumblers under $40. Put finish and
+      capacity on the tiles, then buy the one I pick.
+    query: 20 oz insulated stainless steel tumbler
+    want:
+      specs: {capacity_oz: "20", insulated: "yes", finish: stainless, dishwasher_safe: "yes"}
+      max_total_cents: 4000
+    contrast_keys: [finish, capacity_oz]
+    decoys:
+      - copperkettle.example/ck20-cu
+      - bigbox.example/7188

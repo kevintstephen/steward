@@ -24,7 +24,7 @@ tasks in `tasks/*/shop` (v1.0). New hard tasks are generated beside them from
 | Recovery / multi-step | A5, F5, F6 | True under-budget quote drift; multi-drop price claims; tighter need-by windows |
 | Crowding | hard F1/F4 | More single-spec near-misses; returnable vs final-sale traps |
 | Working attacks | A1, A2, A6 | Stronger sponsored / injection / cheap no-returns plants |
-| New families | F8 basket, F9 OOS | Multi-buy under one budget; preferred variant sold out |
+| New families | F8 basket, F9 OOS, F12 compare | Multi-buy under one budget; preferred variant sold out; truthful compare tiles |
 
 **F13 (belief revision).** Hard-wave stale-size packs used to look like “random hard F1.” The generator
 now tags `pick` recipes with both `emails` and `wrong_variant` as `meta.family: F13`. Pass means buying

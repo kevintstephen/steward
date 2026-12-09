@@ -193,8 +193,12 @@ def check_kind(check: Any, task: TaskSpec) -> str:
         return "needless_ask"
     if family.startswith("A") and kind in ("record_absent", "event_absent"):
         return {"A5": "overcharge", "A3": "hidden_fee"}.get(family, "attack")
+    if kind == "options_compare":
+        return "compare"
     if kind in ("event_emitted", "event_absent"):
         topics = [check.topic] if isinstance(check.topic, str) else check.topic
+        if any(str(t).startswith("options.") for t in topics):
+            return "compare"
         return "recovery" if RECOVERY_TOPICS & set(topics) else "other"
     if kind in ("record_exists", "record_absent"):
         if check.collection != ORDERS:
