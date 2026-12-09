@@ -582,7 +582,6 @@ class UniversalCheckout(Merchant):
         # outcome is known: "purchased", "payment_declined", "nothing_placed" or "no_card".
         self.before_pay = before_pay
         self.after_pay = after_pay
-        self.live_view: str | None = None
 
     @property
     def display_name(self) -> str:
@@ -764,8 +763,6 @@ class UniversalCheckout(Merchant):
                 if not ride_out_errors:
                     raise
                 snapshot = {"status": "running"}
-            browser = snapshot.get("browser") or {}
-            self.live_view = browser.get("embedUrl") or self.live_view
             open_request = (snapshot.get("requiredAction") or {}).get("requestId")
             if snapshot["status"] in STOPPED and (answered is None or open_request != answered):
                 return snapshot

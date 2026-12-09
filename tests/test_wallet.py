@@ -888,7 +888,8 @@ def test_the_card_shows_the_stores_web_address():
     w = wallet(real=True)
     c, _ = chat(w)
     offer = buy(c, yes=False)
-    assert "· shop.example.com ·" in offer["detail"]
+    assert offer["detail"] == "Example Sticker Shop · shop.example.com"
+    assert offer["link"] == URL
 
 
 # --- The wallet routes ---------------------------------------------------------------------

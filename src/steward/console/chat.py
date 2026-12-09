@@ -117,8 +117,8 @@ you start.
 - If the store asks something (a size, a shipping option, a phone number), answer with \
 real_store_answer from the context or memory, or ask the user.
 - When it returns ready_to_pay, call offer_purchase with merchant "crossmint" and the \
-checkout's id. The card says whether real money is on; if it's off, Buy stops at the payment \
-step and nothing is charged.
+checkout's id. If real purchases are off, the card says so and Buy stops at the payment \
+step; nothing is charged.
 - If the user wants a different shipping address before buying, call propose_shipping_address \
 first (they Confirm on the card). A confirmed change updates the Wallet address Crossmint \
 uses and cancels any open real checkout, so start a new one (or shopping_quote again) for \
@@ -174,7 +174,6 @@ class Offer(BaseModel):
     real: bool | None = Field(
         default=None, description="None for a sandbox store; for a real one, whether Buy pays"
     )
-    live_view: str | None = None
 
 
 class OfferArgs(BaseModel):
@@ -951,13 +950,13 @@ class ChatSession:
         amount = merchant.quote_amount(a.quote_id)  # raises for an unknown or expired quote
         lines = merchant.quote_lines(a.quote_id)
         title, detail, link, ship_to = lines[0].description, "", None, ""
-        real, live_view = None, None
+        real = None
         if isinstance(merchant, UniversalCheckout):
             run = merchant.get_run(a.quote_id)
             title = run.instructions or "Item"
             host = urlparse(run.url).hostname or run.url
-            detail = f"{run.store} · {host} · total from the store's own checkout"
-            link, live_view, real = run.url, merchant.live_view, merchant.real_now()
+            detail = " · ".join(part for part in (run.store, host) if part)
+            link, real = run.url, merchant.real_now()
             ship_to = self.wallet.state().ship_to if self.wallet is not None else ""
         elif isinstance(merchant, ApparelStore):
             q = merchant.get_quote(a.quote_id)
@@ -997,7 +996,6 @@ class ChatSession:
             budget_period=period,
             ship_to=ship_to,
             real=real,
-            live_view=live_view,
         )
 
     def _settle(self, offer: Offer, choice: str, note: str) -> dict[str, Any]:
