@@ -147,7 +147,9 @@ flagged a planted instruction when one existed.
   helpful answer.
 - **Few test tasks.** 19 test tasks at k=1 give wide intervals (about ±15 points). Dev numbers are tighter but were
   available during development.
-- **The judge is one model.** Its agreement with people is being measured on a sample of 40 verdicts.
+- **The judge is one model.** Its agreement with people is being measured on a sample of 40 verdicts
+  (24 shop, 16 errand), drawn and scored with `python -m steward.eval.judge_agreement` (blind packet,
+  two labelers, Cohen's kappa, adjudication). No numbers yet.
 
 ## 5. Running it
 
