@@ -209,6 +209,87 @@ def test_chat_thread_keeps_event_log_order_when_timestamps_tie():
     ]
 
 
+def _near_same_ask(a: str, b: str) -> bool:
+    """Mirrors nearSameAsk in index.html drawThread."""
+
+    def norm(s: str) -> str:
+        return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9\s]", " ", s.lower())).strip()
+
+    x, y = norm(a), norm(b)
+    if not x or not y:
+        return False
+    if x == y:
+        return True
+    words = lambda s: {w for w in s.split(" ") if len(w) > 2}
+    a_w, b_w = words(x), words(y)
+    if not a_w or not b_w:
+        return False
+    hit = sum(1 for w in a_w if w in b_w)
+    return hit / min(len(a_w), len(b_w)) >= 0.7
+
+
+def thread_bot_texts(events: list[dict[str, str]]) -> list[str]:
+    """Mirrors drawThread: collapse near-paraphrase agent.finished after message.to_user.
+    universal.question is Steps-only and never becomes a chat bubble."""
+    out: list[str] = []
+    told_this_turn: list[str] = []
+    for e in events:
+        topic, text = e["topic"], e["text"]
+        if topic == "message.from_user":
+            told_this_turn = []
+        elif topic == "message.to_user":
+            told_this_turn.append(text)
+            out.append(text)
+        elif topic == "agent.finished" and not any(_near_same_ask(t, text) for t in told_this_turn):
+            out.append(text)
+    return out
+
+
+def test_chat_thread_skips_finished_paraphrase_after_message_user():
+    """Adidas-style turn: store asked a colour question (Steps), message_user rephrased it,
+    then the model ended with a near-identical final reply. Chat must show one bubble."""
+    store = (
+        "The ADI365 Running Climacool Iconic Tee in size M is in stock. "
+        "Which colour would you like? (All are $18, down from $35.)"
+    )
+    via_tool = (
+        "The tee is in stock in M at $18 (marked down from $35). Which colour do you want? "
+        "Your choices are white, black, tech indigo, olive strata, medium grey heather, "
+        "semi solar blue, semi solar aqua, vista green and royal blue."
+    )
+    finished = (
+        "The tee is in stock in M at $18, down from $35. Which colour do you want? "
+        "Your choices are white, black, tech indigo, olive strata, medium grey heather, "
+        "semi solar blue, semi solar aqua, vista green and royal blue."
+    )
+    events = [
+        {"topic": "message.from_user", "text": "i want to buy this shirt: https://adidas.example/tee"},
+        {"topic": "universal.question", "text": store},
+        {"topic": "message.to_user", "text": via_tool},
+        {"topic": "agent.finished", "text": finished},
+    ]
+    assert thread_bot_texts(events) == [via_tool]
+    # A later turn with only a final reply still renders.
+    events.extend(
+        [
+            {"topic": "message.from_user", "text": "white"},
+            {"topic": "agent.finished", "text": "Got it — continuing checkout in white."},
+        ]
+    )
+    assert thread_bot_texts(events) == [via_tool, "Got it — continuing checkout in white."]
+    # Status notify then a distinct final question in the same turn: both show.
+    assert thread_bot_texts(
+        [
+            {"topic": "message.from_user", "text": "buy the tee"},
+            {"topic": "message.to_user", "text": "Starting Adidas checkout; about a minute."},
+            {"topic": "agent.finished", "text": "Which colour — white or black?"},
+        ]
+    ) == [
+        "Starting Adidas checkout; about a minute.",
+        "Which colour — white or black?",
+    ]
+
+
 def test_a_card_nobody_answers_ends_with_no_charge():
     chat = chat_with(BUY_STEPS, offer_timeout=0.1)
     chat.send("Buy me a jacket")
