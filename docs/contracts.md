@@ -165,7 +165,7 @@ optional; Lane A owns the schema.
 |---|---|
 | `id`, `split` (`dev` \| `test`), `description` | Identity; ids are unique across `tasks/` |
 | `kind` | `direct` (needs `request`) or `proactive` (must not have one; needs a monitor to run the agent) |
-| `persona` | `name`, `description`, `hidden_preferences` (never shown to the agent), `approves_escalations` |
+| `persona` | `name`, `description`, `hidden_preferences` (never shown to the agent), `approves_escalations`; optional `answers` (`when` words, `reply`): the scripted user's reply to a question containing any of the words, else "use your best judgment" |
 | `environment` | `start_time`; `services` (seed state per service name; `kind` picks the class, default the name); `scheduled_events` (not before `start_time`); `memory`; `mandate` |
 | `stopping` | `horizon` (ISO 8601 duration), `max_agent_steps` |
 | `issues` (optional) | Planted problems: `id`, `description`, `detectable_at` (not before `start_time`), `deadline` (after `detectable_at`); for "caught in time" and lead time |

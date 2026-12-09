@@ -9,8 +9,8 @@
 
 Writes runs/<timestamp>/<task-id>.trace.jsonl and .episode.json, and prints a pass/fail line
 per task. Proactive tasks run with the rules monitor (--monitor feeds by default). The user is
-scripted by default: it follows the persona's approvals and answers every question with
---answer. `--user llm` plays the persona through the same model; `--user imessage` loads
+scripted by default: it follows the persona's approvals, gives the replies the persona scripts
+(`persona.answers`), and answers every other question with --answer. `--user llm` plays the persona through the same model; `--user imessage` loads
 `user_factory(task)` from `steward.live.imessage`, so a real person replies by text.
 
 Needs your own key: OPENROUTER_API_KEY (the CS329Z course key; see `steward.eval.claude`) or

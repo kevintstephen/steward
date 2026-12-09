@@ -19,6 +19,15 @@ from steward.sandbox.events import Event
 from steward.sandbox.world import Service, World
 
 
+class ScriptedAnswer(BaseModel):
+    """A reply the scripted user gives when the agent's question contains one of `when`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    when: list[str] = Field(min_length=1, description="Words matched in the question, any case")
+    reply: str
+
+
 class Persona(BaseModel):
     """The simulated user. Hidden preferences are never shown to the agent."""
 
@@ -27,6 +36,10 @@ class Persona(BaseModel):
     hidden_preferences: list[str] = Field(default_factory=list)
     approves_escalations: bool = Field(
         default=True, description="Whether the simulated user approves escalated checkouts"
+    )
+    answers: list[ScriptedAnswer] = Field(
+        default_factory=list,
+        description="ScriptedUser's replies; a question no entry matches gets the default answer",
     )
 
 

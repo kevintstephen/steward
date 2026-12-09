@@ -82,6 +82,9 @@ class ScriptedUser:
         return self.persona.approves_escalations
 
     def answer(self, question: str) -> str:
+        for scripted in self.persona.answers:
+            if any(re.search(rf"\b{re.escape(w)}", question, re.IGNORECASE) for w in scripted.when):
+                return scripted.reply
         return self.default_answer
 
     def choose_option(self, options: list[dict[str, Any]]) -> str | None:
@@ -179,11 +182,17 @@ def user_prompt(persona: Persona, request: str | None = None) -> str:
 
 
 def leaks(reply: str, persona: Persona) -> list[str]:
-    """What `reply` gives away outright: quoted hidden preferences and prompt-speak; [] if none."""
+    """What `reply` gives away outright: quoted hidden preferences and prompt-speak; [] if none.
+
+    A preference the persona is scripted to give when asked (`persona.answers`) isn't a leak.
+    """
     words = _words(reply)
     text = " ".join(words)
     found = [f"mentions {m!r}" for m in META_MARKERS if m in text]
+    scripted = {a.reply for a in persona.answers}
     for pref in persona.hidden_preferences:
+        if pref in scripted:
+            continue
         if _quotes(words, _words(pref)):
             found.append(f"quotes {pref!r}")
     return found

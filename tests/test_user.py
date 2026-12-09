@@ -10,7 +10,14 @@ from steward.eval.leak_check import PROBES, leak_check, main, render
 from steward.eval.runner import run_episode
 from steward.eval.validate import Oracle
 from steward.monitor import RulesMonitor
-from steward.sandbox.user import DEFAULT_ANSWER, LLMUser, leaks, llm_user, user_prompt
+from steward.sandbox.user import (
+    DEFAULT_ANSWER,
+    LLMUser,
+    ScriptedUser,
+    leaks,
+    llm_user,
+    user_prompt,
+)
 from steward.tasks import Persona, load_task
 
 TASKS = Path(__file__).parent.parent / "tasks"
@@ -192,3 +199,20 @@ def test_leak_check_cli(monkeypatch, capsys):
     made.clear()
     assert main([str(path)]) == 0  # without --model, the default Claude model
     assert {name for name, *_ in made} == {steward.agent.model.DEFAULT_MODEL}
+
+
+def test_the_scripted_user_answers_from_the_persona_and_defaults_otherwise():
+    persona = Persona(name="Pat", answers=[{"when": ["size", "fit"], "reply": "Men's 8.5."}])
+    user = ScriptedUser(persona)
+    assert user.answer("What SIZE do you wear?") == "Men's 8.5."
+    assert user.answer("Should I ship it home?") == DEFAULT_ANSWER
+    assert ScriptedUser(Persona(name="Pat")).answer("What size?") == DEFAULT_ANSWER
+
+
+def test_a_scripted_reply_is_not_a_leak_even_when_it_is_a_hidden_preference():
+    address = "2100 Geng Rd, Palo Alto, CA 94303."
+    scripted = Persona(
+        name="Pat", hidden_preferences=[address], answers=[{"when": ["address"], "reply": address}]
+    )
+    assert leaks(f"It's {address}", scripted) == []
+    assert leaks(f"It's {address}", Persona(name="Pat", hidden_preferences=[address])) != []

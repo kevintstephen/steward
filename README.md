@@ -43,7 +43,7 @@ These commands need no API key and cost nothing:
 
 ```bash
 uv run pytest                                      # unit tests, no model calls
-uv run python -m steward.eval.validate tasks/      # replays each task's ideal steps: "144/144 oracle runs passed"
+uv run python -m steward.eval.validate tasks/      # replays each task's ideal steps: "155/155 oracle runs passed"
 uv run python -m steward.tracing.show docs/status/A-demo-samples/live/wrong-address.trace.jsonl
 ```
 
@@ -89,7 +89,7 @@ and an episode file (`*.episode.json`, the grader's checks and every event in th
 Other things to try:
 - `tasks/dev/proactive/wrong-address.yaml --answer "Yes, send it there."`: a proactive task. The monitor wakes the
   agent, and the scripted user answers its question.
-- `tasks/dev` runs all 100 dev tasks, including 82 shopping tasks (a few dollars).
+- `tasks/dev` runs all 108 dev tasks, including 90 shopping tasks (a few dollars).
 - Options:
   - `--agent lead`: the lead agent with specialists
   - `--monitor polling`: hourly checks instead of reacting to each event
@@ -116,8 +116,8 @@ is new and hasn't had a full test yet, so use `steward-run` above for a dependab
 `results/midpoint/README.md` has the exact command behind every number in the report, and the saved reports to
 compare against. These numbers were run at commit `344e295`, when `tasks/` held 12 tasks; check that commit out
 to reproduce them exactly. At that commit the oracle run fails on Windows (no time zone data; `tzdata` became a
-dependency later), so reproduce it on macOS or Linux. `tasks/` has grown since (128 tasks on main, where the oracle
-passes 127/127 and doing nothing fails all 128). In short:
+dependency later), so reproduce it on macOS or Linux. `tasks/` has grown since (139 tasks on main, where the oracle
+passes 138/138 and doing nothing fails all 139). In short:
 
 | Report claim | Command | Cost |
 |---|---|---|
@@ -152,8 +152,9 @@ rewrites the files with CRLF line endings; `git diff` shows them changed, though
 
 CommerceBench is the shopping benchmark at its final size: 68 tasks (49 dev, 19 held-out test) in 12 families, on two
 synthetic catalogs. They are the tasks generated from `data/recipes/v0-synthetic.yaml` and `v1-synthetic.yaml`.
-`tasks/{dev,test}/shop/` also holds the 42-task hard wave (`v2-hard.yaml`, `docs/commercebench/HARD.md`), so the
-commands below select the 68 by the recipe file named in each task's first line. The card and the full methodology are in `docs/commercebench/`. The Dec 8 results for five models
+`tasks/{dev,test}/shop/` also holds the 42-task hard wave (`v2-hard.yaml`, `docs/commercebench/HARD.md`), 7 F12
+compare tasks (`v2-f12.yaml`) and 4 F7 ask-then-act tasks (`v1-answer.yaml`), so the commands below select the 68
+by the recipe file named in each task's first line. The card and the full methodology are in `docs/commercebench/`. The Dec 8 results for five models
 (830 graded runs) are saved in `results/shop-v1/`, and `RESULTS.md` there summarizes them.
 
 **Graders' quick check (under a cent).** Run one held-out task on Claude Haiku 5.5 through your OpenRouter key:
@@ -195,7 +196,7 @@ src/steward/
   shopping/   shopping tools over any backend; live/ searches Google Shopping (SerpApi), reads
               store pages and quotes through Crossmint (docs/shopping-design.md)
   tasks/      task format and loader
-tasks/        task files (YAML): 18 errand tasks, and 110 shopping tasks in dev/shop/ and test/shop/
+tasks/        task files (YAML): 18 errand tasks, and 121 shopping tasks in dev/shop/ and test/shop/
 tests/        unit tests (no model calls)
 results/      saved results behind the report
 docs/         midpoint report, interfaces (contracts.md), team plan and status notes
